@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/providers.dart';
+import '../../connection/presentation/connection_controller.dart';
 import '../../../app/theme/tokens.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/widgets/brand.dart';
@@ -100,9 +101,12 @@ class _AboutPageState extends ConsumerState<AboutPage> {
                       const SizedBox(height: 6),
                       Text(ref.watch(appVersionProvider),
                           style: YhType.latin(24, weight: FontWeight.w700)),
-                      const SizedBox(height: 12),
-                      const Text('开发演示版 · VPN 连接为模拟模式，尚未发布正式安装包。',
-                          style: TextStyle(color: YhColors.starlight)),
+                      // 只有演示模式才说明是模拟连接；正式安装包不再显示「尚未发布正式安装包」。
+                      if (ref.watch(vpnDemoModeProvider)) ...[
+                        const SizedBox(height: 12),
+                        const Text('演示模式 · 连接为模拟，不会建立真实 VPN 连接。',
+                            style: TextStyle(color: YhColors.starlight)),
+                      ],
                       const SizedBox(height: 16),
                       OutlinedButton.icon(
                           onPressed: _checking ? null : _check,

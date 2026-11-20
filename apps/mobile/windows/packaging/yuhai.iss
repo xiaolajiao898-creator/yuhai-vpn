@@ -22,6 +22,9 @@ DisableProgramGroupPage=yes
 OutputDir=..\..\build\windows\installer
 OutputBaseFilename=YuhaiVPN-Windows-candidate-x64
 SetupIconFile=..\runner\resources\app_icon.ico
+; 向导左侧大图和右上角小图：品牌三道波浪（tool/brand_icons.py 生成），按屏幕缩放自动挑合适的一张。
+WizardImageFile=wizard-image.bmp,wizard-image@2x.bmp
+WizardSmallImageFile=wizard-small.bmp,wizard-small@2x.bmp
 UninstallDisplayIcon={app}\{#MyAppExeName}
 Compression=lzma2
 SolidCompression=yes
