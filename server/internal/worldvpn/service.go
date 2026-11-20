@@ -362,8 +362,14 @@ func (s *Service) upstreamExpiry(ctx context.Context, username string) (string, 
 	return "", false, nil
 }
 
-// holdForReview 把这一笔停在 REVIEW：之后 worker 不再碰它，等人工到批发后台核对后
-// 改成 DONE（已续上）或 PENDING（确认没扣点，重新续）。
+// ManualRenewConfirmed 是人工核对「批发侧已经续上」后写进 renew_expire_before 的标记
+// （见 docs/批发续费人工核对.md）。它和任何真实到期日都不相等，下一轮核对时按「到期日变了」
+// 处理：只补记账，不再调 renewVPN。
+const ManualRenewConfirmed = "已人工确认续上"
+
+// holdForReview 把这一笔停在 REVIEW：之后 worker 不再碰它。人工到批发后台核对后改回 PENDING：
+// 已续上的同时把 renew_expire_before 写成 ManualRenewConfirmed（只补记账），
+// 没续上的同时清掉续费标记（重新续一次）。不要直接改成 DONE：那样本地到期日不会延长。
 func (s *Service) holdForReview(ctx context.Context, g grant, reason string) error {
 	if err := s.Store.FinishGrant(ctx, g.ID, "REVIEW", reason); err != nil {
 		return err

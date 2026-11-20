@@ -179,3 +179,57 @@ func TestLaterGrantWaitsForUnresolvedRenew(t *testing.T) {
 type adjustable struct{ t time.Time }
 
 func (a *adjustable) Now() time.Time { return a.t }
+
+// docs/批发续费人工核对.md 的两种处理：停在 REVIEW 后，人工到批发后台核对，
+// 已续上 → 改回 PENDING 并在 renew_expire_before 写「已人工确认续上」，worker 只补记账不再扣点；
+// 没续上 → 改回 PENDING 并清掉续费标记，worker 重新续一次。
+func TestReviewManualResolution(t *testing.T) {
+	toReview := func(t *testing.T, renewErr error) (*memStore, *fakeAPI, *listingAPI, *Service, *adjustable) {
+		t.Helper()
+		now := time.Date(2026, 11, 21, 0, 0, 0, 0, time.UTC)
+		mem, api := renewSetup(now)
+		api.renewErrs = []error{renewErr}
+		list := &listingAPI{fakeAPI: api, user: "wvpn-7"}
+		adj := &adjustable{t: now}
+		svc := &Service{Settings: Settings{Username: "u", Password: "p", Sandbox: true}, API: list, Store: mem, Clock: adj}
+		if err := svc.Run(context.Background()); err != nil {
+			t.Fatal(err)
+		}
+		list.listErr = errors.New("worldvpn: getAccounts 请求失败")
+		adj.t = now.Add(31 * time.Minute)
+		if err := svc.Run(context.Background()); err != nil {
+			t.Fatal(err)
+		}
+		if mem.done[1] != "REVIEW" || api.renews != 1 {
+			t.Fatalf("setup: done=%q renews=%d", mem.done[1], api.renews)
+		}
+		list.listErr = nil
+		adj.t = now.Add(2 * time.Hour)
+		return mem, api, list, svc, adj
+	}
+
+	t.Run("批发侧已续上：只补记账", func(t *testing.T) {
+		mem, api, _, svc, _ := toReview(t, appliedButLost{errors.New("worldvpn: renewVPN 请求失败")})
+		mem.done[1] = "PENDING"
+		mem.grants[0].RenewExpireBefore = ManualRenewConfirmed
+		if err := svc.Run(context.Background()); err != nil {
+			t.Fatal(err)
+		}
+		if api.renews != 1 || api.applied != 1 || mem.done[1] != "DONE" || !mem.grants[0].Billed {
+			t.Fatalf("renews=%d applied=%d done=%q billed=%v", api.renews, api.applied, mem.done[1], mem.grants[0].Billed)
+		}
+	})
+
+	t.Run("批发侧没续上：重新续一次", func(t *testing.T) {
+		mem, api, _, svc, _ := toReview(t, errors.New("worldvpn: renewVPN 请求失败"))
+		mem.done[1] = "PENDING"
+		mem.grants[0].RenewAttemptAt = nil
+		mem.grants[0].RenewExpireBefore = ""
+		if err := svc.Run(context.Background()); err != nil {
+			t.Fatal(err)
+		}
+		if api.renews != 2 || api.applied != 1 || mem.done[1] != "DONE" {
+			t.Fatalf("renews=%d applied=%d done=%q", api.renews, api.applied, mem.done[1])
+		}
+	})
+}
