@@ -138,9 +138,10 @@ jobs:
           if ($defines -notcontains '--dart-define=YH_API_BASE=https://api.yhvpn.io') {
             throw 'release build is missing the production API'
           }
-          # 已发布的 Windows 是 1.1.0 构建号 110。每次 CI 用 110 + run_number，至少是 111，装了 110 的客户端才会提示升级。
-          $build = 110 + [int]$env:GITHUB_RUN_NUMBER
-          if ($build -le 110) { throw "build number must be greater than 110 (got $build)" }
+          # 已发布的 Windows 到了构建号 156（run 46）。每次 CI 用 156 + run_number，至少是 157 并且逐次递增，
+          # 装了 156 的客户端才会提示升级。
+          $build = 156 + [int]$env:GITHUB_RUN_NUMBER
+          if ($build -le 156) { throw "build number must be greater than 156 (got $build)" }
           "YH_CLIENT_BUILD=$build" | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY -Append
           Add-Content -Path $env:GITHUB_ENV -Value "YH_CLIENT_BUILD=$build" -Encoding ascii
           flutter build windows --release --build-name=1.1.0 --build-number=$build @defines
@@ -165,7 +166,7 @@ jobs:
           # yuhai.iss 逐个收录这三个运行库；脚本从构建机的 VS Redist 复制并校验微软签名。
           & 'apps/mobile/windows/packaging/bundle-vcruntime.ps1'
           $build = $env:YH_CLIENT_BUILD
-          if ([string]::IsNullOrEmpty($build) -or [int]$build -le 110) { throw "installer is missing a build number greater than 110" }
+          if ([string]::IsNullOrEmpty($build) -or [int]$build -le 156) { throw "installer is missing a build number greater than 156" }
           & $iscc "/DMyBuildNumber=$build" 'apps/mobile/windows/packaging/yuhai.iss'
           if ($LASTEXITCODE -ne 0) { throw "ISCC failed: $LASTEXITCODE" }
 
