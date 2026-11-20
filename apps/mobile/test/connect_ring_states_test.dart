@@ -83,7 +83,7 @@ void main() {
       ('phone-360', Size(360, 800)),
     ];
     for (final (_, size) in windows) {
-      for (final (state, status, label) in cases) {
+      for (final (_, status, label) in cases) {
         tester.view.devicePixelRatio = 1;
         tester.view.physicalSize = size;
         await tester.pumpWidget(_home(status: status));

@@ -36,8 +36,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
               padding: const EdgeInsets.fromLTRB(24, 14, 24, 0),
               child: Row(children: [
                 const BrandMark(size: 30),
-                const SizedBox(width: 10),
-                Text('宇海', style: YhType.display(24)),
+                const SizedBox(width: 12),
+                Text('宇海VPN', style: YhType.display(24)),
                 const Spacer(),
                 Text('${(_page + 1).toString().padLeft(2, '0')} / 03',
                     style: YhType.latin(13, color: YhColors.sub, weight: FontWeight.w500, spacing: 1.2)),

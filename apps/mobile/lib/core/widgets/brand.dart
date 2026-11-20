@@ -221,32 +221,50 @@ class YhTabBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      top: false,
-      minimum: const EdgeInsets.fromLTRB(16, 0, 16, 14),
-      child: Container(
-        height: 66,
-        padding: const EdgeInsets.all(7),
-        decoration: BoxDecoration(
-          color: YhColors.paper.withValues(alpha: 0.97),
-          borderRadius: BorderRadius.circular(33),
-          border: Border.all(color: YhColors.hair),
-          boxShadow: const [BoxShadow(color: Color(0x2414201C), blurRadius: 28, offset: Offset(0, 10))],
-        ),
-        child: Row(children: [
-          for (var i = 0; i < items.length; i++)
-            Expanded(
-              flex: i == index ? 5 : 4,
-              child: _TabItem(
-                icon: i == index ? items[i].$2 : items[i].$1,
-                label: items[i].$3,
-                selected: i == index,
-                onTap: () => onSelect(i),
+    // 首页内容会滚到浮动导航条底下。垫一层从透明到页面底色的渐变，内容在导航条附近淡出，
+    // 不再从药丸两边和下面露出来。渐变不接点击，点到药丸外面照样落到下面的内容上。
+    return Stack(children: [
+      const Positioned.fill(
+        child: IgnorePointer(
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [Color(0x00F5F0E6), Color(0xDBF5F0E6), Color(0xF0F5F0E6)],
+                stops: [0, 0.5, 1],
               ),
             ),
-        ]),
+          ),
+        ),
       ),
-    );
+      SafeArea(
+        top: false,
+        minimum: const EdgeInsets.fromLTRB(16, 22, 16, 14),
+        child: Container(
+          height: 66,
+          padding: const EdgeInsets.all(7),
+          decoration: BoxDecoration(
+            color: YhColors.paper.withValues(alpha: 0.97),
+            borderRadius: BorderRadius.circular(33),
+            border: Border.all(color: YhColors.hair),
+            boxShadow: const [BoxShadow(color: Color(0x2414201C), blurRadius: 28, offset: Offset(0, 10))],
+          ),
+          child: Row(children: [
+            for (var i = 0; i < items.length; i++)
+              Expanded(
+                flex: i == index ? 5 : 4,
+                child: _TabItem(
+                  icon: i == index ? items[i].$2 : items[i].$1,
+                  label: items[i].$3,
+                  selected: i == index,
+                  onTap: () => onSelect(i),
+                ),
+              ),
+          ]),
+        ),
+      ),
+    ]);
   }
 }
 

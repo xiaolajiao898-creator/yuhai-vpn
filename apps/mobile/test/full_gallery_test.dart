@@ -128,11 +128,14 @@ class _App {
   void go(String location, {Object? extra}) => container.read(routerProvider).go(location, extra: extra);
 }
 
-Future<_App> _pumpApp(WidgetTester tester, {required bool loggedIn, bool noPlan = false, bool desktop = false}) async {
+Future<_App> _pumpApp(WidgetTester tester,
+    {required bool loggedIn, bool noPlan = false, bool trialEnded = false, bool desktop = false}) async {
   final store = PreviewSessionStore();
   if (!loggedIn) await store.clearSession();
-  final api = _GalleryApi(store, noPlan: noPlan);
+  final api = _GalleryApi(store, noPlan: noPlan, trialEnded: trialEnded);
   final container = ProviderContainer(overrides: [
+    // 正式包启动时从安装包读版本号；截图里放一个示例版本。
+    appVersionProvider.overrideWithValue('1.1.0+157'),
     nodeDemoModeProvider.overrideWithValue(true),
     vpnDemoModeProvider.overrideWithValue(true),
     vpnEngineProvider.overrideWith((ref) {
@@ -202,6 +205,16 @@ Future<void> _shootAll(WidgetTester tester, String dir, {required bool desktop})
   app.go(Routes.home);
   await _shoot(tester, dir, '10-home-no-plan');
 
+  // 24 小时试用到期：首页直接说「试用已结束」，点连接弹出续费 / 兑换码
+  app = await _pumpApp(tester, loggedIn: true, trialEnded: true, desktop: desktop);
+  app.go(Routes.home);
+  await _shoot(tester, dir, '10b-home-trial-ended');
+  final expiredRing = find.byType(TideRingButton);
+  if (expiredRing.evaluate().isNotEmpty) {
+    await tester.tap(expiredRing.first, warnIfMissed: false);
+    await _shoot(tester, dir, '10c-trial-ended-sheet');
+  }
+
   // 有套餐的账户
   app = await _pumpApp(tester, loggedIn: true, desktop: desktop);
   app.go(Routes.home);
@@ -245,6 +258,9 @@ Future<void> _shootDesktop(WidgetTester tester, String dir) async {
   await _shoot(tester, dir, '02-login');
   app.go(Routes.register);
   await _shoot(tester, dir, '03-register');
+  app = await _pumpApp(tester, loggedIn: true, trialEnded: true, desktop: true);
+  app.go(Routes.home);
+  await _shoot(tester, dir, '04b-home-trial-ended');
   app = await _pumpApp(tester, loggedIn: true, desktop: true);
   app.go(Routes.home);
   await _shoot(tester, dir, '04-home');
@@ -281,8 +297,9 @@ class _Auth extends DeviceRemovalAuthenticator {
 
 /// 演示接口，按真实产品改了账户和套餐，补上试用状态和待付款订单。
 class _GalleryApi extends PreviewApi {
-  _GalleryApi(super.store, {required this.noPlan});
+  _GalleryApi(super.store, {required this.noPlan, this.trialEnded = false});
   final bool noPlan;
+  final bool trialEnded;
 
   @override
   Future<Map<String, dynamic>> call(String method, String path,
@@ -307,6 +324,18 @@ class _GalleryApi extends PreviewApi {
         'server_time': at(0),
         'entitlement': noPlan
             ? {'can_connect': false, 'blocked_reason': 'NO_PLAN', 'tier': 0, 'device_count': 1, 'device_limit': 3}
+            : trialEnded
+            ? {
+                'can_connect': false,
+                'blocked_reason': 'EXPIRED',
+                'tier': 1,
+                'plan_name': '免费试用',
+                'expire_at': at(-1),
+                'device_count': 1,
+                'device_limit': 3,
+                'period_quota_bytes': null,
+                'traffic_packs': [],
+              }
             : {
                 'can_connect': true,
                 'blocked_reason': null,

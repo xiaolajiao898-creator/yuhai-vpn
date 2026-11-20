@@ -242,6 +242,8 @@ class _HomePageState extends ConsumerState<HomePage> {
     final blocked = me.valueOrNull?['entitlement'] is Map
         ? (me.valueOrNull!['entitlement'] as Map)['blocked_reason'] as String?
         : null;
+    final entitlement = me.valueOrNull?['entitlement'];
+    final trialEnded = blocked == 'EXPIRED' && entitlement is Map && isTrialEntitlement(entitlement);
     final accessBlock = _isAccessBlock(blocked) ||
         (status == VpnStatus.error && _isAccessBlock(failure?.code));
     final visual = accessBlock && status == VpnStatus.error
@@ -308,7 +310,7 @@ class _HomePageState extends ConsumerState<HomePage> {
         child: SafeArea(
           bottom: false,
           child: ListView(
-            padding: const EdgeInsets.fromLTRB(YhSpace.page, 0, YhSpace.page, 120),
+            padding: const EdgeInsets.fromLTRB(YhSpace.page, 0, YhSpace.page, 132),
             children: [
               if (demo)
                 Padding(
@@ -358,11 +360,29 @@ class _HomePageState extends ConsumerState<HomePage> {
                   padding: const EdgeInsets.only(top: 16),
                   child: _AccessBanner(
                     title: '还没开通',
+                    badge: '24H',
                     body: '新用户可免费试用 24 小时，或选一个套餐继续使用。',
                     action: '免费试用 24 小时',
                     busy: _claiming,
                     onAction: _claimTrial,
-                    onPlans: () => context.push(Routes.plans),
+                    secondary: '查看套餐',
+                    onSecondary: () => context.push(Routes.plans),
+                  ),
+                ),
+              // 到期（含 24 小时试用结束）：首页直接说清楚，不用先点连接才知道。
+              if (blocked == 'EXPIRED')
+                Padding(
+                  padding: const EdgeInsets.only(top: 16),
+                  child: _AccessBanner(
+                    title: trialEnded ? '试用已结束' : '套餐已到期',
+                    body: trialEnded
+                        ? '24 小时免费试用已经结束。续费或使用兑换码后就能继续连接。'
+                        : '套餐已经到期。续费或使用兑换码后就能继续连接。',
+                    action: '续费',
+                    busy: false,
+                    onAction: () => context.push(Routes.plans),
+                    secondary: '使用兑换码',
+                    onSecondary: () => context.push(Routes.redeem),
                   ),
                 ),
               if (failure != null && status == VpnStatus.error && !accessBlock)
@@ -482,11 +502,14 @@ class _AccessBanner extends StatelessWidget {
     required this.action,
     required this.busy,
     required this.onAction,
-    required this.onPlans,
+    required this.secondary,
+    required this.onSecondary,
+    this.badge,
   });
-  final String title, body, action;
+  final String title, body, action, secondary;
+  final String? badge;
   final bool busy;
-  final VoidCallback onAction, onPlans;
+  final VoidCallback onAction, onSecondary;
 
   @override
   Widget build(BuildContext context) {
@@ -501,7 +524,7 @@ class _AccessBanner extends StatelessWidget {
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
           Expanded(child: Text(title, style: YhType.display(28, color: YhColors.buttonInk))),
-          Text('24H', style: YhType.latin(22, color: YhColors.buttonInk)),
+          if (badge != null) Text(badge!, style: YhType.latin(22, color: YhColors.buttonInk)),
         ]),
         const SizedBox(height: 6),
         Text(body, style: text.bodyMedium?.copyWith(color: YhColors.buttonInk.withValues(alpha: 0.8))),
@@ -517,8 +540,8 @@ class _AccessBanner extends StatelessWidget {
         ),
         TextButton(
           style: TextButton.styleFrom(foregroundColor: YhColors.buttonInk),
-          onPressed: onPlans,
-          child: const Text('查看套餐'),
+          onPressed: onSecondary,
+          child: Text(secondary),
         ),
       ]),
     );

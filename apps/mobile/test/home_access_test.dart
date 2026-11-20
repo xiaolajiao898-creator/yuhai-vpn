@@ -67,6 +67,38 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('试用到期：首页直接说「试用已结束」，给续费和兑换码，不提选线路', (tester) async {
+    tester.view.physicalSize = const Size(360, 780);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    await tester.pumpWidget(homeApp(
+      me: const {
+        'account_no': '10001',
+        'entitlement': {
+          'blocked_reason': 'EXPIRED',
+          'plan_name': '免费试用',
+          'tier': 1,
+          'device_count': 1,
+          'device_limit': 3,
+          'expire_at': '2026-11-01T00:00:00Z',
+        },
+      },
+    ));
+    await tester.pumpAndSettle();
+    expect(find.text('试用已结束'), findsOneWidget);
+    expect(find.text('续费'), findsOneWidget);
+    expect(find.text('使用兑换码'), findsOneWidget);
+    expect(find.text('免费试用 24 小时'), findsNothing);
+    expect(find.textContaining('出口线路'), findsNothing);
+    // 点连接：弹出同样的说明和续费入口，不去连线路。
+    await tester.tap(find.byType(TideRingButton));
+    await tester.pumpAndSettle();
+    expect(find.text('试用已结束'), findsNWidgets(2));
+    expect(find.text('续费'), findsNWidgets(2));
+    expect(find.text('连接失败'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('真实线路失败才提供重试和换线路', (tester) async {
     tester.view.physicalSize = const Size(360, 780);
     tester.view.devicePixelRatio = 1;
