@@ -103,16 +103,20 @@ extension WorldVPNConnectionApi on ConnectionApi {
     required String errorText,
     required String serviceState,
     required String logSummary,
-  }) async {
+  }) =>
+      sendDiagnostic(session, {
+        'stage': stage,
+        'error_code': errorCode,
+        'error_text': errorText,
+        'service_state': serviceState,
+        'log_summary': logSummary,
+      });
+
+  /// 发一条连接诊断（失败或 stage=connected），请求体见 DiagnosticReport.body。
+  Future<void> sendDiagnostic(Session session, Map<String, dynamic> body) async {
     await client.call('POST', '/v1/connect/diagnostics',
         expectedSession: session,
-        json: {
-          'stage': stage,
-          'error_code': errorCode,
-          'error_text': errorText,
-          'service_state': serviceState,
-          'log_summary': logSummary,
-        },
+        json: body,
         sign: true,
         timeout: const Duration(seconds: 8));
   }

@@ -56,6 +56,10 @@ class NodeItem {
         'NOT_READY' => '节点准备中',
         'PROTOCOL_UNSUPPORTED' => '当前版本不支持该线路协议',
         'PLATFORM' => '当前设备暂不支持该线路类型',
+        'EXPIRED' => '套餐已到期，续费后可用',
+        'NO_PLAN' => '开通套餐后可用',
+        'PROVISIONING' => '正在开通，请稍候',
+        'ACCOUNT' => '账户暂不可用',
         _ => '节点暂不可用',
       };
 

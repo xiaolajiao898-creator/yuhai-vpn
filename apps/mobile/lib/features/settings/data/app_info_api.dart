@@ -80,7 +80,7 @@ class AppInfoApi {
     if (platform == null) {
       throw const FormatException('这个系统还不能在应用里检查更新');
     }
-    final current = int.tryParse(appVersion.split('+').last) ?? 0;
+    final current = buildNumberOf(client.appVersion);
     return AppRelease.fromLatest(
         await client.getPublic('/v1/app/latest', query: {
           'platform': [platform],

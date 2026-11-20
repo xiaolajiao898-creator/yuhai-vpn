@@ -28,7 +28,7 @@ class _AboutPageState extends ConsumerState<AboutPage> {
     try {
       final release = await ref.read(appInfoApiProvider).latest();
       if (!mounted) return;
-      final current = int.parse(appVersion.split('+').last);
+      final current = buildNumberOf(ref.read(appVersionProvider));
       setState(() {
         _release = release;
         _message = release.code > current
@@ -98,7 +98,7 @@ class _AboutPageState extends ConsumerState<AboutPage> {
                       const Text('当前版本',
                           style: TextStyle(color: YhColors.haze)),
                       const SizedBox(height: 6),
-                      Text(appVersion,
+                      Text(ref.watch(appVersionProvider),
                           style: YhType.latin(24, weight: FontWeight.w700)),
                       const SizedBox(height: 12),
                       const Text('开发演示版 · VPN 连接为模拟模式，尚未发布正式安装包。',

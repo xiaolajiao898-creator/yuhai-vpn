@@ -389,6 +389,37 @@ void main() {
     expect(blocked.read(connectionControllerProvider), VpnStatus.error);
     expect(blocked.read(connectionFailureProvider)!.code, 'HANDSHAKE_TIMEOUT');
   });
+  test('连续 3 条线路握手都超时，提示当前网络可能拦截了 UDP', () async {
+    final engine = _SwitchingEngine()..failIds = {'a', 'b', 'c'};
+    final container = ProviderContainer(overrides: [
+      vpnDemoModeProvider.overrideWithValue(true),
+      vpnEngineProvider.overrideWithValue(engine),
+      nodesProvider.overrideWith(
+          (ref) async => [demoNode('a'), demoNode('b'), demoNode('c')]),
+    ]);
+    addTearDown(engine.dispose);
+    addTearDown(container.dispose);
+    container.read(selectedNodeProvider.notifier).state = null;
+    await container.read(connectionControllerProvider.notifier).toggle();
+    expect(engine.profiles.map((p) => p.nodeId).toList(), ['a', 'b', 'c']);
+    final failure = container.read(connectionFailureProvider)!;
+    expect(failure.code, 'HANDSHAKE_TIMEOUT');
+    expect(failure.message, udpBlockedHint);
+
+    // 只超时了两条：还是原来的握手超时提示。
+    final two = _SwitchingEngine()..failIds = {'a', 'b'};
+    final fewer = ProviderContainer(overrides: [
+      vpnDemoModeProvider.overrideWithValue(true),
+      vpnEngineProvider.overrideWithValue(two),
+      nodesProvider.overrideWith((ref) async => [demoNode('a'), demoNode('b')]),
+    ]);
+    addTearDown(two.dispose);
+    addTearDown(fewer.dispose);
+    fewer.read(selectedNodeProvider.notifier).state = null;
+    await fewer.read(connectionControllerProvider.notifier).toggle();
+    expect(fewer.read(connectionFailureProvider)!.message,
+        isNot(udpBlockedHint));
+  });
   test('模拟引擎明确拒绝真实协议', () async {
     final engine = MockVpnEngine();
     await engine.connect(const ConnectProfile(

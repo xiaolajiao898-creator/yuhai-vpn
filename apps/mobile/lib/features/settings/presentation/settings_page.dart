@@ -137,7 +137,7 @@ class SettingsPage extends ConsumerWidget {
                   SettingsRow(
                       icon: Icons.info_outline,
                       title: '关于宇海VPN',
-                      subtitle: appVersion,
+                      subtitle: ref.watch(appVersionProvider),
                       onTap: () => context.push(Routes.about)),
                   if (kSupportAvailable) ...[
                     const Divider(height: 1),

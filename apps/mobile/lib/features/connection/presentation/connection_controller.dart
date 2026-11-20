@@ -12,6 +12,7 @@ import '../../../platform/vpn/unavailable_vpn_engine.dart';
 import '../../../platform/vpn/vpn_engine.dart';
 import '../../../platform/vpn/windows_wireguard_engine.dart';
 import '../../../platform/vpn/windows_xray_engine.dart';
+import '../../home/data/access_state.dart';
 import '../../home/data/me_api.dart';
 import '../../nodes/data/auto_select.dart';
 import '../../nodes/data/node_selection.dart';
@@ -21,6 +22,7 @@ import '../../nodes/data/node_probe.dart';
 import '../../onboarding/presentation/onboarding_controller.dart';
 import '../../settings/data/connection_preferences.dart';
 import '../data/connection_api.dart';
+import '../data/diagnostic_outbox.dart';
 import '../data/session_guard.dart';
 
 final vpnDemoModeProvider = Provider<bool>((_) => false);
@@ -66,6 +68,8 @@ final trafficHeldProvider = StateProvider<bool>((_) => false);
 const _fatalFailures = {
   'VPN_REVOKED',
   'NO_PLAN',
+  // 套餐或试用到期：续费、兑换之前换线重连都没用。
+  'EXPIRED',
   'AUTH_REQUIRED',
   'ACCOUNT_DISABLED',
   'PERMISSION_DENIED',
@@ -74,6 +78,10 @@ const _fatalFailures = {
   // 继续重连只会反复打批发接口。
   'DEVICE_LIMIT',
 };
+
+/// 连续 3 条不同线路都握手超时，多半是当前网络拦了 UDP（WireGuard 走 UDP）。
+const udpBlockedHint = '当前网络可能拦截了 UDP，请换网络或用手机热点';
+const _udpHintAfterLines = 3;
 
 class ConnectionController extends Notifier<VpnStatus> {
   var _generation = 0;
@@ -124,6 +132,31 @@ class ConnectionController extends Notifier<VpnStatus> {
   Timer? _healthTimer;
   Timer? _networkTimer;
 
+  /// 正在连的线路和开始时间：诊断里带线路、国家和耗时。每次尝试只报一次（失败或连上）。
+  NodeItem? _attemptLine;
+  DateTime? _attemptStart;
+
+  /// 上次连上以来握手超时过的线路。凑满 3 条就改提示「当前网络可能拦截了 UDP」。
+  final _handshakeTimeouts = <String>{};
+
+  void _beginAttempt(NodeItem line) {
+    _attemptLine = line;
+    _attemptStart = DateTime.now();
+  }
+
+  void _noteHandshakeTimeout(Object error, String? lineId) {
+    if (error is VpnFailure && error.code == 'HANDSHAKE_TIMEOUT') {
+      _handshakeTimeouts.add(lineId ?? '?');
+    }
+  }
+
+  /// 换成「可能拦了 UDP」的提示（同一个错误码，只换文字）。
+  VpnFailure _withUdpHint(VpnFailure failure) =>
+      failure.code == 'HANDSHAKE_TIMEOUT' &&
+              _handshakeTimeouts.length >= _udpHintAfterLines
+          ? const VpnFailure('HANDSHAKE_TIMEOUT', udpBlockedHint)
+          : failure;
+
   @override
   VpnStatus build() {
     _disposed = false;
@@ -135,6 +168,7 @@ class ConnectionController extends Notifier<VpnStatus> {
     final sub = engine.status.listen((status) {
       if (!(active && !_disposed && _acceptEngineEvents)) return;
       state = status;
+      if (status == VpnStatus.connected) _attemptConnected();
       if (status == VpnStatus.connected && engine.canRecover && !_userStop) {
         _failuresOnLine = 0;
         _badStreak = 0;
@@ -159,7 +193,10 @@ class ConnectionController extends Notifier<VpnStatus> {
         }
         return;
       }
-      ref.read(connectionFailureProvider.notifier).state = failure;
+      _noteHandshakeTimeout(failure, _attemptLine?.id ?? ref.read(selectedNodeProvider));
+      ref.read(connectionFailureProvider.notifier).state = _withUdpHint(failure);
+      // 连接尝试还没报过结果（安卓首次握手失败）：报一条失败诊断。
+      if (_attemptLine != null) unawaited(_attemptFailed(failure));
       // 这次连接到此为止。原生侧和 Dart 侧的握手超时可能各报一次，只处理第一次，
       // 免得同一次掉线触发两轮重连。下一次连接会重新打开事件。
       _acceptEngineEvents = false;
@@ -243,12 +280,32 @@ class ConnectionController extends Notifier<VpnStatus> {
     }
   }
 
-  /// 没有线路，和没有套餐，是两件不同的事。后者引导去购买或兑换。
+  /// 没有线路，和没有套餐、套餐（试用）到期，是不同的事。后两者引导去续费或兑换。
+  /// 首页缓存的账户信息可能还是到期前的，这里先重新取一次（取不到就用缓存）。
   Future<VpnFailure> _noLineOrPlan() async {
-    final me = ref.read(meProvider).valueOrNull;
+    Map<String, dynamic>? me = ref.read(meProvider).valueOrNull;
+    if (!ref.read(vpnDemoModeProvider)) {
+      try {
+        me = await ref.refresh(meProvider.future).timeout(const Duration(seconds: 3));
+      } catch (_) {}
+      if (_disposed) return const VpnFailure('NO_LINE', '暂时没有可用线路，请稍后刷新再试');
+    }
     final entitlement = me?['entitlement'];
-    if (entitlement is Map && entitlement['blocked_reason'] == 'NO_PLAN') {
-      return const VpnFailure('NO_PLAN', '没有可用套餐，请先购买或兑换套餐');
+    final reason = entitlement is Map ? entitlement['blocked_reason'] : null;
+    final access = accessFailureFor(
+        reason is String ? reason : null,
+        trial: entitlement is Map && isTrialEntitlement(entitlement));
+    if (access != null) return access;
+    // 账户信息没说被拦，但批发线路全锁在「到期 / 未开通」：按线路上的原因提示。
+    final locks = _lastLines
+        .where((n) => !n.available && n.lockedReason != null)
+        .map((n) => n.lockedReason!)
+        .toSet();
+    if (_lastLines.isNotEmpty &&
+        _lastLines.every((n) => !n.available) &&
+        locks.length == 1) {
+      final byLine = accessFailureFor(locks.single, trial: false);
+      if (byLine != null) return byLine;
     }
     return const VpnFailure('NO_LINE', '暂时没有可用线路，请稍后刷新再试');
   }
@@ -303,7 +360,7 @@ class ConnectionController extends Notifier<VpnStatus> {
         state = userInitiated ? VpnStatus.disconnected : VpnStatus.error;
         ref.read(connectionFailureProvider.notifier).state =
             const VpnFailure('PERMISSION_DENIED', '未获得连接权限');
-        unawaited(_reportConnectFailure(
+        unawaited(_attemptFailed(
             const VpnFailure('PERMISSION_DENIED', '未获得连接权限')));
       }
       return;
@@ -332,6 +389,7 @@ class ConnectionController extends Notifier<VpnStatus> {
       } catch (error) {
         if (!current()) return;
         _acceptEngineEvents = false;
+        _noteHandshakeTimeout(error, lines[i].id);
         try {
           await engine.disconnect();
         } catch (_) {}
@@ -340,6 +398,8 @@ class ConnectionController extends Notifier<VpnStatus> {
         if (!current()) return;
         lastError = error;
         if (i == lines.length - 1 || !_keepTryingLines(error)) break;
+        // 换下一条之前报这一条的失败。隧道已经拆了，请求走本地网络。最后一条由外层报。
+        unawaited(_attemptFailed(error));
         state = VpnStatus.connecting;
         ref.read(connectionFailureProvider.notifier).state = null;
         ref.read(connectionNoticeProvider.notifier).state = null;
@@ -366,6 +426,7 @@ class ConnectionController extends Notifier<VpnStatus> {
     if (confirmed == null || confirmed.probeHost == null) {
       throw const FormatException('线路状态已变化');
     }
+    _beginAttempt(confirmed);
     if (!demo && confirmed.id.startsWith('w')) {
       if (!worldvpnPlatformSupported) {
         throw const VpnFailure('ENGINE_UNAVAILABLE', '当前设备暂不支持该线路类型');
@@ -427,6 +488,7 @@ class ConnectionController extends Notifier<VpnStatus> {
         _triedLines.clear();
         _epochSeen = null;
         state = VpnStatus.connected;
+        _attemptConnected();
         if (!_userStop && engine.canRecover) _arm(engine);
         return;
       }
@@ -466,7 +528,7 @@ class ConnectionController extends Notifier<VpnStatus> {
         state = userInitiated ? VpnStatus.disconnected : VpnStatus.error;
         ref.read(connectionFailureProvider.notifier).state =
             const VpnFailure('PERMISSION_DENIED', '未获得连接权限');
-        unawaited(_reportConnectFailure(
+        unawaited(_attemptFailed(
             const VpnFailure('PERMISSION_DENIED', '未获得连接权限')));
       }
       return;
@@ -478,6 +540,8 @@ class ConnectionController extends Notifier<VpnStatus> {
       throw const FormatException('线路状态已变化');
     }
     _rememberLines(fresh);
+    final egressLine = fresh.where((n) => n.id == id).firstOrNull;
+    if (egressLine != null) _beginAttempt(egressLine);
     await _leaveWholesale();
     if (!current()) return;
     final EgressProfile profile =
@@ -755,9 +819,13 @@ class ConnectionController extends Notifier<VpnStatus> {
     }
     // 隧道拆掉之后再还批发 peer：这时请求走本地网络，不会卡在已经死掉的隧道里。
     unawaited(_releaseWholesale());
+    _attemptLine = null;
+    _attemptStart = null;
     if (current()) {
       state = VpnStatus.disconnected;
       ref.read(connectionNoticeProvider.notifier).state = null;
+      // 本地网络恢复了：把之前没发出去的诊断补发掉。
+      unawaited(_flushDiagnostics());
     }
   }
 
@@ -785,6 +853,7 @@ class ConnectionController extends Notifier<VpnStatus> {
     if (confirmed == null || confirmed.probeHost == null) {
       throw const FormatException('线路状态已变化');
     }
+    _beginAttempt(confirmed);
     if (!demo && confirmed.id.startsWith('w')) {
       final profile = await ref
           .read(connectionApiProvider)
@@ -853,6 +922,7 @@ class ConnectionController extends Notifier<VpnStatus> {
         _badStreak = 0;
         _triedLines.clear();
         state = VpnStatus.connected;
+        _attemptConnected();
         if (!_userStop && engine.canRecover) _arm(engine);
         _remember(currentLine.id);
         if (ref.read(selectedNodeProvider) != currentLine.id) {
@@ -869,17 +939,19 @@ class ConnectionController extends Notifier<VpnStatus> {
       } catch (error) {
         if (!current() || error is _AttemptAborted) rethrow;
         final diagnostic = reporter.tunnelDiagnostic;
+        _noteHandshakeTimeout(error, currentLine.id);
         final next = error is VpnFailure &&
                 error.code == 'HANDSHAKE_TIMEOUT' &&
                 hop < 2
             ? nextLineInArea(currentLine, _lastLines, {..._triedLines, currentLine.id})
             : null;
         if (next == null) rethrow;
-        unawaited(_reportConnectFailure(error, diagnostic: diagnostic));
         _triedLines.add(currentLine.id);
         try {
           await engine.disconnect();
         } catch (_) {}
+        // 隧道拆完再报：坏隧道还在时，诊断请求自己也会卡在里面。
+        unawaited(_attemptFailed(error, diagnostic: diagnostic));
         if (!current()) throw const _AttemptAborted();
         await _releaseWholesale();
         if (!current()) throw const _AttemptAborted();
@@ -906,10 +978,16 @@ class ConnectionController extends Notifier<VpnStatus> {
     };
   }
 
-  Future<void> _reportConnectFailure(Object error, {TunnelDiagnostic? diagnostic}) async {
+  /// 这次尝试失败：带上线路、国家、耗时报一条诊断。发不出去就进发件箱，之后补发。
+  /// 报完清掉这次尝试，同一次尝试不会再报第二次。
+  Future<void> _attemptFailed(Object error, {TunnelDiagnostic? diagnostic}) async {
     if (error is _AttemptAborted) return;
+    final line = _attemptLine;
+    final started = _attemptStart;
+    _attemptLine = null;
+    _attemptStart = null;
     final session = ref.read(sessionProvider).valueOrNull;
-    if (session == null) return;
+    if (session == null || ref.read(vpnDemoModeProvider)) return;
     final engine = ref.read(vpnEngineProvider);
     final fromEngine = diagnostic ?? _reporter(engine)?.tunnelDiagnostic;
     String stage = 'connect';
@@ -929,18 +1007,66 @@ class ConnectionController extends Notifier<VpnStatus> {
     } else if (error is FormatException) {
       code = 'NODE_UNAVAILABLE';
       text = error.message;
+    } else if (error is DioException && isConnectTimeout(error)) {
+      code = 'CONNECT_TIMEOUT';
+      text = '请求超时';
     } else {
       return;
     }
+    await _sendDiagnostic(session, DiagnosticReport(
+      accountNo: session.accountNo,
+      deviceId: session.deviceId,
+      stage: stage,
+      errorCode: code,
+      errorText: redactTunnelText(text),
+      serviceState: redactTunnelText(fromEngine?.serviceState ?? ''),
+      logSummary: redactTunnelText(fromEngine?.logSummary ?? ''),
+      lineId: line?.id ?? '',
+      countryCode: line?.countryCode ?? '',
+      elapsedMs: started == null ? 0 : DateTime.now().difference(started).inMilliseconds,
+      at: DateTime.now(),
+    ));
+  }
+
+  /// 这次尝试连上了：清掉握手超时计数，报一条 stage=connected，再把之前没发出去的补发。
+  void _attemptConnected() {
+    _handshakeTimeouts.clear();
+    final line = _attemptLine;
+    final started = _attemptStart;
+    _attemptLine = null;
+    _attemptStart = null;
+    if (line == null || started == null || ref.read(vpnDemoModeProvider)) return;
+    final session = ref.read(sessionProvider).valueOrNull;
+    if (session == null) return;
+    unawaited(() async {
+      await _sendDiagnostic(session, DiagnosticReport(
+        accountNo: session.accountNo,
+        deviceId: session.deviceId,
+        stage: 'connected',
+        lineId: line.id,
+        countryCode: line.countryCode,
+        elapsedMs: DateTime.now().difference(started).inMilliseconds,
+        at: DateTime.now(),
+      ));
+      await _flushDiagnostics();
+    }());
+  }
+
+  Future<void> _sendDiagnostic(Session session, DiagnosticReport report) async {
     try {
-      await ref.read(connectionApiProvider).reportTunnelDiagnostic(
-            session,
-            stage: stage,
-            errorCode: code,
-            errorText: redactTunnelText(text),
-            serviceState: redactTunnelText(fromEngine?.serviceState ?? ''),
-            logSummary: redactTunnelText(fromEngine?.logSummary ?? ''),
-          );
+      final api = ref.read(connectionApiProvider);
+      await ref.read(diagnosticOutboxProvider).send(report, session, api.sendDiagnostic);
+    } catch (_) {}
+  }
+
+  /// 补发存着的诊断。没登录、演示模式不发；失败留到下次。
+  Future<void> _flushDiagnostics() async {
+    if (_disposed || ref.read(vpnDemoModeProvider)) return;
+    try {
+      final session = ref.read(sessionProvider).valueOrNull;
+      if (session == null) return;
+      final api = ref.read(connectionApiProvider);
+      await ref.read(diagnosticOutboxProvider).flush(session, api.sendDiagnostic);
     } catch (_) {}
   }
 
@@ -1008,7 +1134,12 @@ class ConnectionController extends Notifier<VpnStatus> {
           final listed = await ref.refresh(nodesProvider.future);
           if (!current()) return;
           if (!windowsWireGuardSelectable(listed)) {
-            throw const VpnFailure('ENGINE_UNAVAILABLE', '请先选择一条出口线路');
+            _rememberLines(listed);
+            // 有可用出口时才是「没选出口」；批发线路全被锁（试用或套餐到期）要说清楚原因。
+            if (listed.any((n) => n.isEgress && n.available)) {
+              throw const VpnFailure('ENGINE_UNAVAILABLE', '请先选择一条出口线路');
+            }
+            throw await _noLineOrPlan();
           }
         }
       }
@@ -1082,7 +1213,7 @@ class ConnectionController extends Notifier<VpnStatus> {
           state = userInitiated ? VpnStatus.disconnected : VpnStatus.error;
           ref.read(connectionFailureProvider.notifier).state =
               const VpnFailure('PERMISSION_DENIED', '未获得连接权限');
-          unawaited(_reportConnectFailure(
+          unawaited(_attemptFailed(
               const VpnFailure('PERMISSION_DENIED', '未获得连接权限')));
         }
         return;
@@ -1099,6 +1230,7 @@ class ConnectionController extends Notifier<VpnStatus> {
       if (confirmed == null || confirmed.probeHost == null || !validAttempt()) {
         throw const FormatException('线路状态已变化');
       }
+      _beginAttempt(confirmed);
       if (!demo && confirmed.id.startsWith('w')) {
         if (!worldvpnPlatformSupported) {
           throw const VpnFailure('ENGINE_UNAVAILABLE', '当前设备暂不支持该线路类型');
@@ -1168,38 +1300,50 @@ class ConnectionController extends Notifier<VpnStatus> {
       );
     } catch (error) {
       if (!current() || error is _AttemptAborted) return;
-      unawaited(_reportConnectFailure(error));
+      _noteHandshakeTimeout(error, _attemptLine?.id);
+      unawaited(_attemptFailed(error));
       _acceptEngineEvents = false;
       // 用户这次连接没成：还掉刚建的批发 peer。自动重连途中不还——下一次重连时服务端会替
       // 这台设备先删旧 peer；在这里异步释放反而可能和下一次连接撞上，删掉刚建好的那条。
       // 重连彻底放弃时（致命失败）由 _recover 统一释放。
       if (userInitiated || !_armed) unawaited(_releaseWholesale());
+      // 没有套餐：问一下账户，到期（含试用结束）和没开通给不同的提示和入口。
+      VpnFailure? access;
+      if (error is ApiException && error.code == 40301) {
+        try {
+          access = await _noLineOrPlan();
+        } catch (_) {}
+      }
+      if (!current()) return;
       state = VpnStatus.error;
-      ref.read(connectionFailureProvider.notifier).state = switch (error) {
-        VpnFailure failure => failure,
-        ApiException e => switch (e.code) {
-            40101 ||
-            40103 ||
-            40107 ||
-            40108 =>
-              const VpnFailure('AUTH_REQUIRED', '登录或设备状态已变化，请重新登录'),
-            40301 => const VpnFailure('NO_PLAN', '没有可用套餐，请先购买或兑换套餐'),
-            40302 => const VpnFailure('TIER', '当前套餐等级不能使用该线路'),
-            40303 => const VpnFailure('QUOTA_EXHAUSTED', '流量已用完，请补充流量后重试'),
-            40305 => const VpnFailure('ACCOUNT_DISABLED', '账户暂不可用，请联系客服'),
-            40902 => VpnFailure('DEVICE_LIMIT',
-                e.message.isEmpty ? '同时在线的设备已达上限，请先在其他设备断开后再试' : e.message),
-            50304 =>
-              const VpnFailure('ADDRESS_POOL_EXHAUSTED', '线路资源暂时不足，请稍后重试'),
-            _ => VpnFailure(
-                'REQUEST_FAILED', e.message.isEmpty ? '连接失败，请重试' : e.message),
-          },
-        FormatException e => VpnFailure('NODE_UNAVAILABLE',
-            e.message.isEmpty ? '线路暂不可用，请刷新后重新选择' : e.message),
-        DioException e when isConnectTimeout(e) =>
-          const VpnFailure('CONNECT_TIMEOUT', '连接超时，请重试'),
-        _ => const VpnFailure('CONNECT_FAILED', '连接失败，请重试'),
-      };
+      ref.read(connectionFailureProvider.notifier).state =
+          access != null && access.code != 'NO_LINE'
+              ? access
+              : switch (error) {
+                VpnFailure failure => _withUdpHint(failure),
+                ApiException e => switch (e.code) {
+                    40101 ||
+                    40103 ||
+                    40107 ||
+                    40108 =>
+                      const VpnFailure('AUTH_REQUIRED', '登录或设备状态已变化，请重新登录'),
+                    40301 => const VpnFailure('NO_PLAN', '没有可用套餐，请先购买或兑换套餐'),
+                    40302 => const VpnFailure('TIER', '当前套餐等级不能使用该线路'),
+                    40303 => const VpnFailure('QUOTA_EXHAUSTED', '流量已用完，请补充流量后重试'),
+                    40305 => const VpnFailure('ACCOUNT_DISABLED', '账户暂不可用，请联系客服'),
+                    40902 => VpnFailure('DEVICE_LIMIT',
+                        e.message.isEmpty ? '同时在线的设备已达上限，请先在其他设备断开后再试' : e.message),
+                    50304 =>
+                      const VpnFailure('ADDRESS_POOL_EXHAUSTED', '线路资源暂时不足，请稍后重试'),
+                    _ => VpnFailure(
+                        'REQUEST_FAILED', e.message.isEmpty ? '连接失败，请重试' : e.message),
+                  },
+                FormatException e => VpnFailure('NODE_UNAVAILABLE',
+                    e.message.isEmpty ? '线路暂不可用，请刷新后重新选择' : e.message),
+                DioException e when isConnectTimeout(e) =>
+                  const VpnFailure('CONNECT_TIMEOUT', '连接超时，请重试'),
+                _ => const VpnFailure('CONNECT_FAILED', '连接失败，请重试'),
+              };
     }
   }
 }

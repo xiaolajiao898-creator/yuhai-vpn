@@ -4,6 +4,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yuhai_vpn/app/providers.dart';
 import 'package:yuhai_vpn/features/connection/presentation/connection_controller.dart';
+import 'package:yuhai_vpn/features/home/data/me_api.dart';
 import 'package:yuhai_vpn/features/nodes/data/nodes_api.dart';
 import 'package:yuhai_vpn/features/onboarding/presentation/onboarding_controller.dart';
 import 'package:yuhai_vpn/platform/vpn/vpn_engine.dart';
@@ -132,6 +133,50 @@ void main() {
           )
         ]),
         isFalse);
+  });
+
+  test('Windows 试用到期、批发线路全被锁时说「试用已结束」，不说「请先选择一条出口线路」', () async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.windows;
+    addTearDown(() => debugDefaultTargetPlatformOverride = null);
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    final store = container.read(sessionStoreProvider);
+    await store.saveSession(login('123'));
+    await store.saveDeviceUid('device-uid');
+    final recorded = _RecordingEngine();
+    final gated = ProviderContainer(overrides: [
+      sessionStoreProvider.overrideWithValue(store),
+      apiClientProvider.overrideWithValue(clientFor(store, TestDeviceKey())),
+      vpnEngineProvider.overrideWithValue(recorded),
+      meProvider.overrideWith((ref) async => {
+            'entitlement': {
+              'can_connect': false,
+              'blocked_reason': 'EXPIRED',
+              'plan_name': '免费试用',
+            }
+          }),
+      nodesProvider.overrideWith((ref) async => [
+            const NodeItem(
+              id: 'w12',
+              name: '东京',
+              countryCode: 'JP',
+              city: '东京',
+              region: 'ASIA',
+              available: false,
+              lockedReason: 'EXPIRED',
+              isRecommended: false,
+              protocols: ['WIREGUARD'],
+            )
+          ]),
+    ]);
+    addTearDown(gated.dispose);
+    addTearDown(recorded.dispose);
+    await gated.read(sessionProvider.future);
+    await gated.read(connectionControllerProvider.notifier).toggle();
+    expect(recorded.profiles, isEmpty);
+    final failure = gated.read(connectionFailureProvider)!;
+    expect(failure.code, 'EXPIRED');
+    expect(failure.message, '试用已结束，请续费或使用兑换码');
   });
 
   test('安卓仍然放行出口，Linux 不放行', () {

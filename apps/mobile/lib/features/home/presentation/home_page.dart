@@ -16,6 +16,7 @@ import '../../account/presentation/support_sheet.dart';
 import '../../../platform/vpn/egress_profile.dart';
 import '../../../platform/vpn/vpn_engine.dart';
 import '../../connection/presentation/connection_controller.dart';
+import '../data/access_state.dart';
 import '../data/me_api.dart';
 import 'account_summary.dart';
 import '../../nodes/data/auto_select.dart';
@@ -119,20 +120,29 @@ class _HomePageState extends ConsumerState<HomePage> {
     return '${local.month}月${local.day}日 ${two(local.hour)}:${two(local.minute)}';
   }
 
+  /// 到期的是不是那 24 小时免费试用（服务端 plan_name 写「免费试用」）。
+  bool _trialEnded() {
+    final ent = ref.read(meProvider).valueOrNull?['entitlement'];
+    return ent is Map && isTrialEntitlement(ent);
+  }
+
   Future<void> _showAccessSheet(String reason) {
     final trial = reason == 'NO_PLAN';
+    final trialEnded = reason == 'EXPIRED' && _trialEnded();
     return showModalBottomSheet<void>(
       context: context,
       showDragHandle: true,
       builder: (sheetContext) {
         final text = Theme.of(sheetContext).textTheme;
         final title = switch (reason) {
+          'EXPIRED' when trialEnded => '试用已结束',
           'EXPIRED' => '套餐已到期',
           'QUOTA_EXHAUSTED' => '流量已用完',
           'SUSPENDED' => '账户暂不可用',
           _ => '还没开通',
         };
         final body = switch (reason) {
+          'EXPIRED' when trialEnded => '24 小时免费试用已经结束。续费或使用兑换码后就能继续连接。',
           'EXPIRED' => '套餐已经到期。续费或兑换之后就能连接。',
           'QUOTA_EXHAUSTED' => '流量用完了。补充之后就能连接。',
           'SUSPENDED' => '账户已停用。请联系客服，换线路解决不了。',
@@ -157,22 +167,41 @@ class _HomePageState extends ConsumerState<HomePage> {
                   child: Text(_claiming ? '正在开通…' : '免费试用 24 小时'),
                 ),
               if (trial) const SizedBox(height: 8),
-              if (reason != 'SUSPENDED')
-                OutlinedButton(
+              // 到期（含试用结束）：续费是主按钮，兑换码并排给出。
+              if (reason == 'EXPIRED') ...[
+                FilledButton(
                   onPressed: () {
                     Navigator.pop(sheetContext);
                     context.push(Routes.plans);
                   },
-                  child: Text(reason == 'QUOTA_EXHAUSTED' ? '买流量包' : '查看套餐'),
+                  child: const Text('续费'),
                 ),
-              if (reason == 'NO_PLAN' || reason == 'EXPIRED')
-                TextButton(
+                const SizedBox(height: 8),
+                OutlinedButton(
                   onPressed: () {
                     Navigator.pop(sheetContext);
                     context.push(Routes.redeem);
                   },
-                  child: const Text('兑换码'),
+                  child: const Text('使用兑换码'),
                 ),
+              ] else ...[
+                if (reason != 'SUSPENDED')
+                  OutlinedButton(
+                    onPressed: () {
+                      Navigator.pop(sheetContext);
+                      context.push(Routes.plans);
+                    },
+                    child: Text(reason == 'QUOTA_EXHAUSTED' ? '买流量包' : '查看套餐'),
+                  ),
+                if (reason == 'NO_PLAN')
+                  TextButton(
+                    onPressed: () {
+                      Navigator.pop(sheetContext);
+                      context.push(Routes.redeem);
+                    },
+                    child: const Text('兑换码'),
+                  ),
+              ],
               if (kSupportAvailable)
                 TextButton(onPressed: () => showSupportSheet(sheetContext), child: const Text('联系客服')),
             ]),

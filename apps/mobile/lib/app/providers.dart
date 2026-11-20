@@ -14,11 +14,13 @@ import '../core/security/software_device_key.dart';
 import '../core/storage/app_secure_storage.dart';
 import '../core/storage/durable_id_store.dart';
 import '../core/storage/session_store.dart';
+import 'app_version.dart';
+
+export 'app_version.dart' show appVersionProvider, buildNumberOf;
 
 /// 全局依赖注入。测试时用 ProviderScope(overrides: ...) 替换。
 /// 发行包必须传入 YH_API_BASE。默认值留空，避免把开发环境地址编进真机安装包。
 const apiBaseUrl = String.fromEnvironment('YH_API_BASE');
-const appVersion = '1.0.0+100';
 
 bool isSecureApiBaseUrl(String value, {bool debug = kDebugMode}) {
   final uri = Uri.tryParse(value);
@@ -71,7 +73,7 @@ final apiClientProvider = Provider<ApiClient>((ref) => ApiClient(
       baseUrl: checkedApiBaseUrl(),
       deviceKey: ref.watch(deviceKeyProvider),
       store: ref.watch(sessionStoreProvider),
-      appVersion: appVersion,
+      appVersion: ref.watch(appVersionProvider),
       platform: devicePlatformName(),
       // Windows 断网保护拦着时系统查不了域名，记住 API 地址以便直连（见 api_address_memory.dart）。
       addressMemory: !kIsWeb && Platform.isWindows ? ApiAddressMemory() : null,
