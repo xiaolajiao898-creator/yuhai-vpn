@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """从品牌标（青柠圆角方块 + 三道墨色波浪，和 yhcc.io、官网、App 里画的同一个图形）
-重新生成安卓启动图标、安卓开屏标、Windows 程序图标和安装向导图片。
+重新生成各端图标：安卓启动图标和开屏标、Windows 程序图标和安装向导图片、
+官网（deploy/site-patch 和 apps/website）的 favicon 与主屏图标、后台的 favicon。
 
 依赖：rsvg-convert（librsvg）和 Pillow。在 apps/mobile 目录下运行：
-    python3 tool/brand_icons.py
+    python3 tool/brand_icons.py                 # 全部
+    python3 tool/brand_icons.py web admin       # 只生成官网和后台
 只覆盖下面列出的图片文件，不改代码和配置。
 """
 import io
 import math
 import os
+import shutil
 import subprocess
 import sys
 
@@ -21,6 +24,7 @@ LIME_DEEP = '#8dbf3f'
 # 64×64 坐标系里的三道波浪，和 lib/core/widgets/brand.dart 的 paintBrandWaves 一致。
 WAVES = 'M13 22q9-8 19 0t19 0M13 32q9-8 19 0t19 0M13 42q9-8 19 0t19 0'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPO = os.path.dirname(os.path.dirname(ROOT))
 
 
 def svg(body, view=64):
@@ -92,6 +96,38 @@ def windows():
     wizard()
 
 
+def favicon_ico(rel):
+    sizes = [16, 32, 48]
+    frames = [render(tile(small_stroke(s)), s) for s in sizes]
+    frames[-1].save(os.path.join(REPO, rel), format='ICO', sizes=[(s, s) for s in sizes],
+                    append_images=frames[:-1])
+    print('wrote', rel, sizes)
+
+
+def touch_tile():
+    # iOS 会自己给主屏图标切圆角，透明的角会被填成黑色，所以 apple-touch-icon 用满版不透明方块。
+    return svg(f'<rect width="64" height="64" fill="{LIME}"/>' + waves())
+
+
+def web():
+    for site in ('deploy/site-patch', 'apps/website/public'):
+        favicon_ico(f'{site}/favicon.ico')
+        rel = f'{site}/apple-touch-icon.png'
+        render(touch_tile(), 180).convert('RGB').save(os.path.join(REPO, rel), optimize=True)
+        print('wrote', rel, (180, 180))
+    rel = 'deploy/site-patch/favicon-32x32.png'
+    render(tile(small_stroke(32)), 32).save(os.path.join(REPO, rel), optimize=True)
+    print('wrote', rel, (32, 32))
+    # favicon.svg 用 apps/website 里那份（和 yhcc.io/favicon.svg 一字不差），原样复制。
+    shutil.copyfile(os.path.join(REPO, 'apps/website/public/favicon.svg'),
+                    os.path.join(REPO, 'deploy/site-patch/favicon.svg'))
+    print('wrote deploy/site-patch/favicon.svg')
+
+
+def admin():
+    favicon_ico('apps/admin-web/public/favicon.ico')
+
+
 def font(size):
     for candidate in [os.path.join(ROOT, 'assets/fonts/SmileySans-Oblique.otf'),
                       os.path.join(ROOT, 'assets/fonts/NotoSansSC-Bold.otf')]:
@@ -137,8 +173,12 @@ def wizard():
 
 
 if __name__ == '__main__':
-    which = sys.argv[1:] or ['android', 'windows']
+    which = sys.argv[1:] or ['android', 'windows', 'web', 'admin']
     if 'android' in which:
         android()
     if 'windows' in which:
         windows()
+    if 'web' in which:
+        web()
+    if 'admin' in which:
+        admin()
