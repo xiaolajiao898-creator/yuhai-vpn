@@ -24,6 +24,7 @@ import (
 	"github.com/yuhai-vpn/server/internal/connect"
 	"github.com/yuhai-vpn/server/internal/db"
 	"github.com/yuhai-vpn/server/internal/fieldenc"
+	"github.com/yuhai-vpn/server/internal/health"
 	"github.com/yuhai-vpn/server/internal/httpx"
 	"github.com/yuhai-vpn/server/internal/node"
 	"github.com/yuhai-vpn/server/internal/order"
@@ -127,12 +128,25 @@ type routerDeps struct {
 	WorldVPN *worldvpn.Service
 }
 
+// readyChecks：/readyz 要数据库和 Redis 都能答话。测试里依赖为 nil 时跳过对应项。
+func readyChecks(d routerDeps) []health.Check {
+	var checks []health.Check
+	if d.Pool != nil {
+		checks = append(checks, health.Check{Name: "db", Run: d.Pool.Ping})
+	}
+	if d.MW != nil && d.MW.Redis != nil {
+		checks = append(checks, health.Check{Name: "redis", Run: d.MW.Redis.Ping})
+	}
+	return checks
+}
+
 func buildRouter(d routerDeps) *gin.Engine {
 	r := gin.New()
 	// 默认仅使用直连客户端地址；未经显式信任的转发头不能改变限流身份。
 	_ = r.SetTrustedProxies(httpx.TrustedProxiesFromEnv())
 	r.Use(httpx.SecurityHeaders(d.Config.IsProduction()), httpx.RequestIDMiddleware(), httpx.RecoveryMiddleware(), httpx.AccessLogMiddleware())
 	r.GET("/healthz", func(c *gin.Context) { c.String(http.StatusOK, "ok") })
+	r.GET("/readyz", health.Ready(readyChecks(d)...))
 
 	// S0
 	r.GET("/app/version", (&appinfo.Handler{Svc: &appinfo.Service{Pool: d.Pool, Clock: d.Clock}}).GetVersion)

@@ -141,7 +141,7 @@ func TestAdminRoutesAreAllInContract(t *testing.T) {
 	for key := range ops {
 		inContract[normalizeAdminPath(key)] = true
 	}
-	exempt := map[string]bool{"GET /healthz": true}
+	exempt := map[string]bool{"GET /healthz": true, "GET /readyz": true}
 
 	var extra []string
 	for key := range mountedAdminRoutes(t) {

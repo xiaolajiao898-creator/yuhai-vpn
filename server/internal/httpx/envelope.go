@@ -48,7 +48,20 @@ func Fail(c *gin.Context, err error) {
 		}
 	}
 	c.Header("Cache-Control", "no-store")
+	c.Set(ctxErrorCode, int(e.Code))
 	c.AbortWithStatusJSON(e.Code.HTTPStatus(), errorBody{e, RequestID(c)})
+}
+
+// CodeOf 返回错误对应的 5 位错误码，给结果日志用；nil 为 0，不是 *Error 的一律按 50001 计。
+func CodeOf(err error) Code {
+	if err == nil {
+		return 0
+	}
+	var e *Error
+	if errors.As(err, &e) {
+		return e.Code
+	}
+	return ErrInternal
 }
 
 func RequestID(c *gin.Context) string { return c.GetString(ctxRequestID) }

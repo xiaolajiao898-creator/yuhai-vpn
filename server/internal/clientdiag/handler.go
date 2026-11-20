@@ -16,7 +16,7 @@ import (
 	"github.com/yuhai-vpn/server/internal/httpx"
 )
 
-// Handler 接收客户端在连接失败时上报的诊断。需要登录并且带设备签名。
+// Handler 接收客户端的连接诊断：失败时一条，连上后一条（stage=connected）。需要登录并且带设备签名。
 type Handler struct {
 	Pool *pgxpool.Pool
 	MW   *auth.Middleware
@@ -33,6 +33,9 @@ type reportInput struct {
 	ErrorText    string `json:"error_text"`
 	ServiceState string `json:"service_state"`
 	LogSummary   string `json:"log_summary"`
+	LineID       string `json:"line_id"`
+	CountryCode  string `json:"country_code"`
+	ElapsedMS    int64  `json:"elapsed_ms"`
 }
 
 func (h *Handler) report(c *gin.Context) {
@@ -52,22 +55,32 @@ func (h *Handler) report(c *gin.Context) {
 		httpx.Fail(c, httpx.NewError(httpx.ErrBadRequest, "诊断内容无效"))
 		return
 	}
+	store := &PG{Pool: h.Pool}
+	version := headerToken(c.GetHeader(httpx.HeaderAppVersion), 32)
+	if NeedsDeviceVersion(version) {
+		if v := store.DeviceAppVersion(c.Request.Context(), httpx.UserID(c), httpx.DeviceID(c)); v != "" {
+			version = v
+		}
+	}
 	row, err := Normalize(Report{
 		UserID:       httpx.UserID(c),
 		DeviceID:     httpx.DeviceID(c),
-		AppVersion:   headerToken(c.GetHeader("X-App-Version"), 32),
-		Platform:     headerToken(c.GetHeader("X-Platform"), 16),
+		AppVersion:   version,
+		Platform:     headerToken(c.GetHeader(httpx.HeaderPlatform), 16),
 		Stage:        in.Stage,
 		ErrorCode:    in.ErrorCode,
 		ErrorText:    in.ErrorText,
 		ServiceState: in.ServiceState,
 		LogSummary:   in.LogSummary,
+		LineID:       in.LineID,
+		CountryCode:  in.CountryCode,
+		ElapsedMS:    in.ElapsedMS,
 	})
 	if err != nil {
 		httpx.Fail(c, err)
 		return
 	}
-	if err := (&PG{Pool: h.Pool}).Insert(c.Request.Context(), row); err != nil {
+	if err := store.Insert(c.Request.Context(), row); err != nil {
 		httpx.Fail(c, err)
 		return
 	}

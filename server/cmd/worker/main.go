@@ -106,7 +106,14 @@ func main() {
 	}
 	jobs = append(jobs, rewardJobs...)
 	jobs = append(jobs, job{"worldvpn_sync", 20 * time.Second, func(c context.Context, _ time.Time) error {
-		return wholesale.Run(c)
+		st, err := wholesale.RunWithStats(c)
+		if st.Busy() {
+			// 有动作的轮次才记，空转不刷屏。
+			slog.Info("worldvpn sync", "grants_done", st.GrantsDone, "grants_failed", st.GrantsFailed,
+				"grants_review", st.GrantsReview, "grants_held", st.GrantsHeld,
+				"disabled", st.Disabled, "peers_freed", st.PeersFreed)
+		}
+		return err
 	}})
 	// When the reward gate is closed, ORDER_COMPLETED is not registered; the
 	// dispatcher leaves these events pending, including pre-existing events.
@@ -139,6 +146,9 @@ func main() {
 		}
 	}
 
+	book := newJobBook()
+	started := time.Now()
+	go runHeartbeat(ctx, book, pool, started)
 	for _, j := range jobs {
 		go func(j job) {
 			t := time.NewTicker(j.interval)
@@ -152,10 +162,16 @@ func main() {
 						continue
 					}
 					start := time.Now()
-					if err := j.run(ctx, clk.Now()); err != nil {
-						slog.Error("job failed", "job", j.name, "err", safelog.Error(err))
-					} else {
-						slog.Debug("job done", "job", j.name, "ms", time.Since(start).Milliseconds())
+					err := j.run(ctx, clk.Now())
+					ms := time.Since(start).Milliseconds()
+					recovered := book.record(j.name, ms, err)
+					switch {
+					case err != nil:
+						slog.Error("job failed", "job", j.name, "ms", ms, "err", safelog.Error(err))
+					case recovered > 0:
+						slog.Info("job recovered", "job", j.name, "after_failures", recovered, "ms", ms)
+					default:
+						slog.Debug("job done", "job", j.name, "ms", ms)
 					}
 				}
 			}

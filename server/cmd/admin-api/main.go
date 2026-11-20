@@ -25,6 +25,7 @@ import (
 	"github.com/yuhai-vpn/server/internal/deposit"
 	"github.com/yuhai-vpn/server/internal/egress"
 	"github.com/yuhai-vpn/server/internal/fieldenc"
+	"github.com/yuhai-vpn/server/internal/health"
 	"github.com/yuhai-vpn/server/internal/httpx"
 
 	"github.com/yuhai-vpn/server/internal/safelog"
@@ -78,6 +79,11 @@ func buildAdminRouter(cfg config.Config, pool *pgxpool.Pool) (*gin.Engine, error
 	_ = r.SetTrustedProxies(httpx.TrustedProxiesFromEnv())
 	r.Use(httpx.SecurityHeaders(cfg.IsProduction()), httpx.RequestIDMiddleware(), httpx.RecoveryMiddleware(), httpx.AccessLogMiddleware())
 	r.GET("/healthz", func(c *gin.Context) { c.String(http.StatusOK, "ok") })
+	var checks []health.Check
+	if pool != nil {
+		checks = append(checks, health.Check{Name: "db", Run: pool.Ping})
+	}
+	r.GET("/readyz", health.Ready(checks...))
 
 	enc, err := fieldenc.New(cfg.FieldEncKeyID, cfg.FieldEncKey)
 	if err != nil {

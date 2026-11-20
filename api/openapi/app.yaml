@@ -1534,21 +1534,27 @@ paths:
       operationId: reportConnectDiagnostic
       x-auth-level: S2
       summary: |
-        连接失败时由客户端上报诊断：失败阶段、错误原文、WireGuard 服务状态和日志摘要。
+        客户端上报连接诊断：连接失败时报失败阶段、错误原文、WireGuard 服务状态和日志摘要；
+        连上后也报一条 stage=connected，后台据此按线路、国家、版本算成功率。
         服务端会去掉私钥后再入库。后台用 users.diagnostics 查看。不要求用户自己导出日志。
+        版本号取 X-App-Version；老客户端写死的 1.0.0+100 会改用设备注册时记下的版本。
       requestBody:
         required: true
         content:
           application/json:
             schema:
               type: object
+              additionalProperties: false
               required: [stage]
               properties:
-                stage: { type: string, enum: [prepare, install, service, handshake, connect] }
-                error_code: { type: string }
+                stage: { type: string, enum: [prepare, install, service, handshake, connect, connected] }
+                error_code: { type: string, maxLength: 64, pattern: '^[A-Za-z0-9_.:-]{1,64}$' }
                 error_text: { type: string }
                 service_state: { type: string }
                 log_summary: { type: string }
+                line_id: { type: string, maxLength: 64, pattern: '^[A-Za-z0-9_.:-]{1,64}$', description: 这次连的线路编号（批发线路形如 w123） }
+                country_code: { type: string, pattern: '^[A-Za-z]{2}$', description: 线路所在国家的两位代码，服务端转大写 }
+                elapsed_ms: { type: integer, format: int64, minimum: 0, description: 从点连接到出结果用了多少毫秒，超过 10 分钟按 10 分钟记 }
       responses:
         '200':
           description: 已收下

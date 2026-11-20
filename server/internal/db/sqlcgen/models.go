@@ -420,6 +420,9 @@ type ClientConnectDiagnostic struct {
 	ServiceState string
 	LogSummary   string
 	CreatedAt    time.Time
+	LineID       string
+	CountryCode  string
+	ElapsedMs    int32
 }
 
 type DepositException struct {
@@ -959,6 +962,8 @@ type WorldvpnGrant struct {
 	UpdatedAt           time.Time
 	UpstreamUsername    pgtype.Text
 	UpstreamPasswordEnc []byte
+	RenewAttemptAt      *time.Time
+	RenewExpireBefore   string
 }
 
 type WorldvpnPeer struct {

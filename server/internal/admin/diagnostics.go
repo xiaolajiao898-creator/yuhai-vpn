@@ -22,7 +22,8 @@ func (h *DiagnosticsHandler) Register(g *gin.RouterGroup) {
 }
 
 func (h *DiagnosticsHandler) list(c *gin.Context) {
-	q, err := approvalQuery(c, "user_id", "device_id", "page", "page_size")
+	q, err := approvalQuery(c, "user_id", "device_id", "country", "line_id", "platform", "app_version",
+		"stage", "error_code", "outcome", "page", "page_size")
 	if err != nil {
 		httpx.Fail(c, err)
 		return
@@ -42,7 +43,17 @@ func (h *DiagnosticsHandler) list(c *gin.Context) {
 		httpx.Fail(c, err)
 		return
 	}
-	items, total, err := h.Store.List(c.Request.Context(), userID, deviceID, size, (page-1)*size)
+	f := clientdiag.Filter{
+		UserID: userID, DeviceID: deviceID,
+		Country: q.Get("country"), LineID: q.Get("line_id"), Platform: q.Get("platform"),
+		AppVersion: q.Get("app_version"), Stage: q.Get("stage"), ErrorCode: q.Get("error_code"),
+		Outcome: q.Get("outcome"),
+	}
+	if err := f.Validate(); err != nil {
+		httpx.Fail(c, httpx.NewError(httpx.ErrBadRequest, "查询参数无效"))
+		return
+	}
+	items, total, err := h.Store.List(c.Request.Context(), f, size, (page-1)*size)
 	if err != nil {
 		httpx.Fail(c, err)
 		return

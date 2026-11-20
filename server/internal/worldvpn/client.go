@@ -34,6 +34,9 @@ const maxBody = 2 << 20
 type APIError struct {
 	Action  string
 	Message string
+	// Rejected 表示上游明确回了 result=error：请求被处理并拒绝，没有生效（不扣点）。
+	// HTTP 错误、非 JSON、缺成功标记、超时都不算，那些情况上游可能已经做了。
+	Rejected bool
 }
 
 func (e *APIError) Error() string {
@@ -269,7 +272,7 @@ func (c *Client) post(ctx context.Context, action string, fields map[string]stri
 		return nil, &APIError{Action: action, Message: "响应不是 JSON 对象"}
 	}
 	if failed(body) {
-		return nil, &APIError{Action: actionOr(body, action), Message: c.redact(stringField(body, "message"), extraSecrets...)}
+		return nil, &APIError{Action: actionOr(body, action), Message: c.redact(stringField(body, "message"), extraSecrets...), Rejected: true}
 	}
 	if !succeeded(body) {
 		return nil, &APIError{Action: actionOr(body, action), Message: "缺少成功标记"}

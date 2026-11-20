@@ -30,6 +30,9 @@ type fakeAPI struct {
 	listFailAfter                                     int
 	listCalls                                         int
 	foundIDs                                          map[string]bool
+	renewErrs                                         []error
+	// renewed 记批发侧续费真正生效的次数（renewErrs 里 nil 以外、但标了 applied 的也算）。
+	applied int
 }
 
 func (f *fakeAPI) AddVPN(_ context.Context, user, _ string, _ int) (vpnAccount, error) {
@@ -43,8 +46,25 @@ func (f *fakeAPI) AddVPN(_ context.Context, user, _ string, _ int) (vpnAccount, 
 func (f *fakeAPI) RenewVPN(_ context.Context, user string, _ int) error {
 	f.renews++
 	f.renewUsers = append(f.renewUsers, user)
+	if len(f.renewErrs) > 0 {
+		err := f.renewErrs[0]
+		f.renewErrs = f.renewErrs[1:]
+		if err != nil {
+			if applied, ok := err.(appliedButLost); ok {
+				f.applied++
+				return applied.err
+			}
+			return err
+		}
+	}
+	f.applied++
 	return nil
 }
+
+// appliedButLost：上游已经续上，但响应丢了（超时、断线）。
+type appliedButLost struct{ err error }
+
+func (e appliedButLost) Error() string { return e.err.Error() }
 func (f *fakeAPI) DeleteVPN(context.Context, string, bool) error {
 	f.deletes++
 	return nil
@@ -151,6 +171,29 @@ func (m *memStore) FinishGrant(_ context.Context, id int64, status, _ string) er
 	m.done[id] = status
 	return nil
 }
+func (m *memStore) MarkRenewAttempt(_ context.Context, id int64, at time.Time, before string) error {
+	for i := range m.grants {
+		if m.grants[i].ID == id {
+			if m.grants[i].Billed {
+				return errors.New("already billed")
+			}
+			t := at
+			m.grants[i].RenewAttemptAt = &t
+			m.grants[i].RenewExpireBefore = before
+			return nil
+		}
+	}
+	return errors.New("missing grant")
+}
+func (m *memStore) ClearRenewAttempt(_ context.Context, id int64) error {
+	for i := range m.grants {
+		if m.grants[i].ID == id {
+			m.grants[i].RenewAttemptAt = nil
+			m.grants[i].RenewExpireBefore = ""
+		}
+	}
+	return nil
+}
 func (m *memStore) RememberBilling(_ context.Context, id int64, username, password string) error {
 	for i := range m.grants {
 		if m.grants[i].ID == id {
@@ -201,7 +244,13 @@ func (m *memStore) AccountsToDisable(_ context.Context, now time.Time) ([]accoun
 	for _, a := range m.accounts {
 		sub, known := m.sub[a.UserID]
 		noSub := m.subKnown[a.UserID] && (!known || !sub.After(now))
-		if a.Status == "ACTIVE" && (!a.ExpireAt.After(now) || m.banned[a.UserID] || noSub) {
+		review := false
+		for _, g := range m.grants {
+			if g.UserID == a.UserID && m.done[g.ID] == "REVIEW" {
+				review = true
+			}
+		}
+		if a.Status == "ACTIVE" && ((!a.ExpireAt.After(now) && !review) || m.banned[a.UserID] || noSub) {
 			out = append(out, a)
 		}
 	}

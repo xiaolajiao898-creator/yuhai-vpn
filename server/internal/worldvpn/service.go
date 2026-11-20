@@ -4,6 +4,7 @@ import (
 	"context"
 	"crypto/rand"
 	"errors"
+	"fmt"
 	"log/slog"
 	"regexp"
 	"strconv"
@@ -47,6 +48,9 @@ type grant struct {
 	Billed       bool
 	UpstreamUser string
 	UpstreamPass string
+	// RenewAttemptAt 非空：之前调过 renewVPN 但没记上账，结果不明，见 renewOnce。
+	RenewAttemptAt    *time.Time
+	RenewExpireBefore string
 }
 
 type openPeer struct {
@@ -72,6 +76,9 @@ type Store interface {
 	FinishGrant(ctx context.Context, id int64, status, lastErr string) error
 	// RememberBilling 记下这次批发调用已经成功，重试只补写本地账，不再次扣点。
 	RememberBilling(ctx context.Context, id int64, username, password string) error
+	// MarkRenewAttempt 在调 renewVPN 之前落盘，ClearRenewAttempt 在上游明确拒绝后清掉。
+	MarkRenewAttempt(ctx context.Context, id int64, at time.Time, expireBefore string) error
+	ClearRenewAttempt(ctx context.Context, id int64) error
 	AlignExpiry(ctx context.Context, now time.Time) error
 	UserAccountNo(ctx context.Context, userID int64) (string, error)
 	SubscriptionExpire(ctx context.Context, userID int64) (time.Time, bool, error)
@@ -139,8 +146,41 @@ func (s *Service) enabled() error {
 	return nil
 }
 
+// renewVerifyWindow：续费结果不明、又暂时查不到批发侧到期日时，最多等这么久再转人工。
+const renewVerifyWindow = 30 * time.Minute
+
+// errHeldForReview：这一笔已经转成 REVIEW，Run 不能再把它改回 PENDING。
+var errHeldForReview = errors.New("worldvpn: 续费结果不明，转人工核对")
+
+// SyncStats 是一轮同步做了什么，worker 用来打摘要日志。
+type SyncStats struct {
+	GrantsDone   int // 开通/续费记完账（含跳过的非整月时长）
+	GrantsFailed int // 这轮失败、留在 PENDING 下轮重试
+	GrantsReview int // 结果不明，转 REVIEW 等人工
+	GrantsHeld   int // 同一用户前一笔没处理完，这轮先不动
+	Disabled     int // 到期/封禁停用的批发账号
+	PeersFreed   int // 补删掉的 WireGuard 配置
+}
+
+// Busy 表示这轮有实际动作，值得记一行。
+func (st SyncStats) Busy() bool {
+	return st.GrantsDone+st.GrantsFailed+st.GrantsReview+st.GrantsHeld+st.Disabled+st.PeersFreed > 0
+}
+
 // Run 由 worker 周期调用：为已支付的时长订单开/续账号，停用到期或被封禁的账号，并补删断开的 peer。
 func (s *Service) Run(ctx context.Context) error {
+	_, err := s.RunWithStats(ctx)
+	return err
+}
+
+// RunWithStats 同 Run，另外返回这一轮的计数。
+func (s *Service) RunWithStats(ctx context.Context) (SyncStats, error) {
+	var st SyncStats
+	err := s.run(ctx, &st)
+	return st, err
+}
+
+func (s *Service) run(ctx context.Context, st *SyncStats) error {
 	if err := s.enabled(); err != nil {
 		return nil
 	}
@@ -160,18 +200,40 @@ func (s *Service) Run(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
+	// 同一用户前一笔续费结果不明时，这轮不动他后面的单：续费核对看的是批发侧到期日，
+	// 后一笔先续上会让前一笔误以为自己已经扣过点。
+	held := map[int64]bool{}
 	for _, g := range grants {
-		if err := s.applyGrant(ctx, g, now); err != nil {
+		if held[g.UserID] {
+			st.GrantsHeld++
+			continue
+		}
+		err := s.applyGrant(ctx, g, now)
+		var unresolved renewUnresolved
+		switch {
+		case err == nil:
+			st.GrantsDone++
+		case errors.Is(err, errHeldForReview):
+			st.GrantsReview++
+		default:
+			st.GrantsFailed++
+			if errors.As(err, &unresolved) {
+				held[g.UserID] = true
+			}
 			_ = s.Store.FinishGrant(ctx, g.ID, "PENDING", clipErr(err))
 		}
 	}
 	if err := s.Store.AlignExpiry(ctx, now); err != nil {
 		return err
 	}
-	if err := s.disableExpired(ctx, now); err != nil {
+	n, err := s.disableExpired(ctx, now)
+	st.Disabled = n
+	if err != nil {
 		return err
 	}
-	return s.sweepPeers(ctx)
+	n, err = s.sweepPeers(ctx)
+	st.PeersFreed = n
+	return err
 }
 
 func (s *Service) applyGrant(ctx context.Context, g grant, now time.Time) error {
@@ -205,7 +267,7 @@ func (s *Service) applyGrant(ctx context.Context, g grant, now time.Time) error 
 	if renew {
 		username = current.Username
 		password = current.Password
-		if err := s.API.RenewVPN(ctx, username, g.Months); err != nil {
+		if err := s.renewOnce(ctx, g, username, now); err != nil {
 			return err
 		}
 	} else {
@@ -226,6 +288,88 @@ func (s *Service) applyGrant(ctx context.Context, g grant, now time.Time) error 
 	g.UpstreamUser = username
 	g.UpstreamPass = password
 	return s.finishBilled(ctx, g, now)
+}
+
+// renewOnce 保证一笔开通最多扣一次续费点数。返回 nil 表示批发侧已经续上（这次或上次），
+// 调用方接着记账。
+//
+// 调 renewVPN 之前先落盘「要续了」和批发侧当时的到期日。上一次结果不明（超时、断线、
+// 记账失败）时先对到期日：变了说明上次已经扣过，直接记账；没变才再续；对不上就转 REVIEW，
+// 不再自动扣第二次。上游明确拒绝（result=error）不扣点，清掉标记，下一轮照常重试。
+func (s *Service) renewOnce(ctx context.Context, g grant, username string, now time.Time) error {
+	exp, found, lookErr := s.upstreamExpiry(ctx, username)
+	if g.RenewAttemptAt != nil {
+		known := g.RenewExpireBefore != "" && lookErr == nil && found
+		switch {
+		case known && exp != g.RenewExpireBefore:
+			slog.InfoContext(ctx, "worldvpn renew confirmed upstream", "grant", g.ID, "user_id", g.UserID)
+			return nil
+		case known:
+			// 到期日没动：上次没有扣成，可以再续。
+		case lookErr != nil && !errors.Is(lookErr, errNoAccountList) && now.Sub(*g.RenewAttemptAt) < renewVerifyWindow:
+			return renewUnresolved{fmt.Errorf("worldvpn: 核对上次续费结果失败，稍后再试: %w", lookErr)}
+		default:
+			return s.holdForReview(ctx, g, "renew outcome unknown")
+		}
+	}
+	before := ""
+	if lookErr == nil && found {
+		before = exp
+	}
+	if err := s.Store.MarkRenewAttempt(ctx, g.ID, now, before); err != nil {
+		return err
+	}
+	if err := s.API.RenewVPN(ctx, username, g.Months); err != nil {
+		var api *APIError
+		if errors.As(err, &api) && api.Rejected {
+			if clearErr := s.Store.ClearRenewAttempt(ctx, g.ID); clearErr != nil {
+				slog.WarnContext(ctx, "worldvpn clear renew mark failed", "grant", g.ID, "err", clipErr(clearErr))
+				return renewUnresolved{err}
+			}
+			return err
+		}
+		return renewUnresolved{err}
+	}
+	return nil
+}
+
+// renewUnresolved 包住「续费标记已落盘、上游结果不明」的错误：下一轮先核对，不直接再续。
+type renewUnresolved struct{ err error }
+
+func (e renewUnresolved) Error() string { return e.err.Error() }
+func (e renewUnresolved) Unwrap() error { return e.err }
+
+// errNoAccountList：上游客户端没有 getAccounts（测试替身），没法核对到期日。
+var errNoAccountList = errors.New("worldvpn: 无法查询批发账号列表")
+
+// upstreamExpiry 查批发侧某个账号当前的到期日原文。只读，不扣点。
+func (s *Service) upstreamExpiry(ctx context.Context, username string) (string, bool, error) {
+	lister, ok := s.API.(interface {
+		GetAccounts(context.Context) ([][3]string, error)
+	})
+	if !ok {
+		return "", false, errNoAccountList
+	}
+	rows, err := lister.GetAccounts(ctx)
+	if err != nil {
+		return "", false, err
+	}
+	for _, row := range rows {
+		if strings.EqualFold(strings.TrimSpace(row[1]), username) {
+			return strings.TrimSpace(row[2]), true, nil
+		}
+	}
+	return "", false, nil
+}
+
+// holdForReview 把这一笔停在 REVIEW：之后 worker 不再碰它，等人工到批发后台核对后
+// 改成 DONE（已续上）或 PENDING（确认没扣点，重新续）。
+func (s *Service) holdForReview(ctx context.Context, g grant, reason string) error {
+	if err := s.Store.FinishGrant(ctx, g.ID, "REVIEW", reason); err != nil {
+		return err
+	}
+	slog.ErrorContext(ctx, "worldvpn grant needs review", "grant", g.ID, "user_id", g.UserID, "months", g.Months, "reason", reason)
+	return errHeldForReview
 }
 
 // applyTrial 使用 getTrial 返回的批发账号。丢掉它再对本地用户名续费，批发侧没有这个账号，开通会一直停在 PENDING。
@@ -288,11 +432,12 @@ func (s *Service) finishBilled(ctx context.Context, g grant, now time.Time) erro
 	return s.Store.FinishGrant(ctx, g.ID, "DONE", "")
 }
 
-func (s *Service) disableExpired(ctx context.Context, now time.Time) error {
+func (s *Service) disableExpired(ctx context.Context, now time.Time) (int, error) {
 	rows, err := s.Store.AccountsToDisable(ctx, now)
 	if err != nil {
-		return err
+		return 0, err
 	}
+	n := 0
 	for _, acc := range rows {
 		if !(acc.Sandbox && !s.Settings.Sandbox) {
 			if err := s.API.DeleteVPN(ctx, acc.Username, acc.Sandbox); err != nil && !alreadyGone(err) {
@@ -300,27 +445,30 @@ func (s *Service) disableExpired(ctx context.Context, now time.Time) error {
 			}
 		}
 		if err := s.Store.MarkDisabled(ctx, acc.UserID); err != nil {
-			return err
+			return n, err
 		}
+		n++
 	}
-	return nil
+	return n, nil
 }
 
-func (s *Service) sweepPeers(ctx context.Context) error {
+func (s *Service) sweepPeers(ctx context.Context) (int, error) {
 	rows, err := s.Store.PeersToRelease(ctx)
 	if err != nil {
-		return err
+		return 0, err
 	}
+	n := 0
 	for _, p := range rows {
 		if p.Sandbox && !s.Settings.Sandbox {
 			if err := s.Store.MarkPeerReleased(ctx, p.ID); err != nil {
-				return err
+				return n, err
 			}
+			n++
 			continue
 		}
 		acc, ok, err := s.Store.Account(ctx, p.UserID)
 		if err != nil {
-			return err
+			return n, err
 		}
 		if ok {
 			if err := s.API.DeleteWireGuardPeer(ctx, acc.Username, p.WireGuardID, p.Sandbox); err != nil && !alreadyGone(err) {
@@ -328,10 +476,11 @@ func (s *Service) sweepPeers(ctx context.Context) error {
 			}
 		}
 		if err := s.Store.MarkPeerReleased(ctx, p.ID); err != nil {
-			return err
+			return n, err
 		}
+		n++
 	}
-	return nil
+	return n, nil
 }
 
 // Line 是给 App 的一条线路。不含批发口令。可用时带探测地址，连接材料另取。
@@ -698,6 +847,26 @@ func (s *Service) storeLines(servers []serverLine) {
 	s.cachedServers = append([]serverLine(nil), servers...)
 	s.cachedSandbox = s.Settings.Sandbox
 	s.hasCache = true
+}
+
+// LineCountry 用上一次拉到的线路表把线路编号换成国家代码，只给日志用；查不到返回空串，不访问上游。
+func (s *Service) LineCountry(lineID string) string {
+	if s == nil {
+		return ""
+	}
+	id, err := parseLineID(lineID)
+	if err != nil {
+		return ""
+	}
+	s.cacheMu.Lock()
+	defer s.cacheMu.Unlock()
+	for _, sv := range s.cachedServers {
+		if sv.ID == id {
+			cc, _ := PlaceOf(sv.Name)
+			return cc
+		}
+	}
+	return ""
 }
 
 func (s *Service) cachedLines() ([]serverLine, bool) {

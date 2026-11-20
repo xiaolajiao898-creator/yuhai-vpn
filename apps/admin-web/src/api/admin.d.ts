@@ -29,7 +29,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** 查看客户端连接失败时上报的诊断。日志已去掉私钥。 */
+        /** 查看客户端上报的连接诊断（失败时一条，连上后一条 stage=connected）。日志已去掉私钥。 */
         get: operations["listConnectDiagnostics"];
         put?: never;
         post?: never;
@@ -1845,6 +1845,26 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        ConnectDiagnostic: {
+            id: string;
+            user_id: string;
+            device_id: string;
+            app_version: string;
+            platform: string;
+            /** @enum {string} */
+            stage: "prepare" | "install" | "service" | "handshake" | "connect" | "connected";
+            error_code: string;
+            /** @description 错误原因原文（已去掉私钥） */
+            error_text: string;
+            service_state: string;
+            log_summary: string;
+            line_id: string;
+            country_code: string;
+            /** Format: int64 */
+            elapsed_ms: number;
+            /** Format: date-time */
+            created_at: string;
+        };
         EgressImportInput: {
             /**
              * Format: uuid
@@ -2790,6 +2810,16 @@ export interface operations {
             query?: {
                 user_id?: string;
                 device_id?: string;
+                /** @description 两位国家代码 */
+                country?: string;
+                line_id?: string;
+                platform?: string;
+                /** @description 版本号前缀，填 1.0.5 能查到 1.0.5+160 */
+                app_version?: string;
+                stage?: "prepare" | "install" | "service" | "handshake" | "connect" | "connected";
+                error_code?: string;
+                /** @description ok 只看连上的，fail 只看失败的 */
+                outcome?: "ok" | "fail";
                 page?: number;
                 page_size?: number;
             };
@@ -2799,12 +2829,18 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description 诊断列表 */
+            /** @description 诊断列表（按时间倒序） */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": {
+                        /** @description 十进制字符串 */
+                        total: string;
+                        items: components["schemas"]["ConnectDiagnostic"][];
+                    };
+                };
             };
             default: components["responses"]["Error"];
         };

@@ -110,7 +110,7 @@ WHERE t.granted_at >= $1
 }
 
 func (p *PG) PendingGrants(ctx context.Context, limit int) ([]grant, error) {
-	rows, err := p.Pool.Query(ctx, `SELECT id, user_id, period_months, source, upstream_username, upstream_password_enc FROM worldvpn_grants WHERE status='PENDING' ORDER BY id LIMIT $1`, limit)
+	rows, err := p.Pool.Query(ctx, `SELECT id, user_id, period_months, source, upstream_username, upstream_password_enc, renew_attempt_at, renew_expire_before FROM worldvpn_grants WHERE status='PENDING' ORDER BY id LIMIT $1`, limit)
 	if err != nil {
 		return nil, err
 	}
@@ -120,7 +120,7 @@ func (p *PG) PendingGrants(ctx context.Context, limit int) ([]grant, error) {
 		var g grant
 		var user *string
 		var blob []byte
-		if err := rows.Scan(&g.ID, &g.UserID, &g.Months, &g.Source, &user, &blob); err != nil {
+		if err := rows.Scan(&g.ID, &g.UserID, &g.Months, &g.Source, &user, &blob, &g.RenewAttemptAt, &g.RenewExpireBefore); err != nil {
 			return nil, err
 		}
 		if user != nil && *user != "" {
@@ -156,6 +156,28 @@ func (p *PG) RememberBilling(ctx context.Context, id int64, username, password s
 		return err
 	}
 	_, err = p.Pool.Exec(ctx, `UPDATE worldvpn_grants SET upstream_username=$2, upstream_password_enc=$3, updated_at=now() WHERE id=$1 AND status='PENDING'`, id, username, blob)
+	return err
+}
+
+// MarkRenewAttempt 在调 renewVPN 之前落盘：这一笔要续了，续费前批发侧到期日是 expireBefore（查不到为空）。
+// 只改还没记账的 PENDING 记录；改不到说明别处已经处理过，调用方不得再续。
+func (p *PG) MarkRenewAttempt(ctx context.Context, id int64, at time.Time, expireBefore string) error {
+	if len(expireBefore) > 64 {
+		expireBefore = ""
+	}
+	tag, err := p.Pool.Exec(ctx, `UPDATE worldvpn_grants SET renew_attempt_at=$2, renew_expire_before=$3, updated_at=now() WHERE id=$1 AND status='PENDING' AND upstream_username IS NULL`, id, at, expireBefore)
+	if err != nil {
+		return err
+	}
+	if tag.RowsAffected() != 1 {
+		return errors.New("worldvpn: 开通记录状态已变，不续费")
+	}
+	return nil
+}
+
+// ClearRenewAttempt 在上游明确拒绝（没有扣点）后清掉续费标记，下一轮按正常流程重试。
+func (p *PG) ClearRenewAttempt(ctx context.Context, id int64) error {
+	_, err := p.Pool.Exec(ctx, `UPDATE worldvpn_grants SET renew_attempt_at=NULL, renew_expire_before='', updated_at=now() WHERE id=$1 AND status='PENDING' AND upstream_username IS NULL`, id)
 	return err
 }
 
@@ -250,7 +272,9 @@ FROM worldvpn_accounts a
 JOIN users u ON u.id = a.user_id
 WHERE a.status = 'ACTIVE' AND (
   u.status <> 'ACTIVE'
-  OR a.expire_at <= $1
+  -- 有续费停在 REVIEW（批发侧可能已经续上）时，不按旧到期日删批发账号，等人工核对。
+  OR (a.expire_at <= $1 AND NOT EXISTS (
+    SELECT 1 FROM worldvpn_grants g WHERE g.user_id = a.user_id AND g.status = 'REVIEW'))
   OR NOT EXISTS (
     SELECT 1 FROM subscriptions s
      WHERE s.user_id = a.user_id AND s.tier > 0 AND s.expire_at > $1)

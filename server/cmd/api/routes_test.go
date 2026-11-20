@@ -145,7 +145,7 @@ func TestAppRoutesAreAllInContract(t *testing.T) {
 		inContract[normalizePath(key)] = true
 	}
 	// 不走契约的运维端点，逐条列清楚，不留「反正是内部的」这种含糊地带。
-	exempt := map[string]bool{"GET /healthz": true, "GET /app/version": true}
+	exempt := map[string]bool{"GET /healthz": true, "GET /readyz": true, "GET /app/version": true}
 
 	var extra []string
 	for key := range mountedRoutes(t) {
