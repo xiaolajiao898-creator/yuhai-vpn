@@ -1,0 +1,304 @@
+﻿2026-12-28T13:24:41.1924555Z Current runner version: '2.338.2'
+2026-12-28T13:24:41.1946764Z ##[group]Runner Image Provisioner
+2026-12-28T13:24:41.1947480Z Hosted Compute Agent
+2026-12-28T13:24:41.1948112Z Version: 20261207.648
+2026-12-28T13:24:41.1948747Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-28T13:24:41.1949372Z Build Date: 2026-12-07T12:11:09Z
+2026-12-28T13:24:41.1949927Z Worker ID: {82d02e93-bbe9-424d-b40c-44f4db21ed5f}
+2026-12-28T13:24:41.1950507Z Region: eastus
+2026-12-28T13:24:41.1950966Z Cloud: Azure
+2026-12-28T13:24:41.1951618Z ##[endgroup]
+2026-12-28T13:24:41.1952747Z ##[group]Operating System
+2026-12-28T13:24:41.1953274Z Ubuntu
+2026-12-28T13:24:41.1953783Z 26.04.1
+2026-12-28T13:24:41.1954235Z LTS
+2026-12-28T13:24:41.1954641Z ##[endgroup]
+2026-12-28T13:24:41.1955077Z ##[group]Runner Image
+2026-12-28T13:24:41.1955638Z Image: ubuntu-26.04
+2026-12-28T13:24:41.1956081Z Version: 20261214.36.1
+2026-12-28T13:24:41.1957058Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-28T13:24:41.1958240Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-28T13:24:41.1959093Z ##[endgroup]
+2026-12-28T13:24:41.1960003Z ##[group]GITHUB_TOKEN Permissions
+2026-12-28T13:24:41.1962649Z Contents: read
+2026-12-28T13:24:41.1963153Z Metadata: read
+2026-12-28T13:24:41.1964200Z Packages: read
+2026-12-28T13:24:41.1964757Z ##[endgroup]
+2026-12-28T13:24:41.1967264Z Secret source: Actions
+2026-12-28T13:24:41.1968053Z Cache mode: write
+2026-12-28T13:24:41.1968787Z Prepare workflow directory
+2026-12-28T13:24:41.2297379Z Prepare all required actions
+2026-12-28T13:24:41.2360211Z Getting action download info
+2026-12-28T13:24:41.4613762Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-28T13:24:41.6189437Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-28T13:24:41.7947564Z Complete job name: admin-web
+2026-12-28T13:24:41.8676660Z ##[group]Run actions/checkout@v4
+2026-12-28T13:24:41.8677420Z with:
+2026-12-28T13:24:41.8677879Z   repository: xiaolajiao898-creator/yuhai-vpn
+2026-12-28T13:24:41.8681326Z   token: ***
+2026-12-28T13:24:41.8682090Z   ssh-strict: true
+2026-12-28T13:24:41.8682582Z   ssh-user: git
+2026-12-28T13:24:41.8683051Z   persist-credentials: true
+2026-12-28T13:24:41.8683509Z   clean: true
+2026-12-28T13:24:41.8683942Z   sparse-checkout-cone-mode: true
+2026-12-28T13:24:41.8684450Z   fetch-depth: 1
+2026-12-28T13:24:41.8685151Z   fetch-tags: false
+2026-12-28T13:24:41.8685609Z   show-progress: true
+2026-12-28T13:24:41.8686025Z   lfs: false
+2026-12-28T13:24:41.8686407Z   submodules: false
+2026-12-28T13:24:41.8686879Z   set-safe-directory: true
+2026-12-28T13:24:41.8687376Z   allow-unsafe-pr-checkout: false
+2026-12-28T13:24:41.8688034Z ##[endgroup]
+2026-12-28T13:24:41.9560165Z Syncing repository: xiaolajiao898-creator/yuhai-vpn
+2026-12-28T13:24:41.9563056Z ##[group]Getting Git version info
+2026-12-28T13:24:41.9564144Z Working directory is '/home/runner/work/yuhai-vpn/yuhai-vpn'
+2026-12-28T13:24:41.9565192Z [command]/usr/bin/git version
+2026-12-28T13:24:41.9585534Z git version 2.56.1
+2026-12-28T13:24:41.9604254Z ##[endgroup]
+2026-12-28T13:24:41.9612379Z Temporarily overriding HOME='/home/runner/work/_temp/76d86c98-e98d-4ae3-8367-16490ffc1938' before making global git config changes
+2026-12-28T13:24:41.9614098Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-28T13:24:41.9615427Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/yuhai-vpn/yuhai-vpn
+2026-12-28T13:24:41.9674512Z Deleting the contents of '/home/runner/work/yuhai-vpn/yuhai-vpn'
+2026-12-28T13:24:41.9677404Z ##[group]Initializing the repository
+2026-12-28T13:24:41.9679173Z [command]/usr/bin/git init /home/runner/work/yuhai-vpn/yuhai-vpn
+2026-12-28T13:24:41.9779051Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-28T13:24:41.9781464Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-28T13:24:41.9783681Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-28T13:24:41.9784807Z hint: call:
+2026-12-28T13:24:41.9785662Z hint:
+2026-12-28T13:24:41.9786346Z hint: 	git config --global init.defaultBranch <name>
+2026-12-28T13:24:41.9792313Z hint:
+2026-12-28T13:24:41.9793292Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-28T13:24:41.9794536Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-28T13:24:41.9795563Z hint:
+2026-12-28T13:24:41.9796203Z hint: 	git branch -m <name>
+2026-12-28T13:24:41.9796846Z hint:
+2026-12-28T13:24:41.9797702Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-28T13:24:41.9799269Z Initialized empty Git repository in /home/runner/work/yuhai-vpn/yuhai-vpn/.git/
+2026-12-28T13:24:41.9802387Z [command]/usr/bin/git remote add origin https://github.com/xiaolajiao898-creator/yuhai-vpn
+2026-12-28T13:24:41.9848493Z ##[endgroup]
+2026-12-28T13:24:41.9849270Z ##[group]Disabling automatic garbage collection
+2026-12-28T13:24:41.9855157Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-28T13:24:41.9890612Z ##[endgroup]
+2026-12-28T13:24:41.9892888Z ##[group]Setting up auth
+2026-12-28T13:24:41.9896275Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-28T13:24:41.9934386Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-28T13:24:42.0409204Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-28T13:24:42.0437035Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-28T13:24:42.0657820Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-28T13:24:42.0687039Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-28T13:24:42.0888755Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-28T13:24:42.0924064Z ##[endgroup]
+2026-12-28T13:24:42.0932474Z ##[group]Fetching the repository
+2026-12-28T13:24:42.0933979Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +573185840ffff0eac6f8d0ccdf6e4a2901055abc:refs/remotes/origin/test/app-remake-1224
+2026-12-28T13:24:42.9925995Z From https://github.com/xiaolajiao898-creator/yuhai-vpn
+2026-12-28T13:24:42.9927577Z  * [new ref]         573185840ffff0eac6f8d0ccdf6e4a2901055abc -> origin/test/app-remake-1224
+2026-12-28T13:24:42.9930499Z ##[endgroup]
+2026-12-28T13:24:42.9940383Z ##[group]Determining the checkout info
+2026-12-28T13:24:42.9941729Z ##[endgroup]
+2026-12-28T13:24:42.9942633Z [command]/usr/bin/git sparse-checkout disable
+2026-12-28T13:24:42.9996607Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-28T13:24:43.0025890Z ##[group]Checking out the ref
+2026-12-28T13:24:43.0030825Z [command]/usr/bin/git checkout --progress --force -B test/app-remake-1224 refs/remotes/origin/test/app-remake-1224
+2026-12-28T13:24:43.3554984Z Switched to a new branch 'test/app-remake-1224'
+2026-12-28T13:24:43.3557191Z branch 'test/app-remake-1224' set up to track 'origin/test/app-remake-1224'.
+2026-12-28T13:24:43.3616255Z ##[endgroup]
+2026-12-28T13:24:43.3619937Z [command]/usr/bin/git log -1 --format=%H
+2026-12-28T13:24:43.3644891Z 573185840ffff0eac6f8d0ccdf6e4a2901055abc
+2026-12-28T13:24:43.3888112Z ##[group]Run actions/setup-node@v4
+2026-12-28T13:24:43.3888532Z with:
+2026-12-28T13:24:43.3888817Z   node-version: 24
+2026-12-28T13:24:43.3889120Z   always-auth: false
+2026-12-28T13:24:43.3889490Z   check-latest: false
+2026-12-28T13:24:43.3891954Z   token: ***
+2026-12-28T13:24:43.3892266Z ##[endgroup]
+2026-12-28T13:24:43.5145028Z Found in cache @ /opt/hostedtoolcache/node/24.24.0/x64
+2026-12-28T13:24:43.5149600Z (node:2590) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-28T13:24:43.5151576Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-28T13:24:43.5152809Z ##[group]Environment details
+2026-12-28T13:24:43.9967372Z node: v24.24.0
+2026-12-28T13:24:43.9968789Z npm: 11.21.3
+2026-12-28T13:24:43.9969149Z yarn: 1.22.22
+2026-12-28T13:24:43.9970361Z ##[endgroup]
+2026-12-28T13:24:44.0091641Z ##[group]Run npm ci
+2026-12-28T13:24:44.0092184Z [36;1mnpm ci[0m
+2026-12-28T13:24:44.0127552Z shell: /usr/bin/bash -e {0}
+2026-12-28T13:24:44.0128023Z ##[endgroup]
+2026-12-28T13:24:49.0606091Z 
+2026-12-28T13:24:49.0615549Z added 170 packages, and audited 171 packages in 5s
+2026-12-28T13:24:49.0616118Z 
+2026-12-28T13:24:49.0616732Z 19 packages are looking for funding
+2026-12-28T13:24:49.0617322Z   run `npm fund` for details
+2026-12-28T13:24:49.0617610Z 
+2026-12-28T13:24:49.0617828Z found 0 vulnerabilities
+2026-12-28T13:24:49.0626184Z npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+2026-12-28T13:24:49.0627684Z npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+2026-12-28T13:24:49.0628829Z npm warn install-scripts
+2026-12-28T13:24:49.0629968Z npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+2026-12-28T13:24:49.1124545Z ##[group]Run npm audit --audit-level=moderate
+2026-12-28T13:24:49.1125205Z [36;1mnpm audit --audit-level=moderate[0m
+2026-12-28T13:24:49.1152181Z shell: /usr/bin/bash -e {0}
+2026-12-28T13:24:49.1152559Z ##[endgroup]
+2026-12-28T13:24:49.5656331Z found 0 vulnerabilities
+2026-12-28T13:24:49.5942940Z ##[group]Run npm run test:api
+2026-12-28T13:24:49.5943412Z [36;1mnpm run test:api[0m
+2026-12-28T13:24:49.5966538Z shell: /usr/bin/bash -e {0}
+2026-12-28T13:24:49.5966897Z ##[endgroup]
+2026-12-28T13:24:49.6889967Z 
+2026-12-28T13:24:49.6890740Z > yuhai-admin-web@0.1.0 test:api
+2026-12-28T13:24:49.6892400Z > node --test test/*.test.mjs
+2026-12-28T13:24:49.6892747Z 
+2026-12-28T13:24:49.9104592Z ✔ revoke contract preserves exact targets and rejects malformed payloads or contradictory success (2.876365ms)
+2026-12-28T13:24:49.9384960Z ✔ revoke freezes exact DELETE URI/body bytes and binds them to devices.revoke step-up (38.131925ms)
+2026-12-28T13:24:49.9420589Z ✔ step-up failures and cancellation before DELETE never send a business write (3.992006ms)
+2026-12-28T13:24:49.9432222Z ✔ a denied step-up can be re-prepared but not confirmed twice (1.4097ms)
+2026-12-28T13:24:49.9519703Z ✔ timeout or malformed successful DELETE remains uncertain and never retries (8.185624ms)
+2026-12-28T13:24:49.9596594Z ✔ exact device reread is GET-only, target-bound, bounded and cancellation-aware (6.53616ms)
+2026-12-28T13:24:49.9623140Z ✔ UI flow locks preparation and double confirm, keeps the reviewed reason and target (1.196826ms)
+2026-12-28T13:24:49.9624590Z ✔ late target reads cannot open a confirmation for the previous account (0.19873ms)
+2026-12-28T13:24:49.9730276Z ✔ permission/session change cancels pending step-up and prevents DELETE (1.722125ms)
+2026-12-28T13:24:49.9753413Z ✔ unknown result survives drawer remount; ACTIVE reread does not permit resending (0.871087ms)
+2026-12-28T13:24:49.9763844Z ✔ REVOKED reread confirms current state, not the original request outcome (1.095014ms)
+2026-12-28T13:24:49.9778298Z ✔ 404 or 403 during recovery is not a successful device revocation (0.34792ms)
+2026-12-28T13:24:49.9779687Z ✔ late write success after context change never updates another account (0.275814ms)
+2026-12-28T13:24:49.9781527Z ✔ preview revocation persists, preserves history and pagination, updates counts and logs once (7.280785ms)
+2026-12-28T13:24:49.9782816Z ✔ preview enforces revoke permission at confirmation and does not revive records on reads (1.433278ms)
+2026-12-28T13:24:49.9922822Z ✔ 筛选条件按服务端规则校验，组装成查询串 (1.591092ms)
+2026-12-28T13:24:49.9924021Z ✔ 返回的每一行都要完整，未知阶段或多出字段整页拒绝 (2.032728ms)
+2026-12-28T13:24:49.9942611Z ✔ 本页概况：连上与失败条数，失败最多的错误码 (0.735136ms)
+2026-12-28T13:24:49.9972286Z ✔ 真实接口带上筛选条件，并校验返回 (38.337705ms)
+2026-12-28T13:24:49.9988898Z ✔ 演示数据能按国家、结果筛选，没有权限时拒绝 (3.29244ms)
+2026-12-28T13:24:51.4390279Z ✔ 出口条目：形状严格，凭据类参数与不一致的 UDP 一律拒绝 (5.000145ms)
+2026-12-28T13:24:51.4391303Z ✔ 分页：总数、页码与筛选必须和查询一致 (0.912149ms)
+2026-12-28T13:24:51.4391853Z ✔ 预览：合计必须对得上，订阅项不得带回完整地址 (1.950559ms)
+2026-12-28T13:24:51.4392455Z ✔ 导入选项：HTTP 类不能声称 UDP，国家代码大写两位 (0.45115ms)
+2026-12-28T13:24:51.4393320Z ✔ 真实接口：列表按管理端约定直接读 JSON；写入携带 UUIDv4 操作编号 (57.594851ms)
+2026-12-28T13:24:51.4393955Z ✔ 演示数据源：预览不写入、内网与重复逐行报错、同一操作编号不重复导入 (1505.7703ms)
+2026-12-28T13:24:51.4473987Z ✔ heartbeat boundaries preserve nanoseconds, missing and future values (1.974795ms)
+2026-12-28T13:24:51.4475311Z ✔ node DTO excludes secrets and rejects invalid states while preserving large IDs and missing agent (1.243189ms)
+2026-12-28T13:24:51.4476323Z ✔ node pagination requires matching filters, unique rows and consistent total (0.976963ms)
+2026-12-28T13:24:51.4477326Z ✔ node detail binds target and rejects fabricated sync acknowledgements or credentials (0.748573ms)
+2026-12-28T13:24:51.4478438Z ✔ live nodes source uses exact GET-only requests with cancellation and no mutation headers (39.70199ms)
+2026-12-28T13:24:51.4479484Z ✔ invalid node queries never reach transport and server failures are not empty successes (1.928183ms)
+2026-12-28T13:24:51.4480436Z ✔ bounded reads abort on timeout without repeating even when transport ignores abort (7.339679ms)
+2026-12-28T13:24:51.4481679Z ✔ bounded cancellation suppresses late values and never starts already-cancelled reads (1.022334ms)
+2026-12-28T13:24:51.4483257Z ✔ latest-read channel cannot replace another node or revoked scope with old result (0.820483ms)
+2026-12-28T13:24:51.4484298Z ✔ offline nodes preserve paging, literal search, snapshot age and response isolation (3.124447ms)
+2026-12-28T13:24:51.4485415Z ✔ offline nodes deny revoked permissions and missing IDs rather than creating records (2.855165ms)
+2026-12-28T13:24:51.4486308Z ✔ page and filter paths preserve int64 values and reject unlisted filters (1.018162ms)
+2026-12-28T13:24:51.4487243Z ✔ protected mutation freezes the reviewed body and never sends twice (39.181909ms)
+2026-12-28T13:24:51.4488033Z ✔ step-up rejection never dispatches business mutation (1.850359ms)
+2026-12-28T13:24:51.4488812Z ✔ missing permission and malformed list never fabricate success (1.335282ms)
+2026-12-28T13:24:51.4489744Z ✔ concurrent confirmation and incomplete approval cannot be treated as successful (3.038035ms)
+2026-12-28T13:24:51.4490683Z ✔ decision gates cover self, permissions, unsupported action and exact expiry (1.30838ms)
+2026-12-28T13:24:51.4495440Z ✔ IDs stay exact above JS safe integers and ranges reject malformed values (0.80867ms)
+2026-12-28T13:24:51.4496391Z ✔ decision freezes body, uses bound hash and only attempts once on uncertain response (35.700501ms)
+2026-12-28T13:24:51.4497415Z ✔ successful HTTP without valid matching terminal receipt is never success (6.661496ms)
+2026-12-28T13:24:51.4498161Z ✔ concurrent confirms produce a single mutation (1.813912ms)
+2026-12-28T13:24:51.4498972Z ✔ read endpoints reject malformed pages and mismatched verification range (1.855834ms)
+2026-12-28T13:24:51.4499905Z ✔ offline preview decisions complete and append exactly one example log (2.235227ms)
+2026-12-28T13:24:51.4500688Z ✔ system audit entries may have no actor or target (0.963842ms)
+2026-12-28T13:24:51.4501876Z ✔ hash binds exact target and immutable UTF-8 body, token is not cached (38.327025ms)
+2026-12-28T13:24:51.4502717Z ✔ uncertain writes are not silently retried with the same token (2.251236ms)
+2026-12-28T13:24:51.4503572Z ✔ logout or a new login invalidates already prepared operations (3.697959ms)
+2026-12-28T13:24:51.4504355Z ✔ a late session read cannot restore CSRF after logout (1.691467ms)
+2026-12-28T13:24:51.4505464Z ✔ different targets, methods and bodies cannot share a hash (3.230122ms)
+2026-12-28T13:24:51.4506423Z ✔ device DTO preserves big IDs and absent names/times while rejecting sensitive or contradictory fields (2.090785ms)
+2026-12-28T13:24:51.4507729Z ✔ device page validates target, exact pagination counts, duplicates, status filters and response whitelist (0.669078ms)
+2026-12-28T13:24:51.4508835Z ✔ device source uses GET only and forwards exact IDs, filters and cancellation without write headers (28.831432ms)
+2026-12-28T13:24:51.4510466Z ✔ device invalid input sends no request and failed/malformed responses never become empty success (2.587212ms)
+2026-12-28T13:24:51.4511932Z ✔ bounded device read aborts one timed-out transport without retry and rejects a late response (7.030244ms)
+2026-12-28T13:24:51.4513050Z ✔ bounded device read propagates parent cancellation even if transport ignores it (0.806396ms)
+2026-12-28T13:24:51.4514182Z ✔ offline device preview keeps counts aligned with users, supports 20 plus 3 pages and isolates accounts (4.540515ms)
+2026-12-28T13:24:51.4515374Z ✔ offline device preview rejects unknown users, revoked permission and cancellation (7.182634ms)
+2026-12-28T13:24:51.4516538Z ✔ user balance formatting is exact through int64 micro limits without grouping or floats (1.790296ms)
+2026-12-28T13:24:51.4517929Z ✔ strict user DTO distinguishes missing balance from zero and excludes unexpected sensitive fields (1.656388ms)
+2026-12-28T13:24:51.4519495Z ✔ strict balance entries keep signed exact values and reject malformed data instead of inventing rows (0.496394ms)
+2026-12-28T13:24:51.4520899Z ✔ user API uses only GET, exact filters, exact target IDs and the caller cancellation signal (27.759149ms)
+2026-12-28T13:24:51.4522259Z ✔ invalid searches, pagination and targets never send requests (0.833918ms)
+2026-12-28T13:24:51.4523866Z ✔ user API rejects successful empty or HTML replies and mismatched filters/pages/details (3.451607ms)
+2026-12-28T13:24:51.4525247Z ✔ ledger response must belong to the selected user, currency, ledger kind and page (1.943995ms)
+2026-12-28T13:24:51.4526495Z ✔ latest read aborts the old account and ignores its late success or failure (0.658787ms)
+2026-12-28T13:24:51.4527648Z ✔ closing or losing access cancels delivery and the next read clears errors before retry (0.405369ms)
+2026-12-28T13:24:51.4528733Z ✔ offline users preview supports exact search, multiple pages, missing balance and coherent ledgers (3.942933ms)
+2026-12-28T13:24:51.4529992Z ✔ preview users enforces separate ledger permission and cancellation before target lookup (5.041952ms)
+2026-12-28T13:24:51.4531298Z ✔ entitlement DTO keeps zero distinct from missing and validates signed integer ranges (0.529184ms)
+2026-12-28T13:24:51.4532337Z ✔ entitlement changes format exact durations and binary traffic with visible signs (0.425656ms)
+2026-12-28T13:24:51.4533447Z ✔ entitlement adapter sends only the selected user GET with type and cancellation signal (0.462007ms)
+2026-12-28T13:24:51.4534520Z ✔ entitlement adapter rejects cross-account, wrong kind, malformed success and missing fields (1.267456ms)
+2026-12-28T13:24:51.4535651Z ✔ entitlement preview has independent complete pages and exact increases, decreases and zero dimensions (1.382669ms)
+2026-12-28T13:24:51.4536676Z ✔ entitlement preview enforces separate read permission, abort and missing users (1.111602ms)
+2026-12-28T13:24:51.4537768Z ✔ switching balance, entitlement tabs and users cancels old reads including delayed errors (0.224325ms)
+2026-12-28T13:24:51.4538749Z ✔ version fields enforce exact numbers, package hashes and platform metadata (2.336061ms)
+2026-12-28T13:24:51.4540185Z ✔ strict read keeps bigint IDs, nullable legacy metadata and status guards (1.043569ms)
+2026-12-28T13:24:51.4541428Z ✔ create confirmation freezes exact submitted body and uses draft stepup hash (27.301034ms)
+2026-12-28T13:24:51.4542441Z ✔ edit locks target, expected snapshot and replacement fields at preparation (1.381052ms)
+2026-12-28T13:24:51.4543359Z ✔ uncertain save and concurrent confirms never repeat mutation (1.170459ms)
+2026-12-28T13:24:51.4544589Z ✔ failed verification sends no version mutation and permits explicit fresh confirmation (2.804716ms)
+2026-12-28T13:24:51.4545600Z ✔ HTTP 200 invalid, changed or wrong-state draft receipts are uncertain, never success (2.88368ms)
+2026-12-28T13:24:51.4546604Z ✔ readonly recovery queries exact platform/code then matching detail without any write (0.896774ms)
+2026-12-28T13:24:51.4547705Z ✔ recovery rejects nonmatching list/filter and does not invent missing records (0.720434ms)
+2026-12-28T13:24:51.4548740Z ✔ publish is an approval request bound to the displayed version snapshot (2.188171ms)
+2026-12-28T13:24:51.4549883Z ✔ preview supports draft create/edit/readback/approval and locks pending content offline (2.814806ms)
+2026-12-28T13:24:51.4551290Z ✔ preview prior approvals update shared version state; published draft is immutable (0.516284ms)
+2026-12-28T13:24:51.4552269Z ✔ preview stale edit and operation replay cannot overwrite newer draft (0.428928ms)
+2026-12-28T13:24:51.4553250Z ✔ preview seed audit references existing approvals and cannot preclaim the next request (0.930613ms)
+2026-12-28T13:24:51.4553910Z ℹ tests 95
+2026-12-28T13:24:51.4554288Z ℹ suites 0
+2026-12-28T13:24:51.4554629Z ℹ pass 95
+2026-12-28T13:24:51.4555017Z ℹ fail 0
+2026-12-28T13:24:51.4555372Z ℹ cancelled 0
+2026-12-28T13:24:51.4555762Z ℹ skipped 0
+2026-12-28T13:24:51.4556087Z ℹ todo 0
+2026-12-28T13:24:51.4556513Z ℹ duration_ms 1728.051436
+2026-12-28T13:24:51.4652830Z ##[group]Run npm run gen && git diff --exit-code -- src/api/admin.d.ts
+2026-12-28T13:24:51.4653438Z [36;1mnpm run gen && git diff --exit-code -- src/api/admin.d.ts[0m
+2026-12-28T13:24:51.4676816Z shell: /usr/bin/bash -e {0}
+2026-12-28T13:24:51.4677124Z ##[endgroup]
+2026-12-28T13:24:51.5486593Z 
+2026-12-28T13:24:51.5487681Z > yuhai-admin-web@0.1.0 gen
+2026-12-28T13:24:51.5488732Z > openapi-typescript ../../api/openapi/admin.yaml -o src/api/admin.d.ts
+2026-12-28T13:24:51.5489171Z 
+2026-12-28T13:24:51.8998316Z ✨ openapi-typescript 7.13.0
+2026-12-28T13:24:52.0778382Z 🚀 ../../api/openapi/admin.yaml → src/api/admin.d.ts [180ms]
+2026-12-28T13:24:52.2627246Z ##[group]Run npm run build
+2026-12-28T13:24:52.2628114Z [36;1mnpm run build[0m
+2026-12-28T13:24:52.2668765Z shell: /usr/bin/bash -e {0}
+2026-12-28T13:24:52.2669338Z ##[endgroup]
+2026-12-28T13:24:52.3594484Z 
+2026-12-28T13:24:52.3595276Z > yuhai-admin-web@0.1.0 build
+2026-12-28T13:24:52.3596014Z > tsc -b && vite build
+2026-12-28T13:24:52.3596205Z 
+2026-12-28T13:24:55.6502693Z [36mvite v7.3.8 [32mbuilding client environment for production...[36m[39m
+2026-12-28T13:24:55.7116567Z transforming...
+2026-12-28T13:25:00.0885525Z [32m✓[39m 3115 modules transformed.
+2026-12-28T13:25:00.6615937Z rendering chunks...
+2026-12-28T13:25:00.6781381Z computing gzip size...
+2026-12-28T13:25:00.7106172Z [2mdist/[22m[32mindex.html                 [39m[1m[2m    0.54 kB[22m[1m[22m[2m │ gzip:   0.36 kB[22m
+2026-12-28T13:25:00.7107421Z [2mdist/[22m[2massets/[22m[35mindex-JFLEf4Cc.css  [39m[1m[2m   27.12 kB[22m[1m[22m[2m │ gzip:   6.31 kB[22m
+2026-12-28T13:25:00.7111917Z [33m
+2026-12-28T13:25:00.7112937Z [2mdist/[22m[2massets/[22m[36mindex-DkbMQcGp.js   [39m[1m[33m1,336.07 kB[39m[22m[2m │ gzip: 420.13 kB[22m
+2026-12-28T13:25:00.7114122Z (!) Some chunks are larger than 500 kB after minification. Consider:
+2026-12-28T13:25:00.7115380Z - Using dynamic import() to code-split the application
+2026-12-28T13:25:00.7116987Z - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+2026-12-28T13:25:00.7117731Z [32m✓ built in 5.04s[39m
+2026-12-28T13:25:00.7118509Z - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+2026-12-28T13:25:00.7822684Z Post job cleanup.
+2026-12-28T13:25:00.8909066Z (node:2860) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-28T13:25:00.8909998Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-28T13:25:00.9092716Z Post job cleanup.
+2026-12-28T13:25:00.9901809Z [command]/usr/bin/git version
+2026-12-28T13:25:00.9936531Z git version 2.56.1
+2026-12-28T13:25:00.9965162Z Temporarily overriding HOME='/home/runner/work/_temp/9bf99f23-f0d5-4eeb-aaa6-7059901e6465' before making global git config changes
+2026-12-28T13:25:00.9966426Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-28T13:25:00.9969895Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/yuhai-vpn/yuhai-vpn
+2026-12-28T13:25:01.0009864Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-28T13:25:01.0040089Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-28T13:25:01.0355249Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-28T13:25:01.0383751Z http.https://github.com/.extraheader
+2026-12-28T13:25:01.0395459Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-28T13:25:01.0440863Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-28T13:25:01.0682252Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-28T13:25:01.0723344Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-28T13:25:01.1092736Z Cleaning up orphan processes
+2026-12-28T13:25:01.1446602Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
