@@ -1,0 +1,212 @@
+﻿2026-12-28 13:32:39.708   Log opened. (Time zone: UTC+00:00)
+2026-12-28 13:32:39.708   Setup version: Inno Setup version 6.7.1
+2026-12-28 13:32:39.708   Original Setup EXE: D:\a\yuhai-vpn\yuhai-vpn\in\public\YuhaiVPN-Windows-candidate-x64.exe
+2026-12-28 13:32:39.708   Setup command line: /SL5="$60176,24774294,856064,D:\a\yuhai-vpn\yuhai-vpn\in\public\YuhaiVPN-Windows-candidate-x64.exe" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /LOG=D:\a\_temp\setup-1798464758.log
+2026-12-28 13:32:39.708   Windows version: 10.0.26100
+2026-12-28 13:32:39.708   Windows architecture: x64 (64-bit)
+2026-12-28 13:32:39.708   Machine types supported by system: x86 x64
+2026-12-28 13:32:39.708   User privileges: Administrative
+2026-12-28 13:32:39.710   Administrative install mode: Yes
+2026-12-28 13:32:39.710   Install mode root key: HKEY_LOCAL_MACHINE
+2026-12-28 13:32:39.710   64-bit install mode: Yes
+2026-12-28 13:32:39.710   RedirectionGuard status for current process: Enabled in enforcing mode
+2026-12-28 13:32:39.712   Created protected temporary directory: C:\Users\RUNNER~1\AppData\Local\Temp\is-S7OLG8OUD7.tmp
+2026-12-28 13:32:41.078   Found 12 files to register with RestartManager.
+2026-12-28 13:32:41.078   Calling RestartManager's RmGetList.
+2026-12-28 13:32:41.082   RmGetList finished successfully.
+2026-12-28 13:32:41.082   RestartManager found no applications using one of our files.
+2026-12-28 13:32:41.084   Starting the installation process.
+2026-12-28 13:32:41.086   Creating directory: C:\Program Files\YuhaiVPN
+2026-12-28 13:32:41.086   Directory for uninstall files: C:\Program Files\YuhaiVPN
+2026-12-28 13:32:41.086   Creating new uninstall log: C:\Program Files\YuhaiVPN\unins000.dat
+2026-12-28 13:32:41.154   -- File entry --
+2026-12-28 13:32:41.154   Dest filename: C:\Program Files\YuhaiVPN\unins000.exe
+2026-12-28 13:32:41.154   Non-default bitness: 32-bit
+2026-12-28 13:32:41.237   Time stamp of our file: 2026-12-28 13:32:39.050
+2026-12-28 13:32:41.237   Installing the file.
+2026-12-28 13:32:41.247   Successfully installed the file.
+2026-12-28 13:32:41.247   -- File entry --
+2026-12-28 13:32:41.247   Dest filename: C:\Program Files\YuhaiVPN\dartjni.dll
+2026-12-28 13:32:41.247   Time stamp of our file: 2026-11-13 15:06:48.000
+2026-12-28 13:32:41.247   Installing the file.
+2026-12-28 13:32:41.249   Successfully installed the file.
+2026-12-28 13:32:41.249   -- File entry --
+2026-12-28 13:32:41.249   Dest filename: C:\Program Files\YuhaiVPN\flutter_secure_storage_windows_plugin.dll
+2026-12-28 13:32:41.249   Time stamp of our file: 2026-11-13 15:06:40.000
+2026-12-28 13:32:41.249   Installing the file.
+2026-12-28 13:32:41.252   Successfully installed the file.
+2026-12-28 13:32:41.252   -- File entry --
+2026-12-28 13:32:41.252   Dest filename: C:\Program Files\YuhaiVPN\flutter_windows.dll
+2026-12-28 13:32:41.254   Time stamp of our file: 2026-11-11 10:42:50.000
+2026-12-28 13:32:41.254   Installing the file.
+2026-12-28 13:32:41.785   Successfully installed the file.
+2026-12-28 13:32:41.785   -- File entry --
+2026-12-28 13:32:41.787   Dest filename: C:\Program Files\YuhaiVPN\local_auth_windows_plugin.dll
+2026-12-28 13:32:41.787   Time stamp of our file: 2026-11-13 15:07:04.000
+2026-12-28 13:32:41.787   Installing the file.
+2026-12-28 13:32:41.791   Successfully installed the file.
+2026-12-28 13:32:41.791   -- File entry --
+2026-12-28 13:32:41.791   Dest filename: C:\Program Files\YuhaiVPN\share_plus_plugin.dll
+2026-12-28 13:32:41.791   Time stamp of our file: 2026-11-13 15:07:18.000
+2026-12-28 13:32:41.791   Installing the file.
+2026-12-28 13:32:41.795   Successfully installed the file.
+2026-12-28 13:32:41.795   -- File entry --
+2026-12-28 13:32:41.795   Dest filename: C:\Program Files\YuhaiVPN\url_launcher_windows_plugin.dll
+2026-12-28 13:32:41.795   Time stamp of our file: 2026-11-13 15:07:24.000
+2026-12-28 13:32:41.795   Installing the file.
+2026-12-28 13:32:41.797   Successfully installed the file.
+2026-12-28 13:32:41.797   -- File entry --
+2026-12-28 13:32:41.797   Dest filename: C:\Program Files\YuhaiVPN\wintun.dll
+2026-12-28 13:32:41.797   Time stamp of our file: 2021-10-17 04:39:20.000
+2026-12-28 13:32:41.797   Installing the file.
+2026-12-28 13:32:41.810   Successfully installed the file.
+2026-12-28 13:32:41.810   -- File entry --
+2026-12-28 13:32:41.811   Dest filename: C:\Program Files\YuhaiVPN\xray.exe
+2026-12-28 13:32:41.811   Time stamp of our file: 2026-11-13 15:05:16.000
+2026-12-28 13:32:41.811   Installing the file.
+2026-12-28 13:32:42.587   Successfully installed the file.
+2026-12-28 13:32:42.587   -- File entry --
+2026-12-28 13:32:42.587   Dest filename: C:\Program Files\YuhaiVPN\yuhai_vpn.exe
+2026-12-28 13:32:42.587   Time stamp of our file: 2026-11-13 15:07:28.000
+2026-12-28 13:32:42.587   Installing the file.
+2026-12-28 13:32:42.591   Successfully installed the file.
+2026-12-28 13:32:42.591   -- File entry --
+2026-12-28 13:32:42.591   Dest filename: C:\Program Files\YuhaiVPN\data\app.so
+2026-12-28 13:32:42.591   Time stamp of our file: 2026-11-13 15:06:26.000
+2026-12-28 13:32:42.591   Installing the file.
+2026-12-28 13:32:42.591   Creating directory: C:\Program Files\YuhaiVPN\data
+2026-12-28 13:32:42.803   Successfully installed the file.
+2026-12-28 13:32:42.803   -- File entry --
+2026-12-28 13:32:42.803   Dest filename: C:\Program Files\YuhaiVPN\data\icudtl.dat
+2026-12-28 13:32:42.803   Time stamp of our file: 2026-11-11 10:41:28.000
+2026-12-28 13:32:42.803   Installing the file.
+2026-12-28 13:32:42.828   Successfully installed the file.
+2026-12-28 13:32:42.830   -- File entry --
+2026-12-28 13:32:42.830   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\AssetManifest.bin
+2026-12-28 13:32:42.830   Time stamp of our file: 2026-11-13 15:06:28.000
+2026-12-28 13:32:42.830   Installing the file.
+2026-12-28 13:32:42.830   Creating directory: C:\Program Files\YuhaiVPN\data\flutter_assets
+2026-12-28 13:32:42.830   Successfully installed the file.
+2026-12-28 13:32:42.830   -- File entry --
+2026-12-28 13:32:42.830   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\FontManifest.json
+2026-12-28 13:32:42.830   Time stamp of our file: 2026-11-13 15:06:28.000
+2026-12-28 13:32:42.830   Installing the file.
+2026-12-28 13:32:42.830   Successfully installed the file.
+2026-12-28 13:32:42.830   -- File entry --
+2026-12-28 13:32:42.830   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\NativeAssetsManifest.json
+2026-12-28 13:32:42.832   Time stamp of our file: 2026-11-13 15:06:10.000
+2026-12-28 13:32:42.832   Installing the file.
+2026-12-28 13:32:42.835   Successfully installed the file.
+2026-12-28 13:32:42.835   -- File entry --
+2026-12-28 13:32:42.835   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\NOTICES.Z
+2026-12-28 13:32:42.835   Time stamp of our file: 2026-11-13 15:06:28.000
+2026-12-28 13:32:42.835   Installing the file.
+2026-12-28 13:32:42.841   Successfully installed the file.
+2026-12-28 13:32:42.841   -- File entry --
+2026-12-28 13:32:42.841   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\fonts\NotoSansSC-Bold.otf
+2026-12-28 13:32:42.841   Time stamp of our file: 2026-11-13 15:00:54.000
+2026-12-28 13:32:42.841   Installing the file.
+2026-12-28 13:32:42.841   Creating directory: C:\Program Files\YuhaiVPN\data\flutter_assets\assets
+2026-12-28 13:32:42.842   Creating directory: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\fonts
+2026-12-28 13:32:42.929   Successfully installed the file.
+2026-12-28 13:32:42.929   -- File entry --
+2026-12-28 13:32:42.929   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\fonts\NotoSansSC-Medium.otf
+2026-12-28 13:32:42.929   Time stamp of our file: 2026-11-13 15:00:54.000
+2026-12-28 13:32:42.929   Installing the file.
+2026-12-28 13:32:43.011   Successfully installed the file.
+2026-12-28 13:32:43.011   -- File entry --
+2026-12-28 13:32:43.011   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\fonts\NotoSansSC-Regular.otf
+2026-12-28 13:32:43.011   Time stamp of our file: 2026-11-13 15:00:54.000
+2026-12-28 13:32:43.011   Installing the file.
+2026-12-28 13:32:43.095   Successfully installed the file.
+2026-12-28 13:32:43.095   -- File entry --
+2026-12-28 13:32:43.095   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\fonts\SmileySans-Oblique.otf
+2026-12-28 13:32:43.095   Time stamp of our file: 2026-11-13 15:00:54.000
+2026-12-28 13:32:43.095   Installing the file.
+2026-12-28 13:32:43.176   Successfully installed the file.
+2026-12-28 13:32:43.176   -- File entry --
+2026-12-28 13:32:43.176   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\fonts\Unbounded-Bold.ttf
+2026-12-28 13:32:43.176   Time stamp of our file: 2026-11-13 15:00:54.000
+2026-12-28 13:32:43.176   Installing the file.
+2026-12-28 13:32:43.180   Successfully installed the file.
+2026-12-28 13:32:43.180   -- File entry --
+2026-12-28 13:32:43.180   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\fonts\Unbounded-Medium.ttf
+2026-12-28 13:32:43.180   Time stamp of our file: 2026-11-13 15:00:54.000
+2026-12-28 13:32:43.180   Installing the file.
+2026-12-28 13:32:43.182   Successfully installed the file.
+2026-12-28 13:32:43.182   -- File entry --
+2026-12-28 13:32:43.182   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\images\aili.webp
+2026-12-28 13:32:43.182   Time stamp of our file: 2026-11-13 15:00:54.000
+2026-12-28 13:32:43.182   Installing the file.
+2026-12-28 13:32:43.182   Creating directory: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\images
+2026-12-28 13:32:43.184   Successfully installed the file.
+2026-12-28 13:32:43.184   -- File entry --
+2026-12-28 13:32:43.186   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\fonts\MaterialIcons-Regular.otf
+2026-12-28 13:32:43.186   Time stamp of our file: 2026-11-13 15:06:28.000
+2026-12-28 13:32:43.186   Installing the file.
+2026-12-28 13:32:43.186   Creating directory: C:\Program Files\YuhaiVPN\data\flutter_assets\fonts
+2026-12-28 13:32:43.186   Successfully installed the file.
+2026-12-28 13:32:43.186   -- File entry --
+2026-12-28 13:32:43.186   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\shaders\ink_sparkle.frag
+2026-12-28 13:32:43.186   Time stamp of our file: 2026-11-13 15:06:28.000
+2026-12-28 13:32:43.186   Installing the file.
+2026-12-28 13:32:43.186   Creating directory: C:\Program Files\YuhaiVPN\data\flutter_assets\shaders
+2026-12-28 13:32:43.188   Successfully installed the file.
+2026-12-28 13:32:43.188   -- File entry --
+2026-12-28 13:32:43.188   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\shaders\stretch_effect.frag
+2026-12-28 13:32:43.188   Time stamp of our file: 2026-11-13 15:06:28.000
+2026-12-28 13:32:43.188   Installing the file.
+2026-12-28 13:32:43.188   Successfully installed the file.
+2026-12-28 13:32:43.188   -- File entry --
+2026-12-28 13:32:43.188   Dest filename: C:\Program Files\YuhaiVPN\licenses\LICENSE-ChineseSimplified-MIT.txt
+2026-12-28 13:32:43.188   Time stamp of our file: 2026-11-13 15:00:54.000
+2026-12-28 13:32:43.188   Installing the file.
+2026-12-28 13:32:43.188   Creating directory: C:\Program Files\YuhaiVPN\licenses
+2026-12-28 13:32:43.190   Successfully installed the file.
+2026-12-28 13:32:43.190   -- File entry --
+2026-12-28 13:32:43.190   Dest filename: C:\Program Files\YuhaiVPN\licenses\LICENSE-wintun.txt
+2026-12-28 13:32:43.190   Time stamp of our file: 2026-11-13 15:00:54.000
+2026-12-28 13:32:43.190   Installing the file.
+2026-12-28 13:32:43.190   Successfully installed the file.
+2026-12-28 13:32:43.190   -- File entry --
+2026-12-28 13:32:43.190   Dest filename: C:\Program Files\YuhaiVPN\licenses\LICENSE-Xray-MPL-2.0.txt
+2026-12-28 13:32:43.190   Time stamp of our file: 2026-11-13 15:00:54.000
+2026-12-28 13:32:43.190   Installing the file.
+2026-12-28 13:32:43.196   Successfully installed the file.
+2026-12-28 13:32:43.196   -- File entry --
+2026-12-28 13:32:43.196   Dest filename: C:\Program Files\YuhaiVPN\licenses\NOTICES.txt
+2026-12-28 13:32:43.198   Time stamp of our file: 2026-11-13 15:00:54.000
+2026-12-28 13:32:43.198   Installing the file.
+2026-12-28 13:32:43.198   Successfully installed the file.
+2026-12-28 13:32:43.198   -- File entry --
+2026-12-28 13:32:43.198   Dest filename: C:\Program Files\YuhaiVPN\msvcp140.dll
+2026-12-28 13:32:43.198   Time stamp of our file: 2026-11-03 14:03:38.000
+2026-12-28 13:32:43.198   Installing the file.
+2026-12-28 13:32:43.212   Successfully installed the file.
+2026-12-28 13:32:43.212   -- File entry --
+2026-12-28 13:32:43.212   Dest filename: C:\Program Files\YuhaiVPN\vcruntime140.dll
+2026-12-28 13:32:43.212   Time stamp of our file: 2026-11-03 14:03:38.000
+2026-12-28 13:32:43.212   Installing the file.
+2026-12-28 13:32:43.218   Successfully installed the file.
+2026-12-28 13:32:43.218   -- File entry --
+2026-12-28 13:32:43.218   Dest filename: C:\Program Files\YuhaiVPN\vcruntime140_1.dll
+2026-12-28 13:32:43.218   Time stamp of our file: 2026-11-03 14:03:38.000
+2026-12-28 13:32:43.218   Installing the file.
+2026-12-28 13:32:43.220   Successfully installed the file.
+2026-12-28 13:32:43.220   -- Icon entry --
+2026-12-28 13:32:43.220   Dest filename: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\宇海VPN.lnk
+2026-12-28 13:32:43.220   Creating the icon.
+2026-12-28 13:32:43.508   Successfully created the icon.
+2026-12-28 13:32:43.513   -- Icon entry --
+2026-12-28 13:32:43.513   Dest filename: C:\Users\Public\Desktop\宇海VPN.lnk
+2026-12-28 13:32:43.513   Creating the icon.
+2026-12-28 13:32:43.516   Successfully created the icon.
+2026-12-28 13:32:43.522   Saving uninstall information.
+2026-12-28 13:32:43.522   Creating new uninstall key: HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Uninstall\{7C2E9A14-6B0F-4E2A-9D55-1F0A8C3E6B21}_is1
+2026-12-28 13:32:43.522   Writing uninstall key values.
+2026-12-28 13:32:43.524   Detected previous non administrative install? No
+2026-12-28 13:32:43.524   Detected previous administrative 32-bit install? No
+2026-12-28 13:32:43.548   Installation process succeeded.
+2026-12-28 13:32:43.580   Need to restart Windows? No
+2026-12-28 13:32:43.592   Deinitializing Setup.
+2026-12-28 13:32:43.599   Log closed.

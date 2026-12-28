@@ -1,0 +1,1689 @@
+﻿2026-12-28 13:32:51.492   Log opened. (Time zone: UTC+00:00)
+2026-12-28 13:32:51.492   Setup version: Inno Setup version 6.7.1
+2026-12-28 13:32:51.492   Original Setup EXE: D:\a\yuhai-vpn\yuhai-vpn\in\YuhaiVPN-Windows-candidate-x64.exe
+2026-12-28 13:32:51.492   Setup command line: /SL5="$30214,47878078,856576,D:\a\yuhai-vpn\yuhai-vpn\in\YuhaiVPN-Windows-candidate-x64.exe" /SILENT /CLOSEAPPLICATIONS /RESTARTAPPLICATIONS /LOG=D:\a\_temp\setup-1798464771.log
+2026-12-28 13:32:51.492   Windows version: 10.0.26100
+2026-12-28 13:32:51.492   Windows architecture: x64 (64-bit)
+2026-12-28 13:32:51.492   Machine types supported by system: x86 x64
+2026-12-28 13:32:51.492   User privileges: Administrative
+2026-12-28 13:32:51.502   Administrative install mode: Yes
+2026-12-28 13:32:51.502   Install mode root key: HKEY_LOCAL_MACHINE
+2026-12-28 13:32:51.502   64-bit install mode: Yes
+2026-12-28 13:32:51.502   RedirectionGuard status for current process: Enabled in enforcing mode
+2026-12-28 13:32:51.503   Created protected temporary directory: C:\Users\RUNNER~1\AppData\Local\Temp\is-TD6JDYNSW2.tmp
+2026-12-28 13:32:51.853   Found 14 files to register with RestartManager.
+2026-12-28 13:32:51.853   Calling RestartManager's RmGetList.
+2026-12-28 13:32:51.881   RmGetList finished successfully.
+2026-12-28 13:32:51.881   RestartManager found an application using one of our files: YuhaiVPN
+2026-12-28 13:32:51.881   Can use RestartManager to avoid reboot? Yes (0)
+2026-12-28 13:32:51.916   Starting the installation process.
+2026-12-28 13:32:51.924   Shutting down applications using our files.
+2026-12-28 13:32:52.079   Directory for uninstall files: C:\Program Files\YuhaiVPN
+2026-12-28 13:32:52.081   Will append to existing uninstall log: C:\Program Files\YuhaiVPN\unins000.dat
+2026-12-28 13:32:52.083   -- File entry --
+2026-12-28 13:32:52.083   Dest filename: C:\Program Files\YuhaiVPN\unins000.exe
+2026-12-28 13:32:52.083   Non-default bitness: 32-bit
+2026-12-28 13:32:52.085   Time stamp of our file: 2026-12-28 13:32:51.451
+2026-12-28 13:32:52.085   Dest file exists.
+2026-12-28 13:32:52.085   Time stamp of existing file: 2026-12-28 13:32:39.050
+2026-12-28 13:32:52.085   Version of our file: 51.1054.0.0
+2026-12-28 13:32:52.087   Version of existing file: 51.1054.0.0
+2026-12-28 13:32:52.087   Installing the file.
+2026-12-28 13:32:52.095   Leaving temporary file in place for now.
+2026-12-28 13:32:52.095   -- File entry --
+2026-12-28 13:32:52.097   Dest filename: C:\Program Files\YuhaiVPN\dartjni.dll
+2026-12-28 13:32:52.097   Time stamp of our file: 2026-12-28 13:30:22.000
+2026-12-28 13:32:52.097   Dest file exists.
+2026-12-28 13:32:52.097   Time stamp of existing file: 2026-11-13 15:06:48.000
+2026-12-28 13:32:52.097   Installing the file.
+2026-12-28 13:32:52.099   Successfully installed the file.
+2026-12-28 13:32:52.099   -- File entry --
+2026-12-28 13:32:52.099   Dest filename: C:\Program Files\YuhaiVPN\flutter_secure_storage_windows_plugin.dll
+2026-12-28 13:32:52.099   Time stamp of our file: 2026-12-28 13:30:16.000
+2026-12-28 13:32:52.099   Installing the file.
+2026-12-28 13:32:52.105   Successfully installed the file.
+2026-12-28 13:32:52.105   -- File entry --
+2026-12-28 13:32:52.105   Dest filename: C:\Program Files\YuhaiVPN\flutter_windows.dll
+2026-12-28 13:32:52.105   Time stamp of our file: 2026-12-21 13:55:30.000
+2026-12-28 13:32:52.105   Dest file exists.
+2026-12-28 13:32:52.105   Time stamp of existing file: 2026-11-11 10:42:50.000
+2026-12-28 13:32:52.105   Installing the file.
+2026-12-28 13:32:52.658   Successfully installed the file.
+2026-12-28 13:32:52.658   -- File entry --
+2026-12-28 13:32:52.658   Dest filename: C:\Program Files\YuhaiVPN\local_auth_windows_plugin.dll
+2026-12-28 13:32:52.658   Time stamp of our file: 2026-12-28 13:30:32.000
+2026-12-28 13:32:52.658   Installing the file.
+2026-12-28 13:32:52.664   Successfully installed the file.
+2026-12-28 13:32:52.664   -- File entry --
+2026-12-28 13:32:52.664   Dest filename: C:\Program Files\YuhaiVPN\wintun.dll
+2026-12-28 13:32:52.664   Time stamp of our file: 2021-10-17 04:39:20.000
+2026-12-28 13:32:52.664   Dest file exists.
+2026-12-28 13:32:52.664   Time stamp of existing file: 2021-10-17 04:39:20.000
+2026-12-28 13:32:52.664   Installing the file.
+2026-12-28 13:32:52.676   Successfully installed the file.
+2026-12-28 13:32:52.677   -- File entry --
+2026-12-28 13:32:52.677   Dest filename: C:\Program Files\YuhaiVPN\xray.exe
+2026-12-28 13:32:52.677   Time stamp of our file: 2026-12-28 13:29:00.000
+2026-12-28 13:32:52.677   Dest file exists.
+2026-12-28 13:32:52.677   Time stamp of existing file: 2026-11-13 15:05:16.000
+2026-12-28 13:32:52.677   Installing the file.
+2026-12-28 13:32:53.628   Successfully installed the file.
+2026-12-28 13:32:53.628   -- File entry --
+2026-12-28 13:32:53.628   Dest filename: C:\Program Files\YuhaiVPN\yuhai_vpn.exe
+2026-12-28 13:32:53.630   Time stamp of our file: 2026-12-28 13:30:38.000
+2026-12-28 13:32:53.630   Dest file exists.
+2026-12-28 13:32:53.630   Time stamp of existing file: 2026-11-13 15:07:28.000
+2026-12-28 13:32:53.630   Installing the file.
+2026-12-28 13:32:53.636   Successfully installed the file.
+2026-12-28 13:32:53.636   -- File entry --
+2026-12-28 13:32:53.636   Dest filename: C:\Program Files\YuhaiVPN\data\app.so
+2026-12-28 13:32:53.636   Time stamp of our file: 2026-12-28 13:30:02.000
+2026-12-28 13:32:53.636   Dest file exists.
+2026-12-28 13:32:53.636   Time stamp of existing file: 2026-11-13 15:06:26.000
+2026-12-28 13:32:53.636   Installing the file.
+2026-12-28 13:32:53.862   Successfully installed the file.
+2026-12-28 13:32:53.862   -- File entry --
+2026-12-28 13:32:53.862   Dest filename: C:\Program Files\YuhaiVPN\data\icudtl.dat
+2026-12-28 13:32:53.864   Time stamp of our file: 2026-12-21 13:54:14.000
+2026-12-28 13:32:53.864   Dest file exists.
+2026-12-28 13:32:53.864   Time stamp of existing file: 2026-11-11 10:41:28.000
+2026-12-28 13:32:53.864   Installing the file.
+2026-12-28 13:32:53.892   Successfully installed the file.
+2026-12-28 13:32:53.892   -- File entry --
+2026-12-28 13:32:53.892   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\AssetManifest.bin
+2026-12-28 13:32:53.892   Time stamp of our file: 2026-12-28 13:30:02.000
+2026-12-28 13:32:53.892   Installing the file.
+2026-12-28 13:32:53.892   Creating directory: C:\Program Files\YuhaiVPN\data\flutter_assets
+2026-12-28 13:32:53.894   Successfully installed the file.
+2026-12-28 13:32:53.894   -- File entry --
+2026-12-28 13:32:53.894   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\FontManifest.json
+2026-12-28 13:32:53.894   Time stamp of our file: 2026-12-28 13:30:02.000
+2026-12-28 13:32:53.894   Installing the file.
+2026-12-28 13:32:53.894   Successfully installed the file.
+2026-12-28 13:32:53.894   -- File entry --
+2026-12-28 13:32:53.894   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\NativeAssetsManifest.json
+2026-12-28 13:32:53.896   Time stamp of our file: 2026-12-28 13:29:50.000
+2026-12-28 13:32:53.896   Installing the file.
+2026-12-28 13:32:53.896   Successfully installed the file.
+2026-12-28 13:32:53.896   -- File entry --
+2026-12-28 13:32:53.898   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\NOTICES.Z
+2026-12-28 13:32:53.898   Time stamp of our file: 2026-12-28 13:30:02.000
+2026-12-28 13:32:53.898   Installing the file.
+2026-12-28 13:32:53.903   Successfully installed the file.
+2026-12-28 13:32:53.903   -- File entry --
+2026-12-28 13:32:53.903   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\aili\arrive.bin
+2026-12-28 13:32:53.905   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:53.905   Installing the file.
+2026-12-28 13:32:53.905   Creating directory: C:\Program Files\YuhaiVPN\data\flutter_assets\assets
+2026-12-28 13:32:53.905   Creating directory: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\aili
+2026-12-28 13:32:54.079   Successfully installed the file.
+2026-12-28 13:32:54.079   -- File entry --
+2026-12-28 13:32:54.079   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\aili\bye.bin
+2026-12-28 13:32:54.079   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:54.079   Installing the file.
+2026-12-28 13:32:54.175   Successfully installed the file.
+2026-12-28 13:32:54.175   -- File entry --
+2026-12-28 13:32:54.177   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\aili\bye_1.bin
+2026-12-28 13:32:54.177   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:54.177   Installing the file.
+2026-12-28 13:32:54.183   Successfully installed the file.
+2026-12-28 13:32:54.183   -- File entry --
+2026-12-28 13:32:54.183   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\aili\bye_2.bin
+2026-12-28 13:32:54.183   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:54.183   Installing the file.
+2026-12-28 13:32:54.190   Successfully installed the file.
+2026-12-28 13:32:54.190   -- File entry --
+2026-12-28 13:32:54.190   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\aili\bye_3.bin
+2026-12-28 13:32:54.190   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:54.190   Installing the file.
+2026-12-28 13:32:54.198   Successfully installed the file.
+2026-12-28 13:32:54.198   -- File entry --
+2026-12-28 13:32:54.198   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\aili\bye_4.bin
+2026-12-28 13:32:54.198   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:54.198   Installing the file.
+2026-12-28 13:32:54.208   Successfully installed the file.
+2026-12-28 13:32:54.208   -- File entry --
+2026-12-28 13:32:54.208   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\aili\hi.bin
+2026-12-28 13:32:54.208   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:54.208   Installing the file.
+2026-12-28 13:32:54.305   Successfully installed the file.
+2026-12-28 13:32:54.305   -- File entry --
+2026-12-28 13:32:54.307   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\aili\idle.bin
+2026-12-28 13:32:54.307   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:54.307   Installing the file.
+2026-12-28 13:32:54.474   Successfully installed the file.
+2026-12-28 13:32:54.474   -- File entry --
+2026-12-28 13:32:54.474   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\aili\look.bin
+2026-12-28 13:32:54.474   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:54.474   Installing the file.
+2026-12-28 13:32:54.541   Successfully installed the file.
+2026-12-28 13:32:54.541   -- File entry --
+2026-12-28 13:32:54.541   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\aili\NOTICE.txt
+2026-12-28 13:32:54.541   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:54.541   Installing the file.
+2026-12-28 13:32:54.541   Successfully installed the file.
+2026-12-28 13:32:54.541   -- File entry --
+2026-12-28 13:32:54.541   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\aili\oops.bin
+2026-12-28 13:32:54.543   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:54.543   Installing the file.
+2026-12-28 13:32:54.676   Successfully installed the file.
+2026-12-28 13:32:54.676   -- File entry --
+2026-12-28 13:32:54.676   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\aili\point.webp
+2026-12-28 13:32:54.676   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:54.676   Installing the file.
+2026-12-28 13:32:54.678   Successfully installed the file.
+2026-12-28 13:32:54.678   -- File entry --
+2026-12-28 13:32:54.678   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\aili\run.bin
+2026-12-28 13:32:54.678   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:54.678   Installing the file.
+2026-12-28 13:32:54.724   Successfully installed the file.
+2026-12-28 13:32:54.724   -- File entry --
+2026-12-28 13:32:54.724   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\aili\start.bin
+2026-12-28 13:32:54.724   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:54.724   Installing the file.
+2026-12-28 13:32:54.844   Successfully installed the file.
+2026-12-28 13:32:54.844   -- File entry --
+2026-12-28 13:32:54.844   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\aili\start_1.bin
+2026-12-28 13:32:54.844   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:54.844   Installing the file.
+2026-12-28 13:32:54.865   Successfully installed the file.
+2026-12-28 13:32:54.866   -- File entry --
+2026-12-28 13:32:54.866   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\aili\start_2.bin
+2026-12-28 13:32:54.867   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:54.867   Installing the file.
+2026-12-28 13:32:54.887   Successfully installed the file.
+2026-12-28 13:32:54.887   -- File entry --
+2026-12-28 13:32:54.888   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\aili\start_3.bin
+2026-12-28 13:32:54.888   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:54.888   Installing the file.
+2026-12-28 13:32:54.906   Successfully installed the file.
+2026-12-28 13:32:54.906   -- File entry --
+2026-12-28 13:32:54.907   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\aili\start_4.bin
+2026-12-28 13:32:54.907   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:54.907   Installing the file.
+2026-12-28 13:32:54.927   Successfully installed the file.
+2026-12-28 13:32:54.927   -- File entry --
+2026-12-28 13:32:54.927   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\aili\stop.bin
+2026-12-28 13:32:54.927   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:54.927   Installing the file.
+2026-12-28 13:32:54.995   Successfully installed the file.
+2026-12-28 13:32:54.996   -- File entry --
+2026-12-28 13:32:54.996   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\aili\think.bin
+2026-12-28 13:32:54.997   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:54.997   Installing the file.
+2026-12-28 13:32:55.055   Successfully installed the file.
+2026-12-28 13:32:55.055   -- File entry --
+2026-12-28 13:32:55.055   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\ac.webp
+2026-12-28 13:32:55.055   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.055   Installing the file.
+2026-12-28 13:32:55.055   Creating directory: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags
+2026-12-28 13:32:55.057   Successfully installed the file.
+2026-12-28 13:32:55.057   -- File entry --
+2026-12-28 13:32:55.057   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\ad.webp
+2026-12-28 13:32:55.057   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.057   Installing the file.
+2026-12-28 13:32:55.059   Successfully installed the file.
+2026-12-28 13:32:55.059   -- File entry --
+2026-12-28 13:32:55.059   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\ae.webp
+2026-12-28 13:32:55.059   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.059   Installing the file.
+2026-12-28 13:32:55.059   Successfully installed the file.
+2026-12-28 13:32:55.059   -- File entry --
+2026-12-28 13:32:55.059   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\af.webp
+2026-12-28 13:32:55.059   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.059   Installing the file.
+2026-12-28 13:32:55.061   Successfully installed the file.
+2026-12-28 13:32:55.061   -- File entry --
+2026-12-28 13:32:55.063   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\ag.webp
+2026-12-28 13:32:55.063   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.063   Installing the file.
+2026-12-28 13:32:55.063   Successfully installed the file.
+2026-12-28 13:32:55.063   -- File entry --
+2026-12-28 13:32:55.063   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\ai.webp
+2026-12-28 13:32:55.063   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.063   Installing the file.
+2026-12-28 13:32:55.065   Successfully installed the file.
+2026-12-28 13:32:55.065   -- File entry --
+2026-12-28 13:32:55.065   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\al.webp
+2026-12-28 13:32:55.065   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.065   Installing the file.
+2026-12-28 13:32:55.065   Successfully installed the file.
+2026-12-28 13:32:55.065   -- File entry --
+2026-12-28 13:32:55.065   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\am.webp
+2026-12-28 13:32:55.065   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.065   Installing the file.
+2026-12-28 13:32:55.067   Successfully installed the file.
+2026-12-28 13:32:55.067   -- File entry --
+2026-12-28 13:32:55.067   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\an.webp
+2026-12-28 13:32:55.067   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.067   Installing the file.
+2026-12-28 13:32:55.067   Successfully installed the file.
+2026-12-28 13:32:55.067   -- File entry --
+2026-12-28 13:32:55.069   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\ao.webp
+2026-12-28 13:32:55.069   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.069   Installing the file.
+2026-12-28 13:32:55.069   Successfully installed the file.
+2026-12-28 13:32:55.069   -- File entry --
+2026-12-28 13:32:55.069   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\aq.webp
+2026-12-28 13:32:55.069   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.069   Installing the file.
+2026-12-28 13:32:55.071   Successfully installed the file.
+2026-12-28 13:32:55.071   -- File entry --
+2026-12-28 13:32:55.071   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\ar.webp
+2026-12-28 13:32:55.071   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.071   Installing the file.
+2026-12-28 13:32:55.071   Successfully installed the file.
+2026-12-28 13:32:55.071   -- File entry --
+2026-12-28 13:32:55.071   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\as.webp
+2026-12-28 13:32:55.071   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.071   Installing the file.
+2026-12-28 13:32:55.073   Successfully installed the file.
+2026-12-28 13:32:55.073   -- File entry --
+2026-12-28 13:32:55.073   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\at.webp
+2026-12-28 13:32:55.073   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.073   Installing the file.
+2026-12-28 13:32:55.075   Successfully installed the file.
+2026-12-28 13:32:55.075   -- File entry --
+2026-12-28 13:32:55.075   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\au.webp
+2026-12-28 13:32:55.075   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.075   Installing the file.
+2026-12-28 13:32:55.075   Successfully installed the file.
+2026-12-28 13:32:55.075   -- File entry --
+2026-12-28 13:32:55.075   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\aw.webp
+2026-12-28 13:32:55.075   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.075   Installing the file.
+2026-12-28 13:32:55.077   Successfully installed the file.
+2026-12-28 13:32:55.077   -- File entry --
+2026-12-28 13:32:55.077   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\ax.webp
+2026-12-28 13:32:55.077   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.077   Installing the file.
+2026-12-28 13:32:55.077   Successfully installed the file.
+2026-12-28 13:32:55.077   -- File entry --
+2026-12-28 13:32:55.079   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\az.webp
+2026-12-28 13:32:55.079   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.079   Installing the file.
+2026-12-28 13:32:55.079   Successfully installed the file.
+2026-12-28 13:32:55.079   -- File entry --
+2026-12-28 13:32:55.079   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\ba.webp
+2026-12-28 13:32:55.079   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.079   Installing the file.
+2026-12-28 13:32:55.081   Successfully installed the file.
+2026-12-28 13:32:55.081   -- File entry --
+2026-12-28 13:32:55.081   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\bb.webp
+2026-12-28 13:32:55.081   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.081   Installing the file.
+2026-12-28 13:32:55.083   Successfully installed the file.
+2026-12-28 13:32:55.083   -- File entry --
+2026-12-28 13:32:55.083   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\bd.webp
+2026-12-28 13:32:55.083   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.083   Installing the file.
+2026-12-28 13:32:55.083   Successfully installed the file.
+2026-12-28 13:32:55.083   -- File entry --
+2026-12-28 13:32:55.085   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\be.webp
+2026-12-28 13:32:55.085   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.085   Installing the file.
+2026-12-28 13:32:55.085   Successfully installed the file.
+2026-12-28 13:32:55.085   -- File entry --
+2026-12-28 13:32:55.085   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\bf.webp
+2026-12-28 13:32:55.085   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.085   Installing the file.
+2026-12-28 13:32:55.087   Successfully installed the file.
+2026-12-28 13:32:55.087   -- File entry --
+2026-12-28 13:32:55.087   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\bg.webp
+2026-12-28 13:32:55.087   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.087   Installing the file.
+2026-12-28 13:32:55.087   Successfully installed the file.
+2026-12-28 13:32:55.087   -- File entry --
+2026-12-28 13:32:55.087   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\bh.webp
+2026-12-28 13:32:55.087   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.087   Installing the file.
+2026-12-28 13:32:55.089   Successfully installed the file.
+2026-12-28 13:32:55.089   -- File entry --
+2026-12-28 13:32:55.089   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\bi.webp
+2026-12-28 13:32:55.089   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.089   Installing the file.
+2026-12-28 13:32:55.091   Successfully installed the file.
+2026-12-28 13:32:55.091   -- File entry --
+2026-12-28 13:32:55.091   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\bj.webp
+2026-12-28 13:32:55.091   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.091   Installing the file.
+2026-12-28 13:32:55.091   Successfully installed the file.
+2026-12-28 13:32:55.091   -- File entry --
+2026-12-28 13:32:55.091   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\bl.webp
+2026-12-28 13:32:55.091   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.091   Installing the file.
+2026-12-28 13:32:55.093   Successfully installed the file.
+2026-12-28 13:32:55.093   -- File entry --
+2026-12-28 13:32:55.093   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\bm.webp
+2026-12-28 13:32:55.093   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.093   Installing the file.
+2026-12-28 13:32:55.093   Successfully installed the file.
+2026-12-28 13:32:55.093   -- File entry --
+2026-12-28 13:32:55.095   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\bn.webp
+2026-12-28 13:32:55.095   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.095   Installing the file.
+2026-12-28 13:32:55.097   Successfully installed the file.
+2026-12-28 13:32:55.097   -- File entry --
+2026-12-28 13:32:55.097   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\bo.webp
+2026-12-28 13:32:55.097   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.097   Installing the file.
+2026-12-28 13:32:55.099   Successfully installed the file.
+2026-12-28 13:32:55.099   -- File entry --
+2026-12-28 13:32:55.099   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\bq.webp
+2026-12-28 13:32:55.099   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.099   Installing the file.
+2026-12-28 13:32:55.099   Successfully installed the file.
+2026-12-28 13:32:55.099   -- File entry --
+2026-12-28 13:32:55.099   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\br.webp
+2026-12-28 13:32:55.101   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.101   Installing the file.
+2026-12-28 13:32:55.101   Successfully installed the file.
+2026-12-28 13:32:55.101   -- File entry --
+2026-12-28 13:32:55.101   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\bs.webp
+2026-12-28 13:32:55.101   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.101   Installing the file.
+2026-12-28 13:32:55.101   Successfully installed the file.
+2026-12-28 13:32:55.101   -- File entry --
+2026-12-28 13:32:55.103   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\bt.webp
+2026-12-28 13:32:55.103   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.103   Installing the file.
+2026-12-28 13:32:55.103   Successfully installed the file.
+2026-12-28 13:32:55.103   -- File entry --
+2026-12-28 13:32:55.103   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\bv.webp
+2026-12-28 13:32:55.103   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.103   Installing the file.
+2026-12-28 13:32:55.105   Successfully installed the file.
+2026-12-28 13:32:55.105   -- File entry --
+2026-12-28 13:32:55.105   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\bw.webp
+2026-12-28 13:32:55.105   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.105   Installing the file.
+2026-12-28 13:32:55.105   Successfully installed the file.
+2026-12-28 13:32:55.105   -- File entry --
+2026-12-28 13:32:55.107   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\by.webp
+2026-12-28 13:32:55.107   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.107   Installing the file.
+2026-12-28 13:32:55.107   Successfully installed the file.
+2026-12-28 13:32:55.107   -- File entry --
+2026-12-28 13:32:55.107   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\bz.webp
+2026-12-28 13:32:55.107   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.107   Installing the file.
+2026-12-28 13:32:55.109   Successfully installed the file.
+2026-12-28 13:32:55.109   -- File entry --
+2026-12-28 13:32:55.109   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\ca.webp
+2026-12-28 13:32:55.109   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.109   Installing the file.
+2026-12-28 13:32:55.111   Successfully installed the file.
+2026-12-28 13:32:55.111   -- File entry --
+2026-12-28 13:32:55.111   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\cc.webp
+2026-12-28 13:32:55.111   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.111   Installing the file.
+2026-12-28 13:32:55.111   Successfully installed the file.
+2026-12-28 13:32:55.111   -- File entry --
+2026-12-28 13:32:55.113   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\cd.webp
+2026-12-28 13:32:55.113   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.113   Installing the file.
+2026-12-28 13:32:55.113   Successfully installed the file.
+2026-12-28 13:32:55.113   -- File entry --
+2026-12-28 13:32:55.113   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\cf.webp
+2026-12-28 13:32:55.113   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.113   Installing the file.
+2026-12-28 13:32:55.115   Successfully installed the file.
+2026-12-28 13:32:55.115   -- File entry --
+2026-12-28 13:32:55.115   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\cg.webp
+2026-12-28 13:32:55.115   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.115   Installing the file.
+2026-12-28 13:32:55.115   Successfully installed the file.
+2026-12-28 13:32:55.115   -- File entry --
+2026-12-28 13:32:55.115   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\ch.webp
+2026-12-28 13:32:55.115   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.115   Installing the file.
+2026-12-28 13:32:55.117   Successfully installed the file.
+2026-12-28 13:32:55.117   -- File entry --
+2026-12-28 13:32:55.117   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\ci.webp
+2026-12-28 13:32:55.117   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.117   Installing the file.
+2026-12-28 13:32:55.117   Successfully installed the file.
+2026-12-28 13:32:55.117   -- File entry --
+2026-12-28 13:32:55.117   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\ck.webp
+2026-12-28 13:32:55.117   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.117   Installing the file.
+2026-12-28 13:32:55.119   Successfully installed the file.
+2026-12-28 13:32:55.119   -- File entry --
+2026-12-28 13:32:55.119   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\cl.webp
+2026-12-28 13:32:55.119   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.119   Installing the file.
+2026-12-28 13:32:55.120   Successfully installed the file.
+2026-12-28 13:32:55.120   -- File entry --
+2026-12-28 13:32:55.120   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\cm.webp
+2026-12-28 13:32:55.120   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.120   Installing the file.
+2026-12-28 13:32:55.120   Successfully installed the file.
+2026-12-28 13:32:55.120   -- File entry --
+2026-12-28 13:32:55.120   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\cn.webp
+2026-12-28 13:32:55.120   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.120   Installing the file.
+2026-12-28 13:32:55.122   Successfully installed the file.
+2026-12-28 13:32:55.122   -- File entry --
+2026-12-28 13:32:55.124   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\co.webp
+2026-12-28 13:32:55.124   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.124   Installing the file.
+2026-12-28 13:32:55.124   Successfully installed the file.
+2026-12-28 13:32:55.124   -- File entry --
+2026-12-28 13:32:55.124   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\cp.webp
+2026-12-28 13:32:55.124   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.124   Installing the file.
+2026-12-28 13:32:55.126   Successfully installed the file.
+2026-12-28 13:32:55.126   -- File entry --
+2026-12-28 13:32:55.126   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\cq.webp
+2026-12-28 13:32:55.126   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.126   Installing the file.
+2026-12-28 13:32:55.126   Successfully installed the file.
+2026-12-28 13:32:55.126   -- File entry --
+2026-12-28 13:32:55.126   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\cr.webp
+2026-12-28 13:32:55.126   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.126   Installing the file.
+2026-12-28 13:32:55.128   Successfully installed the file.
+2026-12-28 13:32:55.128   -- File entry --
+2026-12-28 13:32:55.128   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\cu.webp
+2026-12-28 13:32:55.128   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.128   Installing the file.
+2026-12-28 13:32:55.128   Successfully installed the file.
+2026-12-28 13:32:55.128   -- File entry --
+2026-12-28 13:32:55.130   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\cv.webp
+2026-12-28 13:32:55.130   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.130   Installing the file.
+2026-12-28 13:32:55.130   Successfully installed the file.
+2026-12-28 13:32:55.130   -- File entry --
+2026-12-28 13:32:55.130   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\cw.webp
+2026-12-28 13:32:55.130   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.130   Installing the file.
+2026-12-28 13:32:55.132   Successfully installed the file.
+2026-12-28 13:32:55.132   -- File entry --
+2026-12-28 13:32:55.132   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\cx.webp
+2026-12-28 13:32:55.132   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.132   Installing the file.
+2026-12-28 13:32:55.132   Successfully installed the file.
+2026-12-28 13:32:55.132   -- File entry --
+2026-12-28 13:32:55.132   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\cy.webp
+2026-12-28 13:32:55.132   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.132   Installing the file.
+2026-12-28 13:32:55.134   Successfully installed the file.
+2026-12-28 13:32:55.134   -- File entry --
+2026-12-28 13:32:55.134   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\cz.webp
+2026-12-28 13:32:55.134   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.134   Installing the file.
+2026-12-28 13:32:55.138   Successfully installed the file.
+2026-12-28 13:32:55.138   -- File entry --
+2026-12-28 13:32:55.138   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\de.webp
+2026-12-28 13:32:55.138   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.138   Installing the file.
+2026-12-28 13:32:55.138   Successfully installed the file.
+2026-12-28 13:32:55.138   -- File entry --
+2026-12-28 13:32:55.138   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\dg.webp
+2026-12-28 13:32:55.138   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.138   Installing the file.
+2026-12-28 13:32:55.140   Successfully installed the file.
+2026-12-28 13:32:55.140   -- File entry --
+2026-12-28 13:32:55.140   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\dj.webp
+2026-12-28 13:32:55.140   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.140   Installing the file.
+2026-12-28 13:32:55.140   Successfully installed the file.
+2026-12-28 13:32:55.140   -- File entry --
+2026-12-28 13:32:55.142   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\dk.webp
+2026-12-28 13:32:55.142   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.142   Installing the file.
+2026-12-28 13:32:55.142   Successfully installed the file.
+2026-12-28 13:32:55.142   -- File entry --
+2026-12-28 13:32:55.142   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\dm.webp
+2026-12-28 13:32:55.142   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.142   Installing the file.
+2026-12-28 13:32:55.144   Successfully installed the file.
+2026-12-28 13:32:55.144   -- File entry --
+2026-12-28 13:32:55.144   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\do.webp
+2026-12-28 13:32:55.144   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.144   Installing the file.
+2026-12-28 13:32:55.144   Successfully installed the file.
+2026-12-28 13:32:55.144   -- File entry --
+2026-12-28 13:32:55.144   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\dz.webp
+2026-12-28 13:32:55.144   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.144   Installing the file.
+2026-12-28 13:32:55.146   Successfully installed the file.
+2026-12-28 13:32:55.146   -- File entry --
+2026-12-28 13:32:55.146   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\ea.webp
+2026-12-28 13:32:55.146   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.146   Installing the file.
+2026-12-28 13:32:55.146   Successfully installed the file.
+2026-12-28 13:32:55.146   -- File entry --
+2026-12-28 13:32:55.148   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\ec.webp
+2026-12-28 13:32:55.148   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.148   Installing the file.
+2026-12-28 13:32:55.148   Successfully installed the file.
+2026-12-28 13:32:55.148   -- File entry --
+2026-12-28 13:32:55.148   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\ee.webp
+2026-12-28 13:32:55.148   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.148   Installing the file.
+2026-12-28 13:32:55.150   Successfully installed the file.
+2026-12-28 13:32:55.150   -- File entry --
+2026-12-28 13:32:55.150   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\eg.webp
+2026-12-28 13:32:55.152   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.152   Installing the file.
+2026-12-28 13:32:55.152   Successfully installed the file.
+2026-12-28 13:32:55.152   -- File entry --
+2026-12-28 13:32:55.152   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\eh.webp
+2026-12-28 13:32:55.152   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.152   Installing the file.
+2026-12-28 13:32:55.154   Successfully installed the file.
+2026-12-28 13:32:55.154   -- File entry --
+2026-12-28 13:32:55.154   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\er.webp
+2026-12-28 13:32:55.154   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.154   Installing the file.
+2026-12-28 13:32:55.154   Successfully installed the file.
+2026-12-28 13:32:55.154   -- File entry --
+2026-12-28 13:32:55.154   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\es.webp
+2026-12-28 13:32:55.154   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.154   Installing the file.
+2026-12-28 13:32:55.156   Successfully installed the file.
+2026-12-28 13:32:55.156   -- File entry --
+2026-12-28 13:32:55.156   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\et.webp
+2026-12-28 13:32:55.156   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.156   Installing the file.
+2026-12-28 13:32:55.156   Successfully installed the file.
+2026-12-28 13:32:55.158   -- File entry --
+2026-12-28 13:32:55.158   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\eu.webp
+2026-12-28 13:32:55.158   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.158   Installing the file.
+2026-12-28 13:32:55.158   Successfully installed the file.
+2026-12-28 13:32:55.158   -- File entry --
+2026-12-28 13:32:55.158   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\fi.webp
+2026-12-28 13:32:55.158   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.158   Installing the file.
+2026-12-28 13:32:55.160   Successfully installed the file.
+2026-12-28 13:32:55.160   -- File entry --
+2026-12-28 13:32:55.160   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\fj.webp
+2026-12-28 13:32:55.160   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.160   Installing the file.
+2026-12-28 13:32:55.160   Successfully installed the file.
+2026-12-28 13:32:55.160   -- File entry --
+2026-12-28 13:32:55.160   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\fk.webp
+2026-12-28 13:32:55.160   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.160   Installing the file.
+2026-12-28 13:32:55.162   Successfully installed the file.
+2026-12-28 13:32:55.162   -- File entry --
+2026-12-28 13:32:55.162   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\fm.webp
+2026-12-28 13:32:55.162   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.162   Installing the file.
+2026-12-28 13:32:55.164   Successfully installed the file.
+2026-12-28 13:32:55.164   -- File entry --
+2026-12-28 13:32:55.164   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\fo.webp
+2026-12-28 13:32:55.164   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.164   Installing the file.
+2026-12-28 13:32:55.166   Successfully installed the file.
+2026-12-28 13:32:55.166   -- File entry --
+2026-12-28 13:32:55.166   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\fr.webp
+2026-12-28 13:32:55.166   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.166   Installing the file.
+2026-12-28 13:32:55.166   Successfully installed the file.
+2026-12-28 13:32:55.166   -- File entry --
+2026-12-28 13:32:55.168   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\fx.webp
+2026-12-28 13:32:55.168   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.168   Installing the file.
+2026-12-28 13:32:55.168   Successfully installed the file.
+2026-12-28 13:32:55.168   -- File entry --
+2026-12-28 13:32:55.168   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\ga.webp
+2026-12-28 13:32:55.168   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.168   Installing the file.
+2026-12-28 13:32:55.170   Successfully installed the file.
+2026-12-28 13:32:55.170   -- File entry --
+2026-12-28 13:32:55.170   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\gb.webp
+2026-12-28 13:32:55.170   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.170   Installing the file.
+2026-12-28 13:32:55.170   Successfully installed the file.
+2026-12-28 13:32:55.170   -- File entry --
+2026-12-28 13:32:55.172   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\gd.webp
+2026-12-28 13:32:55.172   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.172   Installing the file.
+2026-12-28 13:32:55.172   Successfully installed the file.
+2026-12-28 13:32:55.172   -- File entry --
+2026-12-28 13:32:55.172   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\ge.webp
+2026-12-28 13:32:55.172   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.172   Installing the file.
+2026-12-28 13:32:55.174   Successfully installed the file.
+2026-12-28 13:32:55.174   -- File entry --
+2026-12-28 13:32:55.174   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\gf.webp
+2026-12-28 13:32:55.174   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.174   Installing the file.
+2026-12-28 13:32:55.174   Successfully installed the file.
+2026-12-28 13:32:55.174   -- File entry --
+2026-12-28 13:32:55.174   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\gg.webp
+2026-12-28 13:32:55.174   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.174   Installing the file.
+2026-12-28 13:32:55.176   Successfully installed the file.
+2026-12-28 13:32:55.176   -- File entry --
+2026-12-28 13:32:55.176   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\gh.webp
+2026-12-28 13:32:55.176   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.176   Installing the file.
+2026-12-28 13:32:55.176   Successfully installed the file.
+2026-12-28 13:32:55.176   -- File entry --
+2026-12-28 13:32:55.178   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\gi.webp
+2026-12-28 13:32:55.178   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.178   Installing the file.
+2026-12-28 13:32:55.178   Successfully installed the file.
+2026-12-28 13:32:55.178   -- File entry --
+2026-12-28 13:32:55.178   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\gl.webp
+2026-12-28 13:32:55.178   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.178   Installing the file.
+2026-12-28 13:32:55.180   Successfully installed the file.
+2026-12-28 13:32:55.180   -- File entry --
+2026-12-28 13:32:55.180   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\gm.webp
+2026-12-28 13:32:55.180   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.180   Installing the file.
+2026-12-28 13:32:55.180   Successfully installed the file.
+2026-12-28 13:32:55.180   -- File entry --
+2026-12-28 13:32:55.180   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\gn.webp
+2026-12-28 13:32:55.180   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.180   Installing the file.
+2026-12-28 13:32:55.182   Successfully installed the file.
+2026-12-28 13:32:55.182   -- File entry --
+2026-12-28 13:32:55.182   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\gp.webp
+2026-12-28 13:32:55.182   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.182   Installing the file.
+2026-12-28 13:32:55.184   Successfully installed the file.
+2026-12-28 13:32:55.184   -- File entry --
+2026-12-28 13:32:55.184   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\gq.webp
+2026-12-28 13:32:55.184   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.184   Installing the file.
+2026-12-28 13:32:55.184   Successfully installed the file.
+2026-12-28 13:32:55.184   -- File entry --
+2026-12-28 13:32:55.184   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\gr.webp
+2026-12-28 13:32:55.184   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.184   Installing the file.
+2026-12-28 13:32:55.186   Successfully installed the file.
+2026-12-28 13:32:55.186   -- File entry --
+2026-12-28 13:32:55.187   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\gs.webp
+2026-12-28 13:32:55.187   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.187   Installing the file.
+2026-12-28 13:32:55.187   Successfully installed the file.
+2026-12-28 13:32:55.187   -- File entry --
+2026-12-28 13:32:55.188   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\gt.webp
+2026-12-28 13:32:55.188   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.188   Installing the file.
+2026-12-28 13:32:55.189   Successfully installed the file.
+2026-12-28 13:32:55.189   -- File entry --
+2026-12-28 13:32:55.189   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\gu.webp
+2026-12-28 13:32:55.189   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.189   Installing the file.
+2026-12-28 13:32:55.191   Successfully installed the file.
+2026-12-28 13:32:55.192   -- File entry --
+2026-12-28 13:32:55.192   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\gw.webp
+2026-12-28 13:32:55.192   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.192   Installing the file.
+2026-12-28 13:32:55.193   Successfully installed the file.
+2026-12-28 13:32:55.193   -- File entry --
+2026-12-28 13:32:55.193   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\gy.webp
+2026-12-28 13:32:55.193   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.193   Installing the file.
+2026-12-28 13:32:55.194   Successfully installed the file.
+2026-12-28 13:32:55.194   -- File entry --
+2026-12-28 13:32:55.194   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\hk.webp
+2026-12-28 13:32:55.195   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.195   Installing the file.
+2026-12-28 13:32:55.247   Successfully installed the file.
+2026-12-28 13:32:55.249   -- File entry --
+2026-12-28 13:32:55.249   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\hm.webp
+2026-12-28 13:32:55.249   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.249   Installing the file.
+2026-12-28 13:32:55.249   Successfully installed the file.
+2026-12-28 13:32:55.249   -- File entry --
+2026-12-28 13:32:55.249   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\hn.webp
+2026-12-28 13:32:55.249   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.249   Installing the file.
+2026-12-28 13:32:55.251   Successfully installed the file.
+2026-12-28 13:32:55.251   -- File entry --
+2026-12-28 13:32:55.251   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\hr.webp
+2026-12-28 13:32:55.251   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.251   Installing the file.
+2026-12-28 13:32:55.251   Successfully installed the file.
+2026-12-28 13:32:55.251   -- File entry --
+2026-12-28 13:32:55.251   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\ht.webp
+2026-12-28 13:32:55.253   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.253   Installing the file.
+2026-12-28 13:32:55.253   Successfully installed the file.
+2026-12-28 13:32:55.253   -- File entry --
+2026-12-28 13:32:55.253   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\hu.webp
+2026-12-28 13:32:55.253   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.253   Installing the file.
+2026-12-28 13:32:55.255   Successfully installed the file.
+2026-12-28 13:32:55.255   -- File entry --
+2026-12-28 13:32:55.255   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\ic.webp
+2026-12-28 13:32:55.255   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.255   Installing the file.
+2026-12-28 13:32:55.255   Successfully installed the file.
+2026-12-28 13:32:55.255   -- File entry --
+2026-12-28 13:32:55.255   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\id.webp
+2026-12-28 13:32:55.255   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.255   Installing the file.
+2026-12-28 13:32:55.257   Successfully installed the file.
+2026-12-28 13:32:55.257   -- File entry --
+2026-12-28 13:32:55.257   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\ie.webp
+2026-12-28 13:32:55.257   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.257   Installing the file.
+2026-12-28 13:32:55.257   Successfully installed the file.
+2026-12-28 13:32:55.257   -- File entry --
+2026-12-28 13:32:55.259   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\il.webp
+2026-12-28 13:32:55.259   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.259   Installing the file.
+2026-12-28 13:32:55.259   Successfully installed the file.
+2026-12-28 13:32:55.259   -- File entry --
+2026-12-28 13:32:55.259   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\im.webp
+2026-12-28 13:32:55.259   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.259   Installing the file.
+2026-12-28 13:32:55.261   Successfully installed the file.
+2026-12-28 13:32:55.261   -- File entry --
+2026-12-28 13:32:55.261   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\in.webp
+2026-12-28 13:32:55.261   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.261   Installing the file.
+2026-12-28 13:32:55.261   Successfully installed the file.
+2026-12-28 13:32:55.261   -- File entry --
+2026-12-28 13:32:55.261   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\io.webp
+2026-12-28 13:32:55.263   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.263   Installing the file.
+2026-12-28 13:32:55.263   Successfully installed the file.
+2026-12-28 13:32:55.263   -- File entry --
+2026-12-28 13:32:55.263   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\iq.webp
+2026-12-28 13:32:55.263   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.263   Installing the file.
+2026-12-28 13:32:55.265   Successfully installed the file.
+2026-12-28 13:32:55.265   -- File entry --
+2026-12-28 13:32:55.265   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\ir.webp
+2026-12-28 13:32:55.265   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.265   Installing the file.
+2026-12-28 13:32:55.265   Successfully installed the file.
+2026-12-28 13:32:55.265   -- File entry --
+2026-12-28 13:32:55.265   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\is.webp
+2026-12-28 13:32:55.265   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.265   Installing the file.
+2026-12-28 13:32:55.267   Successfully installed the file.
+2026-12-28 13:32:55.267   -- File entry --
+2026-12-28 13:32:55.267   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\it.webp
+2026-12-28 13:32:55.267   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.267   Installing the file.
+2026-12-28 13:32:55.269   Successfully installed the file.
+2026-12-28 13:32:55.269   -- File entry --
+2026-12-28 13:32:55.269   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\je.webp
+2026-12-28 13:32:55.269   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.269   Installing the file.
+2026-12-28 13:32:55.271   Successfully installed the file.
+2026-12-28 13:32:55.271   -- File entry --
+2026-12-28 13:32:55.271   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\jm.webp
+2026-12-28 13:32:55.271   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.271   Installing the file.
+2026-12-28 13:32:55.273   Successfully installed the file.
+2026-12-28 13:32:55.273   -- File entry --
+2026-12-28 13:32:55.273   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\jo.webp
+2026-12-28 13:32:55.273   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.273   Installing the file.
+2026-12-28 13:32:55.273   Successfully installed the file.
+2026-12-28 13:32:55.273   -- File entry --
+2026-12-28 13:32:55.273   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\jp.webp
+2026-12-28 13:32:55.273   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.273   Installing the file.
+2026-12-28 13:32:55.275   Successfully installed the file.
+2026-12-28 13:32:55.275   -- File entry --
+2026-12-28 13:32:55.275   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\ke.webp
+2026-12-28 13:32:55.275   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.275   Installing the file.
+2026-12-28 13:32:55.275   Successfully installed the file.
+2026-12-28 13:32:55.275   -- File entry --
+2026-12-28 13:32:55.277   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\kg.webp
+2026-12-28 13:32:55.277   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.277   Installing the file.
+2026-12-28 13:32:55.277   Successfully installed the file.
+2026-12-28 13:32:55.277   -- File entry --
+2026-12-28 13:32:55.277   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\kh.webp
+2026-12-28 13:32:55.277   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.277   Installing the file.
+2026-12-28 13:32:55.279   Successfully installed the file.
+2026-12-28 13:32:55.279   -- File entry --
+2026-12-28 13:32:55.279   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\ki.webp
+2026-12-28 13:32:55.279   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.279   Installing the file.
+2026-12-28 13:32:55.283   Successfully installed the file.
+2026-12-28 13:32:55.283   -- File entry --
+2026-12-28 13:32:55.283   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\km.webp
+2026-12-28 13:32:55.283   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.283   Installing the file.
+2026-12-28 13:32:55.283   Successfully installed the file.
+2026-12-28 13:32:55.283   -- File entry --
+2026-12-28 13:32:55.285   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\kn.webp
+2026-12-28 13:32:55.285   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.285   Installing the file.
+2026-12-28 13:32:55.285   Successfully installed the file.
+2026-12-28 13:32:55.285   -- File entry --
+2026-12-28 13:32:55.285   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\kp.webp
+2026-12-28 13:32:55.285   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.285   Installing the file.
+2026-12-28 13:32:55.285   Successfully installed the file.
+2026-12-28 13:32:55.287   -- File entry --
+2026-12-28 13:32:55.287   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\kr.webp
+2026-12-28 13:32:55.287   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.287   Installing the file.
+2026-12-28 13:32:55.287   Successfully installed the file.
+2026-12-28 13:32:55.287   -- File entry --
+2026-12-28 13:32:55.287   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\kw.webp
+2026-12-28 13:32:55.287   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.287   Installing the file.
+2026-12-28 13:32:55.289   Successfully installed the file.
+2026-12-28 13:32:55.289   -- File entry --
+2026-12-28 13:32:55.290   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\ky.webp
+2026-12-28 13:32:55.290   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.290   Installing the file.
+2026-12-28 13:32:55.290   Successfully installed the file.
+2026-12-28 13:32:55.290   -- File entry --
+2026-12-28 13:32:55.291   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\kz.webp
+2026-12-28 13:32:55.291   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.291   Installing the file.
+2026-12-28 13:32:55.292   Successfully installed the file.
+2026-12-28 13:32:55.292   -- File entry --
+2026-12-28 13:32:55.292   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\la.webp
+2026-12-28 13:32:55.292   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.292   Installing the file.
+2026-12-28 13:32:55.293   Successfully installed the file.
+2026-12-28 13:32:55.293   -- File entry --
+2026-12-28 13:32:55.293   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\lb.webp
+2026-12-28 13:32:55.293   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.293   Installing the file.
+2026-12-28 13:32:55.294   Successfully installed the file.
+2026-12-28 13:32:55.294   -- File entry --
+2026-12-28 13:32:55.294   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\lc.webp
+2026-12-28 13:32:55.294   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.294   Installing the file.
+2026-12-28 13:32:55.294   Successfully installed the file.
+2026-12-28 13:32:55.294   -- File entry --
+2026-12-28 13:32:55.294   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\li.webp
+2026-12-28 13:32:55.294   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.294   Installing the file.
+2026-12-28 13:32:55.296   Successfully installed the file.
+2026-12-28 13:32:55.296   -- File entry --
+2026-12-28 13:32:55.296   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\LICENSE.txt
+2026-12-28 13:32:55.296   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.296   Installing the file.
+2026-12-28 13:32:55.301   Successfully installed the file.
+2026-12-28 13:32:55.301   -- File entry --
+2026-12-28 13:32:55.301   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\lk.webp
+2026-12-28 13:32:55.301   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.301   Installing the file.
+2026-12-28 13:32:55.301   Successfully installed the file.
+2026-12-28 13:32:55.301   -- File entry --
+2026-12-28 13:32:55.301   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\lr.webp
+2026-12-28 13:32:55.303   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.303   Installing the file.
+2026-12-28 13:32:55.303   Successfully installed the file.
+2026-12-28 13:32:55.303   -- File entry --
+2026-12-28 13:32:55.303   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\ls.webp
+2026-12-28 13:32:55.303   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.303   Installing the file.
+2026-12-28 13:32:55.303   Successfully installed the file.
+2026-12-28 13:32:55.303   -- File entry --
+2026-12-28 13:32:55.305   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\lt.webp
+2026-12-28 13:32:55.305   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.305   Installing the file.
+2026-12-28 13:32:55.305   Successfully installed the file.
+2026-12-28 13:32:55.305   -- File entry --
+2026-12-28 13:32:55.305   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\lu.webp
+2026-12-28 13:32:55.305   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.305   Installing the file.
+2026-12-28 13:32:55.307   Successfully installed the file.
+2026-12-28 13:32:55.307   -- File entry --
+2026-12-28 13:32:55.307   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\lv.webp
+2026-12-28 13:32:55.307   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.307   Installing the file.
+2026-12-28 13:32:55.307   Successfully installed the file.
+2026-12-28 13:32:55.307   -- File entry --
+2026-12-28 13:32:55.307   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\ly.webp
+2026-12-28 13:32:55.307   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.307   Installing the file.
+2026-12-28 13:32:55.309   Successfully installed the file.
+2026-12-28 13:32:55.309   -- File entry --
+2026-12-28 13:32:55.309   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\ma.webp
+2026-12-28 13:32:55.309   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.309   Installing the file.
+2026-12-28 13:32:55.310   Successfully installed the file.
+2026-12-28 13:32:55.310   -- File entry --
+2026-12-28 13:32:55.310   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\mc.webp
+2026-12-28 13:32:55.310   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.310   Installing the file.
+2026-12-28 13:32:55.310   Successfully installed the file.
+2026-12-28 13:32:55.310   -- File entry --
+2026-12-28 13:32:55.310   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\md.webp
+2026-12-28 13:32:55.310   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.310   Installing the file.
+2026-12-28 13:32:55.312   Successfully installed the file.
+2026-12-28 13:32:55.312   -- File entry --
+2026-12-28 13:32:55.312   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\me.webp
+2026-12-28 13:32:55.312   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.312   Installing the file.
+2026-12-28 13:32:55.312   Successfully installed the file.
+2026-12-28 13:32:55.312   -- File entry --
+2026-12-28 13:32:55.314   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\mf.webp
+2026-12-28 13:32:55.314   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.314   Installing the file.
+2026-12-28 13:32:55.316   Successfully installed the file.
+2026-12-28 13:32:55.316   -- File entry --
+2026-12-28 13:32:55.316   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\mg.webp
+2026-12-28 13:32:55.316   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.316   Installing the file.
+2026-12-28 13:32:55.318   Successfully installed the file.
+2026-12-28 13:32:55.318   -- File entry --
+2026-12-28 13:32:55.318   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\mh.webp
+2026-12-28 13:32:55.318   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.318   Installing the file.
+2026-12-28 13:32:55.318   Successfully installed the file.
+2026-12-28 13:32:55.318   -- File entry --
+2026-12-28 13:32:55.318   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\mk.webp
+2026-12-28 13:32:55.318   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.318   Installing the file.
+2026-12-28 13:32:55.320   Successfully installed the file.
+2026-12-28 13:32:55.320   -- File entry --
+2026-12-28 13:32:55.320   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\ml.webp
+2026-12-28 13:32:55.320   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.320   Installing the file.
+2026-12-28 13:32:55.320   Successfully installed the file.
+2026-12-28 13:32:55.320   -- File entry --
+2026-12-28 13:32:55.322   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\mm.webp
+2026-12-28 13:32:55.322   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.322   Installing the file.
+2026-12-28 13:32:55.322   Successfully installed the file.
+2026-12-28 13:32:55.322   -- File entry --
+2026-12-28 13:32:55.322   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\mn.webp
+2026-12-28 13:32:55.322   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.322   Installing the file.
+2026-12-28 13:32:55.322   Successfully installed the file.
+2026-12-28 13:32:55.324   -- File entry --
+2026-12-28 13:32:55.324   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\mo.webp
+2026-12-28 13:32:55.324   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.324   Installing the file.
+2026-12-28 13:32:55.324   Successfully installed the file.
+2026-12-28 13:32:55.324   -- File entry --
+2026-12-28 13:32:55.324   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\mp.webp
+2026-12-28 13:32:55.324   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.324   Installing the file.
+2026-12-28 13:32:55.326   Successfully installed the file.
+2026-12-28 13:32:55.326   -- File entry --
+2026-12-28 13:32:55.326   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\mq.webp
+2026-12-28 13:32:55.326   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.326   Installing the file.
+2026-12-28 13:32:55.328   Successfully installed the file.
+2026-12-28 13:32:55.328   -- File entry --
+2026-12-28 13:32:55.328   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\mr.webp
+2026-12-28 13:32:55.328   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.328   Installing the file.
+2026-12-28 13:32:55.330   Successfully installed the file.
+2026-12-28 13:32:55.330   -- File entry --
+2026-12-28 13:32:55.330   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\ms.webp
+2026-12-28 13:32:55.330   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.330   Installing the file.
+2026-12-28 13:32:55.330   Successfully installed the file.
+2026-12-28 13:32:55.330   -- File entry --
+2026-12-28 13:32:55.332   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\mt.webp
+2026-12-28 13:32:55.332   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.332   Installing the file.
+2026-12-28 13:32:55.332   Successfully installed the file.
+2026-12-28 13:32:55.332   -- File entry --
+2026-12-28 13:32:55.332   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\mu.webp
+2026-12-28 13:32:55.332   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.332   Installing the file.
+2026-12-28 13:32:55.334   Successfully installed the file.
+2026-12-28 13:32:55.334   -- File entry --
+2026-12-28 13:32:55.334   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\mv.webp
+2026-12-28 13:32:55.334   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.334   Installing the file.
+2026-12-28 13:32:55.335   Successfully installed the file.
+2026-12-28 13:32:55.335   -- File entry --
+2026-12-28 13:32:55.335   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\mw.webp
+2026-12-28 13:32:55.335   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.335   Installing the file.
+2026-12-28 13:32:55.336   Successfully installed the file.
+2026-12-28 13:32:55.336   -- File entry --
+2026-12-28 13:32:55.336   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\mx.webp
+2026-12-28 13:32:55.337   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.337   Installing the file.
+2026-12-28 13:32:55.346   Successfully installed the file.
+2026-12-28 13:32:55.346   -- File entry --
+2026-12-28 13:32:55.346   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\my.webp
+2026-12-28 13:32:55.346   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.346   Installing the file.
+2026-12-28 13:32:55.346   Successfully installed the file.
+2026-12-28 13:32:55.346   -- File entry --
+2026-12-28 13:32:55.346   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\mz.webp
+2026-12-28 13:32:55.346   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.346   Installing the file.
+2026-12-28 13:32:55.348   Successfully installed the file.
+2026-12-28 13:32:55.348   -- File entry --
+2026-12-28 13:32:55.348   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\na.webp
+2026-12-28 13:32:55.348   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.348   Installing the file.
+2026-12-28 13:32:55.350   Successfully installed the file.
+2026-12-28 13:32:55.350   -- File entry --
+2026-12-28 13:32:55.350   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\nc.webp
+2026-12-28 13:32:55.350   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.350   Installing the file.
+2026-12-28 13:32:55.350   Successfully installed the file.
+2026-12-28 13:32:55.350   -- File entry --
+2026-12-28 13:32:55.352   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\ne.webp
+2026-12-28 13:32:55.352   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.352   Installing the file.
+2026-12-28 13:32:55.352   Successfully installed the file.
+2026-12-28 13:32:55.352   -- File entry --
+2026-12-28 13:32:55.352   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\nf.webp
+2026-12-28 13:32:55.352   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.352   Installing the file.
+2026-12-28 13:32:55.352   Successfully installed the file.
+2026-12-28 13:32:55.354   -- File entry --
+2026-12-28 13:32:55.354   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\ng.webp
+2026-12-28 13:32:55.354   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.354   Installing the file.
+2026-12-28 13:32:55.354   Successfully installed the file.
+2026-12-28 13:32:55.354   -- File entry --
+2026-12-28 13:32:55.354   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\ni.webp
+2026-12-28 13:32:55.354   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.354   Installing the file.
+2026-12-28 13:32:55.356   Successfully installed the file.
+2026-12-28 13:32:55.357   -- File entry --
+2026-12-28 13:32:55.357   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\nl.webp
+2026-12-28 13:32:55.357   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.357   Installing the file.
+2026-12-28 13:32:55.357   Successfully installed the file.
+2026-12-28 13:32:55.358   -- File entry --
+2026-12-28 13:32:55.358   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\no.webp
+2026-12-28 13:32:55.358   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.358   Installing the file.
+2026-12-28 13:32:55.358   Successfully installed the file.
+2026-12-28 13:32:55.358   -- File entry --
+2026-12-28 13:32:55.358   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\np.webp
+2026-12-28 13:32:55.358   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.358   Installing the file.
+2026-12-28 13:32:55.360   Successfully installed the file.
+2026-12-28 13:32:55.360   -- File entry --
+2026-12-28 13:32:55.360   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\nr.webp
+2026-12-28 13:32:55.360   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.360   Installing the file.
+2026-12-28 13:32:55.360   Successfully installed the file.
+2026-12-28 13:32:55.360   -- File entry --
+2026-12-28 13:32:55.362   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\nu.webp
+2026-12-28 13:32:55.362   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.362   Installing the file.
+2026-12-28 13:32:55.362   Successfully installed the file.
+2026-12-28 13:32:55.362   -- File entry --
+2026-12-28 13:32:55.362   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\nz.webp
+2026-12-28 13:32:55.362   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.362   Installing the file.
+2026-12-28 13:32:55.364   Successfully installed the file.
+2026-12-28 13:32:55.364   -- File entry --
+2026-12-28 13:32:55.364   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\om.webp
+2026-12-28 13:32:55.364   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.364   Installing the file.
+2026-12-28 13:32:55.364   Successfully installed the file.
+2026-12-28 13:32:55.364   -- File entry --
+2026-12-28 13:32:55.364   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\pa.webp
+2026-12-28 13:32:55.364   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.364   Installing the file.
+2026-12-28 13:32:55.366   Successfully installed the file.
+2026-12-28 13:32:55.366   -- File entry --
+2026-12-28 13:32:55.366   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\pe.webp
+2026-12-28 13:32:55.366   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.366   Installing the file.
+2026-12-28 13:32:55.366   Successfully installed the file.
+2026-12-28 13:32:55.366   -- File entry --
+2026-12-28 13:32:55.368   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\pf.webp
+2026-12-28 13:32:55.368   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.368   Installing the file.
+2026-12-28 13:32:55.368   Successfully installed the file.
+2026-12-28 13:32:55.368   -- File entry --
+2026-12-28 13:32:55.368   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\pg.webp
+2026-12-28 13:32:55.368   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.368   Installing the file.
+2026-12-28 13:32:55.370   Successfully installed the file.
+2026-12-28 13:32:55.370   -- File entry --
+2026-12-28 13:32:55.370   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\ph.webp
+2026-12-28 13:32:55.370   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.370   Installing the file.
+2026-12-28 13:32:55.370   Successfully installed the file.
+2026-12-28 13:32:55.370   -- File entry --
+2026-12-28 13:32:55.370   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\pk.webp
+2026-12-28 13:32:55.370   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.370   Installing the file.
+2026-12-28 13:32:55.372   Successfully installed the file.
+2026-12-28 13:32:55.372   -- File entry --
+2026-12-28 13:32:55.373   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\pl.webp
+2026-12-28 13:32:55.373   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.373   Installing the file.
+2026-12-28 13:32:55.373   Successfully installed the file.
+2026-12-28 13:32:55.373   -- File entry --
+2026-12-28 13:32:55.373   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\pm.webp
+2026-12-28 13:32:55.373   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.373   Installing the file.
+2026-12-28 13:32:55.373   Successfully installed the file.
+2026-12-28 13:32:55.373   -- File entry --
+2026-12-28 13:32:55.375   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\pn.webp
+2026-12-28 13:32:55.375   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.375   Installing the file.
+2026-12-28 13:32:55.375   Successfully installed the file.
+2026-12-28 13:32:55.375   -- File entry --
+2026-12-28 13:32:55.375   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\pr.webp
+2026-12-28 13:32:55.375   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.375   Installing the file.
+2026-12-28 13:32:55.377   Successfully installed the file.
+2026-12-28 13:32:55.377   -- File entry --
+2026-12-28 13:32:55.377   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\ps.webp
+2026-12-28 13:32:55.377   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.377   Installing the file.
+2026-12-28 13:32:55.377   Successfully installed the file.
+2026-12-28 13:32:55.377   -- File entry --
+2026-12-28 13:32:55.377   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\pt.webp
+2026-12-28 13:32:55.377   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.377   Installing the file.
+2026-12-28 13:32:55.380   Successfully installed the file.
+2026-12-28 13:32:55.380   -- File entry --
+2026-12-28 13:32:55.380   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\pw.webp
+2026-12-28 13:32:55.380   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.380   Installing the file.
+2026-12-28 13:32:55.380   Successfully installed the file.
+2026-12-28 13:32:55.380   -- File entry --
+2026-12-28 13:32:55.382   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\py.webp
+2026-12-28 13:32:55.382   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.382   Installing the file.
+2026-12-28 13:32:55.382   Successfully installed the file.
+2026-12-28 13:32:55.382   -- File entry --
+2026-12-28 13:32:55.382   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\qa.webp
+2026-12-28 13:32:55.382   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.382   Installing the file.
+2026-12-28 13:32:55.384   Successfully installed the file.
+2026-12-28 13:32:55.384   -- File entry --
+2026-12-28 13:32:55.384   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\re.webp
+2026-12-28 13:32:55.384   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.384   Installing the file.
+2026-12-28 13:32:55.384   Successfully installed the file.
+2026-12-28 13:32:55.384   -- File entry --
+2026-12-28 13:32:55.384   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\ro.webp
+2026-12-28 13:32:55.384   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.384   Installing the file.
+2026-12-28 13:32:55.386   Successfully installed the file.
+2026-12-28 13:32:55.386   -- File entry --
+2026-12-28 13:32:55.386   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\rs.webp
+2026-12-28 13:32:55.386   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.386   Installing the file.
+2026-12-28 13:32:55.388   Successfully installed the file.
+2026-12-28 13:32:55.388   -- File entry --
+2026-12-28 13:32:55.388   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\ru.webp
+2026-12-28 13:32:55.388   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.388   Installing the file.
+2026-12-28 13:32:55.389   Successfully installed the file.
+2026-12-28 13:32:55.389   -- File entry --
+2026-12-28 13:32:55.389   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\rw.webp
+2026-12-28 13:32:55.389   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.389   Installing the file.
+2026-12-28 13:32:55.389   Successfully installed the file.
+2026-12-28 13:32:55.389   -- File entry --
+2026-12-28 13:32:55.391   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\sa.webp
+2026-12-28 13:32:55.391   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.391   Installing the file.
+2026-12-28 13:32:55.395   Successfully installed the file.
+2026-12-28 13:32:55.395   -- File entry --
+2026-12-28 13:32:55.395   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\sb.webp
+2026-12-28 13:32:55.395   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.395   Installing the file.
+2026-12-28 13:32:55.397   Successfully installed the file.
+2026-12-28 13:32:55.397   -- File entry --
+2026-12-28 13:32:55.397   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\sc.webp
+2026-12-28 13:32:55.397   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.397   Installing the file.
+2026-12-28 13:32:55.397   Successfully installed the file.
+2026-12-28 13:32:55.397   -- File entry --
+2026-12-28 13:32:55.397   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\sd.webp
+2026-12-28 13:32:55.399   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.399   Installing the file.
+2026-12-28 13:32:55.399   Successfully installed the file.
+2026-12-28 13:32:55.399   -- File entry --
+2026-12-28 13:32:55.399   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\se.webp
+2026-12-28 13:32:55.399   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.399   Installing the file.
+2026-12-28 13:32:55.401   Successfully installed the file.
+2026-12-28 13:32:55.401   -- File entry --
+2026-12-28 13:32:55.401   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\sg.webp
+2026-12-28 13:32:55.401   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.401   Installing the file.
+2026-12-28 13:32:55.401   Successfully installed the file.
+2026-12-28 13:32:55.401   -- File entry --
+2026-12-28 13:32:55.401   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\sh.webp
+2026-12-28 13:32:55.401   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.401   Installing the file.
+2026-12-28 13:32:55.403   Successfully installed the file.
+2026-12-28 13:32:55.403   -- File entry --
+2026-12-28 13:32:55.403   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\si.webp
+2026-12-28 13:32:55.403   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.403   Installing the file.
+2026-12-28 13:32:55.403   Successfully installed the file.
+2026-12-28 13:32:55.403   -- File entry --
+2026-12-28 13:32:55.405   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\sj.webp
+2026-12-28 13:32:55.405   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.405   Installing the file.
+2026-12-28 13:32:55.405   Successfully installed the file.
+2026-12-28 13:32:55.405   -- File entry --
+2026-12-28 13:32:55.405   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\sk.webp
+2026-12-28 13:32:55.405   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.405   Installing the file.
+2026-12-28 13:32:55.407   Successfully installed the file.
+2026-12-28 13:32:55.407   -- File entry --
+2026-12-28 13:32:55.407   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\sl.webp
+2026-12-28 13:32:55.407   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.407   Installing the file.
+2026-12-28 13:32:55.407   Successfully installed the file.
+2026-12-28 13:32:55.407   -- File entry --
+2026-12-28 13:32:55.409   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\sm.webp
+2026-12-28 13:32:55.409   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.409   Installing the file.
+2026-12-28 13:32:55.409   Successfully installed the file.
+2026-12-28 13:32:55.409   -- File entry --
+2026-12-28 13:32:55.409   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\sn.webp
+2026-12-28 13:32:55.409   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.409   Installing the file.
+2026-12-28 13:32:55.486   Successfully installed the file.
+2026-12-28 13:32:55.486   -- File entry --
+2026-12-28 13:32:55.486   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\so.webp
+2026-12-28 13:32:55.486   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.486   Installing the file.
+2026-12-28 13:32:55.488   Successfully installed the file.
+2026-12-28 13:32:55.488   -- File entry --
+2026-12-28 13:32:55.488   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\sr.webp
+2026-12-28 13:32:55.488   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.488   Installing the file.
+2026-12-28 13:32:55.488   Successfully installed the file.
+2026-12-28 13:32:55.488   -- File entry --
+2026-12-28 13:32:55.488   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\ss.webp
+2026-12-28 13:32:55.490   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.490   Installing the file.
+2026-12-28 13:32:55.490   Successfully installed the file.
+2026-12-28 13:32:55.490   -- File entry --
+2026-12-28 13:32:55.490   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\st.webp
+2026-12-28 13:32:55.490   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.490   Installing the file.
+2026-12-28 13:32:55.492   Successfully installed the file.
+2026-12-28 13:32:55.492   -- File entry --
+2026-12-28 13:32:55.492   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\su.webp
+2026-12-28 13:32:55.492   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.492   Installing the file.
+2026-12-28 13:32:55.492   Successfully installed the file.
+2026-12-28 13:32:55.492   -- File entry --
+2026-12-28 13:32:55.492   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\sv.webp
+2026-12-28 13:32:55.492   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.492   Installing the file.
+2026-12-28 13:32:55.494   Successfully installed the file.
+2026-12-28 13:32:55.494   -- File entry --
+2026-12-28 13:32:55.494   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\sx.webp
+2026-12-28 13:32:55.494   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.494   Installing the file.
+2026-12-28 13:32:55.494   Successfully installed the file.
+2026-12-28 13:32:55.496   -- File entry --
+2026-12-28 13:32:55.496   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\sy.webp
+2026-12-28 13:32:55.496   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.496   Installing the file.
+2026-12-28 13:32:55.496   Successfully installed the file.
+2026-12-28 13:32:55.496   -- File entry --
+2026-12-28 13:32:55.496   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\sz.webp
+2026-12-28 13:32:55.498   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.498   Installing the file.
+2026-12-28 13:32:55.498   Successfully installed the file.
+2026-12-28 13:32:55.498   -- File entry --
+2026-12-28 13:32:55.498   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\ta.webp
+2026-12-28 13:32:55.498   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.498   Installing the file.
+2026-12-28 13:32:55.500   Successfully installed the file.
+2026-12-28 13:32:55.500   -- File entry --
+2026-12-28 13:32:55.500   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\tc.webp
+2026-12-28 13:32:55.500   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.500   Installing the file.
+2026-12-28 13:32:55.500   Successfully installed the file.
+2026-12-28 13:32:55.500   -- File entry --
+2026-12-28 13:32:55.500   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\td.webp
+2026-12-28 13:32:55.500   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.500   Installing the file.
+2026-12-28 13:32:55.502   Successfully installed the file.
+2026-12-28 13:32:55.502   -- File entry --
+2026-12-28 13:32:55.502   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\tf.webp
+2026-12-28 13:32:55.502   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.502   Installing the file.
+2026-12-28 13:32:55.502   Successfully installed the file.
+2026-12-28 13:32:55.502   -- File entry --
+2026-12-28 13:32:55.504   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\tg.webp
+2026-12-28 13:32:55.504   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.504   Installing the file.
+2026-12-28 13:32:55.504   Successfully installed the file.
+2026-12-28 13:32:55.504   -- File entry --
+2026-12-28 13:32:55.504   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\th.webp
+2026-12-28 13:32:55.504   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.504   Installing the file.
+2026-12-28 13:32:55.506   Successfully installed the file.
+2026-12-28 13:32:55.506   -- File entry --
+2026-12-28 13:32:55.506   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\tj.webp
+2026-12-28 13:32:55.506   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.506   Installing the file.
+2026-12-28 13:32:55.506   Successfully installed the file.
+2026-12-28 13:32:55.506   -- File entry --
+2026-12-28 13:32:55.506   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\tk.webp
+2026-12-28 13:32:55.508   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.508   Installing the file.
+2026-12-28 13:32:55.508   Successfully installed the file.
+2026-12-28 13:32:55.508   -- File entry --
+2026-12-28 13:32:55.508   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\tl.webp
+2026-12-28 13:32:55.508   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.508   Installing the file.
+2026-12-28 13:32:55.508   Successfully installed the file.
+2026-12-28 13:32:55.508   -- File entry --
+2026-12-28 13:32:55.510   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\tm.webp
+2026-12-28 13:32:55.510   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.510   Installing the file.
+2026-12-28 13:32:55.510   Successfully installed the file.
+2026-12-28 13:32:55.510   -- File entry --
+2026-12-28 13:32:55.510   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\tn.webp
+2026-12-28 13:32:55.510   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.510   Installing the file.
+2026-12-28 13:32:55.512   Successfully installed the file.
+2026-12-28 13:32:55.512   -- File entry --
+2026-12-28 13:32:55.512   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\to.webp
+2026-12-28 13:32:55.512   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.512   Installing the file.
+2026-12-28 13:32:55.512   Successfully installed the file.
+2026-12-28 13:32:55.512   -- File entry --
+2026-12-28 13:32:55.514   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\tr.webp
+2026-12-28 13:32:55.514   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.514   Installing the file.
+2026-12-28 13:32:55.514   Successfully installed the file.
+2026-12-28 13:32:55.514   -- File entry --
+2026-12-28 13:32:55.514   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\tt.webp
+2026-12-28 13:32:55.514   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.514   Installing the file.
+2026-12-28 13:32:55.516   Successfully installed the file.
+2026-12-28 13:32:55.516   -- File entry --
+2026-12-28 13:32:55.516   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\tv.webp
+2026-12-28 13:32:55.516   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.516   Installing the file.
+2026-12-28 13:32:55.518   Successfully installed the file.
+2026-12-28 13:32:55.518   -- File entry --
+2026-12-28 13:32:55.518   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\tw.webp
+2026-12-28 13:32:55.518   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.518   Installing the file.
+2026-12-28 13:32:55.522   Successfully installed the file.
+2026-12-28 13:32:55.522   -- File entry --
+2026-12-28 13:32:55.522   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\tz.webp
+2026-12-28 13:32:55.522   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.522   Installing the file.
+2026-12-28 13:32:55.522   Successfully installed the file.
+2026-12-28 13:32:55.522   -- File entry --
+2026-12-28 13:32:55.524   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\ua.webp
+2026-12-28 13:32:55.524   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.524   Installing the file.
+2026-12-28 13:32:55.524   Successfully installed the file.
+2026-12-28 13:32:55.524   -- File entry --
+2026-12-28 13:32:55.524   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\ug.webp
+2026-12-28 13:32:55.524   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.524   Installing the file.
+2026-12-28 13:32:55.526   Successfully installed the file.
+2026-12-28 13:32:55.526   -- File entry --
+2026-12-28 13:32:55.527   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\uk.webp
+2026-12-28 13:32:55.527   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.527   Installing the file.
+2026-12-28 13:32:55.527   Successfully installed the file.
+2026-12-28 13:32:55.527   -- File entry --
+2026-12-28 13:32:55.528   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\um.webp
+2026-12-28 13:32:55.528   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.528   Installing the file.
+2026-12-28 13:32:55.529   Successfully installed the file.
+2026-12-28 13:32:55.529   -- File entry --
+2026-12-28 13:32:55.529   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\un.webp
+2026-12-28 13:32:55.529   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.529   Installing the file.
+2026-12-28 13:32:55.530   Successfully installed the file.
+2026-12-28 13:32:55.530   -- File entry --
+2026-12-28 13:32:55.530   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\us.webp
+2026-12-28 13:32:55.530   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.530   Installing the file.
+2026-12-28 13:32:55.531   Successfully installed the file.
+2026-12-28 13:32:55.531   -- File entry --
+2026-12-28 13:32:55.531   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\uy.webp
+2026-12-28 13:32:55.532   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.532   Installing the file.
+2026-12-28 13:32:55.532   Successfully installed the file.
+2026-12-28 13:32:55.532   -- File entry --
+2026-12-28 13:32:55.534   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\uz.webp
+2026-12-28 13:32:55.534   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.534   Installing the file.
+2026-12-28 13:32:55.534   Successfully installed the file.
+2026-12-28 13:32:55.534   -- File entry --
+2026-12-28 13:32:55.536   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\va.webp
+2026-12-28 13:32:55.536   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.536   Installing the file.
+2026-12-28 13:32:55.536   Successfully installed the file.
+2026-12-28 13:32:55.536   -- File entry --
+2026-12-28 13:32:55.536   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\vc.webp
+2026-12-28 13:32:55.536   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.536   Installing the file.
+2026-12-28 13:32:55.538   Successfully installed the file.
+2026-12-28 13:32:55.538   -- File entry --
+2026-12-28 13:32:55.538   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\ve.webp
+2026-12-28 13:32:55.538   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.538   Installing the file.
+2026-12-28 13:32:55.538   Successfully installed the file.
+2026-12-28 13:32:55.538   -- File entry --
+2026-12-28 13:32:55.538   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\vg.webp
+2026-12-28 13:32:55.538   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.538   Installing the file.
+2026-12-28 13:32:55.611   Successfully installed the file.
+2026-12-28 13:32:55.611   -- File entry --
+2026-12-28 13:32:55.611   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\vi.webp
+2026-12-28 13:32:55.611   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.611   Installing the file.
+2026-12-28 13:32:55.613   Successfully installed the file.
+2026-12-28 13:32:55.613   -- File entry --
+2026-12-28 13:32:55.613   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\vn.webp
+2026-12-28 13:32:55.613   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.613   Installing the file.
+2026-12-28 13:32:55.615   Successfully installed the file.
+2026-12-28 13:32:55.615   -- File entry --
+2026-12-28 13:32:55.615   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\vu.webp
+2026-12-28 13:32:55.615   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.615   Installing the file.
+2026-12-28 13:32:55.619   Successfully installed the file.
+2026-12-28 13:32:55.619   -- File entry --
+2026-12-28 13:32:55.619   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\wf.webp
+2026-12-28 13:32:55.619   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.619   Installing the file.
+2026-12-28 13:32:55.619   Successfully installed the file.
+2026-12-28 13:32:55.621   -- File entry --
+2026-12-28 13:32:55.621   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\ws.webp
+2026-12-28 13:32:55.621   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.621   Installing the file.
+2026-12-28 13:32:55.621   Successfully installed the file.
+2026-12-28 13:32:55.621   -- File entry --
+2026-12-28 13:32:55.621   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\xk.webp
+2026-12-28 13:32:55.621   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.621   Installing the file.
+2026-12-28 13:32:55.623   Successfully installed the file.
+2026-12-28 13:32:55.623   -- File entry --
+2026-12-28 13:32:55.623   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\xx.webp
+2026-12-28 13:32:55.623   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.623   Installing the file.
+2026-12-28 13:32:55.625   Successfully installed the file.
+2026-12-28 13:32:55.625   -- File entry --
+2026-12-28 13:32:55.625   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\ye.webp
+2026-12-28 13:32:55.625   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.625   Installing the file.
+2026-12-28 13:32:55.625   Successfully installed the file.
+2026-12-28 13:32:55.625   -- File entry --
+2026-12-28 13:32:55.627   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\yt.webp
+2026-12-28 13:32:55.627   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.627   Installing the file.
+2026-12-28 13:32:55.627   Successfully installed the file.
+2026-12-28 13:32:55.627   -- File entry --
+2026-12-28 13:32:55.629   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\yu.webp
+2026-12-28 13:32:55.629   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.629   Installing the file.
+2026-12-28 13:32:55.629   Successfully installed the file.
+2026-12-28 13:32:55.629   -- File entry --
+2026-12-28 13:32:55.629   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\za.webp
+2026-12-28 13:32:55.629   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.629   Installing the file.
+2026-12-28 13:32:55.631   Successfully installed the file.
+2026-12-28 13:32:55.631   -- File entry --
+2026-12-28 13:32:55.631   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\zm.webp
+2026-12-28 13:32:55.631   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.631   Installing the file.
+2026-12-28 13:32:55.631   Successfully installed the file.
+2026-12-28 13:32:55.631   -- File entry --
+2026-12-28 13:32:55.633   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\flags\zw.webp
+2026-12-28 13:32:55.633   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.633   Installing the file.
+2026-12-28 13:32:55.659   Successfully installed the file.
+2026-12-28 13:32:55.659   -- File entry --
+2026-12-28 13:32:55.659   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\fonts\GlowSans-OFL.txt
+2026-12-28 13:32:55.659   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.659   Installing the file.
+2026-12-28 13:32:55.659   Creating directory: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\fonts
+2026-12-28 13:32:55.661   Successfully installed the file.
+2026-12-28 13:32:55.661   -- File entry --
+2026-12-28 13:32:55.661   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\fonts\GlowSansSC-Bold.otf
+2026-12-28 13:32:55.661   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.661   Installing the file.
+2026-12-28 13:32:55.750   Successfully installed the file.
+2026-12-28 13:32:55.750   -- File entry --
+2026-12-28 13:32:55.750   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\fonts\GlowSansSC-ExtraBold.otf
+2026-12-28 13:32:55.750   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:55.750   Installing the file.
+2026-12-28 13:32:56.032   Successfully installed the file.
+2026-12-28 13:32:56.032   -- File entry --
+2026-12-28 13:32:56.032   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\fonts\GlowSansSC-Medium.otf
+2026-12-28 13:32:56.032   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:56.032   Installing the file.
+2026-12-28 13:32:56.117   Successfully installed the file.
+2026-12-28 13:32:56.119   -- File entry --
+2026-12-28 13:32:56.119   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\fonts\Phosphor-LICENSE.txt
+2026-12-28 13:32:56.119   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:56.119   Installing the file.
+2026-12-28 13:32:56.119   Successfully installed the file.
+2026-12-28 13:32:56.119   -- File entry --
+2026-12-28 13:32:56.119   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\fonts\YhIcons.ttf
+2026-12-28 13:32:56.119   Time stamp of our file: 2026-12-28 13:30:02.000
+2026-12-28 13:32:56.119   Installing the file.
+2026-12-28 13:32:56.121   Successfully installed the file.
+2026-12-28 13:32:56.121   -- File entry --
+2026-12-28 13:32:56.121   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\fonts\YHNumerals-Bold.ttf
+2026-12-28 13:32:56.121   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:56.121   Installing the file.
+2026-12-28 13:32:56.127   Successfully installed the file.
+2026-12-28 13:32:56.127   -- File entry --
+2026-12-28 13:32:56.127   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\fonts\YHNumerals-Medium.ttf
+2026-12-28 13:32:56.129   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:56.129   Installing the file.
+2026-12-28 13:32:56.129   Successfully installed the file.
+2026-12-28 13:32:56.129   -- File entry --
+2026-12-28 13:32:56.131   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\fonts\YHNumerals-OFL.txt
+2026-12-28 13:32:56.131   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:56.131   Installing the file.
+2026-12-28 13:32:56.132   Successfully installed the file.
+2026-12-28 13:32:56.132   -- File entry --
+2026-12-28 13:32:56.132   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\fonts\YHNumerals-SemiBold.ttf
+2026-12-28 13:32:56.132   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:56.132   Installing the file.
+2026-12-28 13:32:56.135   Successfully installed the file.
+2026-12-28 13:32:56.135   -- File entry --
+2026-12-28 13:32:56.135   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\images\earth.webp
+2026-12-28 13:32:56.135   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:56.135   Installing the file.
+2026-12-28 13:32:56.135   Creating directory: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\images
+2026-12-28 13:32:56.186   Successfully installed the file.
+2026-12-28 13:32:56.186   -- File entry --
+2026-12-28 13:32:56.188   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\licenses\cores.txt
+2026-12-28 13:32:56.188   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:56.188   Installing the file.
+2026-12-28 13:32:56.188   Creating directory: C:\Program Files\YuhaiVPN\data\flutter_assets\assets\licenses
+2026-12-28 13:32:56.259   Successfully installed the file.
+2026-12-28 13:32:56.259   -- File entry --
+2026-12-28 13:32:56.261   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\shaders\ink_sparkle.frag
+2026-12-28 13:32:56.261   Time stamp of our file: 2026-12-28 13:30:04.000
+2026-12-28 13:32:56.261   Installing the file.
+2026-12-28 13:32:56.261   Creating directory: C:\Program Files\YuhaiVPN\data\flutter_assets\shaders
+2026-12-28 13:32:56.261   Successfully installed the file.
+2026-12-28 13:32:56.261   -- File entry --
+2026-12-28 13:32:56.263   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\shaders\planet.frag
+2026-12-28 13:32:56.263   Time stamp of our file: 2026-12-28 13:30:04.000
+2026-12-28 13:32:56.263   Installing the file.
+2026-12-28 13:32:56.263   Successfully installed the file.
+2026-12-28 13:32:56.263   -- File entry --
+2026-12-28 13:32:56.265   Dest filename: C:\Program Files\YuhaiVPN\data\flutter_assets\shaders\stretch_effect.frag
+2026-12-28 13:32:56.265   Time stamp of our file: 2026-12-28 13:30:04.000
+2026-12-28 13:32:56.265   Installing the file.
+2026-12-28 13:32:56.265   Successfully installed the file.
+2026-12-28 13:32:56.265   -- File entry --
+2026-12-28 13:32:56.265   Dest filename: C:\Program Files\YuhaiVPN\licenses\LICENSE-ChineseSimplified-MIT.txt
+2026-12-28 13:32:56.267   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:56.267   Dest file exists.
+2026-12-28 13:32:56.267   Time stamp of existing file: 2026-11-13 15:00:54.000
+2026-12-28 13:32:56.267   Installing the file.
+2026-12-28 13:32:56.267   Successfully installed the file.
+2026-12-28 13:32:56.267   -- File entry --
+2026-12-28 13:32:56.267   Dest filename: C:\Program Files\YuhaiVPN\licenses\LICENSE-wintun.txt
+2026-12-28 13:32:56.267   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:56.267   Dest file exists.
+2026-12-28 13:32:56.267   Time stamp of existing file: 2026-11-13 15:00:54.000
+2026-12-28 13:32:56.267   Installing the file.
+2026-12-28 13:32:56.269   Successfully installed the file.
+2026-12-28 13:32:56.269   -- File entry --
+2026-12-28 13:32:56.269   Dest filename: C:\Program Files\YuhaiVPN\licenses\LICENSE-Xray-MPL-2.0.txt
+2026-12-28 13:32:56.269   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:56.269   Dest file exists.
+2026-12-28 13:32:56.269   Time stamp of existing file: 2026-11-13 15:00:54.000
+2026-12-28 13:32:56.269   Installing the file.
+2026-12-28 13:32:56.271   Successfully installed the file.
+2026-12-28 13:32:56.271   -- File entry --
+2026-12-28 13:32:56.271   Dest filename: C:\Program Files\YuhaiVPN\licenses\NOTICES.txt
+2026-12-28 13:32:56.271   Time stamp of our file: 2026-12-28 13:24:44.000
+2026-12-28 13:32:56.271   Dest file exists.
+2026-12-28 13:32:56.271   Time stamp of existing file: 2026-11-13 15:00:54.000
+2026-12-28 13:32:56.271   Installing the file.
+2026-12-28 13:32:56.271   Successfully installed the file.
+2026-12-28 13:32:56.271   -- File entry --
+2026-12-28 13:32:56.271   Dest filename: C:\Program Files\YuhaiVPN\msvcp140.dll
+2026-12-28 13:32:56.274   Time stamp of our file: 2026-12-13 22:27:14.000
+2026-12-28 13:32:56.274   Dest file exists.
+2026-12-28 13:32:56.274   Time stamp of existing file: 2026-11-03 14:03:38.000
+2026-12-28 13:32:56.274   Installing the file.
+2026-12-28 13:32:56.287   Successfully installed the file.
+2026-12-28 13:32:56.287   -- File entry --
+2026-12-28 13:32:56.289   Dest filename: C:\Program Files\YuhaiVPN\vcruntime140.dll
+2026-12-28 13:32:56.289   Time stamp of our file: 2026-12-13 22:27:14.000
+2026-12-28 13:32:56.289   Dest file exists.
+2026-12-28 13:32:56.289   Time stamp of existing file: 2026-11-03 14:03:38.000
+2026-12-28 13:32:56.289   Installing the file.
+2026-12-28 13:32:56.295   Successfully installed the file.
+2026-12-28 13:32:56.295   -- File entry --
+2026-12-28 13:32:56.296   Dest filename: C:\Program Files\YuhaiVPN\vcruntime140_1.dll
+2026-12-28 13:32:56.296   Time stamp of our file: 2026-12-13 22:27:14.000
+2026-12-28 13:32:56.296   Dest file exists.
+2026-12-28 13:32:56.296   Time stamp of existing file: 2026-11-03 14:03:38.000
+2026-12-28 13:32:56.296   Installing the file.
+2026-12-28 13:32:56.298   Successfully installed the file.
+2026-12-28 13:32:56.298   -- Icon entry --
+2026-12-28 13:32:56.298   Dest filename: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\宇海VPN.lnk
+2026-12-28 13:32:56.299   Creating the icon.
+2026-12-28 13:32:56.323   Successfully created the icon.
+2026-12-28 13:32:56.332   Saving uninstall information.
+2026-12-28 13:32:56.332   Renaming uninstaller.
+2026-12-28 13:32:56.332   Deleting uninstall key left over from previous administrative 64-bit install.
+2026-12-28 13:32:56.333   Creating new uninstall key: HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Uninstall\{7C2E9A14-6B0F-4E2A-9D55-1F0A8C3E6B21}_is1
+2026-12-28 13:32:56.333   Writing uninstall key values.
+2026-12-28 13:32:56.334   Detected previous non administrative install? No
+2026-12-28 13:32:56.334   Detected previous administrative 32-bit install? No
+2026-12-28 13:32:56.343   Installation process succeeded.
+2026-12-28 13:32:56.347   Attempting to restart applications.
+2026-12-28 13:32:56.371   Need to restart Windows? No
+2026-12-28 13:32:56.507   Deinitializing Setup.
+2026-12-28 13:32:56.513   Log closed.

@@ -1,0 +1,31 @@
+{
+ "status": "disconnected",
+ "line": null,
+ "held": false,
+ "seconds": 17,
+ "down": 65095621,
+ "up": 1091324,
+ "notice": null,
+ "failure": null,
+ "diagnostics": [
+  {
+   "stage": "connected",
+   "error_code": "",
+   "error_text": "",
+   "service_state": "",
+   "log_summary": "",
+   "line_id": "w3",
+   "country_code": "JP",
+   "elapsed_ms": 1574
+  }
+ ],
+ "page": "/home",
+ "size": [
+  1064.0,
+  701.0,
+  1.0
+ ],
+ "rss_mb": 185,
+ "up_s": 27,
+ "errors": 0
+}

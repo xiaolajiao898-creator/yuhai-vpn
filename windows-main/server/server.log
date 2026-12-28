@@ -1,0 +1,825 @@
+Xray 26.9.9 (Xray, Penetrates Everything.) 52a412d-yh1 (go1.27.5 windows/amd64)
+A unified platform for anti-censorship.
+2026/12/28 13:37:09.605987 [Info] infra/conf/serial: Reading config: &{Name:lab-out/windows-main\server\server.json Format:json}
+2026/12/28 13:37:09.609600 [Warning] common/errors: The feature Shadowsocks (with no Forward Secrecy, etc.) is deprecated, not recommended for using and might be removed. Please migrate to VLESS Encryption as soon as possible.
+2026/12/28 13:37:09.612114 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+2026/12/28 13:37:09.615134 [Info] app/dns: DNS: created DOH client for https://1.1.1.1/dns-query, with h2c false
+2026/12/28 13:37:09.632374 [Info] transport/internet/tcp: listening TCP on 0.0.0.0:24001
+2026/12/28 13:37:09.632775 [Info] transport/internet/udp: listening UDP on 0.0.0.0:24001
+2026/12/28 13:37:09.632775 [Info] transport/internet/tcp: listening TCP on 0.0.0.0:24002
+2026/12/28 13:37:09.636320 [Warning] core: Xray 26.9.9 started
+Xray 26.9.9 (Xray, Penetrates Everything.) 52a412d-yh1 (go1.27.5 windows/amd64)
+A unified platform for anti-censorship.
+2026/12/28 13:37:17.835089 [Info] infra/conf/serial: Reading config: &{Name:lab-out/windows-main\server\server.json Format:json}
+2026/12/28 13:37:17.862854 [Warning] common/errors: The feature Shadowsocks (with no Forward Secrecy, etc.) is deprecated, not recommended for using and might be removed. Please migrate to VLESS Encryption as soon as possible.
+2026/12/28 13:37:17.862854 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+2026/12/28 13:37:17.864453 [Info] app/dns: DNS: created DOH client for https://1.1.1.1/dns-query, with h2c false
+2026/12/28 13:37:17.873849 [Info] transport/internet/tcp: listening TCP on 0.0.0.0:24001
+2026/12/28 13:37:17.873849 [Info] transport/internet/udp: listening UDP on 0.0.0.0:24001
+2026/12/28 13:37:17.873849 [Info] transport/internet/tcp: listening TCP on 0.0.0.0:24002
+2026/12/28 13:37:17.873849 [Warning] core: Xray 26.9.9 started
+2026/12/28 13:37:32.186333 [Info] [1280552279] proxy/shadowsocks_2022: tunnelling request to tcp:1.1.1.1:443
+2026/12/28 13:37:32.186333 [Info] [1280552279] app/dispatcher: taking detour [out] for [tcp:1.1.1.1:443]
+2026/12/28 13:37:32.186333 [Info] [1280552279] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:37:32.186333 from 10.1.0.13:64825 accepted 1.1.1.1:443 [ss -> out]
+2026/12/28 13:37:32.226879 [Info] [1280552279] proxy/freedom: connection opened to tcp:1.1.1.1:443, local endpoint 10.1.0.13:64826, remote endpoint 1.1.1.1:443
+2026/12/28 13:37:32.262922 [Info] [376644177] proxy/shadowsocks_2022: tunnelling request to tcp:1.1.1.1:443
+2026/12/28 13:37:32.262922 [Info] [376644177] app/dispatcher: taking detour [out] for [tcp:1.1.1.1:443]
+2026/12/28 13:37:32.262922 [Info] [376644177] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:37:32.262922 from 10.1.0.13:64828 accepted 1.1.1.1:443 [ss -> out]
+2026/12/28 13:37:32.272031 [Info] [376644177] proxy/freedom: connection opened to tcp:1.1.1.1:443, local endpoint 10.1.0.13:64829, remote endpoint 1.1.1.1:443
+2026/12/28 13:37:32.576969 [Info] [3923408380] proxy/shadowsocks_2022: tunnelling request to tcp:client.wns.windows.com:443
+2026/12/28 13:37:32.576969 [Info] [3771225351] proxy/shadowsocks_2022: tunnelling request to tcp:www.msftconnecttest.com:80
+2026/12/28 13:37:32.577340 [Info] [3771225351] app/dispatcher: taking detour [out] for [tcp:www.msftconnecttest.com:80]
+2026/12/28 13:37:32.577340 [Info] [3923408380] app/dispatcher: taking detour [out] for [tcp:client.wns.windows.com:443]
+2026/12/28 13:37:32.577340 [Info] app/dns: DOH//1.1.1.1 querying: www.msftconnecttest.com.
+2026/12/28 13:37:32.577340 from 10.1.0.13:64839 accepted www.msftconnecttest.com:80 [ss -> out]
+2026/12/28 13:37:32.577340 from 10.1.0.13:64838 accepted client.wns.windows.com:443 [ss -> out]
+2026/12/28 13:37:32.577340 [Info] app/dns: DOH//1.1.1.1 querying: client.wns.windows.com.
+2026/12/28 13:37:32.578253 [Info] app/dispatcher: taking detour [out] for [tcp:1.1.1.1:443]
+2026/12/28 13:37:32.578253 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:37:32.578253 from DNS accepted https://1.1.1.1/dns-query [dns-in -> out]
+2026/12/28 13:37:32.578253 from DNS accepted https://1.1.1.1/dns-query [dns-in -> out]
+2026/12/28 13:37:32.578774 [Info] app/dispatcher: taking detour [out] for [tcp:1.1.1.1:443]
+2026/12/28 13:37:32.578774 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:37:32.596956 [Info] proxy/freedom: connection opened to tcp:1.1.1.1:443, local endpoint 10.1.0.13:64842, remote endpoint 1.1.1.1:443
+2026/12/28 13:37:32.596956 [Info] proxy/freedom: connection opened to tcp:1.1.1.1:443, local endpoint 10.1.0.13:64841, remote endpoint 1.1.1.1:443
+2026/12/28 13:37:32.686625 [Info] app/dns: DOH//1.1.1.1 got answer: www.msftconnecttest.com. TypeA -> [2.18.67.213 23.15.3.150], rtt: 109.2844ms, lock: 0s
+2026/12/28 13:37:32.686625 [Info] app/dns: DOH//1.1.1.1 got answer: client.wns.windows.com. TypeA -> [104.208.203.90], rtt: 109.2844ms, lock: 0s
+2026/12/28 13:37:32.686625 [Info] [3923408380] transport/internet/tcp: dialing TCP to tcp:client.wns.windows.com:443
+2026/12/28 13:37:32.686625 [Info] [3771225351] transport/internet/tcp: dialing TCP to tcp:www.msftconnecttest.com:80
+2026/12/28 13:37:32.686625 [Info] [3923408380] transport/internet: replace destination with tcp:104.208.203.90:443
+2026/12/28 13:37:32.686625 [Info] [3771225351] transport/internet: replace destination with tcp:23.15.3.150:80
+2026/12/28 13:37:32.704148 [Info] [3923408380] proxy/freedom: connection opened to tcp:client.wns.windows.com:443, local endpoint 10.1.0.13:64845, remote endpoint 104.208.203.90:443
+2026/12/28 13:37:32.704148 [Info] [3771225351] proxy/freedom: connection opened to tcp:www.msftconnecttest.com:80, local endpoint 10.1.0.13:64844, remote endpoint 23.15.3.150:80
+2026/12/28 13:37:32.761062 [Info] [3167275279] proxy/shadowsocks_2022: tunnelling request to tcp:www.gstatic.com:443
+2026/12/28 13:37:32.761062 [Info] [3167275279] app/dispatcher: taking detour [out] for [tcp:www.gstatic.com:443]
+2026/12/28 13:37:32.769235 from 10.1.0.13:64846 accepted www.gstatic.com:443 [ss -> out]
+2026/12/28 13:37:32.769235 [Info] app/dns: DOH//1.1.1.1 querying: www.gstatic.com.
+2026/12/28 13:37:32.777402 [Info] app/dns: DOH//1.1.1.1 got answer: www.gstatic.com. TypeA -> [142.251.155.120 142.251.150.120 142.251.156.120 142.251.157.120 142.251.154.120 142.251.151.120 142.251.153.120 142.251.152.120], rtt: 15.83ms, lock: 0s
+2026/12/28 13:37:32.778433 [Info] [3167275279] transport/internet/tcp: dialing TCP to tcp:www.gstatic.com:443
+2026/12/28 13:37:32.778433 [Info] [3167275279] transport/internet: replace destination with tcp:142.251.157.120:443
+2026/12/28 13:37:32.795595 [Info] [3167275279] proxy/freedom: connection opened to tcp:www.gstatic.com:443, local endpoint 10.1.0.13:64847, remote endpoint 142.251.157.120:443
+2026/12/28 13:37:33.259273 [Info] [2291766657] proxy/shadowsocks_2022: tunnelling request to tcp:198.18.0.10:80
+2026/12/28 13:37:33.259273 [Info] [2291766657] app/dispatcher: taking detour [mark] for [tcp:198.18.0.10:80]
+2026/12/28 13:37:33.259273 [Info] [2291766657] transport/internet/tcp: dialing TCP to tcp:127.0.0.1:24080
+2026/12/28 13:37:33.259273 from 10.1.0.13:64850 accepted 198.18.0.10:80 [ss -> mark]
+2026/12/28 13:37:33.261226 [Info] [2291766657] proxy/freedom: connection opened to tcp:127.0.0.1:24080, local endpoint 127.0.0.1:64851, remote endpoint 127.0.0.1:24080
+2026/12/28 13:37:33.363705 [Info] [3598965633] proxy/shadowsocks_2022: tunnelling request to tcp:client.wns.windows.com:443
+2026/12/28 13:37:33.366270 from 10.1.0.13:64854 accepted client.wns.windows.com:443 [ss -> out]
+2026/12/28 13:37:33.366270 from 10.1.0.13:64855 accepted client.wns.windows.com:443 [ss -> out]
+2026/12/28 13:37:33.366270 [Info] [3598965633] app/dispatcher: taking detour [out] for [tcp:client.wns.windows.com:443]
+2026/12/28 13:37:33.366270 [Info] [3598965633] transport/internet/tcp: dialing TCP to tcp:client.wns.windows.com:443
+2026/12/28 13:37:33.366270 [Info] [3598965633] transport/internet: replace destination with tcp:104.208.203.90:443
+2026/12/28 13:37:33.366270 [Info] [3887922124] proxy/shadowsocks_2022: tunnelling request to tcp:client.wns.windows.com:443
+2026/12/28 13:37:33.366270 [Info] [3887922124] app/dispatcher: taking detour [out] for [tcp:client.wns.windows.com:443]
+2026/12/28 13:37:33.366270 [Info] [3887922124] transport/internet/tcp: dialing TCP to tcp:client.wns.windows.com:443
+2026/12/28 13:37:33.366270 [Info] [3887922124] transport/internet: replace destination with tcp:104.208.203.90:443
+2026/12/28 13:37:33.368313 [Info] [3887922124] proxy/freedom: connection opened to tcp:client.wns.windows.com:443, local endpoint 10.1.0.13:64857, remote endpoint 104.208.203.90:443
+2026/12/28 13:37:33.374941 [Info] [3598965633] proxy/freedom: connection opened to tcp:client.wns.windows.com:443, local endpoint 10.1.0.13:64856, remote endpoint 104.208.203.90:443
+2026/12/28 13:37:33.730878 [Info] [2824268237] proxy/shadowsocks_2022: tunnelling request to tcp:www.gstatic.com:80
+2026/12/28 13:37:33.737580 [Info] [2824268237] app/dispatcher: taking detour [out] for [tcp:www.gstatic.com:80]
+2026/12/28 13:37:33.737580 [Info] [2824268237] transport/internet/tcp: dialing TCP to tcp:www.gstatic.com:80
+2026/12/28 13:37:33.737580 [Info] [2824268237] transport/internet: replace destination with tcp:142.251.154.120:80
+2026/12/28 13:37:33.737580 from 10.1.0.13:64859 accepted www.gstatic.com:80 [ss -> out]
+2026/12/28 13:37:33.748284 [Info] [2824268237] proxy/freedom: connection opened to tcp:www.gstatic.com:80, local endpoint 10.1.0.13:64860, remote endpoint 142.251.154.120:80
+2026/12/28 13:37:33.879592 [Info] [3299891863] proxy/shadowsocks_2022: tunnelling request to tcp:198.18.0.10:80
+2026/12/28 13:37:33.879592 [Info] [3299891863] app/dispatcher: taking detour [mark] for [tcp:198.18.0.10:80]
+2026/12/28 13:37:33.879592 from 10.1.0.13:64862 accepted 198.18.0.10:80 [ss -> mark]
+2026/12/28 13:37:33.879592 [Info] [3299891863] transport/internet/tcp: dialing TCP to tcp:127.0.0.1:24080
+2026/12/28 13:37:33.880807 [Info] [3299891863] proxy/freedom: connection opened to tcp:127.0.0.1:24080, local endpoint 127.0.0.1:64863, remote endpoint 127.0.0.1:24080
+2026/12/28 13:37:34.223076 [Info] [756621816] proxy/shadowsocks_2022: tunnelling request to tcp:www.gstatic.com:443
+2026/12/28 13:37:34.223076 [Info] [756621816] app/dispatcher: taking detour [out] for [tcp:www.gstatic.com:443]
+2026/12/28 13:37:34.223076 [Info] [756621816] transport/internet/tcp: dialing TCP to tcp:www.gstatic.com:443
+2026/12/28 13:37:34.223076 from 10.1.0.13:64865 accepted www.gstatic.com:443 [ss -> out]
+2026/12/28 13:37:34.223076 [Info] [756621816] transport/internet: replace destination with tcp:142.251.155.120:443
+2026/12/28 13:37:34.246244 [Info] [756621816] proxy/freedom: connection opened to tcp:www.gstatic.com:443, local endpoint 10.1.0.13:64866, remote endpoint 142.251.155.120:443
+2026/12/28 13:37:45.188941 [Info] [2115858098] proxy/shadowsocks_2022: tunnelling request to tcp:198.18.0.10:80
+2026/12/28 13:37:45.188941 [Info] [2115858098] app/dispatcher: taking detour [mark] for [tcp:198.18.0.10:80]
+2026/12/28 13:37:45.188941 from 10.1.0.13:64869 accepted 198.18.0.10:80 [ss -> mark]
+2026/12/28 13:37:45.188941 [Info] [2115858098] transport/internet/tcp: dialing TCP to tcp:127.0.0.1:24080
+2026/12/28 13:37:45.189576 [Info] [2115858098] proxy/freedom: connection opened to tcp:127.0.0.1:24080, local endpoint 127.0.0.1:64870, remote endpoint 127.0.0.1:24080
+2026/12/28 13:37:45.251409 [Info] [3631416160] proxy/shadowsocks_2022: tunnelling request to tcp:www.gstatic.com:443
+2026/12/28 13:37:45.251409 [Info] [3631416160] app/dispatcher: taking detour [out] for [tcp:www.gstatic.com:443]
+2026/12/28 13:37:45.253979 [Info] [3631416160] transport/internet/tcp: dialing TCP to tcp:www.gstatic.com:443
+2026/12/28 13:37:45.254491 [Info] [3631416160] transport/internet: replace destination with tcp:142.251.151.120:443
+2026/12/28 13:37:45.254491 from 10.1.0.13:64872 accepted www.gstatic.com:443 [ss -> out]
+2026/12/28 13:37:45.262129 [Info] [3631416160] proxy/freedom: connection opened to tcp:www.gstatic.com:443, local endpoint 10.1.0.13:64873, remote endpoint 142.251.151.120:443
+2026/12/28 13:37:52.842482 [Info] [551204395] proxy/shadowsocks_2022: tunnelling request to tcp:www.gstatic.com:443
+2026/12/28 13:37:52.842482 [Info] [551204395] app/dispatcher: taking detour [out] for [tcp:www.gstatic.com:443]
+2026/12/28 13:37:52.842482 from 10.1.0.13:64881 accepted www.gstatic.com:443 [ss -> out]
+2026/12/28 13:37:52.842482 [Info] [551204395] transport/internet/tcp: dialing TCP to tcp:www.gstatic.com:443
+2026/12/28 13:37:52.842898 [Info] [551204395] transport/internet: replace destination with tcp:142.251.151.120:443
+2026/12/28 13:37:52.851141 [Info] [551204395] proxy/freedom: connection opened to tcp:www.gstatic.com:443, local endpoint 10.1.0.13:64882, remote endpoint 142.251.151.120:443
+2026/12/28 13:38:07.369495 [Info] [1889087509] proxy/shadowsocks_2022: tunnelling request to udp:168.61.215.74:123
+2026/12/28 13:38:07.369495 from 10.1.0.13:55781 accepted 168.61.215.74:123 [ss -> out]
+2026/12/28 13:38:07.369495 [Info] [1889087509] app/dispatcher: taking detour [out] for [udp:168.61.215.74:123]
+2026/12/28 13:38:07.371611 [Info] [1889087509] proxy/freedom: connection opened to udp:168.61.215.74:123, local endpoint [::]:55782, remote endpoint 168.61.215.74:123
+2026/12/28 13:38:11.354050 [Info] [665133780] proxy/shadowsocks_2022: tunnelling request to tcp:hosted-compute-request-orchestrator-gccus02-01.githubapp.com:443
+2026/12/28 13:38:11.354050 [Info] [665133780] app/dispatcher: taking detour [out] for [tcp:hosted-compute-request-orchestrator-gccus02-01.githubapp.com:443]
+2026/12/28 13:38:11.354050 from 10.1.0.13:64890 accepted hosted-compute-request-orchestrator-gccus02-01.githubapp.com:443 [ss -> out]
+2026/12/28 13:38:11.354050 [Info] app/dns: DOH//1.1.1.1 querying: hosted-compute-request-orchestrator-gccus02-01.githubapp.com.
+2026/12/28 13:38:11.368835 [Info] app/dns: DOH//1.1.1.1 got answer: hosted-compute-request-orchestrator-gccus02-01.githubapp.com. TypeA -> [140.82.113.24], rtt: 14.7845ms, lock: 0s
+2026/12/28 13:38:11.368835 [Info] [665133780] transport/internet/tcp: dialing TCP to tcp:hosted-compute-request-orchestrator-gccus02-01.githubapp.com:443
+2026/12/28 13:38:11.368835 [Info] [665133780] transport/internet: replace destination with tcp:140.82.113.24:443
+2026/12/28 13:38:11.376655 [Info] [665133780] proxy/freedom: connection opened to tcp:hosted-compute-request-orchestrator-gccus02-01.githubapp.com:443, local endpoint 10.1.0.13:64891, remote endpoint 140.82.113.24:443
+2026/12/28 13:38:12.843324 [Info] [3876315226] proxy/shadowsocks_2022: tunnelling request to tcp:www.gstatic.com:443
+2026/12/28 13:38:12.843324 [Info] [3876315226] app/dispatcher: taking detour [out] for [tcp:www.gstatic.com:443]
+2026/12/28 13:38:12.843324 from 10.1.0.13:64893 accepted www.gstatic.com:443 [ss -> out]
+2026/12/28 13:38:12.843324 [Info] [3876315226] transport/internet/tcp: dialing TCP to tcp:www.gstatic.com:443
+2026/12/28 13:38:12.843324 [Info] [3876315226] transport/internet: replace destination with tcp:142.251.151.120:443
+2026/12/28 13:38:12.851243 [Info] [3876315226] proxy/freedom: connection opened to tcp:www.gstatic.com:443, local endpoint 10.1.0.13:64894, remote endpoint 142.251.151.120:443
+2026/12/28 13:38:16.112216 [Info] [1736306369] proxy/shadowsocks_2022: tunnelling request to tcp:www.gstatic.com:443
+2026/12/28 13:38:16.112216 [Info] [1736306369] app/dispatcher: taking detour [out] for [tcp:www.gstatic.com:443]
+2026/12/28 13:38:16.112216 from 10.1.0.13:64897 accepted www.gstatic.com:443 [ss -> out]
+2026/12/28 13:38:16.112216 [Info] [1736306369] transport/internet/tcp: dialing TCP to tcp:www.gstatic.com:443
+2026/12/28 13:38:16.112216 [Info] [1736306369] transport/internet: replace destination with tcp:142.251.150.120:443
+2026/12/28 13:38:16.122296 [Info] [1736306369] proxy/freedom: connection opened to tcp:www.gstatic.com:443, local endpoint 10.1.0.13:64898, remote endpoint 142.251.150.120:443
+2026/12/28 13:38:18.038080 [Info] [3887922124] app/proxyman/inbound: connection ends > shadowsocks: serve TCP from 10.1.0.13:64855: download: read tcp 10.1.0.13:24001->10.1.0.13:64855: wsarecv: An existing connection was forcibly closed by the remote host. | upload: write tcp 10.1.0.13:24001->10.1.0.13:64855: wsasend: An existing connection was forcibly closed by the remote host.
+2026/12/28 13:38:30.045056 [Info] [1884466301] proxy/vless/inbound: firstLen = 1186
+2026/12/28 13:38:30.045056 [Info] [1884466301] proxy/vless/inbound: received request for tcp:1.1.1.1:443
+2026/12/28 13:38:30.045056 [Info] [1884466301] app/dispatcher: taking detour [out] for [tcp:1.1.1.1:443]
+2026/12/28 13:38:30.045056 [Info] [1884466301] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:38:30.045056 from 10.1.0.13:65024 accepted tcp:1.1.1.1:443 [vless -> out]
+2026/12/28 13:38:30.062815 [Info] [1884466301] proxy/freedom: connection opened to tcp:1.1.1.1:443, local endpoint 10.1.0.13:65027, remote endpoint 1.1.1.1:443
+2026/12/28 13:38:30.111948 [Info] [2211807429] proxy/vless/inbound: firstLen = 1186
+2026/12/28 13:38:30.111948 [Info] [2211807429] proxy/vless/inbound: received request for tcp:1.1.1.1:443
+2026/12/28 13:38:30.111948 [Info] [2211807429] app/dispatcher: taking detour [out] for [tcp:1.1.1.1:443]
+2026/12/28 13:38:30.111948 [Info] [2211807429] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:38:30.111948 from 10.1.0.13:65028 accepted tcp:1.1.1.1:443 [vless -> out]
+2026/12/28 13:38:30.131841 [Info] [2211807429] proxy/freedom: connection opened to tcp:1.1.1.1:443, local endpoint 10.1.0.13:65030, remote endpoint 1.1.1.1:443
+2026/12/28 13:38:30.238505 [Info] [4085775906] proxy/vless/inbound: firstLen = 395
+2026/12/28 13:38:30.238505 [Info] [4085775906] proxy/vless/inbound: received request for tcp:www.msftconnecttest.com:80
+2026/12/28 13:38:30.238505 [Info] [4085775906] app/dispatcher: taking detour [out] for [tcp:www.msftconnecttest.com:80]
+2026/12/28 13:38:30.238505 [Info] app/dns: DOH//1.1.1.1 querying: www.msftconnecttest.com.
+2026/12/28 13:38:30.238505 from 10.1.0.13:65034 accepted tcp:www.msftconnecttest.com:80 [vless -> out]
+2026/12/28 13:38:30.240200 [Info] [125991466] proxy/vless/inbound: firstLen = 1056
+2026/12/28 13:38:30.240200 [Info] [125991466] proxy/vless/inbound: received request for tcp:client.wns.windows.com:443
+2026/12/28 13:38:30.240200 [Info] [125991466] app/dispatcher: taking detour [out] for [tcp:client.wns.windows.com:443]
+2026/12/28 13:38:30.240200 [Info] [125991466] transport/internet/tcp: dialing TCP to tcp:client.wns.windows.com:443
+2026/12/28 13:38:30.240200 [Info] [125991466] transport/internet: replace destination with tcp:104.208.203.90:443
+2026/12/28 13:38:30.240200 from 10.1.0.13:65035 accepted tcp:client.wns.windows.com:443 [vless -> out]
+2026/12/28 13:38:30.256015 [Info] app/dns: DOH//1.1.1.1 got answer: www.msftconnecttest.com. TypeA -> [23.15.3.135 2.18.67.213], rtt: 17.5107ms, lock: 0s
+2026/12/28 13:38:30.256015 [Info] [125991466] proxy/freedom: connection opened to tcp:client.wns.windows.com:443, local endpoint 10.1.0.13:65041, remote endpoint 104.208.203.90:443
+2026/12/28 13:38:30.256015 [Info] [4085775906] transport/internet/tcp: dialing TCP to tcp:www.msftconnecttest.com:80
+2026/12/28 13:38:30.256015 [Info] [4085775906] transport/internet: replace destination with tcp:2.18.67.213:80
+2026/12/28 13:38:30.258437 [Info] [899074273] proxy/vless/inbound: firstLen = 1186
+2026/12/28 13:38:30.258437 [Info] [899074273] proxy/vless/inbound: received request for tcp:www.gstatic.com:443
+2026/12/28 13:38:30.258437 [Info] [899074273] app/dispatcher: taking detour [out] for [tcp:www.gstatic.com:443]
+2026/12/28 13:38:30.258437 [Info] app/dns: DOH//1.1.1.1 querying: www.gstatic.com.
+2026/12/28 13:38:30.258437 from 10.1.0.13:65039 accepted tcp:www.gstatic.com:443 [vless -> out]
+2026/12/28 13:38:30.268982 [Info] [4085775906] proxy/freedom: connection opened to tcp:www.msftconnecttest.com:80, local endpoint 10.1.0.13:65042, remote endpoint 2.18.67.213:80
+2026/12/28 13:38:30.268982 [Info] app/dns: DOH//1.1.1.1 got answer: www.gstatic.com. TypeA -> [142.251.150.120 142.251.152.120 142.251.154.120 142.251.151.120 142.251.155.120 142.251.153.120 142.251.157.120 142.251.156.120], rtt: 10.5444ms, lock: 0s
+2026/12/28 13:38:30.273748 [Info] [899074273] transport/internet/tcp: dialing TCP to tcp:www.gstatic.com:443
+2026/12/28 13:38:30.273748 [Info] [899074273] transport/internet: replace destination with tcp:142.251.153.120:443
+2026/12/28 13:38:30.283570 [Info] [899074273] proxy/freedom: connection opened to tcp:www.gstatic.com:443, local endpoint 10.1.0.13:65043, remote endpoint 142.251.153.120:443
+2026/12/28 13:38:30.822151 [Info] [4096261391] proxy/vless/inbound: firstLen = 330
+2026/12/28 13:38:30.822151 [Info] [4096261391] proxy/vless/inbound: received request for tcp:198.18.0.10:80
+2026/12/28 13:38:30.822151 [Info] [4096261391] app/dispatcher: taking detour [mark] for [tcp:198.18.0.10:80]
+2026/12/28 13:38:30.822151 [Info] [4096261391] transport/internet/tcp: dialing TCP to tcp:127.0.0.1:24080
+2026/12/28 13:38:30.822151 from 10.1.0.13:65047 accepted tcp:198.18.0.10:80 [vless -> mark]
+2026/12/28 13:38:30.836478 [Info] [4096261391] proxy/freedom: connection opened to tcp:127.0.0.1:24080, local endpoint 127.0.0.1:65049, remote endpoint 127.0.0.1:24080
+2026/12/28 13:38:30.957190 [Info] [2541030420] proxy/vless/inbound: firstLen = 1186
+2026/12/28 13:38:30.957567 [Info] [2541030420] proxy/vless/inbound: received request for tcp:client.wns.windows.com:443
+2026/12/28 13:38:30.957567 [Info] [2541030420] app/dispatcher: taking detour [out] for [tcp:client.wns.windows.com:443]
+2026/12/28 13:38:30.957567 [Info] [2541030420] transport/internet/tcp: dialing TCP to tcp:client.wns.windows.com:443
+2026/12/28 13:38:30.957567 [Info] [2541030420] transport/internet: replace destination with tcp:104.208.203.90:443
+2026/12/28 13:38:30.957567 from 10.1.0.13:65052 accepted tcp:client.wns.windows.com:443 [vless -> out]
+2026/12/28 13:38:30.979199 [Info] [2541030420] proxy/freedom: connection opened to tcp:client.wns.windows.com:443, local endpoint 10.1.0.13:65056, remote endpoint 104.208.203.90:443
+2026/12/28 13:38:30.987035 [Info] [4222581915] proxy/vless/inbound: firstLen = 1186
+2026/12/28 13:38:30.987035 [Info] [4222581915] proxy/vless/inbound: received request for tcp:client.wns.windows.com:443
+2026/12/28 13:38:30.987035 [Info] [4222581915] app/dispatcher: taking detour [out] for [tcp:client.wns.windows.com:443]
+2026/12/28 13:38:30.987035 [Info] [4222581915] transport/internet/tcp: dialing TCP to tcp:client.wns.windows.com:443
+2026/12/28 13:38:30.987035 [Info] [4222581915] transport/internet: replace destination with tcp:104.208.203.90:443
+2026/12/28 13:38:30.987035 from 10.1.0.13:65053 accepted tcp:client.wns.windows.com:443 [vless -> out]
+2026/12/28 13:38:30.993530 [Info] [4222581915] proxy/freedom: connection opened to tcp:client.wns.windows.com:443, local endpoint 10.1.0.13:65057, remote endpoint 104.208.203.90:443
+2026/12/28 13:38:31.112231 [Info] [1413507631] proxy/vless/inbound: firstLen = 217
+2026/12/28 13:38:31.112231 [Info] [1413507631] proxy/vless/inbound: received request for tcp:www.gstatic.com:80
+2026/12/28 13:38:31.112231 [Info] [1413507631] app/dispatcher: taking detour [out] for [tcp:www.gstatic.com:80]
+2026/12/28 13:38:31.112231 [Info] [1413507631] transport/internet/tcp: dialing TCP to tcp:www.gstatic.com:80
+2026/12/28 13:38:31.112231 [Info] [1413507631] transport/internet: replace destination with tcp:142.251.153.120:80
+2026/12/28 13:38:31.112231 from 10.1.0.13:65059 accepted tcp:www.gstatic.com:80 [vless -> out]
+2026/12/28 13:38:31.132060 [Info] [1413507631] proxy/freedom: connection opened to tcp:www.gstatic.com:80, local endpoint 10.1.0.13:65061, remote endpoint 142.251.153.120:80
+2026/12/28 13:38:31.228524 from 10.1.0.13:65063 accepted tcp:198.18.0.10:80 [vless -> mark]
+2026/12/28 13:38:31.228524 [Info] [3237982621] proxy/vless/inbound: firstLen = 284
+2026/12/28 13:38:31.228524 [Info] [3237982621] proxy/vless/inbound: received request for tcp:198.18.0.10:80
+2026/12/28 13:38:31.228524 [Info] [3237982621] app/dispatcher: taking detour [mark] for [tcp:198.18.0.10:80]
+2026/12/28 13:38:31.228524 [Info] [3237982621] transport/internet/tcp: dialing TCP to tcp:127.0.0.1:24080
+2026/12/28 13:38:31.228524 [Info] [3237982621] proxy/freedom: connection opened to tcp:127.0.0.1:24080, local endpoint 127.0.0.1:65065, remote endpoint 127.0.0.1:24080
+2026/12/28 13:38:31.629276 [Info] [2614532639] proxy/vless/inbound: firstLen = 1186
+2026/12/28 13:38:31.629276 [Info] [2614532639] proxy/vless/inbound: received request for tcp:www.gstatic.com:443
+2026/12/28 13:38:31.629276 [Info] [2614532639] app/dispatcher: taking detour [out] for [tcp:www.gstatic.com:443]
+2026/12/28 13:38:31.629276 from 10.1.0.13:65067 accepted tcp:www.gstatic.com:443 [vless -> out]
+2026/12/28 13:38:31.629276 [Info] [2614532639] transport/internet/tcp: dialing TCP to tcp:www.gstatic.com:443
+2026/12/28 13:38:31.629276 [Info] [2614532639] transport/internet: replace destination with tcp:142.251.155.120:443
+2026/12/28 13:38:31.638093 [Info] [2614532639] proxy/freedom: connection opened to tcp:www.gstatic.com:443, local endpoint 10.1.0.13:65069, remote endpoint 142.251.155.120:443
+2026/12/28 13:38:34.926425 [Info] [718521563] proxy/vless/inbound: firstLen = 1186
+2026/12/28 13:38:34.926425 [Info] [718521563] proxy/vless/inbound: received request for tcp:hosted-compute-watchdog-gccus02-01.githubapp.com:443
+2026/12/28 13:38:34.926425 [Info] [718521563] app/dispatcher: taking detour [out] for [tcp:hosted-compute-watchdog-gccus02-01.githubapp.com:443]
+2026/12/28 13:38:34.926425 [Info] app/dns: DOH//1.1.1.1 querying: hosted-compute-watchdog-gccus02-01.githubapp.com.
+2026/12/28 13:38:34.926425 from 10.1.0.13:65076 accepted tcp:hosted-compute-watchdog-gccus02-01.githubapp.com:443 [vless -> out]
+2026/12/28 13:38:34.953427 [Info] app/dns: DOH//1.1.1.1 got answer: hosted-compute-watchdog-gccus02-01.githubapp.com. TypeA -> [140.82.114.24], rtt: 27.0018ms, lock: 0s
+2026/12/28 13:38:34.956435 [Info] [718521563] transport/internet/tcp: dialing TCP to tcp:hosted-compute-watchdog-gccus02-01.githubapp.com:443
+2026/12/28 13:38:34.956435 [Info] [718521563] transport/internet: replace destination with tcp:140.82.114.24:443
+2026/12/28 13:38:34.963639 [Info] [718521563] proxy/freedom: connection opened to tcp:hosted-compute-watchdog-gccus02-01.githubapp.com:443, local endpoint 10.1.0.13:65078, remote endpoint 140.82.114.24:443
+2026/12/28 13:38:38.500425 [Info] [477154746] proxy/vless/inbound: firstLen = 1186
+2026/12/28 13:38:38.500425 [Info] [477154746] proxy/vless/inbound: received request for tcp:8.8.8.8:443
+2026/12/28 13:38:38.500425 [Info] [477154746] app/dispatcher: taking detour [out] for [tcp:8.8.8.8:443]
+2026/12/28 13:38:38.500425 [Info] [477154746] transport/internet/tcp: dialing TCP to tcp:8.8.8.8:443
+2026/12/28 13:38:38.500425 from 10.1.0.13:65080 accepted tcp:8.8.8.8:443 [vless -> out]
+2026/12/28 13:38:38.508446 [Info] [477154746] proxy/freedom: connection opened to tcp:8.8.8.8:443, local endpoint 10.1.0.13:65082, remote endpoint 8.8.8.8:443
+2026/12/28 13:38:38.847648 [Info] [3923408380] app/proxyman/inbound: connection ends > shadowsocks: serve TCP from 10.1.0.13:64838: upload: write tcp 10.1.0.13:24001->10.1.0.13:64838: wsasend: An established connection was aborted by the software in your host machine.
+2026/12/28 13:38:45.544374 from 10.1.0.13:65091 accepted tcp:1.0.0.1:80 [vless -> block]
+2026/12/28 13:38:45.544374 [Info] [1201645680] proxy/vless/inbound: firstLen = 124
+2026/12/28 13:38:45.544374 [Info] [1201645680] proxy/vless/inbound: received request for tcp:1.0.0.1:80
+2026/12/28 13:38:45.544374 [Info] [1201645680] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:45.544374 from 10.1.0.13:65095 accepted tcp:1.0.0.1:80 [vless -> block]
+2026/12/28 13:38:45.544374 [Info] [2608832853] proxy/vless/inbound: firstLen = 236
+2026/12/28 13:38:45.544374 [Info] [2608832853] proxy/vless/inbound: received request for tcp:1.0.0.1:80
+2026/12/28 13:38:45.544374 [Info] [2608832853] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:45.544942 from 10.1.0.13:65096 accepted tcp:1.0.0.1:80 [vless -> block]
+2026/12/28 13:38:45.544942 [Info] [2863601407] proxy/vless/inbound: firstLen = 154
+2026/12/28 13:38:45.544942 [Info] [2863601407] proxy/vless/inbound: received request for tcp:1.0.0.1:80
+2026/12/28 13:38:45.544942 [Info] [2863601407] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:45.544942 [Info] [1663527855] proxy/vless/inbound: firstLen = 150
+2026/12/28 13:38:45.545304 from 10.1.0.13:65092 accepted tcp:1.0.0.1:80 [vless -> block]
+2026/12/28 13:38:45.545304 [Info] [1663527855] proxy/vless/inbound: received request for tcp:1.0.0.1:80
+2026/12/28 13:38:45.545304 [Info] [1663527855] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:45.545304 [Info] [4222612708] proxy/vless/inbound: firstLen = 348
+2026/12/28 13:38:45.545304 [Info] [4222612708] proxy/vless/inbound: received request for tcp:1.0.0.1:80
+2026/12/28 13:38:45.545304 [Info] [4222612708] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:45.545304 from 10.1.0.13:65101 accepted tcp:1.0.0.1:80 [vless -> block]
+2026/12/28 13:38:45.552343 [Info] [1217648025] proxy/vless/inbound: firstLen = 126
+2026/12/28 13:38:45.552343 [Info] [1217648025] proxy/vless/inbound: received request for tcp:1.0.0.1:80
+2026/12/28 13:38:45.552343 [Info] [1217648025] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:45.552343 from 10.1.0.13:65103 accepted tcp:1.0.0.1:80 [vless -> block]
+2026/12/28 13:38:45.700534 from 10.1.0.13:65113 accepted tcp:1.0.0.1:80 [vless -> block]
+2026/12/28 13:38:45.700534 [Info] [2495957870] proxy/vless/inbound: firstLen = 297
+2026/12/28 13:38:45.700534 [Info] [2495957870] proxy/vless/inbound: received request for tcp:1.0.0.1:80
+2026/12/28 13:38:45.700534 [Info] [2495957870] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:45.702150 from 10.1.0.13:65112 accepted tcp:1.0.0.1:80 [vless -> block]
+2026/12/28 13:38:45.702669 from 10.1.0.13:65111 accepted tcp:1.0.0.1:80 [vless -> block]
+2026/12/28 13:38:45.702669 [Info] [844015698] proxy/vless/inbound: firstLen = 167
+2026/12/28 13:38:45.702669 [Info] [844015698] proxy/vless/inbound: received request for tcp:1.0.0.1:80
+2026/12/28 13:38:45.702669 [Info] [844015698] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:45.702669 [Info] [3537904540] proxy/vless/inbound: firstLen = 182
+2026/12/28 13:38:45.702669 [Info] [3537904540] proxy/vless/inbound: received request for tcp:1.0.0.1:80
+2026/12/28 13:38:45.702669 [Info] [3537904540] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:45.732875 from 10.1.0.13:65117 accepted tcp:1.0.0.1:80 [vless -> block]
+2026/12/28 13:38:45.732875 [Info] [3172038084] proxy/vless/inbound: firstLen = 173
+2026/12/28 13:38:45.732875 [Info] [3172038084] proxy/vless/inbound: received request for tcp:1.0.0.1:80
+2026/12/28 13:38:45.732875 [Info] [3172038084] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:45.741038 [Info] [106439882] proxy/vless/inbound: firstLen = 176
+2026/12/28 13:38:45.741547 [Info] [106439882] proxy/vless/inbound: received request for tcp:1.0.0.1:80
+2026/12/28 13:38:45.741547 [Info] [106439882] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:45.741038 from 10.1.0.13:65118 accepted tcp:1.0.0.1:80 [vless -> block]
+2026/12/28 13:38:45.741547 from 10.1.0.13:65120 accepted tcp:1.0.0.1:80 [vless -> block]
+2026/12/28 13:38:45.741547 [Info] [3450965174] proxy/vless/inbound: firstLen = 222
+2026/12/28 13:38:45.741547 [Info] [3450965174] proxy/vless/inbound: received request for tcp:1.0.0.1:80
+2026/12/28 13:38:45.741547 [Info] [3450965174] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:45.852836 [Info] [2211807429] app/proxyman/outbound: app/proxyman/outbound: failed to process outbound traffic > proxy/freedom: connection ends > proxy/freedom: failed to process request > read tcp 10.1.0.13:24002->10.1.0.13:65028: wsarecv: An existing connection was forcibly closed by the remote host.
+2026/12/28 13:38:45.852836 [Info] [718521563] app/proxyman/outbound: app/proxyman/outbound: failed to process outbound traffic > proxy/freedom: connection ends > proxy/freedom: failed to process request > read tcp 10.1.0.13:24002->10.1.0.13:65076: wsarecv: An existing connection was forcibly closed by the remote host.
+2026/12/28 13:38:45.858450 [Info] [4222581915] app/proxyman/outbound: app/proxyman/outbound: failed to process outbound traffic > proxy/freedom: connection ends > proxy/freedom: failed to process request > read tcp 10.1.0.13:24002->10.1.0.13:65053: wsarecv: An existing connection was forcibly closed by the remote host.
+2026/12/28 13:38:45.858450 [Info] [477154746] app/proxyman/outbound: app/proxyman/outbound: failed to process outbound traffic > proxy/freedom: connection ends > proxy/freedom: failed to process request > read tcp 10.1.0.13:24002->10.1.0.13:65080: wsarecv: An existing connection was forcibly closed by the remote host.
+2026/12/28 13:38:45.858450 [Info] [2541030420] app/proxyman/outbound: app/proxyman/outbound: failed to process outbound traffic > proxy/freedom: connection ends > proxy/freedom: failed to process request > read tcp 10.1.0.13:24002->10.1.0.13:65052: wsarecv: An existing connection was forcibly closed by the remote host.
+2026/12/28 13:38:47.646893 from tcp:10.66.0.2:53670 accepted tcp:1.1.1.1:443 [wg -> out]
+2026/12/28 13:38:47.646893 [Info] [683231622] proxy/wireguard: processing from tcp:10.66.0.2:53670 to tcp:1.1.1.1:443
+2026/12/28 13:38:47.646893 [Info] [683231622] app/dispatcher: taking detour [out] for [tcp:1.1.1.1:443]
+2026/12/28 13:38:47.646893 [Info] [683231622] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:38:47.662416 [Info] [683231622] proxy/freedom: connection opened to tcp:1.1.1.1:443, local endpoint 10.1.0.13:65304, remote endpoint 1.1.1.1:443
+2026/12/28 13:38:47.728852 from tcp:10.66.0.2:47600 accepted tcp:1.1.1.1:443 [wg -> out]
+2026/12/28 13:38:47.728852 [Info] [2631246796] proxy/wireguard: processing from tcp:10.66.0.2:47600 to tcp:1.1.1.1:443
+2026/12/28 13:38:47.728852 [Info] [2631246796] app/dispatcher: taking detour [out] for [tcp:1.1.1.1:443]
+2026/12/28 13:38:47.728852 [Info] [2631246796] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:38:47.750578 [Info] [2631246796] proxy/freedom: connection opened to tcp:1.1.1.1:443, local endpoint 10.1.0.13:65310, remote endpoint 1.1.1.1:443
+2026/12/28 13:38:47.943989 [Info] [1201819224] proxy/wireguard: processing from tcp:10.66.0.2:36618 to tcp:142.251.155.120:443
+2026/12/28 13:38:47.943989 [Info] [1201819224] app/dispatcher: taking detour [out] for [tcp:142.251.155.120:443]
+2026/12/28 13:38:47.943989 [Info] [1201819224] transport/internet/tcp: dialing TCP to tcp:142.251.155.120:443
+2026/12/28 13:38:47.943989 from tcp:10.66.0.2:36618 accepted tcp:142.251.155.120:443 [wg -> out]
+2026/12/28 13:38:47.953976 [Info] [1201819224] proxy/freedom: connection opened to tcp:142.251.155.120:443, local endpoint 10.1.0.13:65323, remote endpoint 142.251.155.120:443
+2026/12/28 13:38:48.058319 [Info] [3599463214] proxy/wireguard: processing from tcp:10.66.0.2:61746 to tcp:1.0.0.1:80
+2026/12/28 13:38:48.058319 [Info] [3599463214] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:48.058319 [Info] [810600305] proxy/wireguard: processing from tcp:10.66.0.2:43262 to tcp:1.0.0.1:80
+2026/12/28 13:38:48.058319 [Info] [810600305] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:48.058319 [Info] [2191680486] proxy/wireguard: processing from tcp:10.66.0.2:46803 to tcp:1.0.0.1:80
+2026/12/28 13:38:48.058319 [Info] [2191680486] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:48.058319 [Info] [1309105559] proxy/wireguard: processing from tcp:10.66.0.2:53214 to tcp:1.0.0.1:80
+2026/12/28 13:38:48.058319 [Info] [1309105559] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:48.058837 from tcp:10.66.0.2:61746 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:48.058837 from tcp:10.66.0.2:43262 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:48.058837 from tcp:10.66.0.2:46803 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:48.058837 from tcp:10.66.0.2:53214 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:48.177744 [Info] [3947913589] proxy/wireguard: processing from tcp:10.66.0.2:38851 to tcp:1.0.0.1:80
+2026/12/28 13:38:48.177744 [Info] [3947913589] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:48.177744 [Info] [2184952666] proxy/wireguard: processing from tcp:10.66.0.2:59279 to tcp:1.0.0.1:80
+2026/12/28 13:38:48.177744 [Info] [2184952666] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:48.177744 from tcp:10.66.0.2:38851 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:48.177744 from tcp:10.66.0.2:59279 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:48.229415 [Info] [598838346] proxy/wireguard: processing from tcp:10.66.0.2:22532 to tcp:1.0.0.1:80
+2026/12/28 13:38:48.229415 [Info] [598838346] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:48.229415 [Info] [1695687998] proxy/wireguard: processing from tcp:10.66.0.2:51347 to tcp:1.0.0.1:80
+2026/12/28 13:38:48.229415 [Info] [1695687998] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:48.229415 from tcp:10.66.0.2:22532 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:48.229415 from tcp:10.66.0.2:51347 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:48.247270 [Info] [3034543607] proxy/wireguard: processing from tcp:10.66.0.2:45179 to tcp:1.0.0.1:80
+2026/12/28 13:38:48.247270 [Info] [3034543607] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:48.247270 from tcp:10.66.0.2:45179 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:48.248332 from tcp:10.66.0.2:42505 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:48.248332 [Info] [1864938298] proxy/wireguard: processing from tcp:10.66.0.2:42505 to tcp:1.0.0.1:80
+2026/12/28 13:38:48.248332 [Info] [1864938298] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:48.435008 [Info] [2102164666] proxy/wireguard: processing from tcp:10.66.0.2:62581 to tcp:198.18.0.10:80
+2026/12/28 13:38:48.435008 from tcp:10.66.0.2:62581 accepted tcp:198.18.0.10:80 [wg -> mark]
+2026/12/28 13:38:48.435008 [Info] [2102164666] app/dispatcher: taking detour [mark] for [tcp:198.18.0.10:80]
+2026/12/28 13:38:48.435524 [Info] [2102164666] transport/internet/tcp: dialing TCP to tcp:127.0.0.1:24080
+2026/12/28 13:38:48.435524 [Info] [2102164666] proxy/freedom: connection opened to tcp:127.0.0.1:24080, local endpoint 127.0.0.1:65338, remote endpoint 127.0.0.1:24080
+2026/12/28 13:38:48.620355 [Info] [1715999784] proxy/wireguard: processing from tcp:10.66.0.2:41888 to tcp:1.0.0.1:80
+2026/12/28 13:38:48.620355 [Info] [1715999784] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:48.620355 [Info] [2323798600] proxy/wireguard: processing from tcp:10.66.0.2:51962 to tcp:1.0.0.1:80
+2026/12/28 13:38:48.620355 [Info] [2323798600] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:48.620355 from tcp:10.66.0.2:41888 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:48.620355 from tcp:10.66.0.2:51962 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:48.694339 [Info] [2733317575] proxy/wireguard: processing from tcp:10.66.0.2:36053 to tcp:1.0.0.1:80
+2026/12/28 13:38:48.694339 [Info] [2733317575] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:48.694339 [Info] [2462615173] proxy/wireguard: processing from tcp:10.66.0.2:59884 to tcp:1.0.0.1:80
+2026/12/28 13:38:48.694339 [Info] [2462615173] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:48.694339 from tcp:10.66.0.2:36053 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:48.694339 from tcp:10.66.0.2:59884 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:48.694640 [Info] [631639145] proxy/wireguard: processing from tcp:10.66.0.2:30657 to tcp:1.0.0.1:80
+2026/12/28 13:38:48.694640 [Info] [631639145] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:48.694640 from tcp:10.66.0.2:30657 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:48.746880 [Info] [7026344] proxy/wireguard: processing from tcp:10.66.0.2:20335 to tcp:1.0.0.1:80
+2026/12/28 13:38:48.746880 [Info] [7026344] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:48.746880 from tcp:10.66.0.2:20335 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:48.763521 [Info] [1304602965] proxy/wireguard: processing from tcp:10.66.0.2:46310 to tcp:142.251.155.120:80
+2026/12/28 13:38:48.763521 [Info] [1304602965] app/dispatcher: taking detour [out] for [tcp:142.251.155.120:80]
+2026/12/28 13:38:48.763521 [Info] [1304602965] transport/internet/tcp: dialing TCP to tcp:142.251.155.120:80
+2026/12/28 13:38:48.763521 from tcp:10.66.0.2:46310 accepted tcp:142.251.155.120:80 [wg -> out]
+2026/12/28 13:38:48.781333 [Info] [1304602965] proxy/freedom: connection opened to tcp:142.251.155.120:80, local endpoint 10.1.0.13:65346, remote endpoint 142.251.155.120:80
+2026/12/28 13:38:48.808444 [Info] [524993927] proxy/wireguard: processing from tcp:10.66.0.2:50536 to tcp:1.0.0.1:80
+2026/12/28 13:38:48.808444 [Info] [524993927] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:48.808444 from tcp:10.66.0.2:50536 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:49.045557 [Info] [3804397179] proxy/wireguard: processing from tcp:10.66.0.2:30653 to tcp:1.0.0.1:80
+2026/12/28 13:38:49.045557 [Info] [3804397179] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:49.045557 [Info] [3606006686] proxy/wireguard: processing from tcp:10.66.0.2:61663 to tcp:1.0.0.1:80
+2026/12/28 13:38:49.045557 [Info] [3606006686] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:49.045557 from tcp:10.66.0.2:30653 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:49.045557 from tcp:10.66.0.2:61663 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:49.107055 [Info] [682926735] proxy/wireguard: processing from tcp:10.66.0.2:63602 to tcp:1.0.0.1:80
+2026/12/28 13:38:49.107055 [Info] [2040176379] proxy/wireguard: processing from tcp:10.66.0.2:48689 to tcp:1.0.0.1:80
+2026/12/28 13:38:49.107055 [Info] [682926735] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:49.107055 [Info] [2040176379] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:49.107055 from tcp:10.66.0.2:63602 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:49.107055 from tcp:10.66.0.2:48689 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:49.171693 [Info] [251233194] proxy/wireguard: processing from tcp:10.66.0.2:60330 to tcp:1.0.0.1:80
+2026/12/28 13:38:49.171693 [Info] [251233194] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:49.171693 from tcp:10.66.0.2:60330 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:49.191346 [Info] [1415630366] proxy/wireguard: processing from tcp:10.66.0.2:54437 to tcp:1.0.0.1:80
+2026/12/28 13:38:49.191346 [Info] [1415630366] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:49.191346 [Info] [2248870181] proxy/wireguard: processing from tcp:10.66.0.2:58831 to tcp:1.0.0.1:80
+2026/12/28 13:38:49.191346 [Info] [2248870181] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:49.191346 from tcp:10.66.0.2:54437 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:49.191346 from tcp:10.66.0.2:58831 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:49.232979 [Info] [2167063856] proxy/wireguard: processing from tcp:10.66.0.2:26112 to tcp:1.0.0.1:80
+2026/12/28 13:38:49.232979 [Info] [2167063856] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:49.232979 from tcp:10.66.0.2:26112 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:49.257321 [Info] [931122754] proxy/wireguard: processing from tcp:10.66.0.2:39135 to tcp:1.0.0.1:80
+2026/12/28 13:38:49.257321 [Info] [931122754] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:49.257321 from tcp:10.66.0.2:39135 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:49.376318 [Info] [3545455273] proxy/wireguard: processing from tcp:10.66.0.2:40755 to tcp:1.0.0.1:80
+2026/12/28 13:38:49.376318 [Info] [3545455273] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:49.376318 from tcp:10.66.0.2:40755 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:49.502340 [Info] [930898476] proxy/wireguard: processing from tcp:10.66.0.2:25520 to tcp:1.0.0.1:80
+2026/12/28 13:38:49.502340 [Info] [930898476] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:49.502340 from tcp:10.66.0.2:25520 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:49.592461 [Info] [3740950103] proxy/wireguard: processing from tcp:10.66.0.2:26570 to tcp:1.0.0.1:80
+2026/12/28 13:38:49.592461 [Info] [3740950103] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:49.592461 from tcp:10.66.0.2:26570 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:49.593292 [Info] [1368543178] proxy/wireguard: processing from tcp:10.66.0.2:34704 to tcp:1.0.0.1:80
+2026/12/28 13:38:49.593292 [Info] [1368543178] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:49.593292 from tcp:10.66.0.2:34704 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:49.593292 from tcp:10.66.0.2:24647 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:49.593292 [Info] [3548569498] proxy/wireguard: processing from tcp:10.66.0.2:24647 to tcp:1.0.0.1:80
+2026/12/28 13:38:49.593292 [Info] [3548569498] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:49.675301 [Info] [3542987419] proxy/wireguard: processing from tcp:10.66.0.2:63960 to tcp:1.0.0.1:80
+2026/12/28 13:38:49.675301 from tcp:10.66.0.2:63960 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:49.676112 [Info] [3542987419] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:49.753436 [Info] [2011513295] proxy/wireguard: processing from tcp:10.66.0.2:19464 to tcp:1.0.0.1:80
+2026/12/28 13:38:49.753436 [Info] [2011513295] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:49.753436 from tcp:10.66.0.2:19464 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:49.779768 [Info] [874412243] proxy/wireguard: processing from tcp:10.66.0.2:28614 to tcp:1.0.0.1:80
+2026/12/28 13:38:49.779768 [Info] [874412243] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:49.779768 from tcp:10.66.0.2:28614 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:49.922067 [Info] [260935655] proxy/wireguard: processing from tcp:10.66.0.2:47963 to tcp:1.0.0.1:80
+2026/12/28 13:38:49.922067 from tcp:10.66.0.2:47963 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:49.922577 [Info] [260935655] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:50.010982 from tcp:10.66.0.2:21374 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:50.010982 from tcp:10.66.0.2:30751 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:50.010982 [Info] [4031348788] proxy/wireguard: processing from tcp:10.66.0.2:21374 to tcp:1.0.0.1:80
+2026/12/28 13:38:50.010982 [Info] [4031348788] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:50.010982 [Info] [3962083943] proxy/wireguard: processing from tcp:10.66.0.2:30751 to tcp:1.0.0.1:80
+2026/12/28 13:38:50.010982 [Info] [3962083943] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:50.056493 [Info] [3563470304] proxy/wireguard: processing from tcp:10.66.0.2:55323 to tcp:1.0.0.1:80
+2026/12/28 13:38:50.056493 [Info] [3563470304] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:50.056493 from tcp:10.66.0.2:55323 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:50.099613 [Info] [2270766301] proxy/wireguard: processing from tcp:10.66.0.2:25287 to tcp:1.0.0.1:80
+2026/12/28 13:38:50.100272 [Info] [2270766301] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:50.099613 from tcp:10.66.0.2:25287 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:50.163671 [Info] [2927533930] proxy/wireguard: processing from tcp:10.66.0.2:34701 to tcp:1.0.0.1:80
+2026/12/28 13:38:50.163671 [Info] [2927533930] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:50.165485 from tcp:10.66.0.2:34701 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:50.198037 [Info] [2994610808] proxy/wireguard: processing from tcp:10.66.0.2:50224 to tcp:1.0.0.1:80
+2026/12/28 13:38:50.198037 [Info] [2994610808] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:50.198037 from tcp:10.66.0.2:50224 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:50.248960 [Info] [2179416367] proxy/wireguard: processing from tcp:10.66.0.2:19112 to tcp:1.0.0.1:80
+2026/12/28 13:38:50.248960 [Info] [2179416367] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:50.248960 from tcp:10.66.0.2:19112 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:50.396976 from tcp:10.66.0.2:60666 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:50.396976 [Info] [447460825] proxy/wireguard: processing from tcp:10.66.0.2:60666 to tcp:1.0.0.1:80
+2026/12/28 13:38:50.396976 [Info] [447460825] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:50.415994 from tcp:10.66.0.2:50127 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:50.418084 from tcp:10.66.0.2:35267 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:50.418580 [Info] [3863201769] proxy/wireguard: processing from tcp:10.66.0.2:50127 to tcp:1.0.0.1:80
+2026/12/28 13:38:50.418580 [Info] [3863201769] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:50.418580 [Info] [2016161927] proxy/wireguard: processing from tcp:10.66.0.2:35267 to tcp:1.0.0.1:80
+2026/12/28 13:38:50.418580 [Info] [2016161927] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:50.479275 [Info] [3576187325] proxy/wireguard: processing from tcp:10.66.0.2:41808 to tcp:1.0.0.1:80
+2026/12/28 13:38:50.479275 [Info] [3576187325] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:50.479275 from tcp:10.66.0.2:41808 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:50.566253 from tcp:10.66.0.2:61381 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:50.566253 from tcp:10.66.0.2:49121 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:50.566253 [Info] [2542878206] proxy/wireguard: processing from tcp:10.66.0.2:61381 to tcp:1.0.0.1:80
+2026/12/28 13:38:50.566253 [Info] [2542878206] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:50.566253 [Info] [2143024605] proxy/wireguard: processing from tcp:10.66.0.2:49121 to tcp:1.0.0.1:80
+2026/12/28 13:38:50.566253 [Info] [2143024605] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:50.585492 [Info] [2573367410] proxy/wireguard: processing from tcp:10.66.0.2:19930 to tcp:1.0.0.1:80
+2026/12/28 13:38:50.585492 [Info] [2573367410] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:50.585492 from tcp:10.66.0.2:19930 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:50.606193 [Info] [2207274679] proxy/wireguard: processing from tcp:10.66.0.2:35119 to tcp:1.0.0.1:80
+2026/12/28 13:38:50.606193 [Info] [2207274679] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:50.606193 from tcp:10.66.0.2:35119 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:50.731304 [Info] [3568859834] proxy/wireguard: processing from tcp:10.66.0.2:49759 to tcp:1.0.0.1:80
+2026/12/28 13:38:50.731304 [Info] [3568859834] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:50.731304 from tcp:10.66.0.2:49759 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:50.776317 [Info] [87749390] proxy/wireguard: processing from tcp:10.66.0.2:36813 to tcp:1.0.0.1:80
+2026/12/28 13:38:50.776317 [Info] [87749390] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:50.776317 from tcp:10.66.0.2:36813 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:50.836682 [Info] [1161865107] proxy/wireguard: processing from tcp:10.66.0.2:54423 to tcp:1.0.0.1:80
+2026/12/28 13:38:50.836682 [Info] [1161865107] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:50.836682 from tcp:10.66.0.2:54423 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:50.882454 [Info] [2423091553] proxy/wireguard: processing from tcp:10.66.0.2:37830 to tcp:1.0.0.1:80
+2026/12/28 13:38:50.882454 from tcp:10.66.0.2:37830 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:50.882454 [Info] [2423091553] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:54.096578 [Info] [4247877389] proxy/wireguard: processing from tcp:10.66.0.2:24519 to tcp:1.0.0.1:80
+2026/12/28 13:38:54.096578 [Info] [4247877389] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:54.096578 [Info] [2450285194] proxy/wireguard: processing from tcp:10.66.0.2:39952 to tcp:1.0.0.1:80
+2026/12/28 13:38:54.096578 [Info] [2450285194] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:54.096578 from tcp:10.66.0.2:24519 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:54.096578 from tcp:10.66.0.2:39952 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:54.097089 [Info] [4216562474] proxy/wireguard: processing from tcp:10.66.0.2:22572 to tcp:1.0.0.1:80
+2026/12/28 13:38:54.097089 [Info] [4216562474] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:54.097089 from tcp:10.66.0.2:22572 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:54.110802 from tcp:10.66.0.2:22254 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:54.110802 from tcp:10.66.0.2:46401 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:54.110802 [Info] [3045043273] proxy/wireguard: processing from tcp:10.66.0.2:22254 to tcp:1.0.0.1:80
+2026/12/28 13:38:54.110802 [Info] [3045043273] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:54.110802 [Info] [3673117922] proxy/wireguard: processing from tcp:10.66.0.2:46401 to tcp:1.0.0.1:80
+2026/12/28 13:38:54.110802 [Info] [3673117922] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:54.118350 [Info] [3745348634] proxy/wireguard: processing from tcp:10.66.0.2:48170 to tcp:1.0.0.1:80
+2026/12/28 13:38:54.118350 [Info] [3745348634] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:54.118350 from tcp:10.66.0.2:48170 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:54.246932 [Info] [3865954074] proxy/wireguard: processing from tcp:10.66.0.2:60852 to tcp:1.0.0.1:80
+2026/12/28 13:38:54.246932 [Info] [20033930] proxy/wireguard: processing from tcp:10.66.0.2:21888 to tcp:1.0.0.1:80
+2026/12/28 13:38:54.246932 [Info] [20033930] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:54.246932 [Info] [3865954074] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:54.246932 from tcp:10.66.0.2:21888 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:54.246932 from tcp:10.66.0.2:60852 accepted tcp:1.0.0.1:80 [wg -> block]
+2026/12/28 13:38:56.008757 [Info] [3514863476] proxy/shadowsocks_2022: tunnelling request to tcp:1.1.1.1:443
+2026/12/28 13:38:56.017611 [Info] [3514863476] app/dispatcher: taking detour [out] for [tcp:1.1.1.1:443]
+2026/12/28 13:38:56.017611 [Info] [3514863476] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:38:56.017611 from 10.1.0.13:49278 accepted 1.1.1.1:443 [ss -> out]
+2026/12/28 13:38:56.026499 [Info] [3514863476] proxy/freedom: connection opened to tcp:1.1.1.1:443, local endpoint 10.1.0.13:49279, remote endpoint 1.1.1.1:443
+2026/12/28 13:38:56.122666 [Info] [3382755334] proxy/shadowsocks_2022: tunnelling request to tcp:1.1.1.1:443
+2026/12/28 13:38:56.123564 [Info] [3382755334] app/dispatcher: taking detour [out] for [tcp:1.1.1.1:443]
+2026/12/28 13:38:56.123564 [Info] [3382755334] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:38:56.123564 from 10.1.0.13:49283 accepted 1.1.1.1:443 [ss -> out]
+2026/12/28 13:38:56.147466 [Info] [3382755334] proxy/freedom: connection opened to tcp:1.1.1.1:443, local endpoint 10.1.0.13:49288, remote endpoint 1.1.1.1:443
+2026/12/28 13:38:56.165829 [Info] [499255752] proxy/shadowsocks_2022: tunnelling request to tcp:www.gstatic.com:443
+2026/12/28 13:38:56.175195 [Info] [499255752] app/dispatcher: taking detour [out] for [tcp:www.gstatic.com:443]
+2026/12/28 13:38:56.175195 [Info] [499255752] transport/internet/tcp: dialing TCP to tcp:www.gstatic.com:443
+2026/12/28 13:38:56.175195 [Info] [499255752] transport/internet: replace destination with tcp:142.251.154.120:443
+2026/12/28 13:38:56.175195 from 10.1.0.13:49292 accepted www.gstatic.com:443 [ss -> out]
+2026/12/28 13:38:56.194923 [Info] [499255752] proxy/freedom: connection opened to tcp:www.gstatic.com:443, local endpoint 10.1.0.13:49293, remote endpoint 142.251.154.120:443
+2026/12/28 13:38:56.299000 [Info] [1376893030] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:56.299000 from 10.1.0.13:49297 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:56.299000 [Info] [1376893030] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:56.299000 [Info] [2731946703] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:56.299000 from 10.1.0.13:49298 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:56.299000 [Info] [2731946703] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:56.384824 [Info] [1033958216] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:56.384824 [Info] [2501021118] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:56.384824 from 10.1.0.13:49305 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:56.384824 from 10.1.0.13:49307 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:56.384824 [Info] [1033958216] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:56.384824 [Info] [2501021118] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:56.384824 [Info] [588051777] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:56.384824 from 10.1.0.13:49306 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:56.384824 [Info] [588051777] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:56.385343 [Info] [396579595] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:56.385343 from 10.1.0.13:49308 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:56.385343 [Info] [396579595] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:56.638293 [Info] [1026939681] proxy/shadowsocks_2022: tunnelling request to tcp:198.18.0.10:80
+2026/12/28 13:38:56.638805 from 10.1.0.13:49310 accepted 198.18.0.10:80 [ss -> mark]
+2026/12/28 13:38:56.638805 [Info] [1026939681] app/dispatcher: taking detour [mark] for [tcp:198.18.0.10:80]
+2026/12/28 13:38:56.638805 [Info] [1026939681] transport/internet/tcp: dialing TCP to tcp:127.0.0.1:24080
+2026/12/28 13:38:56.639467 [Info] [1026939681] proxy/freedom: connection opened to tcp:127.0.0.1:24080, local endpoint 127.0.0.1:49311, remote endpoint 127.0.0.1:24080
+2026/12/28 13:38:56.761386 [Info] [1654080294] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:56.761386 from 10.1.0.13:49314 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:56.761386 [Info] [1654080294] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:56.779974 [Info] [30336972] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:56.779974 [Info] [30336972] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:56.779974 from 10.1.0.13:49315 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:56.834553 [Info] [2783134886] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:56.834553 from 10.1.0.13:49320 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:56.834553 [Info] [2783134886] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:56.835270 [Info] [1645898602] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:56.835270 from 10.1.0.13:49321 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:56.835270 [Info] [1645898602] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:56.835270 [Info] [1115107048] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:56.835270 from 10.1.0.13:49322 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:56.835270 [Info] [1115107048] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:56.879487 [Info] [1753752765] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:56.879487 [Info] [1753752765] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:56.879487 from 10.1.0.13:49323 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:56.888713 [Info] [1032045908] proxy/shadowsocks_2022: tunnelling request to tcp:www.gstatic.com:80
+2026/12/28 13:38:56.888713 [Info] [1032045908] app/dispatcher: taking detour [out] for [tcp:www.gstatic.com:80]
+2026/12/28 13:38:56.888713 [Info] [1032045908] transport/internet/tcp: dialing TCP to tcp:www.gstatic.com:80
+2026/12/28 13:38:56.888713 [Info] [1032045908] transport/internet: replace destination with tcp:142.251.150.120:80
+2026/12/28 13:38:56.888713 from 10.1.0.13:49325 accepted www.gstatic.com:80 [ss -> out]
+2026/12/28 13:38:56.906865 [Info] [1032045908] proxy/freedom: connection opened to tcp:www.gstatic.com:80, local endpoint 10.1.0.13:49326, remote endpoint 142.251.150.120:80
+2026/12/28 13:38:57.173812 [Info] [1439862569] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:57.173812 [Info] [1439862569] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:57.173812 from 10.1.0.13:49329 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:57.178722 [Info] [1147261657] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:57.178722 [Info] [1147261657] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:57.178722 from 10.1.0.13:49330 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:57.242040 [Info] [87675210] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:57.242040 [Info] [3301652020] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:57.242040 from 10.1.0.13:49334 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:57.242040 from 10.1.0.13:49335 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:57.242040 [Info] [87675210] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:57.242040 [Info] [3301652020] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:57.242499 [Info] [1388511745] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:57.242499 [Info] [1388511745] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:57.245048 from 10.1.0.13:49336 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:57.265924 [Info] [359818712] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:57.265924 [Info] [359818712] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:57.265924 from 10.1.0.13:49338 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:57.576667 [Info] [3920828025] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:57.576667 from 10.1.0.13:49341 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:57.576667 [Info] [3920828025] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:57.598531 [Info] [2363728678] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:57.598531 from 10.1.0.13:49342 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:57.598531 [Info] [2363728678] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:57.643123 [Info] [4210732838] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:57.643123 from 10.1.0.13:49346 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:57.643123 [Info] [4210732838] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:57.643123 [Info] [235433767] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:57.643123 from 10.1.0.13:49348 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:57.643123 [Info] [235433767] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:57.643485 [Info] [1262364714] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:57.643485 [Info] [1262364714] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:57.643485 from 10.1.0.13:49347 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:57.682211 [Info] [2858243479] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:57.682211 [Info] [2858243479] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:57.682211 from 10.1.0.13:49350 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:57.997632 [Info] [972167351] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:57.997632 from 10.1.0.13:49353 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:57.997632 [Info] [972167351] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:57.998146 [Info] [3624274007] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:57.998146 [Info] [3624274007] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:57.998146 from 10.1.0.13:49354 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:58.080996 [Info] [1925751700] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:58.081629 from 10.1.0.13:49358 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:58.081629 [Info] [1925751700] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:58.082022 [Info] [4230605302] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:58.082022 from 10.1.0.13:49360 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:58.082022 [Info] [4230605302] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:58.082728 [Info] [2410954854] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:58.082728 [Info] [2410954854] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:58.082728 from 10.1.0.13:49361 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:58.104353 [Info] [1435872286] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:58.104353 [Info] [1435872286] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:58.104353 from 10.1.0.13:49362 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:58.418536 [Info] [3100487023] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:58.418978 from 10.1.0.13:49365 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:58.418978 [Info] [3100487023] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:58.418978 [Info] [2388394710] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:58.418978 [Info] [2388394710] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:58.418978 from 10.1.0.13:49366 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:58.489563 [Info] [2598924106] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:58.489563 from 10.1.0.13:49372 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:58.489563 [Info] [2598924106] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:58.489563 [Info] [429874787] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:58.489563 from 10.1.0.13:49370 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:58.489563 [Info] [429874787] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:58.489563 [Info] [1383703716] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:58.489563 [Info] [1383703716] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:58.490076 from 10.1.0.13:49371 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:58.508745 [Info] [3515789580] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:58.508745 from 10.1.0.13:49374 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:58.508745 [Info] [3515789580] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:58.826682 [Info] [472693518] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:58.826682 from 10.1.0.13:49377 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:58.826682 [Info] [472693518] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:58.837379 [Info] [4082068343] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:58.837379 from 10.1.0.13:49378 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:58.837379 [Info] [4082068343] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:58.889016 [Info] [4135010261] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:58.889016 from 10.1.0.13:49382 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:58.889535 [Info] [4135010261] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:58.889938 from 10.1.0.13:49383 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:58.889938 [Info] [3702637168] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:58.889938 [Info] [3702637168] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:58.906650 [Info] [2921854276] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:58.906650 from 10.1.0.13:49385 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:58.906967 [Info] [2921854276] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:58.906967 [Info] [989130101] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:58.906967 from 10.1.0.13:49386 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:58.906967 [Info] [989130101] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:59.332487 [Info] [596083193] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:59.332912 from 10.1.0.13:49390 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:59.332912 [Info] [596083193] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:59.332912 [Info] [637299985] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:59.332912 from 10.1.0.13:49392 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:59.332912 [Info] [637299985] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:38:59.349695 [Info] [1727511156] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:38:59.349695 from 10.1.0.13:49394 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:38:59.349695 [Info] [1727511156] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+Xray 26.9.9 (Xray, Penetrates Everything.) 52a412d-yh1 (go1.27.5 windows/amd64)
+A unified platform for anti-censorship.
+2026/12/28 13:39:45.945198 [Info] app/dns: DNS: created DOH client for https://1.1.1.1/dns-query, with h2c false
+2026/12/28 13:39:45.945661 [Info] infra/conf/serial: Reading config: &{Name:lab-out/windows-main\server\server.json Format:json}
+2026/12/28 13:39:45.945661 [Warning] common/errors: The feature Shadowsocks (with no Forward Secrecy, etc.) is deprecated, not recommended for using and might be removed. Please migrate to VLESS Encryption as soon as possible.
+2026/12/28 13:39:45.945661 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+2026/12/28 13:39:45.981509 [Info] transport/internet/tcp: listening TCP on 0.0.0.0:24001
+2026/12/28 13:39:45.994328 [Info] transport/internet/udp: listening UDP on 0.0.0.0:24001
+2026/12/28 13:39:45.994328 [Info] transport/internet/tcp: listening TCP on 0.0.0.0:24002
+2026/12/28 13:39:45.994328 [Warning] core: Xray 26.9.9 started
+2026/12/28 13:39:46.035128 [Info] [808144478] proxy/shadowsocks_2022: tunnelling request to tcp:8.8.8.8:443
+2026/12/28 13:39:46.038145 [Info] [808144478] app/dispatcher: taking detour [out] for [tcp:8.8.8.8:443]
+2026/12/28 13:39:46.038145 [Info] [808144478] transport/internet/tcp: dialing TCP to tcp:8.8.8.8:443
+2026/12/28 13:39:46.038145 from 10.1.0.13:51336 accepted 8.8.8.8:443 [ss -> out]
+2026/12/28 13:39:46.056295 [Info] [808144478] proxy/freedom: connection opened to tcp:8.8.8.8:443, local endpoint 10.1.0.13:51393, remote endpoint 8.8.8.8:443
+2026/12/28 13:39:46.166813 [Info] [3722245557] proxy/shadowsocks_2022: tunnelling request to tcp:1.1.1.1:443
+2026/12/28 13:39:46.167330 [Info] [3722245557] app/dispatcher: taking detour [out] for [tcp:1.1.1.1:443]
+2026/12/28 13:39:46.167330 [Info] [3722245557] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:39:46.167330 from 10.1.0.13:51366 accepted 1.1.1.1:443 [ss -> out]
+2026/12/28 13:39:46.201477 [Info] [3722245557] proxy/freedom: connection opened to tcp:1.1.1.1:443, local endpoint 10.1.0.13:51400, remote endpoint 1.1.1.1:443
+2026/12/28 13:39:46.302341 [Info] [1202597955] proxy/shadowsocks_2022: tunnelling request to tcp:1.1.1.1:443
+2026/12/28 13:39:46.304342 [Info] [1202597955] app/dispatcher: taking detour [out] for [tcp:1.1.1.1:443]
+2026/12/28 13:39:46.304342 [Info] [1202597955] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:39:46.304342 from 10.1.0.13:51306 accepted 1.1.1.1:443 [ss -> out]
+2026/12/28 13:39:46.335788 [Info] [1202597955] proxy/freedom: connection opened to tcp:1.1.1.1:443, local endpoint 10.1.0.13:51412, remote endpoint 1.1.1.1:443
+2026/12/28 13:39:46.390207 [Info] [2777837534] proxy/shadowsocks_2022: tunnelling request to tcp:1.1.1.1:443
+2026/12/28 13:39:46.393208 [Info] [2777837534] app/dispatcher: taking detour [out] for [tcp:1.1.1.1:443]
+2026/12/28 13:39:46.393208 [Info] [2777837534] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:39:46.393208 [Info] [1073166868] proxy/shadowsocks_2022: tunnelling request to tcp:8.8.8.8:443
+2026/12/28 13:39:46.393208 [Info] [1073166868] app/dispatcher: taking detour [out] for [tcp:8.8.8.8:443]
+2026/12/28 13:39:46.393208 [Info] [1073166868] transport/internet/tcp: dialing TCP to tcp:8.8.8.8:443
+2026/12/28 13:39:46.393208 from 10.1.0.13:51329 accepted 1.1.1.1:443 [ss -> out]
+2026/12/28 13:39:46.393208 from 10.1.0.13:51352 accepted 8.8.8.8:443 [ss -> out]
+2026/12/28 13:39:46.410070 [Info] [2300577499] proxy/shadowsocks_2022: tunnelling request to tcp:1.1.1.1:443
+2026/12/28 13:39:46.410583 [Info] [2300577499] app/dispatcher: taking detour [out] for [tcp:1.1.1.1:443]
+2026/12/28 13:39:46.410583 [Info] [1073166868] proxy/freedom: connection opened to tcp:8.8.8.8:443, local endpoint 10.1.0.13:51413, remote endpoint 8.8.8.8:443
+2026/12/28 13:39:46.410583 [Info] [2300577499] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:39:46.410583 from 10.1.0.13:51356 accepted 1.1.1.1:443 [ss -> out]
+2026/12/28 13:39:46.422963 [Info] [2777837534] proxy/freedom: connection opened to tcp:1.1.1.1:443, local endpoint 10.1.0.13:51414, remote endpoint 1.1.1.1:443
+2026/12/28 13:39:46.423971 [Info] [3064787334] proxy/shadowsocks_2022: tunnelling request to tcp:8.8.8.8:443
+2026/12/28 13:39:46.423971 [Info] [3064787334] app/dispatcher: taking detour [out] for [tcp:8.8.8.8:443]
+2026/12/28 13:39:46.424582 from 10.1.0.13:51312 accepted 8.8.8.8:443 [ss -> out]
+2026/12/28 13:39:46.424582 [Info] [3064787334] transport/internet/tcp: dialing TCP to tcp:8.8.8.8:443
+2026/12/28 13:39:46.428517 [Info] [2300577499] proxy/freedom: connection opened to tcp:1.1.1.1:443, local endpoint 10.1.0.13:51416, remote endpoint 1.1.1.1:443
+2026/12/28 13:39:46.429526 [Info] [2741137318] proxy/shadowsocks_2022: tunnelling request to tcp:1.1.1.1:443
+2026/12/28 13:39:46.432170 [Info] [2741137318] app/dispatcher: taking detour [out] for [tcp:1.1.1.1:443]
+2026/12/28 13:39:46.432170 [Info] [2741137318] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:39:46.432170 [Info] [1952690730] proxy/shadowsocks_2022: tunnelling request to tcp:8.8.8.8:443
+2026/12/28 13:39:46.432170 [Info] [1952690730] app/dispatcher: taking detour [out] for [tcp:8.8.8.8:443]
+2026/12/28 13:39:46.432170 [Info] [1952690730] transport/internet/tcp: dialing TCP to tcp:8.8.8.8:443
+2026/12/28 13:39:46.432170 from 10.1.0.13:51378 accepted 1.1.1.1:443 [ss -> out]
+2026/12/28 13:39:46.432170 from 10.1.0.13:51377 accepted 8.8.8.8:443 [ss -> out]
+2026/12/28 13:39:46.466873 [Info] [1952690730] proxy/freedom: connection opened to tcp:8.8.8.8:443, local endpoint 10.1.0.13:51418, remote endpoint 8.8.8.8:443
+2026/12/28 13:39:46.467310 [Info] [3064787334] proxy/freedom: connection opened to tcp:8.8.8.8:443, local endpoint 10.1.0.13:51417, remote endpoint 8.8.8.8:443
+2026/12/28 13:39:46.467310 [Info] [2741137318] proxy/freedom: connection opened to tcp:1.1.1.1:443, local endpoint 10.1.0.13:51419, remote endpoint 1.1.1.1:443
+2026/12/28 13:39:47.043970 [Info] [4109042362] proxy/shadowsocks_2022: tunnelling request to tcp:www.gstatic.com:443
+2026/12/28 13:39:47.043970 [Info] [4109042362] app/dispatcher: taking detour [out] for [tcp:www.gstatic.com:443]
+2026/12/28 13:39:47.043970 from 10.1.0.13:51449 accepted www.gstatic.com:443 [ss -> out]
+2026/12/28 13:39:47.043970 [Info] app/dns: DOH//1.1.1.1 querying: www.gstatic.com.
+2026/12/28 13:39:47.043970 [Info] app/dispatcher: taking detour [out] for [tcp:1.1.1.1:443]
+2026/12/28 13:39:47.044480 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:39:47.044480 from DNS accepted https://1.1.1.1/dns-query [dns-in -> out]
+2026/12/28 13:39:47.064871 [Info] proxy/freedom: connection opened to tcp:1.1.1.1:443, local endpoint 10.1.0.13:51450, remote endpoint 1.1.1.1:443
+2026/12/28 13:39:47.103426 [Info] app/dns: DOH//1.1.1.1 got answer: www.gstatic.com. TypeA -> [142.251.157.120 142.251.156.120 142.251.155.120 142.251.151.120 142.251.150.120 142.251.154.120 142.251.153.120 142.251.152.120], rtt: 59.4545ms, lock: 0s
+2026/12/28 13:39:47.103937 [Info] [4109042362] transport/internet/tcp: dialing TCP to tcp:www.gstatic.com:443
+2026/12/28 13:39:47.103937 [Info] [4109042362] transport/internet: replace destination with tcp:142.251.156.120:443
+2026/12/28 13:39:47.123725 [Info] [4109042362] proxy/freedom: connection opened to tcp:www.gstatic.com:443, local endpoint 10.1.0.13:51457, remote endpoint 142.251.156.120:443
+2026/12/28 13:39:47.240829 [Info] [2054915908] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:39:47.240829 from 10.1.0.13:51461 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:39:47.240829 [Info] [2054915908] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:39:47.240829 [Info] [3181152210] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:39:47.240829 from 10.1.0.13:51460 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:39:47.240829 [Info] [3181152210] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:39:47.329636 [Info] [1498341233] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:39:47.329636 from 10.1.0.13:51467 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:39:47.329636 [Info] [1498341233] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:39:47.331689 [Info] [1152963067] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:39:47.331689 from 10.1.0.13:51466 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:39:47.331689 [Info] [1152963067] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:39:47.351408 [Info] [2038429022] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:39:47.351408 from 10.1.0.13:51469 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:39:47.351927 [Info] [2038429022] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:39:47.372882 from 10.1.0.13:51470 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:39:47.372882 [Info] [2373879935] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:39:47.373238 [Info] [2373879935] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:39:47.540028 [Info] [2870424659] proxy/shadowsocks_2022: tunnelling request to tcp:198.18.0.10:80
+2026/12/28 13:39:47.540028 [Info] [2870424659] app/dispatcher: taking detour [mark] for [tcp:198.18.0.10:80]
+2026/12/28 13:39:47.540028 [Info] [2870424659] transport/internet/tcp: dialing TCP to tcp:127.0.0.1:24080
+2026/12/28 13:39:47.540028 from 10.1.0.13:51473 accepted 198.18.0.10:80 [ss -> mark]
+2026/12/28 13:39:47.544655 [Info] [2870424659] proxy/freedom: connection opened to tcp:127.0.0.1:24080, local endpoint 127.0.0.1:51474, remote endpoint 127.0.0.1:24080
+2026/12/28 13:39:47.662280 [Info] [1181418732] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:39:47.662280 [Info] [3319463703] proxy/shadowsocks_2022: tunnelling request to tcp:1.0.0.1:80
+2026/12/28 13:39:47.662280 [Info] [3319463703] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:39:47.662280 from 10.1.0.13:51477 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:39:47.662280 from 10.1.0.13:51478 accepted 1.0.0.1:80 [ss -> block]
+2026/12/28 13:39:47.662280 [Info] [1181418732] app/dispatcher: taking detour [block] for [tcp:1.0.0.1:80]
+2026/12/28 13:39:48.658651 [Info] [728472612] proxy/shadowsocks_2022: tunnelling request to tcp:results-receiver.actions.githubusercontent.com:443
+2026/12/28 13:39:48.660997 [Info] [728472612] app/dispatcher: taking detour [out] for [tcp:results-receiver.actions.githubusercontent.com:443]
+2026/12/28 13:39:48.660997 [Info] app/dns: DOH//1.1.1.1 querying: results-receiver.actions.githubusercontent.com.
+2026/12/28 13:39:48.660997 from 10.1.0.13:51480 accepted results-receiver.actions.githubusercontent.com:443 [ss -> out]
+2026/12/28 13:39:48.675765 [Info] app/dns: DOH//1.1.1.1 got answer: results-receiver.actions.githubusercontent.com. TypeA -> [140.82.113.22], rtt: 17.1139ms, lock: 0s
+2026/12/28 13:39:48.679773 [Info] [728472612] transport/internet/tcp: dialing TCP to tcp:results-receiver.actions.githubusercontent.com:443
+2026/12/28 13:39:48.679773 [Info] [728472612] transport/internet: replace destination with tcp:140.82.113.22:443
+2026/12/28 13:39:48.686934 [Info] [728472612] proxy/freedom: connection opened to tcp:results-receiver.actions.githubusercontent.com:443, local endpoint 10.1.0.13:51481, remote endpoint 140.82.113.22:443
+Xray 26.9.9 (Xray, Penetrates Everything.) 52a412d-yh1 (go1.27.5 windows/amd64)
+A unified platform for anti-censorship.
+2026/12/28 13:39:59.538511 [Info] infra/conf/serial: Reading config: &{Name:lab-out/windows-main\server\server.json Format:json}
+2026/12/28 13:39:59.539512 [Warning] common/errors: The feature Shadowsocks (with no Forward Secrecy, etc.) is deprecated, not recommended for using and might be removed. Please migrate to VLESS Encryption as soon as possible.
+2026/12/28 13:39:59.540149 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+2026/12/28 13:39:59.541214 [Info] app/dns: DNS: created DOH client for https://1.1.1.1/dns-query, with h2c false
+2026/12/28 13:39:59.546508 [Info] transport/internet/tcp: listening TCP on 0.0.0.0:24001
+2026/12/28 13:39:59.546508 [Info] transport/internet/udp: listening UDP on 0.0.0.0:24001
+2026/12/28 13:39:59.546508 [Info] transport/internet/tcp: listening TCP on 0.0.0.0:24002
+2026/12/28 13:39:59.547230 [Warning] core: Xray 26.9.9 started
+2026/12/28 13:40:04.769710 [Info] [3063449613] proxy/wireguard: processing from tcp:10.66.0.2:54367 to tcp:1.1.1.1:443
+2026/12/28 13:40:04.769710 [Info] [3063449613] app/dispatcher: taking detour [out] for [tcp:1.1.1.1:443]
+2026/12/28 13:40:04.769710 [Info] [3063449613] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:40:04.769710 from tcp:10.66.0.2:54367 accepted tcp:1.1.1.1:443 [wg -> out]
+2026/12/28 13:40:04.781748 [Info] [1744460989] proxy/wireguard: processing from tcp:10.66.0.2:26163 to tcp:1.1.1.1:443
+2026/12/28 13:40:04.781748 [Info] [1744460989] app/dispatcher: taking detour [out] for [tcp:1.1.1.1:443]
+2026/12/28 13:40:04.781748 [Info] [1744460989] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:40:04.781748 from tcp:10.66.0.2:26163 accepted tcp:1.1.1.1:443 [wg -> out]
+2026/12/28 13:40:04.805076 [Info] [3063449613] proxy/freedom: connection opened to tcp:1.1.1.1:443, local endpoint 10.1.0.13:51625, remote endpoint 1.1.1.1:443
+2026/12/28 13:40:04.805076 [Info] [1744460989] proxy/freedom: connection opened to tcp:1.1.1.1:443, local endpoint 10.1.0.13:51624, remote endpoint 1.1.1.1:443
+2026/12/28 13:40:04.944962 [Info] [890483266] proxy/wireguard: processing from tcp:10.66.0.2:27780 to tcp:142.251.154.120:443
+2026/12/28 13:40:04.944962 [Info] [890483266] app/dispatcher: taking detour [out] for [tcp:142.251.154.120:443]
+2026/12/28 13:40:04.944962 [Info] [890483266] transport/internet/tcp: dialing TCP to tcp:142.251.154.120:443
+2026/12/28 13:40:04.944962 [Info] [2899150725] proxy/wireguard: processing from tcp:10.66.0.2:55905 to tcp:2.18.67.213:80
+2026/12/28 13:40:04.944962 [Info] [2899150725] app/dispatcher: taking detour [out] for [tcp:2.18.67.213:80]
+2026/12/28 13:40:04.944962 [Info] [2899150725] transport/internet/tcp: dialing TCP to tcp:2.18.67.213:80
+2026/12/28 13:40:04.944962 from tcp:10.66.0.2:27780 accepted tcp:142.251.154.120:443 [wg -> out]
+2026/12/28 13:40:04.944962 from tcp:10.66.0.2:55905 accepted tcp:2.18.67.213:80 [wg -> out]
+2026/12/28 13:40:04.963810 [Info] [890483266] proxy/freedom: connection opened to tcp:142.251.154.120:443, local endpoint 10.1.0.13:51629, remote endpoint 142.251.154.120:443
+2026/12/28 13:40:04.964191 [Info] [2899150725] proxy/freedom: connection opened to tcp:2.18.67.213:80, local endpoint 10.1.0.13:51630, remote endpoint 2.18.67.213:80
+2026/12/28 13:40:05.516561 [Info] [2877558473] proxy/wireguard: processing from tcp:10.66.0.2:61346 to tcp:198.18.0.10:80
+2026/12/28 13:40:05.516561 [Info] [2877558473] app/dispatcher: taking detour [mark] for [tcp:198.18.0.10:80]
+2026/12/28 13:40:05.516561 [Info] [2877558473] transport/internet/tcp: dialing TCP to tcp:127.0.0.1:24080
+2026/12/28 13:40:05.516561 from tcp:10.66.0.2:61346 accepted tcp:198.18.0.10:80 [wg -> mark]
+2026/12/28 13:40:05.517162 [Info] [2877558473] proxy/freedom: connection opened to tcp:127.0.0.1:24080, local endpoint 127.0.0.1:51634, remote endpoint 127.0.0.1:24080
+2026/12/28 13:40:05.632116 from tcp:10.66.0.2:60651 accepted tcp:104.208.203.88:443 [wg -> out]
+2026/12/28 13:40:05.634150 from tcp:10.66.0.2:28576 accepted tcp:104.208.203.88:443 [wg -> out]
+2026/12/28 13:40:05.634150 [Info] [4267171262] proxy/wireguard: processing from tcp:10.66.0.2:60651 to tcp:104.208.203.88:443
+2026/12/28 13:40:05.634150 [Info] [4267171262] app/dispatcher: taking detour [out] for [tcp:104.208.203.88:443]
+2026/12/28 13:40:05.634150 [Info] [4267171262] transport/internet/tcp: dialing TCP to tcp:104.208.203.88:443
+2026/12/28 13:40:05.634150 [Info] [829368157] proxy/wireguard: processing from tcp:10.66.0.2:28576 to tcp:104.208.203.88:443
+2026/12/28 13:40:05.634150 [Info] [829368157] app/dispatcher: taking detour [out] for [tcp:104.208.203.88:443]
+2026/12/28 13:40:05.634658 [Info] [829368157] transport/internet/tcp: dialing TCP to tcp:104.208.203.88:443
+2026/12/28 13:40:05.634658 [Info] [4267171262] proxy/freedom: connection opened to tcp:104.208.203.88:443, local endpoint 10.1.0.13:51637, remote endpoint 104.208.203.88:443
+2026/12/28 13:40:05.645246 [Info] [829368157] proxy/freedom: connection opened to tcp:104.208.203.88:443, local endpoint 10.1.0.13:51638, remote endpoint 104.208.203.88:443
+2026/12/28 13:40:05.956991 [Info] [1855025190] proxy/wireguard: processing from tcp:10.66.0.2:31574 to tcp:142.251.154.120:80
+2026/12/28 13:40:05.956991 [Info] [1855025190] app/dispatcher: taking detour [out] for [tcp:142.251.154.120:80]
+2026/12/28 13:40:05.956991 [Info] [1855025190] transport/internet/tcp: dialing TCP to tcp:142.251.154.120:80
+2026/12/28 13:40:05.956991 from tcp:10.66.0.2:31574 accepted tcp:142.251.154.120:80 [wg -> out]
+2026/12/28 13:40:05.980627 [Info] [1855025190] proxy/freedom: connection opened to tcp:142.251.154.120:80, local endpoint 10.1.0.13:51640, remote endpoint 142.251.154.120:80
+2026/12/28 13:40:06.070480 [Info] [1540730817] proxy/wireguard: processing from tcp:10.66.0.2:29576 to tcp:198.18.0.10:80
+2026/12/28 13:40:06.070480 from tcp:10.66.0.2:29576 accepted tcp:198.18.0.10:80 [wg -> mark]
+2026/12/28 13:40:06.070480 [Info] [1540730817] app/dispatcher: taking detour [mark] for [tcp:198.18.0.10:80]
+2026/12/28 13:40:06.070480 [Info] [1540730817] transport/internet/tcp: dialing TCP to tcp:127.0.0.1:24080
+2026/12/28 13:40:06.070480 [Info] [1540730817] proxy/freedom: connection opened to tcp:127.0.0.1:24080, local endpoint 127.0.0.1:51642, remote endpoint 127.0.0.1:24080
+2026/12/28 13:40:07.424006 [Info] [4113365243] proxy/wireguard: processing from tcp:10.66.0.2:22299 to tcp:142.251.154.120:443
+2026/12/28 13:40:07.424006 [Info] [4113365243] app/dispatcher: taking detour [out] for [tcp:142.251.154.120:443]
+2026/12/28 13:40:07.424639 [Info] [4113365243] transport/internet/tcp: dialing TCP to tcp:142.251.154.120:443
+2026/12/28 13:40:07.424639 from tcp:10.66.0.2:22299 accepted tcp:142.251.154.120:443 [wg -> out]
+2026/12/28 13:40:07.433920 [Info] [4113365243] proxy/freedom: connection opened to tcp:142.251.154.120:443, local endpoint 10.1.0.13:51644, remote endpoint 142.251.154.120:443
+2026/12/28 13:40:14.264636 from udp:10.66.0.2:58602 accepted udp:168.61.215.74:123 [wg -> out]
+2026/12/28 13:40:14.264636 [Info] [2845010295] proxy/wireguard: processing from udp:10.66.0.2:58602 to udp:168.61.215.74:123
+2026/12/28 13:40:14.264636 [Info] [2845010295] app/dispatcher: taking detour [out] for [udp:168.61.215.74:123]
+2026/12/28 13:40:14.266287 [Info] [2845010295] proxy/freedom: connection opened to udp:168.61.215.74:123, local endpoint [::]:60455, remote endpoint 168.61.215.74:123
