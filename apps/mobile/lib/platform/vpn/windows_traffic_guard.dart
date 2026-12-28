@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:ffi/ffi.dart';
 
+import 'windows_adapter.dart';
 import 'windows_system_tools.dart';
 
 /// 一条允许通过的进程，以及拦住其他所有 IPv4/IPv6 出站连接的计划。
@@ -103,7 +104,7 @@ class WindowsTrafficGuard {
 /// 53 端口拦住，断开时撤掉。和官方 WireGuard 客户端的做法一样。
 class WindowsDnsGuard extends WindowsTrafficGuard {
   WindowsDnsGuard({super.library, int? Function(String alias)? luidOf})
-      : _luidOf = luidOf ?? _interfaceLuid;
+      : _luidOf = luidOf ?? windowsInterfaceLuid;
   final int? Function(String alias) _luidOf;
 
   /// 每条新隧道都是一张新网卡，先撤旧规则再按新网卡装。装不上时不影响上网，返回 false。
@@ -113,25 +114,6 @@ class WindowsDnsGuard extends WindowsTrafficGuard {
     final luid = _luidOf(interfaceName);
     if (luid == null) return false;
     return _open(_dnsSublayer, (rules) => rules.dnsOnlyThrough(luid, xrayPath));
-  }
-
-  /// 网卡名换成系统内部编号（NET_LUID）。
-  static int? _interfaceLuid(String alias) {
-    final name = alias.toNativeUtf16();
-    final luid = calloc<Uint64>();
-    try {
-      final convert = DynamicLibrary.open(
-              '${windowsSystemRoot()}\\System32\\iphlpapi.dll')
-          .lookupFunction<Uint32 Function(Pointer<Utf16>, Pointer<Uint64>),
-              int Function(Pointer<Utf16>, Pointer<Uint64>)>(
-              'ConvertInterfaceAliasToLuid');
-      return convert(name, luid) == 0 && luid.value != 0 ? luid.value : null;
-    } catch (_) {
-      return null;
-    } finally {
-      calloc.free(name);
-      calloc.free(luid);
-    }
   }
 }
 

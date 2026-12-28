@@ -251,6 +251,9 @@ class WindowsWireGuardEngine
 
   /// 读取目录的所有者与全部访问规则（均以 SID 表示，不受系统语言影响）。
   /// 第一行是所有者 SID，其后每行一条访问规则的 SID。读取失败返回 null。
+  ///
+  /// 不用 Get-Acl：从装了 PowerShell 7 的环境里打开 App 时，它所在的模块加载不了，
+  /// 目录明明没问题也会被当成不可信，WireGuard 就一直连不上。
   Future<List<String>?> _ownerAndAceSids(String path) async {
     final quoted = "'${path.replaceAll("'", "''")}'";
     final r = await _run(windowsPowerShellExe(), [
@@ -259,9 +262,9 @@ class WindowsWireGuardEngine
       '-Command',
       '\$ErrorActionPreference = "Stop"; '
           '\$sid = [System.Security.Principal.SecurityIdentifier]; '
-          '\$a = Get-Acl -LiteralPath $quoted; '
-          'Write-Output \$a.GetOwner(\$sid).Value; '
-          'foreach (\$r in \$a.GetAccessRules(\$true, \$true, \$sid)) { Write-Output \$r.IdentityReference.Value }',
+          '\$a = [System.IO.Directory]::GetAccessControl($quoted); '
+          '\$a.GetOwner(\$sid).Value; '
+          'foreach (\$r in \$a.GetAccessRules(\$true, \$true, \$sid)) { \$r.IdentityReference.Value }',
     ]);
     if (r.exitCode != 0) return null;
     final lines = r.stdout
@@ -760,6 +763,8 @@ class WindowsWireGuardEngine
   Future<int?> probeTunnel() async => null;
   @override
   Future<bool> holdTraffic() async => false;
+  @override
+  Future<bool> holding() async => false;
   @override
   Future<void> releaseTraffic() async {}
   @override

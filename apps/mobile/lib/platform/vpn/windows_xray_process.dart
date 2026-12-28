@@ -149,28 +149,6 @@ Future<bool> probeAnswered(Stream<List<int>> bytes,
       .hasMatch(String.fromCharCodes(head.take(80)));
 }
 
-/// Wintun 计数。ReceivedBytes 是系统从网卡收到的（下行），SentBytes 是系统送进网卡的（上行）。
-/// 不打开本机 API 端口。
-Future<({int rx, int tx})?> readWindowsAdapterStats(String name) async {
-  if (!Platform.isWindows) return null;
-  if (!RegExp(r'^[A-Za-z][A-Za-z0-9_-]{0,31}$').hasMatch(name)) return null;
-  final result = await Process.run(windowsPowerShellExe(), [
-    '-NoProfile',
-    '-NonInteractive',
-    '-Command',
-    "\$a = Get-NetAdapterStatistics -Name '$name' -ErrorAction SilentlyContinue; "
-        'if (\$null -eq \$a) { exit 2 }; '
-        'Write-Output ([string]\$a.ReceivedBytes + \' \' + [string]\$a.SentBytes)',
-  ]);
-  if (result.exitCode != 0) return null;
-  final parts = result.stdout.toString().trim().split(RegExp(r'\s+'));
-  if (parts.length != 2) return null;
-  final rx = int.tryParse(parts[0]);
-  final tx = int.tryParse(parts[1]);
-  if (rx == null || tx == null || rx < 0 || tx < 0) return null;
-  return (rx: rx, tx: tx);
-}
-
 Future<bool> windowsIsAdministrator() async {
   if (!Platform.isWindows) return false;
   final result = await Process.run(windowsSystem32Tool('net.exe'), ['session']);

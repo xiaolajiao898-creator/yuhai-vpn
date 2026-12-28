@@ -8,7 +8,6 @@ import '../../../ui/stage/bust.dart';
 import '../../../ui/ui.dart';
 import '../../account/presentation/support_sheet.dart';
 import '../../connection/presentation/connection_controller.dart';
-import '../../nodes/data/node_selection.dart';
 import '../data/check_controller.dart';
 import '../data/checkup.dart';
 
@@ -45,12 +44,8 @@ class _CheckPageState extends ConsumerState<CheckPage> {
         final line = ref.read(checkControllerProvider).facts?.tcpLine;
         if (line == null) return _again();
         final controller = ref.read(connectionControllerProvider.notifier);
-        ref.read(selectedNodeProvider.notifier).state = line;
         context.go(Routes.home);
-        if (ref.read(connectionControllerProvider) != VpnStatus.disconnected) {
-          await controller.release();
-        }
-        await controller.toggle();
+        await controller.switchTo(line);
       case CheckAction.plans:
         context.push(Routes.plans);
       case CheckAction.lines:

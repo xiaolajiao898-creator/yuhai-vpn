@@ -17,7 +17,7 @@ class DemoVpnEngine implements VpnEngine {
   var _now = VpnStatus.disconnected;
   Timer? _ticker, _wait;
   var _round = 0, _up = 0, _down = 0, _beat = 0;
-  var _gone = false;
+  var _gone = false, _held = false;
 
   @override
   Stream<VpnStatus> get status => _status.stream;
@@ -28,13 +28,15 @@ class DemoVpnEngine implements VpnEngine {
   @override
   bool get canProbe => !_gone;
   @override
-  bool get canRecover => false;
+  bool get canRecover => scenario.engine == DemoEngine.held;
   @override
   Future<void> applyPolicy({required bool leakProtect}) async {}
   @override
-  Future<bool> holdTraffic() async => scenario.engine == DemoEngine.held;
+  Future<bool> holdTraffic() async => _held = canRecover;
   @override
-  Future<void> releaseTraffic() async {}
+  Future<bool> holding() async => _held;
+  @override
+  Future<void> releaseTraffic() async => _held = false;
   @override
   Future<int> networkEpoch() async => 0;
   @override

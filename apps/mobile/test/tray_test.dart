@@ -18,6 +18,8 @@ void main() {
         const TrayState('已连接 日本', '断开', on: true, keep: true));
     expect(
         of(VpnStatus.connecting), const TrayState('正在连接 日本', '取消', keep: true));
+    expect(of(VpnStatus.connecting, held: true),
+        const TrayState('正在连接 日本', '断开并恢复网络', keep: true));
     expect(of(VpnStatus.reconnecting, held: true),
         const TrayState('正在重连 日本', '断开并恢复网络', keep: true));
     expect(of(VpnStatus.error, held: true),

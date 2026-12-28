@@ -31,6 +31,8 @@ class UnavailableVpnEngine implements VpnEngine {
   @override
   Future<bool> holdTraffic() async => false;
   @override
+  Future<bool> holding() async => false;
+  @override
   Future<void> releaseTraffic() async {}
   @override
   Future<int> networkEpoch() async => 0;

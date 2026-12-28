@@ -73,6 +73,10 @@ abstract interface class VpnEngine {
   /// 拦住本地网络。返回 false 表示保护没有真正打开。
   Future<bool> holdTraffic() async => false;
 
+  /// 现在是不是真的拦着。界面上的「网络先拦住了」只照这个回答说：拦着却不说，用户看到的就是
+  /// 没连上、整台设备也上不了网，还找不到恢复的地方。
+  Future<bool> holding() async => false;
+
   /// 只有用户点「断开」才调用，恢复本地网络。
   Future<void> releaseTraffic() async {}
 

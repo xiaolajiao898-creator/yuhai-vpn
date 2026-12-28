@@ -7,6 +7,7 @@ import 'package:yuhai_vpn/features/connection/presentation/connection_controller
 import 'package:yuhai_vpn/features/nodes/data/nodes_api.dart';
 import 'package:yuhai_vpn/features/nodes/data/node_selection.dart';
 import 'package:yuhai_vpn/features/settings/data/connection_preferences.dart';
+import 'package:yuhai_vpn/platform/vpn/tunnel_diagnostic.dart';
 import 'package:yuhai_vpn/platform/vpn/vpn_engine.dart';
 
 class _Prefs implements ConnectionPreferencesStorage {
@@ -28,6 +29,10 @@ class RecoveringEngine implements VpnEngine {
   bool protect = true;
   bool failSameLine = false;
   bool failAll = false;
+
+  /// 现在拦着没有。和真引擎一样：没连上就拦住，连上、断开、放开才解除。
+  bool held = false;
+  final log = <String>[];
   final _status = StreamController<VpnStatus>.broadcast(sync: true);
   final _stats = StreamController<VpnStats>.broadcast(sync: true);
   final _failures = StreamController<VpnFailure>.broadcast(sync: true);
@@ -52,17 +57,22 @@ class RecoveringEngine implements VpnEngine {
   @override
   Future<void> connect(ConnectProfile profile) async {
     profiles.add(profile);
+    log.add('连 ${profile.nodeId}');
     if (failAll ||
         (failSameLine && profile.nodeId != 'b' && profiles.length > 1)) {
+      held = protect;
       _failures.add(const VpnFailure('NETWORK_UNAVAILABLE', '网络暂不可用，请检查网络后重试'));
       _status.add(VpnStatus.error);
       return;
     }
+    held = false;
     _status.add(VpnStatus.connected);
   }
 
   @override
   Future<void> disconnect() async {
+    log.add('断开');
+    held = false;
     _status.add(VpnStatus.disconnected);
   }
 
@@ -75,12 +85,17 @@ class RecoveringEngine implements VpnEngine {
   @override
   Future<bool> holdTraffic() async {
     holds++;
-    return protect;
+    log.add('拦住');
+    return held = protect;
   }
+
+  @override
+  Future<bool> holding() async => held;
 
   @override
   Future<void> releaseTraffic() async {
     releases++;
+    held = false;
   }
 
   @override
@@ -97,6 +112,17 @@ class RecoveringEngine implements VpnEngine {
     unawaited(_stats.close());
     unawaited(_failures.close());
   }
+}
+
+/// 会报告握手结果的引擎（Windows 是这样）：线路都没有回应。
+class _ReportingEngine extends RecoveringEngine implements HandshakeReporter {
+  _ReportingEngine() {
+    failAll = true;
+  }
+  @override
+  bool get reportsHandshake => true;
+  @override
+  TunnelDiagnostic? get tunnelDiagnostic => null;
 }
 
 NodeItem _line(String id) => NodeItem(
@@ -258,6 +284,112 @@ void main() {
       expect(container.read(connectionFailureProvider)?.code, 'VPN_REVOKED');
       _finish(async, container, engine);
     });
+  });
+
+  test('连着换线：先拦住再连新的，中间没有断开过', () {
+    fakeAsync((async) {
+      final engine = RecoveringEngine();
+      final container = _container(engine, const ConnectionPreferences());
+      final controller = container.read(connectionControllerProvider.notifier);
+      controller.toggle();
+      async.elapse(const Duration(milliseconds: 50));
+      engine.log.clear();
+      final seen = <VpnStatus>[];
+      container.listen(connectionControllerProvider, (_, now) => seen.add(now));
+      controller.switchTo('b');
+      expect(container.read(selectedNodeProvider), 'b');
+      async.elapse(const Duration(milliseconds: 50));
+      expect(engine.log, ['拦住', '连 b']);
+      expect(seen, [VpnStatus.connecting, VpnStatus.connected]);
+      // 连上了就不用再说「拦着」。
+      expect(container.read(trafficHeldProvider), isFalse);
+      expect(container.read(connectionFailureProvider), isNull);
+      // 换完以后掉线，照样自动重连。
+      engine.tunnelLatency = null;
+      async.elapse(const Duration(seconds: 43));
+      expect(engine.profiles.last.nodeId, 'b');
+      expect(engine.profiles.length, greaterThan(2));
+      _finish(async, container, engine);
+    });
+  });
+
+  test('换线没连上：接着拦，也照实说，点断开才放开', () {
+    fakeAsync((async) {
+      final engine = RecoveringEngine();
+      final container = _container(engine, const ConnectionPreferences());
+      final controller = container.read(connectionControllerProvider.notifier);
+      controller.toggle();
+      async.elapse(const Duration(milliseconds: 50));
+      engine.log.clear();
+      _linesDown = true; // 新线路的资料取不到
+      controller.switchTo('b');
+      async.elapse(const Duration(seconds: 1));
+      expect(container.read(connectionControllerProvider), VpnStatus.error);
+      expect(engine.log, ['拦住']);
+      expect(container.read(trafficHeldProvider), isTrue);
+      // 再试一次还是不行：网络还拦着，不能当成没事。
+      controller.toggle();
+      async.elapse(const Duration(seconds: 1));
+      expect(container.read(connectionControllerProvider), VpnStatus.error);
+      expect(engine.held, isTrue);
+      expect(container.read(trafficHeldProvider), isTrue);
+      controller.release();
+      async.elapse(const Duration(milliseconds: 50));
+      expect(engine.held, isFalse);
+      expect(container.read(trafficHeldProvider), isFalse);
+      expect(
+          container.read(connectionControllerProvider), VpnStatus.disconnected);
+      _finish(async, container, engine);
+    });
+  });
+
+  test('换线途中点了断开：不留下拦截', () {
+    fakeAsync((async) {
+      final engine = RecoveringEngine();
+      final container = _container(engine, const ConnectionPreferences());
+      final controller = container.read(connectionControllerProvider.notifier);
+      controller.toggle();
+      async.elapse(const Duration(milliseconds: 50));
+      controller.switchTo('b');
+      controller.toggle(); // 正在换，主按钮是「取消」
+      async.elapse(const Duration(seconds: 1));
+      expect(engine.held, isFalse);
+      expect(container.read(trafficHeldProvider), isFalse);
+      expect(
+          container.read(connectionControllerProvider), VpnStatus.disconnected);
+      expect(engine.profiles, hasLength(1));
+      _finish(async, container, engine);
+    });
+  });
+
+  test('断网保护关着时换线：先断开再连', () {
+    fakeAsync((async) {
+      final engine = RecoveringEngine();
+      final container =
+          _container(engine, const ConnectionPreferences(leakProtect: false));
+      container.read(connectionPreferencesProvider.future);
+      async.elapse(const Duration(milliseconds: 50));
+      final controller = container.read(connectionControllerProvider.notifier);
+      controller.toggle();
+      async.elapse(const Duration(milliseconds: 50));
+      engine.log.clear();
+      controller.switchTo('b');
+      async.elapse(const Duration(milliseconds: 50));
+      expect(engine.log, ['断开', '连 b']);
+      expect(container.read(connectionControllerProvider), VpnStatus.connected);
+      _finish(async, container, engine);
+    });
+  });
+
+  test('引擎没连上时替用户拦住了流量：界面要知道', () async {
+    final engine = _ReportingEngine();
+    final container = _container(engine, const ConnectionPreferences());
+    addTearDown(engine.dispose);
+    addTearDown(container.dispose);
+    await container.read(connectionControllerProvider.notifier).toggle();
+    expect(container.read(connectionControllerProvider), VpnStatus.error);
+    expect(engine.held, isTrue);
+    expect(container.read(trafficHeldProvider), isTrue);
   });
 
   test('还没连上就失败时不会进入重连循环', () {

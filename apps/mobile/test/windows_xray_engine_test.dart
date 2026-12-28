@@ -630,7 +630,9 @@ void main() {
         await engine.connect(domainProfile());
         await pumpEventQueue();
         down = true;
+        expect(await engine.holding(), isFalse);
         expect(await engine.holdTraffic(), isTrue);
+        expect(await engine.holding(), isTrue);
         await engine.connect(domainProfile());
         final sent = jsonDecode(fake.stdin!.text) as Map<String, dynamic>;
         expect((sent['dns'] as Map)['hosts'], {

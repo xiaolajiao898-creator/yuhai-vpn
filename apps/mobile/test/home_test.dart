@@ -134,6 +134,26 @@ void main() {
     await closeApp(tester);
   });
 
+  testWidgets('连着的时候套餐到期：网络还拦着，要有地方放开', (tester) async {
+    final c = await open(tester,
+        me: const {
+          'entitlement': {
+            'blocked_reason': 'EXPIRED',
+            'plan_name': '月卡',
+            'expire_at': '2026-11-01T00:00:00Z',
+          }
+        },
+        status: VpnStatus.error,
+        held: true,
+        failure: const VpnFailure('NO_PLAN', '没有可用套餐'));
+    expect(find.text('去续费'), findsOneWidget);
+    expect(find.textContaining('断网保护拦住了本地网络'), findsOneWidget);
+    await tester.tap(find.text('断开并恢复网络'));
+    await settle(tester, 200);
+    expect(c.releases, 1);
+    await closeApp(tester);
+  });
+
   for (final (name, size, left) in [
     ('手机', const Size(390, 844), 0.0),
     ('小手机', const Size(360, 640), 0.0),

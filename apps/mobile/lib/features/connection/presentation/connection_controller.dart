@@ -112,6 +112,9 @@ class ConnectionController extends Notifier<VpnStatus> {
   /// 用户每次操作（连接、断开、改选线路）加一。自动重连只在它没变时才接着重试。
   var _userEpoch = 0;
 
+  /// 眼下这次连接是用户点的（连接、换线），不是自动重连。
+  var _byUser = false;
+
   /// 这一轮自动重连里已经换走过的线路：换线时先挑还没试过的，全试过才回头。
   final _triedLines = <String>{};
 
@@ -369,13 +372,7 @@ class ConnectionController extends Notifier<VpnStatus> {
     final lines = ordered.take(3).toList();
     if (lines.isEmpty) throw await _noLineOrPlan();
     if (!await engine.prepare()) {
-      if (current()) {
-        state = userInitiated ? VpnStatus.disconnected : VpnStatus.error;
-        ref.read(connectionFailureProvider.notifier).state =
-            const VpnFailure('PERMISSION_DENIED', '未获得连接权限');
-        unawaited(_attemptFailed(
-            const VpnFailure('PERMISSION_DENIED', '未获得连接权限')));
-      }
+      if (current()) _notAllowed(userInitiated);
       return;
     }
     if (!current()) return;
@@ -403,9 +400,7 @@ class ConnectionController extends Notifier<VpnStatus> {
         if (!current()) return;
         _acceptEngineEvents = false;
         _noteHandshakeTimeout(error, lines[i].id);
-        try {
-          await engine.disconnect();
-        } catch (_) {}
+        await _dropLine(engine);
         if (!current()) return;
         if (userInitiated || !_armed) await _releaseWholesale();
         if (!current()) return;
@@ -536,14 +531,7 @@ class ConnectionController extends Notifier<VpnStatus> {
       throw await _noLineOrPlan();
     }
     if (!await engine.prepare()) {
-      if (current()) {
-        // 自动重连途中流量可能正拦着：不能显示成「未连接」，否则界面上没有恢复网络的按钮。
-        state = userInitiated ? VpnStatus.disconnected : VpnStatus.error;
-        ref.read(connectionFailureProvider.notifier).state =
-            const VpnFailure('PERMISSION_DENIED', '未获得连接权限');
-        unawaited(_attemptFailed(
-            const VpnFailure('PERMISSION_DENIED', '未获得连接权限')));
-      }
+      if (current()) _notAllowed(userInitiated);
       return;
     }
     if (!current()) return;
@@ -574,6 +562,26 @@ class ConnectionController extends Notifier<VpnStatus> {
     _acceptEngineEvents = true;
     await engine.connect(profile);
     _remember(id);
+  }
+
+  /// 没拿到系统的 VPN 授权。流量还拦着的时候（自动重连、换线）不能显示成「未连接」，
+  /// 否则界面上没有恢复网络的按钮。
+  void _notAllowed(bool userInitiated) {
+    const failure = VpnFailure('PERMISSION_DENIED', '未获得连接权限');
+    state = userInitiated && !ref.read(trafficHeldProvider)
+        ? VpnStatus.disconnected
+        : VpnStatus.error;
+    ref.read(connectionFailureProvider.notifier).state = failure;
+    unawaited(_attemptFailed(failure));
+  }
+
+  /// 这条没连上，换下一条之前先把它收掉。本来就拦着流量的（自动重连、换线）接着拦；
+  /// 用户头一次点连接，之前没有保护过什么，照旧放回本地网络。
+  Future<void> _dropLine(VpnEngine engine) async {
+    if (ref.read(trafficHeldProvider) && await engine.holdTraffic()) return;
+    try {
+      await engine.disconnect();
+    } catch (_) {}
   }
 
   /// 释放本设备的 WorldVPN peer。尽力而为：失败时下次连批发线路时服务端会先删旧的，
@@ -804,6 +812,50 @@ class ConnectionController extends Notifier<VpnStatus> {
     }
   }
 
+  /// 换到另一条线路并连上，[id] 为 null 是自动选择。
+  ///
+  /// 正连着、断网保护也开着：先拦住流量再换，从头到尾不放开本地网络；没换成就继续拦着，
+  /// 界面上有「断开并恢复网络」。保护关着，或者这台设备拦不住：先断开再连，中间走本地网络。
+  Future<void> switchTo(String? id) async {
+    if (state == VpnStatus.disconnecting) return;
+    final engine = ref.read(vpnEngineProvider);
+    final live = state != VpnStatus.disconnected &&
+        (state != VpnStatus.error || ref.read(trafficHeldProvider));
+    final generation = ++_generation;
+    _userEpoch++;
+    _userStop = false;
+    _disarm();
+    _acceptEngineEvents = false;
+    _suppressSelect = true;
+    ref.read(selectedNodeProvider.notifier).state = id;
+    _suppressSelect = false;
+    if (live) {
+      state = VpnStatus.connecting;
+      ref.read(activeLineProvider.notifier).state = null;
+      ref.read(connectionFailureProvider.notifier).state = null;
+      ref.read(connectionNoticeProvider.notifier).state = null;
+      final held = engine.canRecover &&
+          _preferences().leakProtect &&
+          await engine.holdTraffic();
+      if (_disposed || generation != _generation) {
+        // 拦住的这一会儿用户点了断开：不能让这次的拦截留在后面。
+        if (held && _userStop) await engine.releaseTraffic();
+        return;
+      }
+      ref.read(trafficHeldProvider.notifier).state = held;
+      if (!held) {
+        try {
+          await engine.releaseTraffic();
+          await engine.disconnect();
+        } catch (_) {
+          // 新线路会把旧的顶掉，这里没断干净也接着连。
+        }
+        if (_disposed || generation != _generation) return;
+      }
+    }
+    await _drive(userInitiated: true, switching: live);
+  }
+
   /// 用户点「断开」：放开本地网络。重连不会走这里。
   Future<void> release() => _userRelease();
 
@@ -961,9 +1013,7 @@ class ConnectionController extends Notifier<VpnStatus> {
             : null;
         if (next == null) rethrow;
         _triedLines.add(currentLine.id);
-        try {
-          await engine.disconnect();
-        } catch (_) {}
+        await _dropLine(engine);
         // 隧道拆完再报：坏隧道还在时，诊断请求自己也会卡在里面。
         unawaited(_attemptFailed(error, diagnostic: diagnostic));
         if (!current()) throw const _AttemptAborted();
@@ -1045,6 +1095,8 @@ class ConnectionController extends Notifier<VpnStatus> {
   /// 这次尝试连上了：清掉握手超时计数，报一条 stage=connected，再把之前没发出去的补发。
   void _attemptConnected() {
     _handshakeTimeouts.clear();
+    // 自己掉线又接回来的，留着「流量没有漏出去」那句；用户自己连的、换的，连上就不用再说了。
+    if (_byUser) ref.read(trafficHeldProvider.notifier).state = false;
     final line = _attemptLine;
     final started = _attemptStart;
     _attemptLine = null;
@@ -1086,10 +1138,12 @@ class ConnectionController extends Notifier<VpnStatus> {
 
   Future<void> toggle() => _drive(userInitiated: true);
 
-  Future<void> _drive({required bool userInitiated}) async {
+  Future<void> _drive(
+      {required bool userInitiated, bool switching = false}) async {
     final engine = ref.read(vpnEngineProvider);
     if (state == VpnStatus.disconnecting) return;
     if (userInitiated &&
+        !switching &&
         (state == VpnStatus.connected ||
             state == VpnStatus.connecting ||
             state == VpnStatus.reconnecting)) {
@@ -1099,11 +1153,12 @@ class ConnectionController extends Notifier<VpnStatus> {
     final generation = ++_generation;
     bool current() => !_disposed && generation == _generation;
     _userStop = false;
+    _byUser = userInitiated;
     if (userInitiated) {
+      // trafficHeldProvider 不在这里清：流量还拦着的话，连上或断开之前都得一直告诉用户。
       _userEpoch++;
       ref.read(connectionFailureProvider.notifier).state = null;
       ref.read(connectionNoticeProvider.notifier).state = null;
-      ref.read(trafficHeldProvider.notifier).state = false;
     }
     final demo = ref.read(vpnDemoModeProvider);
     if (!demo && engine is! WireGuardVpnEngine) {
@@ -1123,8 +1178,15 @@ class ConnectionController extends Notifier<VpnStatus> {
       return;
     }
     state = VpnStatus.connecting;
-    await engine.applyPolicy(leakProtect: _preferences().leakProtect);
+    final protect = _preferences().leakProtect;
+    await engine.applyPolicy(leakProtect: protect);
     if (!current()) return;
+    if (!protect && ref.read(trafficHeldProvider)) {
+      // 拦着的时候用户把断网保护关了：照新的设置来，先放开。
+      await engine.releaseTraffic();
+      if (!current()) return;
+      ref.read(trafficHeldProvider.notifier).state = false;
+    }
     Session? session;
     bool validAttempt() =>
         current() &&
@@ -1226,14 +1288,7 @@ class ConnectionController extends Notifier<VpnStatus> {
         }
       }
       if (!await engine.prepare()) {
-        if (current()) {
-          // 自动重连途中流量可能正拦着：不能显示成「未连接」，否则界面上没有恢复网络的按钮。
-          state = userInitiated ? VpnStatus.disconnected : VpnStatus.error;
-          ref.read(connectionFailureProvider.notifier).state =
-              const VpnFailure('PERMISSION_DENIED', '未获得连接权限');
-          unawaited(_attemptFailed(
-              const VpnFailure('PERMISSION_DENIED', '未获得连接权限')));
-        }
+        if (current()) _notAllowed(userInitiated);
         return;
       }
       if (!current()) return;
@@ -1333,6 +1388,10 @@ class ConnectionController extends Notifier<VpnStatus> {
         } catch (_) {}
       }
       if (!current()) return;
+      // 引擎可能已经替用户拦住了流量（保护开着时握手超时就是这样），照实说。
+      final held = engine.canRecover && await engine.holding();
+      if (!current()) return;
+      ref.read(trafficHeldProvider.notifier).state = held;
       state = VpnStatus.error;
       ref.read(connectionFailureProvider.notifier).state =
           access != null && access.code != 'NO_LINE'

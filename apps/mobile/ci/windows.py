@@ -160,12 +160,63 @@ def fetch(url, seconds=8):
         return None
 
 
-def reach(host, port, seconds=4):
-    try:
-        socket.create_connection((host, port), seconds).close()
-        return True
-    except OSError:
-        return False
+class Hunt:
+    """背景里每秒几十次试着连外面一个地址，看有没有从隧道外面溜出去的。
+    这个地址服务器那头不给转（lab.py 的 FAR），所以只要收到一个字的回答就是漏了。"""
+
+    def __init__(self):
+        self.tries, self.leaks, self.on, self.began = 0, [], True, time.time()
+        self.threads = [threading.Thread(target=self._run, daemon=True) for _ in range(6)]
+        for t in self.threads:
+            t.start()
+
+    def _run(self):
+        ask = f"GET / HTTP/1.1\r\nHost: {L.FAR}\r\nConnection: close\r\n\r\n".encode()
+        while self.on:
+            t = time.time()
+            try:
+                with socket.create_connection((L.FAR, 80), .4) as s:
+                    s.settimeout(.4)
+                    s.sendall(ask)
+                    if s.recv(1):
+                        self.leaks.append(round(t - self.began, 1))
+            except OSError:
+                pass
+            self.tries += 1
+            time.sleep(max(0, .15 - (time.time() - t)))
+
+    def stop(self):
+        self.on = False
+        for t in self.threads:
+            t.join(3)
+        return self.tries, self.leaks
+
+    def none(self):
+        seconds = time.time() - self.began
+        tries, leaks = self.stop()
+        assert tries > seconds * 5, f"试得太少，不算数：{seconds:.0f} 秒 {tries} 次"
+        assert not leaks, f"试了 {tries} 次，有 {len(leaks)} 次从隧道外面出去了，在第 {leaks[:12]} 秒"
+        return tries
+
+
+def children(pid):
+    """这个程序现在开着的子程序：{(名字, 编号)}。"""
+    class Entry(ctypes.Structure):
+        _fields_ = [("size", wintypes.DWORD), ("usage", wintypes.DWORD), ("pid", wintypes.DWORD),
+                    ("heap", ctypes.c_size_t), ("module", wintypes.DWORD), ("threads", wintypes.DWORD),
+                    ("parent", wintypes.DWORD), ("base", wintypes.LONG), ("flags", wintypes.DWORD),
+                    ("exe", wintypes.WCHAR * 260)]
+    k32 = ctypes.windll.kernel32
+    k32.CreateToolhelp32Snapshot.restype = wintypes.HANDLE
+    snap = wintypes.HANDLE(k32.CreateToolhelp32Snapshot(2, 0))
+    e, out = Entry(size=ctypes.sizeof(Entry)), set()
+    more = k32.Process32FirstW(snap, ctypes.byref(e))
+    while more:
+        if e.parent == pid:
+            out.add((e.exe.lower(), e.pid))
+        more = k32.Process32NextW(snap, ctypes.byref(e))
+    k32.CloseHandle(snap)
+    return out
 
 
 def network():
@@ -253,17 +304,25 @@ def installed(r, a):
     r.step("关窗口", close)
 
     def update():
-        """App 开着的时候升级，参数和 App 里点「升级」时一样。"""
+        """App 开着的时候升级，参数和 App 里点「升级」时一样。连着来几次：
+        装完立刻打开新版，会不会撞上安装程序还占着文件，要看运气。"""
+        def fresh(old):
+            broken = u32.FindWindowW("#32770", "yuhai_vpn.exe - Application Error")
+            assert not broken, "新版本打不开，系统弹了「应用程序错误」"
+            now = pids()
+            return now and now != old and Window.visible()
+
         subprocess.Popen([EXE])
         until(Window.visible, 40, "App 的窗口")
-        old = pids()
-        setup(a.setup, "/SILENT", "/CLOSEAPPLICATIONS", "/RESTARTAPPLICATIONS")
-        until(lambda: pids() and pids() != old and Window.visible(), 60, "新版本自己打开")
-        time.sleep(5)
-        assert len(pids()) == 1, f"开了 {len(pids())} 个"
-        assert Window.alive(), "窗口没有响应"
+        for i in range(5):
+            old = pids()
+            setup(a.setup, "/SILENT", "/CLOSEAPPLICATIONS", "/RESTARTAPPLICATIONS")
+            until(lambda: fresh(old), 60, "新版本自己打开")
+            time.sleep(3)
+            assert len(pids()) == 1, f"开了 {len(pids())} 个"
+            assert Window.alive(), "窗口没有响应"
         r.shot("升级后自己打开")
-        return "升级时关掉旧的，装完自己打开新的"
+        return "连着升级 5 次，每次都关掉旧的，装完自己打开新的"
 
     r.step("App 开着时升级", update)
     stop()
@@ -416,6 +475,15 @@ class Tunnel:
             extra = f"，域名和上网正常，约 {n * 8 / 1e6 / (time.time() - t):.0f} Mbps"
         time.sleep(1.5)
         r.shot(f"真连接-{country}")
+        if internet:
+            # App 里显示的流量和系统数的比。
+            real = lambda: int(ps("(Get-NetAdapterStatistics -Name xray0).ReceivedBytes") or 0)  # noqa: E731
+            low = real()
+            time.sleep(1.5)
+            shown = r.app.get("/state")["down"] or 0
+            high = real()
+            assert low > n and low * .98 < shown < high * 1.02, \
+                f"App 里显示收了 {shown >> 20} MB，系统数的是 {low >> 20}～{high >> 20} MB"
         return f"{took:.1f} 秒连上，标记对{extra}"
 
     def off(self):
@@ -439,7 +507,11 @@ def main_lines(t):
         t.launch()
         assert fetch(t.web), "这台机器本来就上不了网"
         assert fetch(t.mark, 4) is None, "没连 VPN 就打开了标记地址，测试本身不成立"
-        return "标记地址打不开，上网正常"
+        hunt = Hunt()
+        time.sleep(3)
+        tries, seen = hunt.stop()
+        assert len(seen) > tries / 2, f"没连 VPN 时外面那个地址也打不开（{len(seen)}/{tries}），后面测不出漏没漏"
+        return "标记地址打不开，上网正常，找漏洞的小工具管用"
 
     r.step("没连接时", outside)
     if not r.step("连 Shadowsocks（新加坡）", t.connect, "新加坡", "e1"):
@@ -462,6 +534,26 @@ def main_lines(t):
         return "收到右下角，隧道不断，再点图标回来"
 
     r.step("连着时关窗口", tray)
+
+    def quiet():
+        """连着放在一边不管：不该不停地开别的程序，也不该占多少 CPU。"""
+        u32.ShowWindow(Window.handle(), 6)
+        time.sleep(4)
+        app, seen = pids()[0], set()
+        own = [str(p) for _, p in children(app)] + [str(app)]
+        cpu = lambda: sum(float(x) for x in ps(f"Get-Process -Id {','.join(own)} | ForEach-Object {{ $_.CPU }}").split())  # noqa: E731
+        c, t = cpu(), time.time()
+        while time.time() - t < 25:
+            seen |= children(app)
+            time.sleep(.03)
+        used = (cpu() - c) / (time.time() - t) * 100
+        Window.front()
+        others = sorted({n for n, _ in seen} - {"xray.exe"})
+        assert not others, f"25 秒里开了 {len([1 for n, _ in seen if n != 'xray.exe'])} 个别的程序：{others}"
+        assert used < 8, f"最小化放着还占 {used:.0f}% 的 CPU"
+        return f"最小化放着 25 秒，没开别的程序，App 加隧道一共占 {used:.1f}% 的 CPU（一个核算 100%）"
+
+    r.step("连着放在一边", quiet)
     r.step("断开", t.off)
     r.step("连 VLESS Reality（香港）", t.connect, "香港", "e2")
 
@@ -480,16 +572,49 @@ def main_lines(t):
         run("pktmon", "etl2txt", etl, "--out", txt)
         if os.path.exists(etl):
             os.remove(etl)
-        seen = [x for x in open(txt, encoding="utf-8", errors="replace") if label in x]
+        raw = open(txt, "rb").read()
+        text = raw.decode("utf-16" if raw[:2] == b"\xff\xfe" else "utf-8", "replace")
+        seen = [x.strip() for x in text.splitlines() if label in x]
         assert seen, "没抓到这次查询，这一项没测到东西"
-        to = {m[1] for x in seen for m in [re.search(r"> ([0-9.]+)\.53:", x)] if m}
-        outside = sorted(to - {"172.19.0.2"})
-        assert not outside, f"查询也发给了隧道外的 {outside}"
-        return f"只发给了隧道里的 {sorted(to)}"
+        to = lambda rows: sorted({m[1] for x in rows for m in [re.search(r"> ([0-9.]+)\.53:", x)] if m})  # noqa: E731
+        sent, stopped = to(x for x in seen if x[:5] != "Drop:"), to(x for x in seen if x[:5] == "Drop:")
+        assert "172.19.0.2" in sent, f"隧道里没有这次查询：{seen[:4]}"
+        assert sent == ["172.19.0.2"], f"查询也发给了隧道外的 {sent}"
+        return "只走隧道" + (f"；系统还想同时问 {'、'.join(stopped)}，被拦下了" if stopped else "")
 
     r.step("DNS 不从隧道外面走", dns)
 
+    def switch(country, line):
+        """连着的时候换线：换的那一会儿流量要一直拦着，一次都不能漏出去。"""
+        r.app.get("/go", path="/home")
+        Window.front()
+        time.sleep(1)
+        r.click(country, best=lambda hit: hit["x"])
+        time.sleep(1)
+        r.shot(f"换线确认-{country}")
+        hunt = Hunt()
+        r.click("换过去")
+        began = time.time()
+        time.sleep(.5)
+        while time.time() - began < 60:
+            s = r.app.get("/state")
+            if s["status"] in ("connected", "error") and s["line"] == line:
+                break
+            time.sleep(.2)
+        took = time.time() - began
+        assert s["status"] == "connected" and s["line"] == line, s
+        got = fetch(t.mark)
+        assert got == "200 " + t.lab.token, f"换好以后标记不对：{got!r}"
+        time.sleep(2)
+        r.shot(f"换好了-{country}")
+        assert not s["held"], "已经连上了，还说流量拦着"
+        return f"{took:.1f} 秒换好，标记对；这中间试了 {hunt.none()} 次，没有一次从外面出去"
+
+    r.step("连着换线：VLESS → WireGuard（日本）", switch, "日本", "w3")
+    r.step("连着换线：WireGuard → Shadowsocks（新加坡）", switch, "新加坡", "e1")
+
     def cut():
+        hunt = Hunt()
         lab.down()
         try:
             began = time.time()
@@ -502,8 +627,7 @@ def main_lines(t):
             found = time.time() - began
             time.sleep(1)
             r.shot("线路断了-拦住流量")
-            leak = [h for h in ("1.1.1.1", "8.8.8.8") if reach(h, 443)]
-            assert not leak, f"拦着的时候还能出去：{leak}"
+            time.sleep(15)  # 反复重连的时候也看着
         finally:
             lab.up()
         began = time.time()
@@ -512,7 +636,8 @@ def main_lines(t):
         got = fetch(t.mark)
         assert got == "200 " + t.lab.token, f"重连后标记不对：{got!r}"
         r.shot("自动连回来")
-        return f"{found:.0f} 秒发现并拦住，拦着时没有流量出去，线路恢复后 {back:.0f} 秒自己连回来"
+        return (f"{found:.0f} 秒发现并拦住，从断到恢复一共试了 {hunt.none()} 次、没有一次出去，"
+                f"线路恢复后 {back:.0f} 秒自己连回来")
 
     r.step("线路突然断掉", cut)
 

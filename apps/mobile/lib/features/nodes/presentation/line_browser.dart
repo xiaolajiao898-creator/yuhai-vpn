@@ -11,6 +11,7 @@ import '../../../ui/ui.dart';
 import '../../connection/presentation/connection_controller.dart';
 import '../../home/data/account_view.dart';
 import '../../home/presentation/access_sheet.dart';
+import '../../settings/data/connection_preferences.dart';
 import '../data/auto_select.dart';
 import '../data/countries.dart';
 import '../data/line_groups.dart';
@@ -113,7 +114,7 @@ class _LineBrowserState extends ConsumerState<LineBrowser> {
         tone: ok == 0 ? ToastTone.bad : ToastTone.good);
   }
 
-  /// 选线路。正连着的时候换线要断开重连，先问一声。
+  /// 选线路。正连着的时候换线会断几秒，先问一声。
   Future<void> _choose(NodeItem? node) async {
     final id = node?.id;
     final status = ref.read(connectionControllerProvider);
@@ -122,17 +123,21 @@ class _LineBrowserState extends ConsumerState<LineBrowser> {
         status == VpnStatus.connected || status == VpnStatus.reconnecting;
     if (live && id != now) {
       final to = node == null ? '自动选择' : countryName(node.countryCode);
+      final kept = ref.read(vpnEngineProvider).canRecover &&
+          (ref.read(connectionPreferencesProvider).valueOrNull ??
+                  const ConnectionPreferences())
+              .leakProtect;
       final yes = await confirmYh(context,
           title: '换到$to？',
-          body: '会先断开再连上新线路，中间有几秒网络不加密。',
+          body: kept
+              ? '网络会停几秒，这期间流量先拦住，不会漏出去。'
+              : '会先断开再连上新线路，中间有几秒网络不加密。',
           confirm: '换过去',
           cancel: '先不换');
       if (!yes || !mounted) return;
       final controller = ref.read(connectionControllerProvider.notifier);
-      ref.read(selectedNodeProvider.notifier).state = id;
       widget.onChosen?.call();
-      await controller.release();
-      await controller.toggle();
+      await controller.switchTo(id);
       return;
     }
     ref.read(selectedNodeProvider.notifier).state = id;

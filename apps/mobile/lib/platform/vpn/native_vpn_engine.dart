@@ -282,6 +282,9 @@ class NativeVpnEngine implements WireGuardVpnEngine {
   }
 
   @override
+  Future<bool> holding() async => (await activeState())?.held ?? false;
+
+  @override
   Future<void> releaseTraffic() async {
     if (!canRecover) return;
     try {

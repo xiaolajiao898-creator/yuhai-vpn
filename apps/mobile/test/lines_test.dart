@@ -60,9 +60,13 @@ class _Connected extends ConnectionController {
   @override
   VpnStatus build() => VpnStatus.connected;
   @override
-  Future<void> release() async => log.add('release');
+  Future<void> switchTo(String? id) async => log.add('switchTo $id');
+}
+
+/// 断网保护拦得住流量的设备（安卓、Windows）。
+class _GuardedEngine extends MockVpnEngine {
   @override
-  Future<void> toggle() async => log.add('toggle');
+  bool get canRecover => true;
 }
 
 void main() {
@@ -257,7 +261,7 @@ void main() {
     await closeApp(tester);
   });
 
-  testWidgets('连着的时候换线路，先问一声，确认了才断开重连', (tester) async {
+  testWidgets('连着的时候换线路，先问一声，确认了才换', (tester) async {
     final controller = _Connected();
     final c = await open(tester, () => [line('1', 'SG'), line('2', 'JP')],
         more: [connectionControllerProvider.overrideWith(() => controller)]);
@@ -266,6 +270,7 @@ void main() {
     await tester.tap(find.text('日本'));
     await settle(tester, 400);
     expect(find.text('换到日本？'), findsOneWidget);
+    expect(find.textContaining('中间有几秒网络不加密'), findsOneWidget);
     await tester.tap(find.text('先不换'));
     await settle(tester, 400);
     expect(c.read(selectedNodeProvider), '1');
@@ -274,8 +279,22 @@ void main() {
     await settle(tester, 400);
     await tester.tap(find.text('换过去'));
     await settle(tester, 400);
-    expect(c.read(selectedNodeProvider), '2');
-    expect(controller.log, ['release', 'toggle']);
+    expect(controller.log, ['switchTo 2']);
+    await closeApp(tester);
+  });
+
+  testWidgets('断网保护开着时换线路：说清楚流量会先拦住', (tester) async {
+    final engine = _GuardedEngine();
+    addTearDown(engine.dispose);
+    final c = await open(tester, () => [line('1', 'SG'), line('2', 'JP')],
+        engine: engine,
+        more: [connectionControllerProvider.overrideWith(_Connected.new)]);
+    c.read(selectedNodeProvider.notifier).state = '1';
+    await settle(tester, 200);
+    await tester.tap(find.text('日本'));
+    await settle(tester, 400);
+    expect(find.textContaining('不会漏出去'), findsOneWidget);
+    expect(find.textContaining('不加密'), findsNothing);
     await closeApp(tester);
   });
 

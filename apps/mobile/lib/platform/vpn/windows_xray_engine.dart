@@ -7,6 +7,7 @@ import 'network_epoch.dart';
 import 'tunnel_host_pins.dart';
 import 'tunnel_diagnostic.dart';
 import 'vpn_engine.dart';
+import 'windows_adapter.dart';
 import 'windows_job.dart';
 import 'windows_traffic_guard.dart';
 import 'windows_wireguard_engine.dart';
@@ -332,6 +333,9 @@ class WindowsXrayEngine implements WireGuardVpnEngine, HandshakeReporter {
     }
     return true;
   }
+
+  @override
+  Future<bool> holding() async => !_disposed && _guarding;
 
   @override
   Future<void> releaseTraffic() async {

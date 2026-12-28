@@ -44,6 +44,9 @@ class MockVpnEngine implements VpnEngine {
   Future<bool> holdTraffic() async => false;
 
   @override
+  Future<bool> holding() async => false;
+
+  @override
   Future<void> releaseTraffic() async {}
 
   @override

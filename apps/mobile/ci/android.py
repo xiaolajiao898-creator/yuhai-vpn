@@ -154,6 +154,12 @@ class Run:
         assert got and self.last["size"] == mb << 20, f"没下完：{self.why}"
         return self.last["size"] * 8e-3 / max(self.last["all"] - self.last["connect"], 1)
 
+    def tun(self):
+        """隧道接口从建好到现在收了多少字节，系统自己数的。"""
+        rows = re.findall(r"^\s*tun\d+:\s*(\d+)", sh("su 0 cat /proc/net/dev"), re.M)
+        assert rows, "找不到隧道接口"
+        return max(map(int, rows))
+
     def finish(self, kind):
         with open(os.path.join(self.out, "logcat.txt"), "w") as f:
             f.write(adb("logcat", "-d", "-v", "threadtime", timeout=120))
@@ -353,8 +359,13 @@ def _tunnel(r, lab, query):
         time.sleep(2)
         r.shot(f"真连接-{country}")
         assert max(slow) < 2500, f"查域名太慢：{slow} 毫秒"
-        shown = (r.app.get("/state")["down"] or 0) / (1 << 20)
-        assert 29 < shown < 45, f"下了 30 MB，App 里显示 {shown:.0f} MB"
+        # App 里显示的流量和系统数的比。不能和刚下的 30 MB 比：手机自己也会在后台下东西。
+        low = r.tun()
+        time.sleep(1.5)
+        shown = r.app.get("/state")["down"] or 0
+        high = r.tun()
+        assert low > 29 << 20 and low * .9 < shown < high * 1.1, \
+            f"App 里显示收了 {shown >> 20} MB，系统数的是 {low >> 20}～{high >> 20} MB"
         extra = "" if asked is None else ("，系统授权框点过了" if asked else "，没有看到系统授权框")
         return (f"{took:.1f} 秒连上，标记对（{inside:.1f} 秒），上网正常（{named:.1f} 秒），"
                 f"三个网站查域名 {slow} 毫秒，约 {speed:.0f} Mbps{extra}")
@@ -375,29 +386,32 @@ def _tunnel(r, lab, query):
     r.step("断开", off)
     r.step("连 VLESS Reality（香港）", connect, "香港", "e2")
 
-    def switch():
-        """连着的时候换到 WireGuard。"""
+    def switch(country, line):
+        """连着的时候换线：换的那一会儿流量要一直拦着，一次都不能漏出去。"""
         r.app.get("/go", path="/lines")
         time.sleep(1.5)
-        r.tap("日本")
+        r.tap(country)
         time.sleep(1)
-        r.shot("换线确认")
+        r.shot(f"换线确认-{country}")
         hunt = Hunt(20)
         r.tap("换过去")
-        time.sleep(1)
-        end = time.time() + 60
-        while time.time() < end:
+        began = time.time()
+        time.sleep(.5)
+        while time.time() - began < 60:
             s = r.app.get("/state")
-            if s["status"] == "connected" and s["line"] == "w3":
+            if s["status"] in ("connected", "error") and s["line"] == line:
                 break
-            time.sleep(.3)
-        assert s["status"] == "connected" and s["line"] == "w3", s
+            time.sleep(.2)
+        took = time.time() - began
+        assert s["status"] == "connected" and s["line"] == line, s
         r.soon(is_mark, L.MARK, 80)
         r.soon(is_web, "www.gstatic.com", 80, "/generate_204")
-        r.shot("真连接-日本")
-        return f"从 VLESS 换到 WireGuard，标记对，上网正常，换的时候试了 {hunt.none()} 次，没有一次从外面出去"
+        r.shot(f"换好了-{country}")
+        assert not s["held"], "已经连上了，还说流量拦着"
+        return f"{took:.1f} 秒换好，标记对，上网正常；这中间试了 {hunt.none()} 次，没有一次从外面出去"
 
-    r.step("连着换线到 WireGuard（日本）", switch)
+    r.step("连着换线：VLESS → WireGuard（日本）", switch, "日本", "w3")
+    r.step("连着换线：WireGuard → Shadowsocks（新加坡）", switch, "新加坡", "e1")
 
     def swipe():
         """从最近任务划掉 App，VPN 要还在；再打开，界面要认得这条连接。"""

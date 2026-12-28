@@ -63,7 +63,7 @@ class ConnectPanel extends StatelessWidget {
               show: status == VpnStatus.connected,
               child: _Metrics(stats: stats)),
           YhReveal(
-              show: held && !_blocked,
+              show: held,
               child: _HeldNote(
                   text: status == VpnStatus.error
                       ? '断网保护拦住了本地网络，点「断开并恢复网络」才会放开'
@@ -234,6 +234,11 @@ class ConnectPanel extends StatelessWidget {
     return Column(children: [
       YhButton(main,
           onTap: direct ? () => context.push(Routes.plans) : onPower),
+      // 连着的时候套餐到期、流量用完：线路停了，断网保护还拦着，得有地方放开。
+      if (held) ...[
+        const SizedBox(height: 10),
+        YhButton('断开并恢复网络', kind: YhButtonKind.quiet, onTap: onRelease),
+      ],
       if (b != AccessBlock.suspended) ...[
         const SizedBox(height: 2),
         Wrap(alignment: WrapAlignment.center, spacing: 14, children: [

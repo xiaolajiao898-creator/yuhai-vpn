@@ -33,7 +33,8 @@ class TrayState {
     final to = place == null ? '' : ' $place';
     return switch (status) {
       VpnStatus.connected => TrayState('已连接$to', '断开', on: true, keep: true),
-      VpnStatus.connecting => TrayState('正在连接$to', '取消', keep: true),
+      VpnStatus.connecting =>
+        TrayState('正在连接$to', held ? '断开并恢复网络' : '取消', keep: true),
       VpnStatus.reconnecting =>
         TrayState('正在重连$to', held ? '断开并恢复网络' : '取消', keep: true),
       VpnStatus.disconnecting => const TrayState('正在断开', '', keep: true),

@@ -70,11 +70,8 @@ Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: de
 ; yuhai_vpn.exe 的清单是 requireAdministrator。这里不用 CreateProcess（默认的 Exec）：
 ; 即使安装程序已经提权，CreateProcess 也会失败，code 740（需要提升权限）。
 ; shellexec 走 ShellExecute，由系统处理提权。postinstall 保证装完、用户在完成页勾选后才启动，
-; 不会在许可证页或复制文件时启动。没有 [Code] 里的 Exec/ExecAsOriginalUser。
+; 不会在许可证页或复制文件时启动。静默安装没有完成页，见最下面的 [Code]。
 Filename: "{app}\{#MyAppExeName}"; Description: "启动{#MyAppName}"; Flags: shellexec nowait postinstall skipifsilent
-; 在 App 里点「升级」走的是静默安装（/SILENT），没有完成页。装完要自己把新版本打开，
-; 不然用户看到的是 App 突然没了。这时沿用安装程序的管理员权限，不会再弹一次确认。
-Filename: "{app}\{#MyAppExeName}"; Flags: shellexec nowait skipifnotsilent
 
 [UninstallRun]
 ; App 可能正开着，也可能收在右下角。先请它断开、恢复网络、退出，不然正在用的文件删不掉。
@@ -86,3 +83,18 @@ Filename: "{commonpf64}\WireGuard\wireguard.exe"; Parameters: "/uninstalltunnels
 
 [UninstallDelete]
 Type: filesandordirs; Name: "{commonappdata}\YuhaiVPN"
+
+[Code]
+// 在 App 里点「升级」走的是静默安装（/SILENT），没有完成页。装完要自己把新版本打开，
+// 不然用户看到的是 App 突然没了。这时沿用安装程序的管理员权限，不会再弹一次确认。
+//
+// 要等到最后一步才打开，不能写在 [Run] 里：[Run] 一完，安装程序还要把每个文件独占打开一遍，
+// 看要不要重开别的程序。新版本正好在这时读自己的文件，就弹「应用程序无法正常启动 (0xc0000043)」。
+// 实测连着升级 15 次，有 12 次打不开。
+procedure CurStepChanged(CurStep: TSetupStep);
+var
+  Code: Integer;
+begin
+  if (CurStep = ssDone) and WizardSilent then
+    ShellExec('', ExpandConstant('{app}\{#MyAppExeName}'), '', ExpandConstant('{app}'), SW_SHOWNORMAL, ewNoWait, Code);
+end;
