@@ -68,7 +68,7 @@ void main() {
 
   test('接过来以后，流量和时长接着收得到；旧代次的不收', () async {
     final got = await engine.adopt();
-    expect(got, (tunnel: true, connected: true, held: false, line: 'e2'));
+    expect(got, (tunnel: true, connected: true, held: false, lost: false, line: 'e2'));
     final seen = <VpnStats>[];
     engine.stats.listen(seen.add);
     events.add(stats(generation() - 1));
@@ -162,6 +162,24 @@ void main() {
       expect(app.read(connectionControllerProvider), VpnStatus.error);
       expect(app.read(trafficHeldProvider), isTrue);
       expect(app.read(activeLineProvider)?.id, 'e2');
+    });
+
+    test('连着的时候整个 App 被清掉、VPN 也没能自己回来：说清楚，不自动连', () async {
+      native = {
+        'tunnel': false,
+        'connected': false,
+        'held': false,
+        'lost': true,
+        'identity': null,
+        'line': null,
+        'since': 0,
+      };
+      final app = await open();
+      expect(app.read(connectionControllerProvider), VpnStatus.error);
+      expect(app.read(connectionFailureProvider)?.code, 'VPN_LOST');
+      expect(app.read(trafficHeldProvider), isFalse);
+      expect(calls.map((c) => c.method), isNot(contains('connectXray')));
+      expect(calls.map((c) => c.method), isNot(contains('holdTraffic')));
     });
 
     test('通知栏上点了断开：界面跟着变，不会自己又连回去', () async {

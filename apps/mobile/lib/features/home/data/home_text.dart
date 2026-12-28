@@ -53,6 +53,7 @@ HomeText homeText({
         'PERMISSION_DENIED' =>
           const HomeText('需要你允许', '系统会弹出 VPN 授权，点「允许」才能连接'),
         'VPN_REVOKED' => HomeText('被系统断开了', failure!.message),
+        'VPN_LOST' => HomeText('连接断开了', failure!.message),
         'AUTH_REQUIRED' => HomeText('需要重新登录', failure!.message),
         _ => HomeText('没连上', failure?.message ?? '再试一次，或者换一条线路'),
       };

@@ -221,6 +221,29 @@ void main() {
       expect(StagePace.slow, isTrue);
     });
 
+    test('知道用了多少 CPU 的：看每画一帧用掉多少，连着三轮才定', () {
+      // 每秒 24 帧，每秒问一次。[each]：每一帧用掉几毫秒的 CPU。
+      var total = Duration.zero;
+      void run(int seconds, int each) {
+        for (var i = 0; i < seconds; i++) {
+          StagePace.noteCpu(24, total += Duration(milliseconds: 24 * each));
+        }
+      }
+
+      StagePace.reset();
+      run(6, 65); // 第一次问只当起点，之后两秒一轮
+      expect(StagePace.slow, isFalse);
+      run(1, 65);
+      expect(StagePace.slow, isTrue);
+
+      // 刚启动那几秒别的事也在用 CPU，后面就下来了：不算。定下来以后也不再改。
+      StagePace.reset();
+      run(5, 80);
+      run(6, 8);
+      run(20, 80);
+      expect(StagePace.slow, isFalse);
+    });
+
     for (final slow in [false, true]) {
       testWidgets(slow ? '站着的时候停住不动，点连接照样跑起来' : '一般的机器站着的时候也在动',
           (tester) async {

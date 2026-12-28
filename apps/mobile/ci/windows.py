@@ -422,18 +422,19 @@ def demo(r):
 
     def idle():
         start(r, "control=24555&theme=dark")
-        time.sleep(5)
+        time.sleep(20)  # 这台机器没有显卡，画面全靠 CPU。App 要在这之前自己认出来，让艾丽站着不动
         read = lambda: [float(x) for x in ps(  # noqa: E731
             "Get-Process yuhai_vpn | ForEach-Object { $_.CPU; $_.WorkingSet64/1MB }").split()]
         c0, m0 = read()
         time.sleep(60)
         c1, m1 = read()
+        assert c1 - c0 < 6, f"窗口开着不动，还占 {(c1 - c0) / .6:.0f}% 的 CPU"
         u32.ShowWindow(Window.handle(), 6)  # 最小化
         time.sleep(5)
         c2, _ = read()
         time.sleep(30)
         c3, _ = read()
-        return (f"内存 {m0:.0f} → {m1:.0f} MB；CPU 开着 {(c1 - c0) / .65:.0f}%、最小化 {(c3 - c2) / .35:.0f}%"
+        return (f"内存 {m0:.0f} → {m1:.0f} MB；CPU 开着 {(c1 - c0) / .6:.0f}%、最小化 {(c3 - c2) / .35:.0f}%"
                 "（一个核算 100%，这台机器没有显卡，画面靠 CPU 画）")
 
     r.step("开着一分钟，再最小化半分钟", idle)

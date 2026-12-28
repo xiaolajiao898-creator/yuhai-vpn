@@ -376,6 +376,11 @@ class ConnectionController extends Notifier<VpnStatus> {
       ref.read(connectionNoticeProvider.notifier).state =
           '上次的连接已经断开，断网保护仍在拦住流量。点连接重新连上，或点「断开并恢复本地网络」。';
       state = VpnStatus.error;
+    } else if (native.lost) {
+      // 有的手机不让系统把 VPN 服务叫回来，用户一直不知道已经断了。说清楚，不自动连。
+      ref.read(connectionFailureProvider.notifier).state =
+          NativeVpnEngine.failureFor('VPN_LOST');
+      state = VpnStatus.error;
     }
   }
 

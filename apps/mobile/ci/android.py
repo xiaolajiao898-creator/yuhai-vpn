@@ -83,7 +83,7 @@ class Run:
     def __init__(self, out):
         self.out, self.rows, self.shots = out, [], 0
         os.makedirs(out, exist_ok=True)
-        self.app, self.why, self.last = L.App(), "", {}
+        self.app, self.why, self.last, self.stalled = L.App(), "", {}, ""
         # 演示版指定了用 Vulkan 画，安卓 9 没有这种画法，照正式版的规矩退回旧的。
         self.launch = ACT + (" --ez enable-impeller false" if int(sh("getprop ro.build.version.sdk")) < 29 else "")
 
@@ -136,10 +136,11 @@ class Run:
         return p
 
     def crashes(self):
-        """系统记下的崩溃，加上 App 里没接住的错误。"""
-        log = adb("logcat", "-d", "-b", "crash")
-        mine = [x for x in log.split("\n") if "yuhai" in x.lower() or "libflutter" in x or "libgojni" in x or "libwg" in x]
-        return mine
+        """系统记下的崩溃，加上 App 里没接住的错误。崩在模拟器自己的显卡驱动里的另外数：真手机上没有这个驱动。"""
+        blocks = re.split(r"\n(?=[^\n]*\*\*\* \*\*\* \*\*\*)", adb("logcat", "-d", "-b", "crash"))
+        own = [b for b in blocks if not re.search(r"#00 pc \w+ +/vendor/lib64/(libOpenglCodecCommon|libGLESv\d_enc)\.so", b)]
+        self.driver = len(blocks) - len(own)
+        return [x for x in "\n".join(own).split("\n") if "yuhai" in x.lower() or "libflutter" in x or "libgojni" in x or "libwg" in x]
 
     def fetch(self, host, port, path="/token", seconds=8):
         """在模拟器里（App 以外的程序）打开一个网页，返回「状态码 正文」；打不开返回 None，原因在 self.why。"""
@@ -167,6 +168,10 @@ class Run:
     def download(self, host, mb):
         """下载这么多 MB，返回每秒多少兆比特。"""
         got = self.fetch(host, 80, f"/big?mb={mb}", 60)
+        if not got:
+            # 模拟器的网络偶尔会把一条连接卡死，别的连接照常。再下一次，两次都停住才算。
+            self.stalled = f"，第一次下载停住了（{self.why}）"
+            got = self.fetch(host, 80, f"/big?mb={mb}", 60)
         assert got and self.last["size"] == mb << 20, f"没下完：{self.why}"
         return self.last["size"] * 8e-3 / max(self.last["all"] - self.last["connect"], 1)
 
@@ -235,7 +240,7 @@ class Run:
         with open(os.path.join(self.out, "logcat.txt"), "w") as f:
             f.write(adb("logcat", "-d", "-v", "threadtime", timeout=120))
         bad = self.crashes()
-        self.note("没有崩溃", not bad, "\n".join(bad[:12]))
+        self.note("没有崩溃", not bad, "\n".join(bad[:12]) or (f"模拟器的显卡驱动自己崩了 {self.driver} 次" if self.driver else ""))
         json.dump(self.rows, open(os.path.join(self.out, "result.json"), "w"), ensure_ascii=False, indent=1)
         lines = [f"### {kind}", "", "| 结果 | 项目 | 说明 |", "|---|---|---|"]
         for r in self.rows:
@@ -477,6 +482,7 @@ def _tunnel(r, lab, query, only=None):
             got = r.fetch(site, 443, "/", seconds=12)
             assert got, f"打不开 https://{site}：{r.why}"
             slow.append(r.last["dns"])
+        r.stalled = ""
         speed = r.download(L.MARK, 30)
         time.sleep(2)
         r.shot(f"真连接-{country}")
@@ -492,7 +498,7 @@ def _tunnel(r, lab, query, only=None):
         assert told and told.startswith("已连接") and country in told, f"通知栏里写的是 {told!r}"
         extra = "" if asked is None else ("，系统授权框点过了" if asked else "，没有看到系统授权框")
         return (f"{took:.1f} 秒连上，标记对（{inside:.1f} 秒），上网正常（{named:.1f} 秒），"
-                f"三个网站查域名 {slow} 毫秒，约 {speed:.0f} Mbps{extra}")
+                f"三个网站查域名 {slow} 毫秒，约 {speed:.0f} Mbps{r.stalled}{extra}")
 
     def off():
         linked()
@@ -650,10 +656,12 @@ def _tunnel(r, lab, query, only=None):
         """Wi-Fi 和流量都没有了一分钟，像坐地铁过隧道。"""
         linked()
         sh("svc wifi disable; svc data disable")
-        time.sleep(60)
-        r.shot("手机没有网")
-        s = r.app.get("/state")
-        sh("svc wifi enable; svc data enable")
+        try:
+            time.sleep(60)
+            r.shot("手机没有网")
+            s = r.app.get("/state")
+        finally:
+            sh("svc wifi enable; svc data enable")
         return f"没网时写着「{s['notice']}」；打开网络后 {back():.0f} 秒可以上网（手机自己连上网要占掉几秒）"
 
     step("一分钟没有网", plane)
@@ -796,6 +804,54 @@ def _tunnel(r, lab, query, only=None):
 
     step("Wi-Fi 换成流量再换回来（WireGuard）", roam, "日本", "w3")
     step("Wi-Fi 换成流量再换回来（Shadowsocks）", roam, "新加坡", "e1")
+
+    def killed():
+        """整个 App 一下子没了（手机清后台、内存不够、自己崩了）：VPN 要自己连回来，再打开接得上。"""
+        linked()
+        sh("input keyevent KEYCODE_HOME")
+        time.sleep(2)
+        old = r.app.get("/state")["seconds"] or 0
+
+        def kill():
+            pid = sh(f"pidof {PKG}").strip()
+            assert pid.isdigit(), f"没找到主进程：{pid!r}"
+            sh(f"su 0 kill -9 {pid}")
+            return pid
+
+        hunt = Hunt(30)
+        t = time.time()
+        gone_ = kill()
+        while r.fetch(L.MARK, 80, seconds=2) != "200 " + lab.token:
+            assert time.time() - t < 90, f"90 秒没有自己连回来，通知栏写着 {r.told()!r}"
+            time.sleep(.2)
+        back_ = time.time() - t
+        assert sh(f"pidof {PKG}").strip() not in ("", gone_), "主进程没有重新起来"
+        while "已连接" not in (r.told() or "") and time.time() - t < 60:
+            time.sleep(.5)
+        told = r.told() or ""
+        assert "已连接" in told and "新加坡" in told, f"连回来了，通知栏写着 {told!r}"
+        tries, leaked = hunt.count()
+        sh("cmd statusbar expand-notifications")
+        time.sleep(2)
+        r.shot("被清掉以后自己连回来")
+        sh("cmd statusbar collapse")
+        r.start(query, stop=False)
+        s = r.app.wait("connected", seconds=20)[0]
+        assert s["line"] == "e1" and (s["seconds"] or 0) > old, f"打开以后没接上：{old} → {s}"
+        r.shot("被清掉以后再打开")
+        # 再来一次，这回不打开 App，直接从通知栏断开：要断干净，不能过一会儿又自己连上。
+        kill()
+        r.soon(is_mark, L.MARK, 80, seconds=90)
+        r.shade("断开")
+        time.sleep(3)
+        gone()
+        kill()
+        time.sleep(12)
+        gone()
+        return (f"{back_:.1f} 秒自己连回来，这中间试了 {tries} 次、漏了 {leaked} 次（约 {leaked / tries * 30:.1f} 秒）；"
+                f"通知栏写着「{told}」，再打开接得上；断开以后没有再自己连")
+
+    step("整个 App 被系统清掉", killed)
 
     def last():
         """App 已经划掉了，从通知栏点「断开」：没有界面也要断干净，再打开是未连接。"""

@@ -9,6 +9,8 @@ import 'app/app_version.dart';
 import 'app/register_smoke.dart';
 import 'features/settings/presentation/about_page.dart'
     show registerBundledLicenses;
+import 'platform/windows_cpu.dart';
+import 'ui/stage/pace.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -16,6 +18,7 @@ Future<void> main() async {
     exit(await runRegisterSmoke());
   }
   registerBundledLicenses();
+  if (Platform.isWindows) StagePace.cpu = windowsCpuTime;
   // 画面铺到状态栏和手势条底下，首页的天空才是完整的。
   if (Platform.isAndroid) {
     await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);

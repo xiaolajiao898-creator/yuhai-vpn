@@ -8,9 +8,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'app/app.dart';
 import 'features/settings/presentation/about_page.dart'
     show registerBundledLicenses;
+import 'platform/windows_cpu.dart';
 import 'preview/control.dart';
 import 'preview/demo.dart';
 import 'preview/scenario.dart';
+import 'ui/stage/pace.dart';
 
 /// 演示入口。正式入口 main.dart 不引用 preview 目录。
 ///
@@ -20,6 +22,7 @@ Future<void> main([List<String> args = const []]) async {
   WidgetsFlutterBinding.ensureInitialized();
   if (!kIsWeb) HttpOverrides.global = _NoNetwork();
   registerBundledLicenses();
+  if (!kIsWeb && Platform.isWindows) StagePace.cpu = windowsCpuTime;
   final scenario = DemoScenario.fromQuery(kIsWeb
       ? Uri.base.queryParameters
       : Uri.splitQueryString(args.firstOrNull ?? ''));

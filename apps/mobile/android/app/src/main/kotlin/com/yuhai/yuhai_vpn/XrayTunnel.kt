@@ -56,8 +56,8 @@ internal object SystemVpn {
  * （GoBackend）和它自己的接口。系统换接口要零点几秒，两套接口的设置不一样时，安卓 13、15 上中间有
  * 0.6 秒根本没有 VPN，流量全从本地网络出去。
  *
- * 只有用户断开才 stopService。进程被杀死后这个接口会消失，所以还要引导用户打开系统的
- * 「始终开启 VPN」和「无 VPN 时阻止连接」。
+ * 只有用户断开才 stopService。进程被杀死后这个接口会消失，系统过一两秒重新叫起服务，再自己连回去
+ * （[SavedTunnel]）；要连这一两秒也不漏，得引导用户打开系统的「始终开启 VPN」和「无 VPN 时阻止连接」。
  */
 internal object XrayTunnel {
     /** 接口在隧道里的地址。系统现在用的是不是这条，也靠它认。 */
@@ -230,13 +230,14 @@ class XrayVpnService : VpnService() {
     override fun onCreate() { super.onCreate(); XrayTunnel.attach(this) }
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         XrayTunnel.attach(this)
-        when (intent?.action) {
-            STOP -> WireGuardChannel.stopFromNotice()
-            // 系统的「始终开启 VPN」自己把服务叫起来：开机以后，或者刚打开那个开关。连接资料要登录才拿得到，
-            // 这里连不了；如果还开着「无 VPN 时阻止连接」，手机这时上不了网，得告诉用户点开 App。
-            SERVICE_INTERFACE -> if (!XrayTunnel.running && !XrayTunnel.holding) Notice.show(this, Notice.State.IDLE, "", 0)
+        when {
+            // 上一个进程没了（系统清后台、内存不够、App 崩了），系统把服务重新叫起来。
+            intent == null -> WireGuardChannel.resume(this, Build.VERSION.SDK_INT >= 29 && isAlwaysOn)
+            intent.action == STOP -> WireGuardChannel.stopFromNotice(this)
+            // 系统的「始终开启 VPN」自己把服务叫起来：开机以后，或者刚打开那个开关。
+            intent.action == SERVICE_INTERFACE -> WireGuardChannel.resume(this, true)
         }
-        return START_NOT_STICKY
+        return START_STICKY // 断开时一定会 stopSelf；没有断开就没了的，请系统再叫起来
     }
     // 被系统或其他 VPN 应用接管：如实通知上层，不自动重连。
     override fun onRevoke() { XrayTunnel.onRevoked?.invoke(); super.onRevoke() }

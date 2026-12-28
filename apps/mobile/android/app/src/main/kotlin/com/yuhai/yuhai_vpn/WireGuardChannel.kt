@@ -21,6 +21,7 @@ import android.security.keystore.KeyProperties
 import android.util.Base64
 import com.wireguard.crypto.Key
 import com.wireguard.crypto.KeyPair
+import com.yuhai.yuhai_vpn.SavedTunnel.Companion.protect
 import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
@@ -56,17 +57,18 @@ class WireGuardChannel private constructor(private val appContext: Context) : Me
         private val TELEGRAM_USER = Regex("^[A-Za-z][A-Za-z0-9_]{4,31}$")
         @Volatile private var shared: WireGuardChannel? = null
 
-        /** 取得进程内唯一的通道并绑定到当前 Activity（主线程调用）。 */
-        fun attach(activity: Activity): WireGuardChannel {
-            val channel = synchronized(this) {
-                shared ?: WireGuardChannel(activity.applicationContext).also { shared = it }
-            }
-            channel.bind(activity)
-            return channel
+        private fun get(context: Context): WireGuardChannel = synchronized(this) {
+            shared ?: WireGuardChannel(context.applicationContext).also { shared = it }
         }
 
+        /** 取得进程内唯一的通道并绑定到当前 Activity（主线程调用）。 */
+        fun attach(activity: Activity): WireGuardChannel = get(activity).also { it.bind(activity) }
+
         /** 通知栏上点了「断开」。界面不一定开着，所以这里自己断干净，再告诉界面一声。 */
-        fun stopFromNotice() { shared?.stopByUser() }
+        fun stopFromNotice(context: Context) { get(context).stopByUser() }
+
+        /** 系统自己把 VPN 服务叫了起来，这时没有界面。[always]：「始终开启 VPN」是开着的。 */
+        fun resume(service: XrayVpnService, always: Boolean) { get(service).let { it.later { it.resume(service, always) } } }
     }
 
     /** 哪条线路：编号给重新打开的界面认，地名写在通知栏上。 */
@@ -74,6 +76,8 @@ class WireGuardChannel private constructor(private val appContext: Context) : Me
     /** 界面说接下来要连的（只在主线程用），连的时候才变成 [line]。 */
     private var next: Line? = null
     private var line: Line? = null
+    /** 内核现在用的配置，连上以后记进 [SavedTunnel]。 */
+    private var config: String? = null
     /** 仅用于申请 VPN 权限（startActivityForResult）；界面不在时为 null。 */
     @Volatile private var activity: Activity? = null
     private var bound = false
@@ -236,6 +240,7 @@ class WireGuardChannel private constructor(private val appContext: Context) : Me
             }
             "setLeakProtect" -> {
                 XrayTunnel.leakProtect = call.argument<Boolean>("enabled") == true
+                appContext.protect = XrayTunnel.leakProtect
                 result.success(null)
             }
             "probeTunnel" -> {
@@ -316,6 +321,7 @@ class WireGuardChannel private constructor(private val appContext: Context) : Me
                 "tunnel" to running,
                 "connected" to (running && connected),
                 "held" to (!running && XrayTunnel.holding),
+                "lost" to (!up && !XrayTunnel.holding && SavedTunnel.lost(appContext)),
                 "identity" to id,
                 "line" to line?.id,
                 "since" to startedAt))
@@ -345,6 +351,7 @@ class WireGuardChannel private constructor(private val appContext: Context) : Me
         if (gen != generation.get() || !up || !connected) return@later
         val before = silent
         silent = if (ok) 0 else before + 1
+        if (ok) SavedTunnel.settled(appContext)
         when {
             ok -> if (before >= 2) notice(Notice.State.CONNECTED)
             // 界面不在，没有人来重连。保护没开的话，不能让手机一直上不了网：放回自己的网络，并且说一声。
@@ -381,6 +388,8 @@ class WireGuardChannel private constructor(private val appContext: Context) : Me
         connected = false
         up = false
         line = null
+        config = null
+        SavedTunnel.clear(appContext) // 先删，再断：断到一半进程没了，也不会自己又连回去
         XrayTunnel.stop(appContext)
     }
     /** 拦住其他应用的流量：停内核，留下没人读的接口。 */
@@ -396,6 +405,56 @@ class WireGuardChannel private constructor(private val appContext: Context) : Me
     private fun giveUp() {
         try { if (XrayTunnel.leakProtect) holdNow() else stop() }
         catch (t: Throwable) { NativeFailures.rethrowIfFatal(t) }
+    }
+
+    /**
+     * 主进程没了（系统清后台、App 崩了），过一会儿系统又把服务叫起来：断之前连着的，自己连回去。
+     * 没有界面，连不上也没有人来重连，所以不设期限：内核一直开着，网络和线路好了自然就通，通知栏照实写。
+     */
+    private fun resume(service: XrayVpnService, always: Boolean) {
+        if (up || XrayTunnel.holding) return // 界面先打开了，已经在连
+        val had = SavedTunnel.exists(appContext)
+        val saved = SavedTunnel.take(appContext)
+        if (saved == null) {
+            // 连接资料要登录才拿得到，这里连不了。开着「始终开启 VPN」的话，手机这时可能上不了网，得告诉用户点开 App。
+            if (always) Notice.show(service, Notice.State.IDLE, "", 0) else stop()
+            if (had && !always) Notice.gone(appContext, "")
+            return
+        }
+        if (VpnService.prepare(appContext) != null) { stop(); return } // 这会儿换成别家的 VPN 了，不去抢
+        XrayTunnel.leakProtect = appContext.protect
+        val gen = generation.get()
+        begin(saved.identity, Line(saved.line, saved.place), saved.since)
+        config = saved.config
+        connected = true
+        silent = 2 // 还没有查过，先不说「已连接」
+        notice(Notice.State.CONNECTING)
+        try {
+            XrayTunnel.start(appContext, saved.config)
+        } catch (t: Throwable) {
+            NativeFailures.rethrowIfFatal(t)
+            giveUp()
+            if (!XrayTunnel.leakProtect) Notice.gone(appContext, saved.place)
+            return
+        }
+        checks.execute {
+            var ok = false
+            for (i in 1..5) {
+                if (gen != generation.get()) return@execute
+                ok = XrayTunnel.probe() != null
+                if (ok) break
+                SystemClock.sleep(1500)
+            }
+            checked(gen, ok)
+        }
+        main.postDelayed({ sample(gen, saved.identity) }, 1000)
+    }
+
+    /** 从头开始记一条新的隧道。 */
+    private fun begin(id: String, to: Line?, since: Long) {
+        identity = id; line = to; startedAt = since
+        lastMono = SystemClock.elapsedRealtime(); lastRx = 0; lastTx = 0; samples = 0; silent = 0
+        up = true
     }
 
     /** 一份校验过的连接资料。[config] 等旧隧道停下以后才算，里面要查服务器的域名。 */
@@ -429,12 +488,10 @@ class WireGuardChannel private constructor(private val appContext: Context) : Me
             if (gen != generation.get()) { failure(result, "CONNECT_FAILED"); return }
             if (ready.expires <= System.currentTimeMillis()) { failure(result, "PROFILE_EXPIRED"); return }
             val id = ready.identity
-            identity = id; startedAt = System.currentTimeMillis(); lastMono = SystemClock.elapsedRealtime()
-            lastRx = 0; lastTx = 0; samples = 0; silent = 0
-            line = to
+            begin(id, to, System.currentTimeMillis())
             event(gen, id, mapOf("type" to "status", "status" to "connecting"))
-            up = true
-            XrayTunnel.start(appContext, ready.config())
+            config = ready.config()
+            XrayTunnel.start(appContext, config!!)
             if (gen != generation.get()) { stop(); failure(result, "CONNECT_FAILED"); return }
             notice(Notice.State.CONNECTING)
             success(result, null)
@@ -468,6 +525,7 @@ class WireGuardChannel private constructor(private val appContext: Context) : Me
                         "handshakeAt" to Instant.ofEpochMilli(System.currentTimeMillis()).toString()))
                     notice(Notice.State.CONNECTED)
                     main.post { askNotice() }
+                    config?.let { SavedTunnel.save(appContext, SavedTunnel(id, line?.id ?: "", line?.place ?: "", startedAt, it)) }
                 } else {
                     giveUp()
                     event(gen, id, mapOf("type" to "error", "code" to "HANDSHAKE_TIMEOUT"))

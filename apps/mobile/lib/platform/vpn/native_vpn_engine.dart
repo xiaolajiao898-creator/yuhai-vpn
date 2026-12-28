@@ -108,6 +108,8 @@ class NativeVpnEngine implements WireGuardVpnEngine {
             '当前设备无法加载 VPN 内核。电脑模拟器请安装带 x86_64 的测试包后再连接'),
         'VPN_REVOKED' =>
           const VpnFailure('VPN_REVOKED', 'VPN 已被系统或其他 VPN 应用接管，请重新连接'),
+        'VPN_LOST' => const VpnFailure(
+            'VPN_LOST', '手机把 App 清掉过，VPN 也停了，再点一次就连上。老是这样，看连接设置里的「锁屏后老是断开」'),
         _ => const VpnFailure('CONNECT_FAILED', 'VPN 连接失败，请重试'),
       };
 
@@ -325,15 +327,17 @@ class NativeVpnEngine implements WireGuardVpnEngine {
 
   /// 界面刚打开时调一次。从最近任务划掉 App 不会断开 VPN，隧道或断网保护的黑洞接口可能还在：
   /// 在的话接到这个界面上，时长、流量、掉线这些事件接着收得到。
-  /// tunnel：内核在跑；held：只剩没人读的接口拦着流量；line：连的是哪条线路。拿不到时返回 null。
-  Future<({bool tunnel, bool connected, bool held, String? line})?>
+  /// tunnel：内核在跑；held：只剩没人读的接口拦着流量；lost：连着的时候整个 App 被清掉，VPN 没能自己回来；
+  /// line：连的是哪条线路。拿不到时返回 null。
+  Future<({bool tunnel, bool connected, bool held, bool lost, String? line})?>
       adopt() async {
     if (!canRecover) return null;
     final generation = _generation = _nextGeneration();
     try {
       final raw = await _invoke<Map<Object?, Object?>>(
               'adopt', {'generation': generation})
-          .timeout(const Duration(seconds: 5));
+          // 原生那边可能正在自己连回去，要等它把内核开起来。
+          .timeout(const Duration(seconds: 12));
       if (_disposed || generation != _generation) return null; // 用户已经点了连接
       final tunnel = raw?['tunnel'];
       final connected = raw?['connected'];
@@ -355,6 +359,7 @@ class NativeVpnEngine implements WireGuardVpnEngine {
         tunnel: tunnel,
         connected: connected,
         held: held,
+        lost: raw?['lost'] == true,
         line: line is String ? line : null
       );
     } catch (_) {

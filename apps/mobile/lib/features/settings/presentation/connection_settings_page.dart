@@ -198,7 +198,11 @@ class _StrictSheet extends StatelessWidget {
       children: [
         const SheetTitle('想保护得更严'),
         const _Tip('断网保护管什么', '掉线、重连的时候拦住本地网络，直到新线路接上，或者你点「断开」。'),
-        const _Tip('它管不到什么', 'App 被系统结束、或手机刚开机还没打开 App 时，它不在运行，拦不住。'),
+        _Tip(
+            '它管不到什么',
+            android
+                ? 'App 被系统清掉以后，要过几秒才自己连回来，这几秒拦不住。手机刚开机、还没打开 App 时也拦不住。'
+                : 'App 被系统结束、或电脑刚开机还没打开 App 时，它不在运行，拦不住。'),
         if (android) ...[
           const _Tip('打开系统的锁',
               '在系统的 VPN 设置里点宇海VPN 右边的齿轮，打开「始终开启的 VPN」和「屏蔽未使用 VPN 的所有连接」。'),
