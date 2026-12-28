@@ -12,11 +12,19 @@ bool canAutoSelect(NodeItem node, {required bool egressSupported}) {
 }
 
 /// Lowest successful probe. Nodes that did not answer are skipped.
-NodeItem? fastestProbed(List<NodeItem> nodes, Map<String, int?> latency) {
+///
+/// [last]：最近没连上的，别的都没有了才轮到它们。端口有回应不等于隧道能通：WireGuard 走 UDP，
+/// 只拦 UDP 的网络里，最快的那条可以一直「最快」，又一直连不上。
+NodeItem? fastestProbed(List<NodeItem> nodes, Map<String, int?> latency,
+    {Set<String> last = const {}}) {
   final candidates = [
     for (final node in nodes)
       if (latency[node.id] != null) node
-  ]..sort((a, b) => latency[a.id]!.compareTo(latency[b.id]!));
+  ]..sort((a, b) {
+      final late = last.contains(a.id);
+      if (late != last.contains(b.id)) return late ? 1 : -1;
+      return latency[a.id]!.compareTo(latency[b.id]!);
+    });
   return candidates.firstOrNull;
 }
 

@@ -38,6 +38,21 @@ def sh(command, timeout=90):
     return adb("shell", command, timeout=timeout)
 
 
+# 有信号没有网：除了隧道和本机，什么都进不来出不去。adb 自己走的 5555 留着，到点一定放开。
+CUT = """
+set_() {
+  for t in iptables ip6tables; do
+    $t -$1 OUTPUT -j DROP; $t -$1 INPUT -j DROP
+    $t -$1 OUTPUT -o tun+ -j ACCEPT; $t -$1 INPUT -i tun+ -j ACCEPT
+    $t -$1 OUTPUT -o lo -j ACCEPT; $t -$1 INPUT -i lo -j ACCEPT
+    $t -$1 OUTPUT -p tcp --sport 5555 -j ACCEPT; $t -$1 INPUT -p tcp --dport 5555 -j ACCEPT
+  done
+}
+trap '' HUP
+set_ I; sleep $1; set_ D
+"""
+
+
 class Hunt:
     """背景里每秒三十几次试着连外面一个地址，看有没有从隧道外面溜出去的。
     这个地址服务器那头不给转（lab.py 的 FAR），所以只要收到一次回答就是漏了。"""
@@ -157,15 +172,15 @@ class Run:
     # ---- 系统界面：授权框、通知栏 ----
 
     def ui(self):
-        """屏幕上现在有哪些控件：[(编号, 文字, 说明, (左, 上, 右, 下))]。"""
-        sh("uiautomator dump /sdcard/ui.xml", 60)
-        out = []
-        for node in re.findall(r"<node [^>]*>", sh("cat /sdcard/ui.xml")):
-            get = lambda k: (re.search(rf' {k}="([^"]*)"', node) or ["", ""])[1]  # noqa: E731, B023
-            box = tuple(map(int, re.findall(r"\d+", get("bounds"))))
-            if len(box) == 4:
-                out.append((get("resource-id"), get("text"), get("content-desc"), box))
-        return out
+        """屏幕上现在有哪些控件（Screen.java）：[(编号, 文字, 说明, (左, 上, 右, 下))]。"""
+        for _ in range(4):
+            raw = sh(f"CLASSPATH={JAR}:/system/framework/uiautomator.jar app_process / Screen", 60)
+            rows = [x.split("\t") for x in raw.replace("\r", "").split("\n")]
+            out = [(p[0], p[1], p[2], tuple(map(int, p[3:]))) for p in rows if len(p) == 7]
+            if out:
+                return out
+            time.sleep(1)
+        raise AssertionError(f"读不到屏幕：{raw[-600:]}")
 
     def press(self, box):
         sh(f"input tap {(box[0] + box[2]) // 2} {(box[1] + box[3]) // 2}")
@@ -177,6 +192,14 @@ class Run:
                 m = re.search(r"android\.title=\w+ \((.*?)\)\n", block)
                 return m[1] if m else ""
         return None
+
+    def alive(self):
+        """界面还在不在。VPN 连着的时候划掉 App，进程还在，只有界面没了。"""
+        try:
+            self.app.get("/state", 3)
+            return True
+        except (OSError, ValueError):
+            return False
 
     def shade(self, text):
         """拉下通知栏，点我们那一条上的按钮。"""
@@ -190,7 +213,7 @@ class Run:
                     self.shot("通知栏")
                     return self.press(hit[0])
                 # 收着的时候看不到按钮：点我们那一条旁边的小箭头展开。
-                mine = [b for _, t, _, b in ui if "已连接" in t]
+                mine = [b for _, t, _, b in ui if re.match("已连接|线路没有回应|暂时没有网络|网络先拦住了", t)]
                 arrows = [b for i, _, _, b in ui if i.endswith("expand_button")]
                 if mine and arrows:
                     self.press(min(arrows, key=lambda b: abs(b[1] - mine[0][1])))
@@ -344,8 +367,10 @@ def tunnel(r, a):
     lab.start()
     query = lab.query(theme="dark")
     try:
+        if a.only:  # 跳过了头一次连接，两个授权框就直接同意
+            sh(f"appops set {PKG} ACTIVATE_VPN allow; pm grant {PKG} android.permission.POST_NOTIFICATIONS")
         r.start(query)
-        _tunnel(r, lab, query)
+        _tunnel(r, lab, query, a.only)
     finally:
         try:
             json.dump(r.app.get("/state"), open(os.path.join(r.out, "state.json"), "w"), ensure_ascii=False, indent=1)
@@ -354,7 +379,29 @@ def tunnel(r, a):
         lab.close()
 
 
-def _tunnel(r, lab, query):
+def _tunnel(r, lab, query, only=None):
+    """only：只跑名字里有这几个字的步骤，查问题时用。"""
+    def step(name, fn, *args):
+        if only and not any(o in name for o in only):
+            return True
+        ok = r.step(name, fn, *args)
+        if not ok:
+            r.start(query)  # 从头来，不让这一步留下的样子连累后面的
+        return ok
+
+    def linked(country="新加坡", line="e1"):
+        """这一步要连着才能测。没连着（上一步没过，或者跳过了）就先连上。"""
+        s = r.app.get("/state")
+        if s["status"] == "connected" and s["line"] == line:
+            return
+        r.start(query)
+        pick(country)
+        time.sleep(1.2)
+        r.tap("连接")
+        allow("id/button1", "VPN授权框", 2)
+        r.app.wait("connected", seconds=60)
+        r.soon(is_mark, L.MARK, 80)
+
     def outside():
         """没连之前：标记地址打不开，本地网络是通的。"""
         assert r.fetch("10.0.2.2", L.OPEN) == "200 OPEN", "模拟器连不上测试机"
@@ -364,15 +411,15 @@ def _tunnel(r, lab, query):
         assert seen > tries / 2, f"没连 VPN 时外面那个地址也打不开（{seen}/{tries}），后面测不出漏没漏"
         return "标记地址打不开，本地网络正常，找漏洞的小工具管用"
 
-    r.step("没连接时", outside)
+    step("没连接时", outside)
 
     is_mark = lambda got: got == "200 " + lab.token  # noqa: E731
     is_web = lambda got: bool(got) and got.startswith("204")  # noqa: E731
 
-    def allow(button, name):
+    def allow(button, name, tries=5):
         """系统弹出来的授权框，真的去点「同意」。"""
         time.sleep(2.5)
-        for _ in range(5):
+        for _ in range(tries):
             hit = [b for i, _, _, b in r.ui() if i.endswith(button)]
             if hit:
                 r.shot(name)
@@ -432,6 +479,8 @@ def _tunnel(r, lab, query):
                 f"三个网站查域名 {slow} 毫秒，约 {speed:.0f} Mbps{extra}")
 
     def off():
+        linked()
+        r.app.get("/go", path="/home")
         r.tap("断开")
         r.app.wait("disconnected", seconds=20)
         time.sleep(1)
@@ -444,15 +493,15 @@ def _tunnel(r, lab, query):
         assert got is None or lab.token not in got, "断开了还能走隧道"
         assert r.told() is None, f"断开了，通知还挂着：{r.told()!r}"
 
-    if not r.step("连 Shadowsocks（新加坡）", connect, "新加坡", "e1", True):
+    if not step("连 Shadowsocks（新加坡）", connect, "新加坡", "e1", True):
         sh(f"appops set {PKG} ACTIVATE_VPN allow")
-        r.start(query)  # 从头来，不管刚才停在哪一步
-        r.step("连 Shadowsocks（新加坡），第二次", connect, "新加坡", "e1")
-    r.step("断开", off)
-    r.step("连 VLESS Reality（香港）", connect, "香港", "e2")
+        step("连 Shadowsocks（新加坡），第二次", connect, "新加坡", "e1")
+    step("断开", off)
+    step("连 VLESS Reality（香港）", connect, "香港", "e2")
 
-    def switch(country, line):
+    def switch(country, line, *before):
         """连着的时候换线：换的那一会儿流量要一直拦着，一次都不能漏出去。"""
+        linked(*before)
         pick(country)
         time.sleep(1)
         r.shot(f"换线确认-{country}")
@@ -475,19 +524,26 @@ def _tunnel(r, lab, query):
         assert told and told.startswith("已连接") and country in told, f"通知栏里写的是 {told!r}"
         return f"{took:.1f} 秒换好，标记对，上网正常；这中间试了 {hunt.none()} 次，没有一次从外面出去"
 
-    r.step("连着换线：VLESS → WireGuard（日本）", switch, "日本", "w3")
-    r.step("连着换线：WireGuard → Shadowsocks（新加坡）", switch, "新加坡", "e1")
+    step("连着换线：VLESS → WireGuard（日本）", switch, "日本", "w3", "香港", "e2")
+    step("连着换线：WireGuard → Shadowsocks（新加坡）", switch, "新加坡", "e1", "日本", "w3")
 
     def away():
-        """从最近任务里把 App 划掉。"""
-        sh("input keyevent KEYCODE_HOME; sleep 1; input keyevent KEYCODE_APP_SWITCH")
-        time.sleep(2.5)
-        r.shot("最近任务")
-        sh("input swipe 360 800 360 60 150")
-        time.sleep(3)
+        """从最近任务里把 App 划掉。头一次打开时系统可能先弹个小提示，把这一下吃掉，所以多试两次。"""
+        for _ in range(3):
+            sh("input keyevent KEYCODE_HOME; sleep 1; input keyevent KEYCODE_APP_SWITCH")
+            time.sleep(2.5)
+            r.shot("最近任务")
+            sh("input swipe 360 800 360 60 150")
+            time.sleep(3)
+            if not r.alive():
+                return
+        raise AssertionError("从最近任务划了三次，App 还在")
 
     def swipe():
         """划掉 App，VPN 和通知都要还在；再打开，要接上原来的线路、时长和流量。"""
+        linked()
+        r.fetch(L.MARK, 80, "/big?mb=3")
+        time.sleep(2)
         old = r.app.get("/state")
         away()
         got, told = r.fetch(L.MARK, 80), r.told()
@@ -496,7 +552,6 @@ def _tunnel(r, lab, query):
         time.sleep(3)
         s = r.app.get("/state")
         r.shot("重新打开后")
-        assert s["up_s"] < 30, "界面没有真的被划掉，这一项没测到东西"
         assert got == "200 " + lab.token, f"划掉以后隧道断了：{got!r}"
         assert told and told.startswith("已连接"), f"划掉以后通知没了：{told!r}"
         same = {k: (old[k], s[k]) for k in ("line", "seconds", "down")}
@@ -504,21 +559,24 @@ def _tunnel(r, lab, query):
             f"没接上原来的连接：{same}"
         return f"划掉后隧道和通知都在；重新打开接上了原来的线路，时长 {old['seconds']} → {s['seconds']} 秒，流量接着算"
 
-    r.step("划掉 App 再打开", swipe)
+    step("划掉 App 再打开", swipe)
 
     def notice():
         """通知栏上点「断开」：App 开着时，界面要跟着变。"""
+        linked()
         r.shade("断开")
         r.app.wait("disconnected", seconds=20)
-        time.sleep(1)
+        r.app.find("未连接", 10)
+        time.sleep(2)  # 通知栏收起来、画面跟上
         r.shot("从通知栏断开以后")
         gone()
         return "从通知栏断开，界面跟着变，本地网络恢复"
 
-    r.step("从通知栏断开", notice)
+    step("从通知栏断开", notice)
 
-    def cut():
+    def cut(*line):
         """线路突然断：要发现、要拦住流量，线路恢复后要自己连回来。"""
+        linked(*line)
         lab.down()
         try:
             t = time.time()
@@ -541,11 +599,12 @@ def _tunnel(r, lab, query):
         r.shot("自动连回来")
         return f"{found:.0f} 秒发现并拦住，反复重连的 40 秒里试了 {tries} 次、没有一次出去，线路恢复后 {back:.0f} 秒自己连回来"
 
-    if r.step("连 WireGuard（日本）", connect, "日本", "w3"):
-        r.step("线路突然断掉（WireGuard）", cut)
+    step("连 WireGuard（日本）", connect, "日本", "w3")
+    step("线路突然断掉（WireGuard）", cut, "日本", "w3")
 
     def crash():
         """内核自己崩了：接口还在主进程手里，流量不能漏，App 要自己连回来。"""
+        linked("日本", "w3")
         pid = sh(f"pidof {PKG}:core").strip()
         assert pid, "没找到内核进程"
         hunt = Hunt(25)
@@ -559,30 +618,118 @@ def _tunnel(r, lab, query):
         tries = hunt.none()
         return f"{back:.0f} 秒自己连回来，中间试了 {tries} 次、没有一次漏出去"
 
-    r.step("内核进程被杀掉", crash)
-    r.step("断开", off)
+    step("内核进程被杀掉", crash)
+    step("线路突然断掉（Shadowsocks）", cut)
 
-    if not r.step("再连 Shadowsocks，准备断线测试", connect, "新加坡", "e1"):
-        return
-
-    r.step("线路突然断掉（Shadowsocks）", cut)
+    def back(seconds=150):
+        """网络恢复以后，多久真的能上网、App 也说连着。"""
+        t = time.time()
+        while time.time() - t < seconds:
+            if r.fetch(L.MARK, 80, seconds=4) == "200 " + lab.token and r.app.get("/state")["status"] == "connected":
+                return time.time() - t
+            time.sleep(.5)
+        raise AssertionError(f"{seconds} 秒没恢复：{r.app.get('/state')}")
 
     def plane():
-        """关掉 Wi-Fi 和流量再打开，像进出电梯。"""
+        """Wi-Fi 和流量都没有了一分钟，像坐地铁过隧道。"""
+        linked()
         sh("svc wifi disable; svc data disable")
-        time.sleep(8)
+        time.sleep(60)
         r.shot("手机没有网")
+        s = r.app.get("/state")
         sh("svc wifi enable; svc data enable")
-        t = time.time()
-        while time.time() - t < 150:
-            if r.app.get("/state")["status"] == "connected" and r.fetch(L.MARK, 80, seconds=4) == "200 " + lab.token:
-                return f"网络恢复后 {time.time() - t:.0f} 秒可以上网"
-            time.sleep(1)
-        raise AssertionError(f"150 秒没恢复：{r.app.get('/state')}")
+        return f"没网时写着「{s['notice']}」；打开网络后 {back():.0f} 秒可以上网（手机自己连上网要占掉几秒）"
 
-    r.step("断网再恢复", plane)
+    step("一分钟没有网", plane)
+
+    def lift():
+        """信号格还在，数据一点都过不去，40 秒后恢复，像坐电梯。隧道不能拆，正在下的东西要接得上。"""
+        linked()
+        r.app.get("/go", path="/home")
+        slow = subprocess.Popen(["adb", "shell", f"CLASSPATH={JAR} app_process / Fetch get 'http://{L.MARK}/slow?s=60' 170"],
+                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        time.sleep(8)
+        old = r.app.get("/state")
+        with open(os.path.join(r.out, "cut.sh"), "w") as f:
+            f.write(CUT)
+        adb("push", f.name, "/data/local/tmp/cut.sh")
+        cut_ = subprocess.Popen(["adb", "shell", "su 0 sh /data/local/tmp/cut.sh 40"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        t = time.time()
+        said, when = None, None
+        while cut_.poll() is None and time.time() - t < 90:
+            s = r.app.get("/state")
+            if s["status"] != "connected" and when is None:
+                said, when = s["notice"], time.time() - t
+                r.shot("有信号没有网")
+            time.sleep(.5)
+        log = cut_.stdout.read().decode("utf-8", "replace").strip()
+        assert time.time() - t > 35, f"没断成：{log}"
+        took = back()
+        s = r.app.get("/state")
+        r.shot("出电梯以后")
+        whole = slow.communicate(timeout=200)[0].decode("utf-8", "replace")
+        kept = f" {60 << 10} " in whole
+        same = (s["seconds"] or 0) >= (old["seconds"] or 0) + 40
+        assert same and kept, f"网络恢复后 {took:.1f} 秒可以上网，但{'' if same else '隧道拆过重连了，'}{'' if kept else '正在下的东西断了：' + whole[-200:]}"
+        return (f"{when or 0:.0f} 秒后写着「{said}」；网络恢复后 {took:.1f} 秒可以上网，还是原来那条隧道，正在下的东西接着下完了")
+
+    step("有信号没有网", lift)
+
+    def alone():
+        """App 划掉以后线路断了：没有界面来重连，通知栏要照实说；线路好了自己接上。"""
+        linked()
+        away()
+        lab.down()
+        try:
+            t = time.time()
+            while "没有回应" not in (r.told() or "") and time.time() - t < 100:
+                time.sleep(1)
+            told, found = r.told(), time.time() - t
+            sh("cmd statusbar expand-notifications")
+            time.sleep(2)
+            r.shot("划掉以后线路断了")
+            sh("cmd statusbar collapse")
+            assert "没有回应" in (told or ""), f"线路断了 {found:.0f} 秒，通知栏还写着 {told!r}"
+            leak = Hunt(8).none()
+        finally:
+            lab.up()
+        t = time.time()
+        r.soon(is_mark, L.MARK, 80, seconds=60)
+        fine = time.time() - t
+        while "已连接" not in (r.told() or "") and time.time() - t < 60:
+            time.sleep(1)
+        assert "已连接" in (r.told() or ""), f"线路好了，通知栏还写着 {r.told()!r}"
+        r.start(query, stop=False)
+        s = r.app.get("/state")
+        assert s["status"] == "connected", s
+        return f"{found:.0f} 秒后通知栏改口「{told}」，试了 {leak} 次没有漏；线路恢复后 {fine:.0f} 秒能上网，通知栏也改回来了"
+
+    step("App 划掉以后线路断了", alone)
+
+    def aside():
+        """连着、切到后台放 40 秒：两个进程一共占多少 CPU、多少内存，关系到耗电。"""
+        linked()
+        sh("input keyevent KEYCODE_HOME")
+        time.sleep(5)
+        pids = sh(f"pidof {PKG} {PKG}:core").split()
+        assert len(pids) == 2, pids
+
+        def ticks():
+            return sum(int(x) for p in pids for x in sh(f"cat /proc/{p}/stat").rsplit(")", 1)[1].split()[11:13])
+
+        a, t = ticks(), time.time()
+        time.sleep(40)
+        cpu = (ticks() - a) / (time.time() - t)
+        mem = [int(m[1]) // 1024 for p in pids if (m := re.search(r"TOTAL(?: PSS)?:?\s+(\d+)", sh(f"dumpsys meminfo {p}")))]
+        r.start(query, stop=False)
+        assert cpu < 6, f"放在后台还占 {cpu:.1f}% 的 CPU"
+        assert r.app.get("/state")["status"] == "connected"
+        return f"占 {cpu:.1f}% 的 CPU（一个核算 100%），内存 {' + '.join(map(str, mem))} MB（App + 内核）"
+
+    step("连着放在后台", aside)
 
     def sleep_():
+        linked()
         sh("input keyevent KEYCODE_SLEEP")
         time.sleep(40)
         sh("input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard")
@@ -591,10 +738,11 @@ def _tunnel(r, lab, query):
         assert got == "200 " + lab.token, f"熄屏后标记不对：{got!r}"
         return "熄屏 40 秒后还能上网"
 
-    r.step("熄屏再亮", sleep_)
+    step("熄屏再亮", sleep_)
 
     def last():
         """App 已经划掉了，从通知栏点「断开」：没有界面也要断干净，再打开是未连接。"""
+        linked()
         away()
         r.shade("断开")
         time.sleep(3)
@@ -605,7 +753,7 @@ def _tunnel(r, lab, query):
         assert s["status"] == "disconnected" and not s["held"], s
         return "没有界面也断干净了，通知收走，再打开是未连接"
 
-    r.step("App 划掉以后，从通知栏断开", last)
+    step("App 划掉以后，从通知栏断开", last)
 
 
 # ---- 正式代码的测试包 ----
@@ -634,6 +782,7 @@ def main():
     p.add_argument("--xray")
     p.add_argument("--egresscheck")
     p.add_argument("--fetch")
+    p.add_argument("--only", nargs="*", help="只跑名字里有这几个字的步骤（只对 tunnel 有用）")
     a = p.parse_args()
     adb("wait-for-device")
     while sh("getprop sys.boot_completed").strip() != "1":

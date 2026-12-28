@@ -20,6 +20,12 @@ class LabSetup {
     ]);
   }
 
+  /// 测试机上谁都能连的那个小网页，当作「我们的服务器」。
+  String get server {
+    final probe = _lines.firstWhere((l) => l['probe'] != null)['probe'] as List;
+    return 'http://${probe[0]}:${probe[1]}';
+  }
+
   Map<String, dynamic> _line(Object? id) =>
       _lines.firstWhere((l) => l['id'] == id);
 

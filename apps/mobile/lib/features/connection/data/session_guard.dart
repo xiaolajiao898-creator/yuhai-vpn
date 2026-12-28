@@ -21,7 +21,11 @@ class RecoveryDecision {
   final bool protected;
 }
 
+/// 平时隔多久经隧道探一次。
 const tunnelProbeInterval = Duration(seconds: 20);
+
+/// 有一次没通，隔这么久就再探一次，不等下一个 20 秒。
+const tunnelRecheck = Duration(seconds: 3);
 
 /// 慢不等于断。探测是一次完整的 HTTPS 请求（含 DNS、TCP、TLS），跨洲线路本来就要
 /// 七八百毫秒；拿 800ms 当门槛会让远端线路每 40 秒被判坏一次、反复重建（批发线路每次
@@ -38,10 +42,16 @@ Duration backoffDelay(int failureIndex) {
 }
 
 /// 经隧道的一次探测。null（失败）或达到 [tunnelBadLatency] 视为不健康。
-bool tunnelSampleBad(int? latencyMs) =>
-    latencyMs == null ||
-    latencyMs < 0 ||
-    latencyMs >= tunnelBadLatency.inMilliseconds;
+///
+/// [down]、[up] 是探测的那几秒里隧道收发的字节数。走了这么多，线路就是活的：下大文件、传视频把线路
+/// 占满时，探测排不上队，这时候去重连，等于把用户正在下的东西掐断。线路死了以后还会有零星的字节
+/// （重试、缓冲），所以要到一定的量才算。
+bool tunnelSampleBad(int? latencyMs, {int down = 0, int up = 0}) =>
+    (latencyMs == null ||
+        latencyMs < 0 ||
+        latencyMs >= tunnelBadLatency.inMilliseconds) &&
+    down < 256 << 10 &&
+    up < 512 << 10;
 
 /// 「未知」占位：WorldVPN 认不出地名的线路是 ZZ / OTHER，不能当成同一个国家互相切换。
 const _unknownCountries = {'ZZ', 'XX'};
@@ -107,7 +117,8 @@ NodeItem? _replacement(
   return options.firstOrNull;
 }
 
-/// [failuresOnLine] 从 1 开始。前两次留在当前线路，之后才在同一国家/地区里换。
+/// [failuresOnLine] 从 1 开始，是怪这条线路的次数：前 [patience] - 1 次留在当前线路，之后才在同一
+/// 国家/地区里换。[tries] 是一共试到第几次，只管隔多久再试；不填就和 [failuresOnLine] 一样。
 /// 网络变化会先重试当前线路。没有同一地区的可用线路时不跨地区。
 RecoveryDecision decideRecovery({
   required bool leakProtect,
@@ -117,6 +128,8 @@ RecoveryDecision decideRecovery({
   required NodeItem? current,
   required List<NodeItem> lines,
   Set<String> avoid = const {},
+  int patience = 3,
+  int? tries,
 }) {
   if (!autoRecover) {
     if (leakProtect) {
@@ -134,8 +147,9 @@ RecoveryDecision decideRecovery({
       notice: '',
     );
   }
-  final delay =
-      networkChanged ? backoffDelay(0) : backoffDelay(failuresOnLine - 1);
+  final delay = networkChanged
+      ? backoffDelay(0)
+      : backoffDelay((tries ?? failuresOnLine) - 1);
   if (current == null) {
     return RecoveryDecision(
       action: RecoveryAction.retrySame,
@@ -155,7 +169,7 @@ RecoveryDecision decideRecovery({
         ? (leakProtect ? '网络已切换，重连中 · 已保护' : '网络已切换，重连中')
         : (leakProtect ? '重连中 · 已保护' : '重连中'),
   );
-  if (networkChanged || failuresOnLine < 3) return stay;
+  if (networkChanged || failuresOnLine < patience) return stay;
   if (lineArea(current.countryCode, current.region) == null) {
     return RecoveryDecision(
       action: RecoveryAction.retrySame,
@@ -183,6 +197,9 @@ RecoveryDecision decideRecovery({
     notice: '已切换线路 · ${next.name}${leakProtect ? ' · 已保护' : ''}',
   );
 }
+
+/// 设备自己没有网：重连、换线路都没用，等网络回来。
+const offlineNotice = '暂时连不上网，恢复后自动接上';
 
 /// 引擎没有真正拦住流量时，不能对用户说「已保护」。
 String protectionNotice(String notice,

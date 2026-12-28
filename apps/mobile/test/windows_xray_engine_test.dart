@@ -242,7 +242,6 @@ void main() {
 
     WindowsXrayEngine build({
       Duration handshakeTimeout = const Duration(seconds: 25),
-      int recheckEvery = 60,
       WindowsWireGuardEngine? wireGuard,
       bool allowWireGuard = false,
       Future<bool> Function()? binariesReady,
@@ -269,7 +268,6 @@ void main() {
         allowWireGuard: allowWireGuard,
         now: () => now,
         handshakeTimeout: handshakeTimeout,
-        recheckEvery: recheckEvery,
         tunnelHosts: tunnelHosts,
         trafficGuard: trafficGuard,
         dnsGuard: dnsGuard,
@@ -361,19 +359,6 @@ void main() {
       expect(statuses, isNot(contains(VpnStatus.connected)));
       expect(failures.single.code, 'HANDSHAKE_TIMEOUT');
       expect(fake.killed, isTrue);
-      engine.dispose();
-    });
-
-    test('每分钟复核失败后进入重连，恢复后再次确认', () async {
-      final engine = build(recheckEvery: 1);
-      await engine.connect(profile());
-      expect(statuses.last, VpnStatus.connected);
-      probeResult = false;
-      await ticker.fire();
-      expect(statuses.last, VpnStatus.reconnecting);
-      probeResult = true;
-      await ticker.fire();
-      expect(statuses.last, VpnStatus.connected);
       engine.dispose();
     });
 

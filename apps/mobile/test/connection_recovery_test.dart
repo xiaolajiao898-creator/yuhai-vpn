@@ -30,9 +30,17 @@ class RecoveringEngine implements VpnEngine {
   bool failSameLine = false;
   bool failAll = false;
 
+  /// 这些线路收下配置以后一直没有回应。
+  final silent = <String>{};
+  var _round = 0;
+
   /// 现在拦着没有。和真引擎一样：没连上就拦住，连上、断开、放开才解除。
   bool held = false;
   final log = <String>[];
+
+  /// 探一次要多久。
+  Duration probeTakes = Duration.zero;
+  int probes = 0;
   final _status = StreamController<VpnStatus>.broadcast(sync: true);
   final _stats = StreamController<VpnStats>.broadcast(sync: true);
   final _failures = StreamController<VpnFailure>.broadcast(sync: true);
@@ -65,6 +73,14 @@ class RecoveringEngine implements VpnEngine {
       _status.add(VpnStatus.error);
       return;
     }
+    final round = ++_round;
+    if (silent.contains(profile.nodeId)) {
+      await Future<void>.delayed(const Duration(seconds: 25));
+      if (round != _round) return; // 断开了，或者已经在连别的
+      held = protect;
+      _failures.add(const VpnFailure('HANDSHAKE_TIMEOUT', '线路没有回应'));
+      return;
+    }
     held = false;
     _status.add(VpnStatus.connected);
   }
@@ -72,6 +88,7 @@ class RecoveringEngine implements VpnEngine {
   @override
   Future<void> disconnect() async {
     log.add('断开');
+    _round++;
     held = false;
     _status.add(VpnStatus.disconnected);
   }
@@ -79,9 +96,22 @@ class RecoveringEngine implements VpnEngine {
   @override
   Future<int?> probe(String host, int port,
           {Duration timeout = const Duration(seconds: 2)}) async =>
-      10;
+      10 + host.codeUnitAt(0); // a 比 b 快
   @override
-  Future<int?> probeTunnel() async => tunnelLatency;
+  Future<int?> probeTunnel() async {
+    probes++;
+    if (probeTakes > Duration.zero) await Future<void>.delayed(probeTakes);
+    return tunnelLatency;
+  }
+
+  /// 引擎每秒报一次的流量。
+  void traffic({int down = 0, int up = 0}) => _stats.add(VpnStats(
+      upBytes: up,
+      downBytes: down,
+      upSpeed: 0,
+      downSpeed: 0,
+      since: DateTime(2026)));
+
   @override
   Future<bool> holdTraffic() async {
     holds++;
@@ -95,6 +125,7 @@ class RecoveringEngine implements VpnEngine {
   @override
   Future<void> releaseTraffic() async {
     releases++;
+    _round++;
     held = false;
   }
 
@@ -141,9 +172,13 @@ NodeItem _line(String id) => NodeItem(
 /// 置为 true 时线路列表读取失败（模拟重连途中服务端暂时连不上）。
 var _linesDown = false;
 
+/// 设备自己有没有网；null 是分不清（Windows）。
+bool? _online;
+
 ProviderContainer _container(
     RecoveringEngine engine, ConnectionPreferences prefs) {
   _linesDown = false;
+  _online = null;
   final container = ProviderContainer(overrides: [
     vpnDemoModeProvider.overrideWithValue(true),
     vpnEngineProvider.overrideWithValue(engine),
@@ -152,6 +187,7 @@ ProviderContainer _container(
       return [_line('a'), _line('b')];
     }),
     connectionPreferencesStoreProvider.overrideWithValue(_Prefs(prefs)),
+    onlineProvider.overrideWithValue(() async => _online),
   ]);
   container.read(selectedNodeProvider.notifier).state = 'a';
   return container;
@@ -199,7 +235,7 @@ void main() {
       container.read(connectionControllerProvider.notifier).toggle();
       async.elapse(const Duration(milliseconds: 50));
       engine.tunnelLatency = null;
-      async.elapse(const Duration(seconds: 70));
+      async.elapse(const Duration(seconds: 39));
       expect(engine.profiles.last.nodeId, 'b');
       expect(container.read(selectedNodeProvider), 'b');
       expect(container.read(connectionControllerProvider), VpnStatus.connected);
@@ -256,7 +292,7 @@ void main() {
       engine.tunnelLatency = null;
       _linesDown = true;
       async.elapse(const Duration(seconds: 47));
-      // 40 秒判定掉线，之后两次取线路都失败：没有停在「连接失败」，也没有放开网络。
+      // 二十几秒判定掉线，之后几次取线路都失败：没有停在「连接失败」，也没有放开网络。
       expect(engine.profiles, hasLength(1));
       expect(engine.holds, greaterThan(1));
       expect(engine.releases, 0);
@@ -269,6 +305,258 @@ void main() {
           container.read(connectionControllerProvider), VpnStatus.connected);
       expect(engine.releases, 0);
       _finish(async, container, engine);
+    });
+  });
+
+  /// 连上以后交给 [body]。
+  void live(void Function(FakeAsync, RecoveringEngine, ProviderContainer) body,
+      [ConnectionPreferences prefs = const ConnectionPreferences()]) {
+    fakeAsync((async) {
+      final engine = RecoveringEngine();
+      final container = _container(engine, prefs);
+      container.read(connectionPreferencesProvider.future);
+      async.elapse(const Duration(milliseconds: 50));
+      container.read(connectionControllerProvider.notifier).toggle();
+      async.elapse(const Duration(milliseconds: 50));
+      expect(container.read(connectionControllerProvider), VpnStatus.connected);
+      engine.log.clear();
+      body(async, engine, container);
+      _finish(async, container, engine);
+    });
+  }
+
+  test('有一次没通，三秒后再探：通了就当没事，还不通就重连', () {
+    live((async, engine, container) {
+      engine.tunnelLatency = null;
+      async.elapse(const Duration(seconds: 21));
+      expect(engine.probes, 1);
+      engine.tunnelLatency = 30;
+      async.elapse(const Duration(seconds: 3));
+      expect(engine.probes, 2);
+      expect(engine.log, isEmpty);
+      expect(container.read(connectionControllerProvider), VpnStatus.connected);
+      // 下一轮连着两次不通：不用再等一个 20 秒。
+      engine.tunnelLatency = null;
+      async.elapse(const Duration(seconds: 20));
+      expect(engine.log.first, '拦住');
+    });
+  });
+
+  test('正在下大文件，探测排不上队：不算断', () {
+    live((async, engine, container) {
+      engine.tunnelLatency = null;
+      engine.probeTakes = const Duration(seconds: 8);
+      var down = 0;
+      final flow = Timer.periodic(const Duration(seconds: 1),
+          (_) => engine.traffic(down: down += 300 << 10));
+      async.elapse(const Duration(minutes: 3));
+      expect(engine.probes, greaterThan(5));
+      expect(engine.log, isEmpty);
+      // 流量也停了：这回真的断了。
+      flow.cancel();
+      async.elapse(const Duration(seconds: 42));
+      expect(engine.log.first, '拦住');
+    });
+  });
+
+  test('手机自己没网：隧道留着等，网络回来马上接着用，不重连', () {
+    live((async, engine, container) {
+      engine.tunnelLatency = null;
+      _online = false;
+      async.elapse(const Duration(seconds: 25));
+      expect(
+          container.read(connectionControllerProvider), VpnStatus.reconnecting);
+      expect(container.read(connectionNoticeProvider), contains('连不上网'));
+      async.elapse(const Duration(minutes: 2));
+      expect(engine.log, isEmpty); // 没有拆，也没有白白重连
+      _online = true;
+      engine.tunnelLatency = 40;
+      async.elapse(const Duration(seconds: 4));
+      expect(container.read(connectionControllerProvider), VpnStatus.connected);
+      expect(container.read(connectionNoticeProvider), isNull);
+      expect(engine.log, isEmpty);
+    });
+  });
+
+  test('网络回来了，线路还是不通：这时才重连', () {
+    live((async, engine, container) {
+      engine.tunnelLatency = null;
+      _online = false;
+      async.elapse(const Duration(minutes: 1));
+      _online = true;
+      async.elapse(const Duration(seconds: 3));
+      expect(engine.log, isEmpty); // 刚有网，再给隧道一次机会
+      async.elapse(const Duration(seconds: 4));
+      expect(engine.log.take(2), ['拦住', '连 a']);
+      expect(container.read(connectionControllerProvider), VpnStatus.connected);
+    });
+  });
+
+  test('重连的时候手机没网：不白试，不换线路；网一回来马上连原来那条', () {
+    live((async, engine, container) {
+      async.elapse(const Duration(seconds: 5));
+      engine.epoch++; // 网络没了，系统会说
+      _online = false;
+      engine.tunnelLatency = null;
+      async.elapse(const Duration(seconds: 50));
+      expect(engine.log, ['拦住']);
+      expect(container.read(connectionNoticeProvider), contains('连不上网'));
+      expect(container.read(connectionNoticeProvider), contains('已保护'));
+      expect(container.read(trafficHeldProvider), isTrue);
+      _online = true;
+      engine.tunnelLatency = 40;
+      async.elapse(const Duration(seconds: 3));
+      expect(engine.log.last, '连 a');
+      expect(container.read(connectionControllerProvider), VpnStatus.connected);
+      expect(container.read(selectedNodeProvider), 'a');
+    });
+  });
+
+  test('退避等到一半换了网络：不等了，马上连', () {
+    live((async, engine, container) {
+      _linesDown = true;
+      engine.tunnelLatency = null;
+      async.elapse(const Duration(seconds: 60)); // 已经等到十几秒一次
+      final before = engine.profiles.length;
+      _linesDown = false;
+      engine.tunnelLatency = 40;
+      engine.epoch++;
+      async.elapse(const Duration(seconds: 3));
+      expect(engine.profiles.length, before + 1);
+      expect(container.read(connectionControllerProvider), VpnStatus.connected);
+    });
+  });
+
+  test('我们的服务器没回应，不怪线路：不换；一直连不上服务器，每分钟还是试一次', () {
+    live((async, engine, container) {
+      _online = true;
+      _linesDown = true;
+      engine.tunnelLatency = null;
+      async.elapse(const Duration(minutes: 3));
+      expect(container.read(selectedNodeProvider), 'a');
+      expect(engine.profiles, hasLength(1));
+      _online = false;
+      _linesDown = false;
+      async.elapse(const Duration(seconds: 130));
+      expect(engine.profiles.length, greaterThan(1));
+      expect(engine.profiles.last.nodeId, 'a');
+    });
+  });
+
+  test('手机有网，重连一次还是不通：换同一国家的下一条', () {
+    live((async, engine, container) {
+      _online = true;
+      engine.failSameLine = true;
+      engine.tunnelLatency = null;
+      async.elapse(const Duration(seconds: 33));
+      expect(engine.profiles.map((p) => p.nodeId), ['a', 'a', 'b']);
+      expect(container.read(connectionControllerProvider), VpnStatus.connected);
+    });
+  });
+
+  /// 自动选择：最快的是 a。
+  void auto(
+      void Function(FakeAsync, RecoveringEngine, ProviderContainer) body) {
+    fakeAsync((async) {
+      final engine = RecoveringEngine();
+      final container = _container(engine, const ConnectionPreferences());
+      container.read(selectedNodeProvider.notifier).state = null;
+      container.read(connectionPreferencesProvider.future);
+      async.elapse(const Duration(milliseconds: 50));
+      body(async, engine, container);
+      _finish(async, container, engine);
+    });
+  }
+
+  test('自动选择：最快的那条没有回应，自己换一条，不用再点', () {
+    auto((async, engine, container) {
+      engine.silent.add('a');
+      container.read(connectionControllerProvider.notifier).toggle();
+      async.elapse(const Duration(seconds: 1));
+      expect(engine.profiles.single.nodeId, 'a');
+      async.elapse(const Duration(seconds: 25));
+      expect(engine.profiles.map((p) => p.nodeId), ['a', 'b']);
+      expect(container.read(connectionControllerProvider), VpnStatus.connected);
+      expect(container.read(activeLineProvider)?.id, 'b');
+      expect(container.read(selectedNodeProvider), isNull); // 还是自动选择
+      expect(container.read(connectionFailureProvider), isNull);
+    });
+  });
+
+  test('自动选择：哪条都没有回应，试三次就停下来说清楚', () {
+    auto((async, engine, container) {
+      engine.silent.addAll(['a', 'b']);
+      container.read(connectionControllerProvider.notifier).toggle();
+      async.elapse(const Duration(minutes: 3));
+      expect(engine.profiles, hasLength(3));
+      expect(container.read(connectionControllerProvider), VpnStatus.error);
+      expect(container.read(connectionFailureProvider)?.code,
+          'HANDSHAKE_TIMEOUT');
+      expect(container.read(trafficHeldProvider), isTrue);
+      // 再点一次，又有三次机会。
+      container.read(connectionControllerProvider.notifier).toggle();
+      async.elapse(const Duration(minutes: 3));
+      expect(engine.profiles, hasLength(6));
+    });
+  });
+
+  test('自动选择换到一半点了取消：停下，网络放开', () {
+    auto((async, engine, container) {
+      engine.silent.addAll(['a', 'b']);
+      final controller = container.read(connectionControllerProvider.notifier);
+      controller.toggle();
+      async.elapse(const Duration(seconds: 30));
+      expect(container.read(connectionControllerProvider), VpnStatus.connecting);
+      controller.toggle();
+      async.elapse(const Duration(minutes: 1));
+      expect(
+          container.read(connectionControllerProvider), VpnStatus.disconnected);
+      expect(engine.held, isFalse);
+      expect(engine.profiles, hasLength(2));
+    });
+  });
+
+  test('自动选择：用着的那条没了回应，直接换下一条；过一会儿换了网络再从头挑', () {
+    auto((async, engine, container) {
+      _online = true;
+      container.read(connectionControllerProvider.notifier).toggle();
+      async.elapse(const Duration(milliseconds: 50));
+      expect(container.read(activeLineProvider)?.id, 'a');
+      engine.tunnelLatency = null;
+      async.elapse(const Duration(seconds: 26));
+      expect(container.read(activeLineProvider)?.id, 'b');
+      engine.tunnelLatency = 30;
+      async.elapse(const Duration(seconds: 8));
+      expect(container.read(connectionControllerProvider), VpnStatus.connected);
+      engine.epoch++;
+      async.elapse(const Duration(seconds: 8));
+      expect(container.read(activeLineProvider)?.id, 'a');
+    });
+  });
+
+  test('自己点的线路没有回应：不擅自换', () {
+    fakeAsync((async) {
+      final engine = RecoveringEngine()..silent.add('a');
+      final container = _container(engine, const ConnectionPreferences());
+      container.read(connectionControllerProvider.notifier).toggle();
+      async.elapse(const Duration(minutes: 2));
+      expect(engine.profiles, hasLength(1));
+      expect(container.read(connectionControllerProvider), VpnStatus.error);
+      _finish(async, container, engine);
+    });
+  });
+
+  test('回到前台马上探一次；没连着的时候不探', () {
+    live((async, engine, container) {
+      final controller = container.read(connectionControllerProvider.notifier);
+      controller.checkNow();
+      async.elapse(const Duration(milliseconds: 20));
+      expect(engine.probes, 1);
+      controller.release();
+      async.elapse(const Duration(milliseconds: 20));
+      controller.checkNow();
+      async.elapse(const Duration(minutes: 1));
+      expect(engine.probes, 1);
     });
   });
 

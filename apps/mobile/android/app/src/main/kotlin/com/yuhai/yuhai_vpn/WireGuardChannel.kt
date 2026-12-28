@@ -80,6 +80,8 @@ class WireGuardChannel private constructor(private val appContext: Context) : Me
     private val main = Handler(Looper.getMainLooper())
     private val executor = Executors.newSingleThreadExecutor()
     private val probes = Executors.newFixedThreadPool(4)
+    /** 经线路的检查单独用一组线程：线路死了，一次能卡十几秒，别把上面测延迟、查域名的也堵住。 */
+    private val checks = Executors.newFixedThreadPool(4)
     private val generation = AtomicLong(0)
     @Volatile private var sink: EventChannel.EventSink? = null
     private var permission: MethodChannel.Result? = null
@@ -94,7 +96,11 @@ class WireGuardChannel private constructor(private val appContext: Context) : Me
     /** 应该有一条隧道（内核在跑，或刚刚没了）。 */
     private var up = false
     private var samples = 0
+    /** 经线路连着几次没有回应。界面来问的、这里自己查的都算，只在 executor 上用。 */
+    private var silent = 0
     private val networkEpoch = AtomicLong(0)
+    /** 手机现在用的物理网络（Wi-Fi 或移动数据），没有网时为 null。 */
+    @Volatile private var physical: Network? = null
     private var networkCallback: ConnectivityManager.NetworkCallback? = null
 
     init {
@@ -118,19 +124,18 @@ class WireGuardChannel private constructor(private val appContext: Context) : Me
      * - 不数后台网络：很多手机在 Wi-Fi 下仍保持移动数据在线，它的抖动不代表用户换了网络。
      * Android 12 起用 registerBestMatchingNetworkCallback（请求默认带 NOT_VPN，跟的是系统选中的
      * 物理网络）；更早的版本用本应用的默认网络回调并跳过 VPN（本应用不进自己的隧道，看到的就是
-     * 物理网络）。回调都在主线程，lastPhysical 不需要加锁。
+     * 物理网络）。回调都在主线程。
      */
     private fun watchNetwork() {
         try {
             val cm = appContext.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
             val callback = object : ConnectivityManager.NetworkCallback() {
-                private var lastPhysical: Network? = null
                 override fun onCapabilitiesChanged(network: Network, caps: NetworkCapabilities) {
                     if (caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN)) return
-                    if (network != lastPhysical) { lastPhysical = network; networkEpoch.incrementAndGet() }
+                    if (network != physical) { physical = network; networkEpoch.incrementAndGet() }
                 }
                 override fun onLost(network: Network) {
-                    if (network == lastPhysical) { lastPhysical = null; networkEpoch.incrementAndGet() }
+                    if (network == physical) { physical = null; networkEpoch.incrementAndGet() }
                 }
             }
             networkCallback = callback
@@ -233,7 +238,14 @@ class WireGuardChannel private constructor(private val appContext: Context) : Me
                 XrayTunnel.leakProtect = call.argument<Boolean>("enabled") == true
                 result.success(null)
             }
-            "probeTunnel" -> probes.execute { success(result, if (XrayTunnel.running) XrayTunnel.probe() else null) }
+            "probeTunnel" -> {
+                val gen = generation.get()
+                checks.execute {
+                    val ms = if (XrayTunnel.running) XrayTunnel.probe() else null
+                    checked(gen, ms != null)
+                    success(result, ms)
+                }
+            }
             "holdTraffic" -> executor.execute {
                 try { success(result, holdNow()) }
                 catch (t: Throwable) { NativeFailures.rethrowIfFatal(t); success(result, false) }
@@ -328,6 +340,23 @@ class WireGuardChannel private constructor(private val appContext: Context) : Me
         Notice.show(service, state, line?.place ?: "", startedAt)
     }
 
+    /** 经线路查过一次。连着两次没有回应，通知栏就不再说「已连接」；通了再改回来。重连由界面来做。 */
+    private fun checked(gen: Long, ok: Boolean) = later {
+        if (gen != generation.get() || !up || !connected) return@later
+        val before = silent
+        silent = if (ok) 0 else before + 1
+        when {
+            ok -> if (before >= 2) notice(Notice.State.CONNECTED)
+            // 界面不在，没有人来重连。保护没开的话，不能让手机一直上不了网：放回自己的网络，并且说一声。
+            silent >= 3 && sink == null && !XrayTunnel.leakProtect && physical != null -> {
+                val place = line?.place ?: ""
+                stop()
+                Notice.gone(appContext, place)
+            }
+            silent >= 2 -> notice(if (physical == null) Notice.State.OFFLINE else Notice.State.SILENT)
+        }
+    }
+
     /** 安卓 13 起，发通知要用户同意。头一次连上以后问一次；不同意也照样连，只是通知栏里看不到。 */
     private fun askNotice() {
         if (Build.VERSION.SDK_INT < 33) return
@@ -401,7 +430,7 @@ class WireGuardChannel private constructor(private val appContext: Context) : Me
             if (ready.expires <= System.currentTimeMillis()) { failure(result, "PROFILE_EXPIRED"); return }
             val id = ready.identity
             identity = id; startedAt = System.currentTimeMillis(); lastMono = SystemClock.elapsedRealtime()
-            lastRx = 0; lastTx = 0; samples = 0
+            lastRx = 0; lastTx = 0; samples = 0; silent = 0
             line = to
             event(gen, id, mapOf("type" to "status", "status" to "connecting"))
             up = true
@@ -419,7 +448,7 @@ class WireGuardChannel private constructor(private val appContext: Context) : Me
     }
 
     /** 「已连通」只在经线路的真实 HTTPS 请求成功后才上报；25 秒内不成功即断开并报超时。 */
-    private fun confirm(gen: Long, id: String) = try { probes.execute {
+    private fun confirm(gen: Long, id: String) = try { checks.execute {
             val deadline = SystemClock.elapsedRealtime() + 25000
             var ok = false
             while (!disposed && gen == generation.get() && SystemClock.elapsedRealtime() < deadline) {
@@ -467,17 +496,8 @@ class WireGuardChannel private constructor(private val appContext: Context) : Me
                     val delta = (mono - lastMono).coerceAtLeast(1)
                     event(gen, id, mapOf("type" to "stats", "upBytes" to lastTx, "downBytes" to lastRx,
                         "upSpeed" to sent * 1000 / delta, "downSpeed" to received * 1000 / delta, "since" to startedAt))
-                    // 大约每 20 秒经线路复核。保护开启时不拆接口，交给 Dart 决定重连。
-                    if (++samples % 20 == 0) try { probes.execute {
-                        if (XrayTunnel.probe() == null) later {
-                            if (gen == generation.get() && up && connected && !XrayTunnel.leakProtect) {
-                                connected = false; startedAt = System.currentTimeMillis()
-                                event(gen, id, mapOf("type" to "status", "status" to "reconnecting"))
-                                notice(Notice.State.CONNECTING)
-                                confirm(gen, id)
-                            }
-                        }
-                    } } catch (t: Throwable) { NativeFailures.rethrowIfFatal(t) }
+                    // 界面开着的时候由界面来查、来重连。划掉以后没有人来问，自己每 20 秒查一次；有一次没通，过几秒就再查。
+                    if (++samples % (if (silent == 1) 4 else 20) == 0 && sink == null) checks.execute { checked(gen, XrayTunnel.probe() != null) }
                 }
                 lastMono = mono
                 main.postDelayed({ sample(gen, id) }, 1000)
@@ -525,6 +545,6 @@ class WireGuardChannel private constructor(private val appContext: Context) : Me
             } catch (t: Throwable) { NativeFailures.rethrowIfFatal(t) }
         }
         networkCallback = null
-        executor.execute { try { stop() } catch (t: Throwable) { NativeFailures.rethrowIfFatal(t) } };executor.shutdown();probes.shutdownNow()
+        executor.execute { try { stop() } catch (t: Throwable) { NativeFailures.rethrowIfFatal(t) } };executor.shutdown();probes.shutdownNow();checks.shutdownNow()
     }
 }

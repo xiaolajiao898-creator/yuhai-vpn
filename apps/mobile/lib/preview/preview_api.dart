@@ -88,7 +88,8 @@ class DemoFundKey {
 class PreviewApi extends ApiClient {
   PreviewApi(PreviewSessionStore session, this.scenario, {this.fundKey})
       : super(
-            baseUrl: 'https://preview.invalid',
+            // 演示不发请求。实测台要用它看手机自己有没有网，见 onlineProvider。
+            baseUrl: scenario.lab?.server ?? 'https://preview.invalid',
             deviceKey: PreviewDeviceKey(),
             store: session,
             appVersion: '2.0.0+200',

@@ -12,6 +12,14 @@ import '../ui/zh.dart';
 import 'app_tray.dart';
 import 'router.dart';
 
+/// 回到前台就马上查一下线路：多半是网页打不开了，才切回来看的。
+final _checkOnReturnProvider = Provider<void>((ref) {
+  final life = AppLifecycleListener(
+      onResume: () =>
+          ref.read(connectionControllerProvider.notifier).checkNow());
+  ref.onDispose(life.dispose);
+});
+
 class YuhaiApp extends ConsumerWidget {
   const YuhaiApp({super.key});
 
@@ -22,6 +30,7 @@ class YuhaiApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     // 把上次选的线路读回来。
     ref.watch(selectedNodeHydrationProvider);
+    ref.watch(_checkOnReturnProvider);
     return MaterialApp.router(
       title: '宇海VPN',
       theme: _light,

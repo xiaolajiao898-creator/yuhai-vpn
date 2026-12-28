@@ -172,6 +172,19 @@ class Lab:
                     except OSError:
                         pass
                     return
+                if url.path == "/slow":  # 一秒一点，发这么多秒：看中间断过网，没传完的接不接得上
+                    s = int(urllib.parse.parse_qs(url.query).get("s", ["60"])[0])
+                    self.send_response(200)
+                    self.send_header("Content-Length", str(s << 10))
+                    self.end_headers()
+                    try:
+                        for i in range(s):
+                            self.wfile.write(blob[i << 10:(i + 1) << 10])
+                            self.wfile.flush()
+                            time.sleep(1)
+                    except OSError:
+                        pass
+                    return
                 body = (lab.token if self.server.name == "mark" else "OPEN").encode()
                 self.send_response(200)
                 self.send_header("Content-Length", str(len(body)))

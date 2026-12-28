@@ -44,8 +44,8 @@ enum _TunnelMode { idle, xray, wireGuard }
 /// Windows 出口引擎：校验服务端 Xray JSON，补上 TUN 字段后从标准输入交给 xray.exe。
 ///
 /// 配置不写磁盘。xray 被放进 Job Object，应用退出或崩溃时一起结束。只有从隧道地址
-/// 发出的 HTTPS 探测成功才报告已连接，之后大约每 20 秒复核一次。流量读 Wintun 网卡计数，
-/// 不在本机开 API 端口。断网保护用动态 WFP 会话，进程退出后规则消失。
+/// 发出的 HTTPS 探测成功才报告已连接，之后由连接控制器来查（[probeTunnel]）、来重连。流量读
+/// Wintun 网卡计数，不在本机开 API 端口。断网保护用动态 WFP 会话，进程退出后规则消失。
 ///
 /// WireGuard 线路（批发和自建）：电脑上装了 WireGuard 官方组件就用它（[WindowsWireGuardEngine]），
 /// 没装就由随包的 xray.exe 自己连，和出口线路同一张 TUN、同一套探测和断网保护，不用用户另外装东西。
@@ -64,7 +64,6 @@ class WindowsXrayEngine implements WireGuardVpnEngine, HandshakeReporter {
     DateTime Function()? now,
     Duration pollInterval = const Duration(seconds: 1),
     Duration handshakeTimeout = const Duration(seconds: 25),
-    int recheckEvery = 20,
     WindowsTrafficGuard? trafficGuard,
     WindowsDnsGuard? dnsGuard,
     TunnelHostMemory? tunnelHosts,
@@ -88,7 +87,6 @@ class WindowsXrayEngine implements WireGuardVpnEngine, HandshakeReporter {
         _now = now ?? DateTime.now,
         _pollInterval = pollInterval,
         _handshakeTimeout = handshakeTimeout,
-        _recheckEvery = recheckEvery,
         _guard = trafficGuard ?? WindowsTrafficGuard(),
         _dnsGuard = dnsGuard ?? WindowsDnsGuard(),
         _tunnelHosts = tunnelHosts {
@@ -131,7 +129,6 @@ class WindowsXrayEngine implements WireGuardVpnEngine, HandshakeReporter {
   final DateTime Function() _now;
   final Duration _pollInterval;
   final Duration _handshakeTimeout;
-  final int _recheckEvery;
   final WindowsTrafficGuard _guard;
 
   /// Xray 的隧道连着时，域名查询不许从别的网卡出去。官方 WireGuard 组件自己有这条规则。
@@ -173,7 +170,6 @@ class WindowsXrayEngine implements WireGuardVpnEngine, HandshakeReporter {
   DateTime? _phaseStarted;
   DateTime? _connectedAt;
   String? _interfaceName;
-  int _samples = 0;
   int _lastRx = 0;
   int _lastTx = 0;
   DateTime? _lastSample;
@@ -210,7 +206,10 @@ class WindowsXrayEngine implements WireGuardVpnEngine, HandshakeReporter {
     }
     if (_mode != _TunnelMode.xray || _process == null) return null;
     final watch = Stopwatch()..start();
-    final ok = await _probe().catchError((Object _) => false);
+    // 和安卓一样最多等 8 秒：线路死了，两个网址轮着等下来要半分钟，早就该重连了。
+    final ok = await _probe()
+        .catchError((Object _) => false)
+        .timeout(const Duration(seconds: 8), onTimeout: () => false);
     watch.stop();
     if (!ok) return null;
     final ms = watch.elapsedMilliseconds;
@@ -505,7 +504,6 @@ class WindowsXrayEngine implements WireGuardVpnEngine, HandshakeReporter {
     _phaseStarted = _now();
     _connectedAt = null;
     _interfaceName = interfaceName;
-    _samples = 0;
     _lastSample = null;
     _lastRx = 0;
     _lastTx = 0;
@@ -571,7 +569,6 @@ class WindowsXrayEngine implements WireGuardVpnEngine, HandshakeReporter {
         if (_disposed || generation != _generation) return;
         if (ok) {
           _connectedAt = _now();
-          _samples = 0;
           _lastSample = null;
           _dnsGuard.keepInside(
               _interfaceName ?? windowsTunName, '$_binaryDirectory\\xray.exe');
@@ -584,18 +581,6 @@ class WindowsXrayEngine implements WireGuardVpnEngine, HandshakeReporter {
           await _failHandshake(generation);
         }
         return;
-      }
-      _samples++;
-      if (_recheckEvery > 0 && _samples % _recheckEvery == 0) {
-        final ok = await _probe().catchError((Object _) => false);
-        if (_disposed || generation != _generation) return;
-        if (!ok) {
-          _connectedAt = null;
-          _phaseStarted = _now();
-          _samples = 0;
-          _set(VpnStatus.reconnecting);
-          return;
-        }
       }
       final name = _interfaceName;
       if (name == null) return;

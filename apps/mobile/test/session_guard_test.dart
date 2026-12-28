@@ -34,6 +34,14 @@ void main() {
     expect(tunnelSampleBad(-1), isTrue);
   });
 
+  test('探测没通，但这几秒里走了很多流量：线路是活的', () {
+    expect(tunnelSampleBad(null, down: 3 << 20), isFalse); // 在下大文件
+    expect(tunnelSampleBad(null, up: 1 << 20), isFalse); // 在传视频
+    // 死掉的线路上也会有零星的字节：重试、把没发完的塞进缓冲。
+    expect(tunnelSampleBad(null, down: 40 << 10, up: 200 << 10), isTrue);
+    expect(tunnelSampleBad(6000, down: 1000), isTrue);
+  });
+
   test('国家相同才算同一地区，空国家才退回地区名', () {
     expect(lineArea('sg', 'ASIA'), 'country:SG');
     expect(lineArea('', 'ASIA'), 'region:ASIA');
@@ -85,6 +93,27 @@ void main() {
     expect(third.lineId, 'sg-ok');
     expect(third.notice, contains('已切换线路'));
     expect(third.notice, contains('已保护'));
+  });
+
+  test('确定设备有网时只重试一次就换；隔多久再试只看一共试了几次', () {
+    final lines = [line('a', 'SG', 'ASIA'), line('b', 'SG', 'ASIA')];
+    RecoveryDecision pick(int blamed, int tries, int patience) =>
+        decideRecovery(
+          leakProtect: true,
+          autoRecover: true,
+          networkChanged: false,
+          failuresOnLine: blamed,
+          tries: tries,
+          patience: patience,
+          current: lines.first,
+          lines: lines,
+        );
+    expect(pick(1, 1, 2).action, RecoveryAction.retrySame);
+    expect(pick(2, 2, 2).action, RecoveryAction.switchLine);
+    expect(pick(2, 2, 3).action, RecoveryAction.retrySame);
+    // 一直是别的原因没连上（取不到线路列表）：越等越久，但不怪线路、不换。
+    expect(pick(1, 4, 2).action, RecoveryAction.retrySame);
+    expect(pick(1, 4, 2).delay, const Duration(seconds: 16));
   });
 
   test('同一地区没有线路时不跨境，网络变化先重试当前线路', () {

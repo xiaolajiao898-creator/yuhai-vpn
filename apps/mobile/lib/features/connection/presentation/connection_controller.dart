@@ -2,7 +2,9 @@ import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../app/providers.dart';
 import '../../../core/network/api_client.dart';
+import '../../../core/network/reachable.dart';
 import '../../../core/storage/session_store.dart';
 import '../../../platform/vpn/egress_profile.dart';
 import '../../../platform/vpn/native_vpn_engine.dart';
@@ -67,6 +69,18 @@ final activeLineProvider = StateProvider<NodeItem?>((_) => null);
 /// 本地网络是否真的被拦住。只有引擎回执成功才为 true，界面才能说「已保护」。
 final trafficHeldProvider = StateProvider<bool>((_) => false);
 
+/// 设备自己有没有网：不经隧道，直接连一下我们的服务器（只建立连接，什么都不发）。连不上的话，重连、
+/// 换线路也一样要先问服务器，都是白忙。
+///
+/// null 是分不清：Windows 上隧道连着的时候，本程序的请求也进隧道。
+final onlineProvider = Provider<Future<bool?> Function()>((ref) {
+  final engine = ref.watch(vpnEngineProvider);
+  if (engine is! NativeVpnEngine || !engine.canRecover) return () async => null;
+  // 安卓的隧道把本应用排除在外，直接连就是走手机自己的网络。
+  return () =>
+      reachable(Uri.parse(ref.read(apiClientProvider).dio.options.baseUrl));
+});
+
 /// 重连也解决不了的失败：账户、套餐、权限、系统撤销。遇到就停止自动重连；
 /// 断网保护开着时流量继续拦着，直到用户点「断开」。
 const _fatalFailures = {
@@ -108,7 +122,20 @@ class ConnectionController extends Notifier<VpnStatus> {
   var _recovering = false;
   var _recoverQueued = false;
   var _badStreak = 0;
+
+  /// 怪这条线路的次数，和一共试到第几次。没网、我们的服务器没回应，都不怪线路。
   var _failuresOnLine = 0;
+  var _tries = 0;
+
+  /// 最近这次连接有没有走到「让引擎去连」这一步。没走到（线路列表、连接资料没取到）就不怪线路。
+  var _lineTried = false;
+
+  /// 隧道还在，但设备自己没网，正在等网络回来。
+  var _waiting = false;
+  var _checking = false;
+
+  /// 隧道到现在收发了多少字节。
+  var _down = 0, _up = 0;
 
   /// 用户每次操作（连接、断开、改选线路）加一。自动重连只在它没变时才接着重试。
   var _userEpoch = 0;
@@ -137,6 +164,7 @@ class ConnectionController extends Notifier<VpnStatus> {
 
   int? _epochSeen;
   Timer? _healthTimer;
+  Timer? _recheckTimer;
   Timer? _networkTimer;
 
   /// 正在连的线路和开始时间：诊断里带线路、国家和耗时。每次尝试只报一次（失败或连上）。
@@ -159,7 +187,45 @@ class ConnectionController extends Notifier<VpnStatus> {
   void _noteHandshakeTimeout(Object error, String? lineId) {
     if (error is VpnFailure && error.code == 'HANDSHAKE_TIMEOUT') {
       _handshakeTimeouts.add(lineId ?? '?');
+      _noteFailed(lineId);
     }
+  }
+
+  /// 最近没连上、或者用着用着没了回应的线路，和当时的时间。
+  final _failedAt = <String, DateTime>{};
+
+  void _noteFailed(String? lineId) {
+    if (lineId != null) _failedAt[lineId] = DateTime.now();
+  }
+
+  /// 自动选择时先避开这些，过十分钟再一视同仁。
+  Set<String> _lately() {
+    final since = DateTime.now().subtract(const Duration(minutes: 10));
+    return {
+      for (final e in _failedAt.entries)
+        if (e.value.isAfter(since)) e.key
+    };
+  }
+
+  /// 自动选择、用户点了一次连接，已经替他换过几条。
+  var _hops = 0;
+
+  /// 自动选择挑中的这条没有回应：换一条接着连，不用用户再点。最多换两次。
+  /// Windows 的引擎自己会等握手结果，换线在 [_commitConnect] 里。
+  bool _hopOn(VpnFailure failure, VpnEngine engine) {
+    if (failure.code != 'HANDSHAKE_TIMEOUT' ||
+        !_byUser ||
+        _userStop ||
+        _armed ||
+        _hops >= 2 ||
+        ref.read(selectedNodeProvider) != null ||
+        (_reporter(engine)?.reportsHandshake ?? false)) {
+      return false;
+    }
+    _hops++;
+    unawaited(_drive(userInitiated: true, switching: true));
+    ref.read(connectionNoticeProvider.notifier).state = '刚才那条没有回应，正在换一条';
+    return true;
   }
 
   /// 换成「可能拦了 UDP」的提示（同一个错误码，只换文字）。
@@ -182,13 +248,12 @@ class ConnectionController extends Notifier<VpnStatus> {
       state = status;
       if (status == VpnStatus.connected) _attemptConnected();
       if (status == VpnStatus.connected && engine.canRecover && !_userStop) {
-        _failuresOnLine = 0;
-        _badStreak = 0;
-        _triedLines.clear();
-        // 连上之后重新取网络基线：拆旧隧道、建新隧道本身会让系统网络回调动一下。
-        _epochSeen = null;
-        _arm(engine);
+        _settled(engine);
       }
+    });
+    final traffic = engine.stats.listen((s) {
+      _down = s.downBytes;
+      _up = s.upBytes;
     });
     final failures = engine.failures.listen((failure) {
       if (!active || _disposed) return;
@@ -212,6 +277,7 @@ class ConnectionController extends Notifier<VpnStatus> {
       // 这次连接到此为止。原生侧和 Dart 侧的握手超时可能各报一次，只处理第一次，
       // 免得同一次掉线触发两轮重连。下一次连接会重新打开事件。
       _acceptEngineEvents = false;
+      if (_hopOn(failure, engine)) return;
       state = VpnStatus.error;
       if (_fatalFailures.contains(failure.code)) {
         if (failure.code == 'VPN_REVOKED') _userStop = true;
@@ -262,6 +328,7 @@ class ConnectionController extends Notifier<VpnStatus> {
       _disarm();
       _acceptEngineEvents = false;
       sub.cancel();
+      traffic.cancel();
       failures.cancel();
       stopped?.cancel();
       if (nativeStarted) {
@@ -302,6 +369,7 @@ class ConnectionController extends Notifier<VpnStatus> {
       _acceptEngineEvents = true;
       state = native.connected ? VpnStatus.connected : VpnStatus.reconnecting;
       _arm(engine);
+      checkNow();
     } else if (native.held) {
       _wholesaleUnknown = true;
       ref.read(trafficHeldProvider.notifier).state = true;
@@ -513,6 +581,7 @@ class ConnectionController extends Notifier<VpnStatus> {
     _connectInFlight = true;
     try {
       if (!engine.canRecover) _acceptEngineEvents = true;
+      _lineTried = true;
       await engine.connect(profile);
       if (!current()) throw const _AttemptAborted();
       if (_waitsForHandshake(engine)) {
@@ -522,13 +591,9 @@ class ConnectionController extends Notifier<VpnStatus> {
         );
         if (failure != null) throw failure;
         _acceptEngineEvents = true;
-        _failuresOnLine = 0;
-        _badStreak = 0;
-        _triedLines.clear();
-        _epochSeen = null;
         state = VpnStatus.connected;
         _attemptConnected();
-        if (!_userStop && engine.canRecover) _arm(engine);
+        _settled(engine);
         return;
       }
       await Future<void>.delayed(Duration.zero);
@@ -591,6 +656,7 @@ class ConnectionController extends Notifier<VpnStatus> {
           : '$previous · ${profile.notice}';
     }
     _acceptEngineEvents = true;
+    _lineTried = true;
     await engine.connect(profile);
     _remember(id);
   }
@@ -646,12 +712,26 @@ class ConnectionController extends Notifier<VpnStatus> {
         .catchError((Object _) {}));
   }
 
-  void _disarm() {
-    _armed = false;
+  void _clean() {
     _badStreak = 0;
     _failuresOnLine = 0;
-    _epochSeen = null;
+    _tries = 0;
+    _waiting = false;
     _triedLines.clear();
+    // 连上之后重新取网络基线：拆旧隧道、建新隧道本身会让系统网络回调动一下。
+    _epochSeen = null;
+    _recheckTimer?.cancel();
+  }
+
+  /// 连上了：以前的失败一笔勾销，开始看着它。
+  void _settled(VpnEngine engine) {
+    _clean();
+    _arm(engine);
+  }
+
+  void _disarm() {
+    _armed = false;
+    _clean();
     _healthTimer?.cancel();
     _networkTimer?.cancel();
     _healthTimer = null;
@@ -661,8 +741,6 @@ class ConnectionController extends Notifier<VpnStatus> {
   void _arm(VpnEngine engine) {
     if (_armed || _disposed || !engine.canRecover || _userStop) return;
     _armed = true;
-    _healthTimer?.cancel();
-    _networkTimer?.cancel();
     _healthTimer = Timer.periodic(tunnelProbeInterval, (_) {
       unawaited(_checkTunnel());
     });
@@ -689,8 +767,11 @@ class ConnectionController extends Notifier<VpnStatus> {
         held ? '已保护。流量已拦住，点「断开」才会恢复本地网络。' : '断网保护没有打开';
   }
 
-  /// 断线自检：大约每 20 秒经隧道探测一次，连续两次失败就重连。
+  /// 断线自检：平时 20 秒经隧道探一次。有一次没通，过几秒马上再探；连着两次没通就重连。
   /// 引擎自己报「重连中」（例如 WireGuard 三分钟没有新握手）时也接着探测，一直不通就由这里接手。
+  ///
+  /// 重连之前先看设备自己有没有网。没有的话（电梯、车库、地铁里）隧道留着不动，几秒探一次：网络一回来
+  /// 多半马上就通，正在下的东西、正在打的电话也接得上。这时候去拆了重连，反而要等更久。
   Future<void> _checkTunnel() async {
     bool watching() =>
         _armed &&
@@ -698,37 +779,113 @@ class ConnectionController extends Notifier<VpnStatus> {
         !_userStop &&
         !_recovering &&
         (state == VpnStatus.connected || state == VpnStatus.reconnecting);
-    if (!watching()) return;
-    final engine = ref.read(vpnEngineProvider);
-    final latency = await engine.probeTunnel();
-    if (!watching()) return;
-    if (tunnelSampleBad(latency)) {
-      _badStreak++;
-      if (_badStreak >= tunnelBadStreak) {
+    if (_checking || !watching()) return;
+    _checking = true;
+    _recheckTimer?.cancel();
+    final bool? online;
+    try {
+      final down = _down, up = _up;
+      final latency = await ref.read(vpnEngineProvider).probeTunnel();
+      if (!watching()) return;
+      if (!tunnelSampleBad(latency, down: _down - down, up: _up - up)) {
         _badStreak = 0;
-        await _recover(networkChanged: false);
+        if (_waiting) {
+          _waiting = false;
+          state = VpnStatus.connected;
+          ref.read(connectionNoticeProvider.notifier).state = null;
+        }
+        return;
       }
-    } else {
-      _badStreak = 0;
+      if (++_badStreak < tunnelBadStreak) {
+        _checkAgain();
+        return;
+      }
+      online = await ref.read(onlineProvider)();
+      if (!watching()) return;
+      if (online == false) {
+        _badStreak = tunnelBadStreak - 1;
+        _waiting = true;
+        state = VpnStatus.reconnecting;
+        ref.read(connectionNoticeProvider.notifier).state = offlineNotice;
+        _checkAgain();
+        return;
+      }
+      if (_waiting) {
+        // 刚有网。上一次探的时候可能还没有，再探一次才算数。
+        _waiting = false;
+        _badStreak = tunnelBadStreak - 1;
+        _checkAgain(const Duration(seconds: 1));
+        return;
+      }
+    } finally {
+      _checking = false;
     }
+    _badStreak = 0;
+    _noteFailed(ref.read(activeLineProvider)?.id);
+    await _recover(networkChanged: false, online: online);
   }
+
+  void _checkAgain([Duration wait = tunnelRecheck]) {
+    _recheckTimer?.cancel();
+    _recheckTimer = Timer(wait, () => unawaited(_checkTunnel()));
+  }
+
+  /// 马上探一次，不等下一个 20 秒。重新打开 App、回到前台时用：多半是网页打不开了才来看的。
+  void checkNow() => unawaited(_checkTunnel());
 
   Future<void> _checkNetwork() async {
     if (!_armed || _disposed || _userStop || _recovering) return;
     if (state != VpnStatus.connected && state != VpnStatus.reconnecting) return;
-    final epoch = await ref.read(vpnEngineProvider).networkEpoch();
+    final moved = await _networkMoved();
     if (!_armed || _disposed || _userStop || _recovering) return;
+    if (moved) await _recover(networkChanged: true);
+  }
+
+  /// 上次问过以后，系统的网络变过没有。
+  Future<bool> _networkMoved() async {
+    final epoch = await ref.read(vpnEngineProvider).networkEpoch();
     final seen = _epochSeen;
     _epochSeen = epoch;
-    if (seen != null && epoch != seen) {
-      await _recover(networkChanged: true);
+    return seen != null && epoch != seen;
+  }
+
+  /// 重连之前等 [wait]。设备自己没网的时候连也白连，等到有网再说；一有网马上连，不用等满。
+  ///
+  /// 返回 true：等的时候网络换过，或者断过又回来了，之前没连上不怪这条线路。
+  Future<bool> _waitToRetry(Duration wait, bool Function() current) async {
+    const step = Duration(seconds: 2);
+    final online = ref.read(onlineProvider);
+    var offline = false;
+    for (var waited = step;; waited += step) {
+      await Future<void>.delayed(step);
+      if (!current()) return false;
+      final moved = await _networkMoved();
+      final last = waited >= wait;
+      if (moved || offline || last || waited == step) {
+        final ok = await online();
+        if (!current()) return false;
+        if (ok == false) {
+          offline = true;
+          ref.read(connectionNoticeProvider.notifier).state =
+              ref.read(trafficHeldProvider)
+                  ? '$offlineNotice · 已保护'
+                  : offlineNotice;
+          // 也可能只是我们的服务器连不上：隔一分钟还是试一次。
+          if (last && waited >= const Duration(minutes: 1)) return false;
+          continue;
+        }
+        if (moved || offline) return true;
+      }
+      if (last) return false;
     }
   }
 
   /// 掉线后自动重连。顺序：先拦住流量（断网保护开着时）→ 读线路 → 决定重试当前线路还是
   /// 换同一国家/地区的另一条 → 退避等待 → 重新取连接材料并连接。没连上就按退避继续重试，
   /// 直到连上、遇到重连也解决不了的失败、或用户自己操作。
-  Future<void> _recover({required bool networkChanged}) async {
+  ///
+  /// [online] 是刚刚查过的「设备自己有没有网」，没查过就在这里查。
+  Future<void> _recover({required bool networkChanged, bool? online}) async {
     if (_disposed || _userStop || !_armed) return;
     if (_recovering) {
       _recoverQueued = true;
@@ -737,6 +894,8 @@ class ConnectionController extends Notifier<VpnStatus> {
     final engine = ref.read(vpnEngineProvider);
     if (!engine.canRecover) return;
     _recovering = true;
+    _waiting = false;
+    _recheckTimer?.cancel();
     // 旧隧道接下来的事件（拆接口、黑洞接管）都不算数，等新的连接把它重新打开。
     _acceptEngineEvents = false;
     final generation = _generation;
@@ -773,23 +932,42 @@ class ConnectionController extends Notifier<VpnStatus> {
           _rememberLines(lines);
         } catch (_) {}
       }
-      if (_disposed || _userStop || generation != _generation) return;
+      bool ours() => !_disposed && !_userStop && generation == _generation;
+      if (!ours()) return;
+      if (!networkChanged) online ??= await ref.read(onlineProvider)();
+      if (!ours()) return;
       final currentId = ref.read(selectedNodeProvider);
       final current = lines.where((node) => node.id == currentId).firstOrNull;
-      _failuresOnLine = networkChanged ? 1 : _failuresOnLine + 1;
-      final decision = decideRecovery(
-        leakProtect: prefs.leakProtect,
-        autoRecover: prefs.autoRecover,
-        networkChanged: networkChanged,
-        failuresOnLine: _failuresOnLine,
-        current: current,
-        lines: lines,
-        avoid: _triedLines,
-      );
-      ref.read(connectionNoticeProvider.notifier).state = protectionNotice(
-          decision.notice,
-          wanted: decision.protected,
-          held: held);
+      if (networkChanged) {
+        _tries = _failuresOnLine = 1;
+        _failedAt.clear(); // 换了网络，原来连不上的可能就连得上了
+      } else {
+        _tries++;
+        if (_failuresOnLine == 0 || (_lineTried && online != false)) {
+          _failuresOnLine++;
+        }
+      }
+      RecoveryDecision decide(bool changed) {
+        final d = decideRecovery(
+          leakProtect: prefs.leakProtect,
+          autoRecover: prefs.autoRecover,
+          networkChanged: changed,
+          failuresOnLine: _failuresOnLine,
+          tries: _tries,
+          // 确定设备有网，重连一次还是不通，就是线路的事，不用再试第二次。
+          patience: online == true ? 2 : 3,
+          current: current,
+          lines: lines,
+          avoid: _triedLines,
+        );
+        ref.read(connectionNoticeProvider.notifier).state = protectionNotice(
+            d.notice,
+            wanted: d.protected,
+            held: held);
+        return d;
+      }
+
+      var decision = decide(networkChanged);
       if (decision.action == RecoveryAction.release) {
         _disarm();
         ref.read(trafficHeldProvider.notifier).state = false;
@@ -809,10 +987,11 @@ class ConnectionController extends Notifier<VpnStatus> {
         _disarm();
         return;
       }
-      if (decision.delay > Duration.zero) {
-        await Future<void>.delayed(decision.delay);
+      if (await _waitToRetry(decision.delay, ours)) {
+        _tries = _failuresOnLine = 1;
+        decision = decide(false);
       }
-      if (_disposed || _userStop || generation != _generation) return;
+      if (!ours()) return;
       if (decision.action == RecoveryAction.switchLine &&
           decision.lineId != null &&
           decision.lineId != currentId) {
@@ -855,6 +1034,7 @@ class ConnectionController extends Notifier<VpnStatus> {
     final generation = ++_generation;
     _userEpoch++;
     _userStop = false;
+    _hops = 0;
     _disarm();
     _acceptEngineEvents = false;
     _suppressSelect = true;
@@ -998,6 +1178,7 @@ class ConnectionController extends Notifier<VpnStatus> {
       final reporter = _reporter(engine);
       if (reporter == null || !reporter.reportsHandshake) {
         _acceptEngineEvents = true;
+        _lineTried = true;
         await engine.connect(currentProfile);
         _remember(currentLine.id);
         return;
@@ -1006,6 +1187,7 @@ class ConnectionController extends Notifier<VpnStatus> {
       _connectInFlight = true;
       try {
         _acceptEngineEvents = false;
+        _lineTried = true;
         await engine.connect(currentProfile);
         if (!current()) throw const _AttemptAborted();
         final failure = await watch.untilSettled(
@@ -1015,12 +1197,9 @@ class ConnectionController extends Notifier<VpnStatus> {
         if (!current()) throw const _AttemptAborted();
         if (failure != null) throw failure;
         _acceptEngineEvents = true;
-        _failuresOnLine = 0;
-        _badStreak = 0;
-        _triedLines.clear();
         state = VpnStatus.connected;
         _attemptConnected();
-        if (!_userStop && engine.canRecover) _arm(engine);
+        _settled(engine);
         _remember(currentLine.id);
         if (ref.read(selectedNodeProvider) != currentLine.id) {
           _suppressSelect = true;
@@ -1167,7 +1346,10 @@ class ConnectionController extends Notifier<VpnStatus> {
     } catch (_) {}
   }
 
-  Future<void> toggle() => _drive(userInitiated: true);
+  Future<void> toggle() {
+    _hops = 0;
+    return _drive(userInitiated: true);
+  }
 
   Future<void> _drive(
       {required bool userInitiated, bool switching = false}) async {
@@ -1185,6 +1367,7 @@ class ConnectionController extends Notifier<VpnStatus> {
     bool current() => !_disposed && generation == _generation;
     _userStop = false;
     _byUser = userInitiated;
+    _lineTried = false;
     if (userInitiated) {
       // trafficHeldProvider 不在这里清：流量还拦着的话，连上或断开之前都得一直告诉用户。
       _userEpoch++;
@@ -1284,7 +1467,7 @@ class ConnectionController extends Notifier<VpnStatus> {
           ref
               .read(latencyProvider.notifier)
               .update((known) => {...known, ...latencies});
-          node = fastestProbed(probeable, latencies);
+          node = fastestProbed(probeable, latencies, last: _lately());
           if (!validAttempt()) {
             throw const FormatException('连接选择或账户已变化');
           }

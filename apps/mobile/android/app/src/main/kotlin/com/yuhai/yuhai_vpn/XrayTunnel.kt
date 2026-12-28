@@ -73,6 +73,10 @@ internal object XrayTunnel {
     /** 接口只有一个，要照顾到最小的：WireGuard 线路里面只有 1280，应用发的大 UDP 包（QUIC）才不用再拆开。 */
     private const val MTU = 1280
 
+    private val SITES = arrayOf("https://www.gstatic.com/generate_204", "https://cp.cloudflare.com/generate_204")
+    /** 下一次先问哪个。 */
+    @Volatile private var site = 0
+
     private val lock = Object()
     private var service: XrayVpnService? = null
     /** 内核正在跑的时候才不为空。 */
@@ -136,12 +140,20 @@ internal object XrayTunnel {
         return openInterface(context) != null || tun != null
     }
 
-    /** 经出口发一个真实 HTTPS 请求；成功才算「已连通」。返回毫秒，失败返回 null。 */
+    /**
+     * 经线路发一个真实 HTTPS 请求；成功才算「已连通」。返回毫秒，失败返回 null。
+     * 没回应的网址下次排到后面：连着两次没通，问的就不是同一个网站，不会把网站的毛病当成线路的。
+     */
     fun probe(): Long? {
         val core = controller ?: return null
-        for (url in listOf("https://www.gstatic.com/generate_204", "https://cp.cloudflare.com/generate_204")) {
-            val ms = core.measureDelay(url)
-            if (ms >= 0) return ms
+        val end = SystemClock.elapsedRealtime() + 4000
+        repeat(SITES.size) {
+            val at = site
+            site = (at + 1) % SITES.size
+            val ms = core.measureDelay(SITES[at])
+            if (ms >= 0) { site = at; return ms }
+            // 等了这么久才知道不通，再问一个也一样；过一会儿还会再来问。
+            if (SystemClock.elapsedRealtime() > end) return null
         }
         return null
     }

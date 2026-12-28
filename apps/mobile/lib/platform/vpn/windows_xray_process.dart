@@ -97,16 +97,22 @@ Future<SpawnedXray> launchXrayProcess({
   );
 }
 
+const _sites = [
+  'https://www.gstatic.com/generate_204',
+  'https://cp.cloudflare.com/generate_204',
+];
+
+/// 下一次先问哪个。没回应的排到后面：连着两次没通，问的就不是同一个网站，不会把网站的毛病当成线路的。
+var _site = 0;
+
 /// 经 TUN 源地址发一次真实 HTTPS，域名也只问隧道里的 DNS。
 /// 本机没有 172.19.0.1 时绑定失败，不能把直连成功当成已连接。
 Future<bool> probeTunnelHttps() async {
   const inside = '172.19.0.1';
-  const urls = [
-    'https://www.gstatic.com/generate_204',
-    'https://cp.cloudflare.com/generate_204',
-  ];
-  for (final raw in urls) {
-    final uri = Uri.parse(raw);
+  for (var i = 0; i < _sites.length; i++) {
+    final at = _site;
+    _site = (at + 1) % _sites.length;
+    final uri = Uri.parse(_sites[at]);
     Socket? plain;
     SecureSocket? socket;
     try {
@@ -126,7 +132,10 @@ Future<bool> probeTunnelHttps() async {
       final path = uri.path.isEmpty ? '/' : uri.path;
       socket.add(utf8.encode(
           'GET $path HTTP/1.1\r\nHost: ${uri.host}\r\nConnection: close\r\nUser-Agent: YuhaiVPN\r\n\r\n'));
-      if (await probeAnswered(socket)) return true;
+      if (await probeAnswered(socket)) {
+        _site = at;
+        return true;
+      }
     } catch (_) {
       // 下一条探测地址。
     } finally {
