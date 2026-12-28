@@ -1,0 +1,27 @@
+[
+ {
+  "name": "系统",
+  "ok": null,
+  "detail": "Microsoft Windows Server 2025 Datacenter 10.0.26100，屏幕 1920×1080"
+ },
+ {
+  "name": "静默安装",
+  "ok": true,
+  "detail": " （8.1 秒）"
+ },
+ {
+  "name": "测试机的网卡",
+  "ok": null,
+  "detail": "Ethernet 3 10.1.0.8"
+ },
+ {
+  "name": "装了 WireGuard 组件，再连",
+  "ok": true,
+  "detail": "3.9 秒连上，标记对，隧道服务不随开机启动 （27.3 秒）"
+ },
+ {
+  "name": "上次没断干净，再打开 App",
+  "ok": true,
+  "detail": "再打开时收掉了留下的隧道，网络恢复，带钥匙的配置删了 （3.8 秒）"
+ }
+]

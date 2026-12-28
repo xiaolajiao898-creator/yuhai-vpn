@@ -1,0 +1,196 @@
+Xray 26.9.9 (Xray, Penetrates Everything.) 52a412d-yh1 (go1.27.5 windows/amd64)
+A unified platform for anti-censorship.
+2026/12/28 13:32:49.450069 [Info] infra/conf/serial: Reading config: &{Name:lab-out/windows-official\server\server.json Format:json}
+2026/12/28 13:32:49.451154 [Warning] common/errors: The feature Shadowsocks (with no Forward Secrecy, etc.) is deprecated, not recommended for using and might be removed. Please migrate to VLESS Encryption as soon as possible.
+2026/12/28 13:32:49.451154 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+2026/12/28 13:32:49.452230 [Info] app/dns: DNS: created DOH client for https://1.1.1.1/dns-query, with h2c false
+2026/12/28 13:32:49.457714 [Info] transport/internet/tcp: listening TCP on 0.0.0.0:24001
+2026/12/28 13:32:49.457714 [Info] transport/internet/udp: listening UDP on 0.0.0.0:24001
+2026/12/28 13:32:49.457714 [Info] transport/internet/tcp: listening TCP on 0.0.0.0:24002
+2026/12/28 13:32:49.458850 [Warning] core: Xray 26.9.9 started
+Xray 26.9.9 (Xray, Penetrates Everything.) 52a412d-yh1 (go1.27.5 windows/amd64)
+A unified platform for anti-censorship.
+2026/12/28 13:33:07.885973 [Info] infra/conf/serial: Reading config: &{Name:lab-out/windows-official\server\server.json Format:json}
+2026/12/28 13:33:07.887026 [Warning] common/errors: The feature Shadowsocks (with no Forward Secrecy, etc.) is deprecated, not recommended for using and might be removed. Please migrate to VLESS Encryption as soon as possible.
+2026/12/28 13:33:07.887548 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+2026/12/28 13:33:07.888102 [Info] app/dns: DNS: created DOH client for https://1.1.1.1/dns-query, with h2c false
+2026/12/28 13:33:07.894082 [Info] transport/internet/tcp: listening TCP on 0.0.0.0:24001
+2026/12/28 13:33:07.894082 [Info] transport/internet/udp: listening UDP on 0.0.0.0:24001
+2026/12/28 13:33:07.894642 [Info] transport/internet/tcp: listening TCP on 0.0.0.0:24002
+2026/12/28 13:33:07.894642 [Warning] core: Xray 26.9.9 started
+2026/12/28 13:33:15.251978 [Info] [2371653961] proxy/wireguard: processing from udp:10.66.0.2:61714 to udp:1.1.1.1:53
+2026/12/28 13:33:15.251978 [Info] [2371653961] app/dispatcher: taking detour [dns-out] for [udp:1.1.1.1:53]
+2026/12/28 13:33:15.251978 [Info] [2371653961] proxy/dns: handling DNS traffic to udp:1.1.1.1:53
+2026/12/28 13:33:15.251978 from udp:10.66.0.2:61714 accepted udp:1.1.1.1:53 [wg -> dns-out]
+2026/12/28 13:33:15.253496 [Info] app/dns: DOH//1.1.1.1 querying: client.wns.windows.com.
+2026/12/28 13:33:15.260147 [Info] app/dispatcher: taking detour [out] for [tcp:1.1.1.1:443]
+2026/12/28 13:33:15.260147 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:15.260147 from DNS accepted https://1.1.1.1/dns-query [dns-in -> out]
+2026/12/28 13:33:15.295408 from udp:10.66.0.2:52476 accepted udp:1.1.1.1:53 [wg -> dns-out]
+2026/12/28 13:33:15.295408 from udp:10.66.0.2:56680 accepted udp:1.1.1.1:53 [wg -> dns-out]
+2026/12/28 13:33:15.296946 from DNS accepted https://1.1.1.1/dns-query [dns-in -> out]
+2026/12/28 13:33:15.296946 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:15.296946 [Info] [3648501096] proxy/wireguard: processing from udp:10.66.0.2:52476 to udp:1.1.1.1:53
+2026/12/28 13:33:15.296946 [Info] [3648501096] app/dispatcher: taking detour [dns-out] for [udp:1.1.1.1:53]
+2026/12/28 13:33:15.296946 [Info] [3648501096] proxy/dns: handling DNS traffic to udp:1.1.1.1:53
+2026/12/28 13:33:15.296946 [Info] [242398850] proxy/wireguard: processing from udp:10.66.0.2:56680 to udp:1.1.1.1:53
+2026/12/28 13:33:15.296946 [Info] [242398850] app/dispatcher: taking detour [dns-out] for [udp:1.1.1.1:53]
+2026/12/28 13:33:15.296946 [Info] [242398850] proxy/dns: handling DNS traffic to udp:1.1.1.1:53
+2026/12/28 13:33:15.296946 [Info] app/dns: DOH//1.1.1.1 querying: www.msftconnecttest.com.
+2026/12/28 13:33:15.296946 [Info] [242398850] proxy/dns: rejected type TypeSRV query for domain _ldap._tcp.dc._msdcs.p01vyziauj3utaer43sd5k222c.gx.internal.cloudapp.net.
+2026/12/28 13:33:15.296946 [Info] app/dispatcher: taking detour [out] for [tcp:1.1.1.1:443]
+2026/12/28 13:33:15.296946 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:15.317265 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:15.418943 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:15.435578 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:15.506389 from tcp:10.66.0.2:49906 accepted tcp:198.18.0.10:80 [wg -> mark]
+2026/12/28 13:33:15.506389 [Info] [3711318285] proxy/wireguard: processing from tcp:10.66.0.2:49906 to tcp:198.18.0.10:80
+2026/12/28 13:33:15.506389 [Info] [3711318285] app/dispatcher: taking detour [mark] for [tcp:198.18.0.10:80]
+2026/12/28 13:33:15.506389 [Info] [3711318285] transport/internet/tcp: dialing TCP to tcp:127.0.0.1:24080
+2026/12/28 13:33:15.506389 [Info] [3711318285] proxy/freedom: connection opened to tcp:127.0.0.1:24080, local endpoint 127.0.0.1:49907, remote endpoint 127.0.0.1:24080
+2026/12/28 13:33:15.634274 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:15.653822 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:15.946354 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:15.954481 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:16.305373 [Info] [1298998442] proxy/wireguard: processing from udp:10.66.0.2:56759 to udp:1.1.1.1:53
+2026/12/28 13:33:16.305373 [Info] [1298998442] app/dispatcher: taking detour [dns-out] for [udp:1.1.1.1:53]
+2026/12/28 13:33:16.305373 [Info] [1298998442] proxy/dns: handling DNS traffic to udp:1.1.1.1:53
+2026/12/28 13:33:16.305373 [Info] [1298998442] proxy/dns: rejected type TypeSRV query for domain _ldap._tcp.dc._msdcs.p01vyziauj3utaer43sd5k222c.gx.internal.cloudapp.net.
+2026/12/28 13:33:16.305373 from udp:10.66.0.2:56759 accepted udp:1.1.1.1:53 [wg -> dns-out]
+2026/12/28 13:33:16.358196 [Info] app/proxyman/outbound: app/proxyman/outbound: failed to process outbound traffic > proxy/freedom: failed to open connection to tcp:1.1.1.1:443 > common/retry: [dial tcp 1.1.1.1:443: connectex: An attempt was made to access a socket in a way forbidden by its access permissions.] > common/retry: all retry attempts failed
+2026/12/28 13:33:16.358196 [Error] app/dns: failed to retrieve response for client.wns.windows.com. > Post "https://1.1.1.1/dns-query": io: read/write on closed pipe
+2026/12/28 13:33:16.358196 [Info] app/dns: failed to lookup ip for domain client.wns.windows.com at server DOH//1.1.1.1 in serial query mode > app/dns: record not found
+2026/12/28 13:33:16.358196 [Info] proxy/dns: ip query > app/dns: returning nil for domain client.wns.windows.com > app/dns: record not found
+2026/12/28 13:33:16.358196 [Info] app/dns: failed to lookup ip for domain client.wns.windows.com at server DOH//1.1.1.1 in serial query mode > app/dns: record not found
+2026/12/28 13:33:16.358196 [Info] proxy/dns: ip query > app/dns: returning nil for domain client.wns.windows.com > app/dns: record not found
+2026/12/28 13:33:16.370639 [Info] app/proxyman/outbound: app/proxyman/outbound: failed to process outbound traffic > proxy/freedom: failed to open connection to tcp:1.1.1.1:443 > common/retry: [dial tcp 1.1.1.1:443: connectex: An attempt was made to access a socket in a way forbidden by its access permissions.] > common/retry: all retry attempts failed
+2026/12/28 13:33:16.370639 [Error] app/dns: failed to retrieve response for www.msftconnecttest.com. > Post "https://1.1.1.1/dns-query": io: read/write on closed pipe
+2026/12/28 13:33:16.370639 [Info] app/dns: failed to lookup ip for domain www.msftconnecttest.com at server DOH//1.1.1.1 in serial query mode > app/dns: record not found
+2026/12/28 13:33:16.370639 [Info] proxy/dns: ip query > app/dns: returning nil for domain www.msftconnecttest.com > app/dns: record not found
+2026/12/28 13:33:16.370639 [Info] app/dns: failed to lookup ip for domain www.msftconnecttest.com at server DOH//1.1.1.1 in serial query mode > app/dns: record not found
+2026/12/28 13:33:16.370639 [Info] proxy/dns: ip query > app/dns: returning nil for domain www.msftconnecttest.com > app/dns: record not found
+2026/12/28 13:33:17.152196 [Info] app/dns: DOH//1.1.1.1 querying: broker.actions.githubusercontent.com.
+2026/12/28 13:33:17.152711 [Info] app/dispatcher: taking detour [out] for [tcp:1.1.1.1:443]
+2026/12/28 13:33:17.152711 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:17.152711 from DNS accepted https://1.1.1.1/dns-query [dns-in -> out]
+2026/12/28 13:33:17.170628 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:17.262957 [Info] app/dns: DOH//1.1.1.1 querying: client.wns.windows.com.
+2026/12/28 13:33:17.265412 [Info] app/dispatcher: taking detour [out] for [tcp:1.1.1.1:443]
+2026/12/28 13:33:17.265412 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:17.265412 from DNS accepted https://1.1.1.1/dns-query [dns-in -> out]
+2026/12/28 13:33:17.287926 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:17.296632 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:17.296632 [Info] app/dns: DOH//1.1.1.1 querying: www.msftconnecttest.com.
+2026/12/28 13:33:17.296632 [Info] app/dispatcher: taking detour [out] for [tcp:1.1.1.1:443]
+2026/12/28 13:33:17.296632 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:17.297146 from DNS accepted https://1.1.1.1/dns-query [dns-in -> out]
+2026/12/28 13:33:17.336009 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:17.419130 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:17.456535 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:17.516912 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:17.663804 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:17.663804 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:17.744438 [Info] [423581694] proxy/wireguard: processing from udp:10.66.0.2:56751 to udp:1.1.1.1:53
+2026/12/28 13:33:17.744438 [Info] [423581694] app/dispatcher: taking detour [dns-out] for [udp:1.1.1.1:53]
+2026/12/28 13:33:17.744438 [Info] [423581694] proxy/dns: handling DNS traffic to udp:1.1.1.1:53
+2026/12/28 13:33:17.744438 from udp:10.66.0.2:56751 accepted udp:1.1.1.1:53 [wg -> dns-out]
+2026/12/28 13:33:17.744807 [Info] [423581694] proxy/dns: rejected type TypePTR query for domain 28.246.123.52.in-addr.arpa.
+2026/12/28 13:33:17.762236 [Info] [423581694] proxy/dns: rejected type TypePTR query for domain 159.33.11.23.in-addr.arpa.
+2026/12/28 13:33:17.764236 [Info] [423581694] proxy/dns: rejected type TypePTR query for domain 16.129.63.168.in-addr.arpa.
+2026/12/28 13:33:17.769237 [Info] [423581694] proxy/dns: rejected type TypePTR query for domain 140.238.151.74.in-addr.arpa.
+2026/12/28 13:33:17.773537 [Info] [423581694] proxy/dns: rejected type TypePTR query for domain 107.7.154.72.in-addr.arpa.
+2026/12/28 13:33:17.775375 [Info] [423581694] proxy/dns: rejected type TypePTR query for domain 172.146.248.140.in-addr.arpa.
+2026/12/28 13:33:17.814070 [Info] [423581694] proxy/dns: rejected type TypePTR query for domain 102.78.217.23.in-addr.arpa.
+2026/12/28 13:33:17.817070 [Info] [423581694] proxy/dns: rejected type TypePTR query for domain 66.155.190.20.in-addr.arpa.
+2026/12/28 13:33:17.819564 [Info] [423581694] proxy/dns: rejected type TypePTR query for domain 128.77.217.23.in-addr.arpa.
+2026/12/28 13:33:17.825112 [Info] [423581694] proxy/dns: rejected type TypePTR query for domain 176.81.195.23.in-addr.arpa.
+2026/12/28 13:33:17.826137 [Info] [423581694] proxy/dns: rejected type TypePTR query for domain 213.21.18.104.in-addr.arpa.
+2026/12/28 13:33:17.827926 [Info] [423581694] proxy/dns: rejected type TypePTR query for domain 210.63.154.57.in-addr.arpa.
+2026/12/28 13:33:17.829138 [Info] [423581694] proxy/dns: rejected type TypePTR query for domain 227.87.59.20.in-addr.arpa.
+2026/12/28 13:33:17.832224 [Info] [423581694] proxy/dns: rejected type TypePTR query for domain 254.169.254.169.in-addr.arpa.
+2026/12/28 13:33:17.846878 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:17.847383 [Info] [423581694] proxy/dns: rejected type TypePTR query for domain 105.130.85.20.in-addr.arpa.
+2026/12/28 13:33:17.862563 [Info] [423581694] proxy/dns: rejected type TypePTR query for domain 22.114.82.140.in-addr.arpa.
+2026/12/28 13:33:17.871383 [Info] [423581694] proxy/dns: rejected type TypePTR query for domain 21.112.82.140.in-addr.arpa.
+2026/12/28 13:33:17.874560 [Info] [423581694] proxy/dns: rejected type TypePTR query for domain 225.64.130.135.in-addr.arpa.
+2026/12/28 13:33:17.879093 [Info] [423581694] proxy/dns: rejected type TypePTR query for domain 23.114.82.140.in-addr.arpa.
+2026/12/28 13:33:17.882830 [Info] [423581694] proxy/dns: rejected type TypePTR query for domain 213.20.18.104.in-addr.arpa.
+2026/12/28 13:33:17.885560 [Info] [423581694] proxy/dns: rejected type TypePTR query for domain 23.112.82.140.in-addr.arpa.
+2026/12/28 13:33:17.899700 [Info] [423581694] proxy/dns: rejected type TypePTR query for domain 233.38.18.104.in-addr.arpa.
+2026/12/28 13:33:17.913707 [Info] [423581694] proxy/dns: rejected type TypePTR query for domain 10.0.18.198.in-addr.arpa.
+2026/12/28 13:33:18.026791 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:18.027784 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:18.268574 [Info] app/proxyman/outbound: app/proxyman/outbound: failed to process outbound traffic > proxy/freedom: failed to open connection to tcp:1.1.1.1:443 > common/retry: [dial tcp 1.1.1.1:443: connectex: An attempt was made to access a socket in a way forbidden by its access permissions.] > common/retry: all retry attempts failed
+2026/12/28 13:33:18.268574 [Error] app/dns: failed to retrieve response for broker.actions.githubusercontent.com. > Post "https://1.1.1.1/dns-query": io: read/write on closed pipe
+2026/12/28 13:33:18.268574 [Info] app/dns: failed to lookup ip for domain broker.actions.githubusercontent.com at server DOH//1.1.1.1 in serial query mode > app/dns: record not found
+2026/12/28 13:33:18.268574 [Info] proxy/dns: ip query > app/dns: returning nil for domain broker.actions.githubusercontent.com > app/dns: record not found
+2026/12/28 13:33:18.268574 [Info] app/dns: failed to lookup ip for domain broker.actions.githubusercontent.com at server DOH//1.1.1.1 in serial query mode > app/dns: record not found
+2026/12/28 13:33:18.268574 [Info] proxy/dns: ip query > app/dns: returning nil for domain broker.actions.githubusercontent.com > app/dns: record not found
+2026/12/28 13:33:18.430219 [Info] app/proxyman/outbound: app/proxyman/outbound: failed to process outbound traffic > proxy/freedom: failed to open connection to tcp:1.1.1.1:443 > common/retry: [dial tcp 1.1.1.1:443: connectex: An attempt was made to access a socket in a way forbidden by its access permissions.] > common/retry: all retry attempts failed
+2026/12/28 13:33:18.430219 [Error] app/dns: failed to retrieve response for www.msftconnecttest.com. > Post "https://1.1.1.1/dns-query": io: read/write on closed pipe
+2026/12/28 13:33:18.430219 [Info] app/dns: failed to lookup ip for domain www.msftconnecttest.com at server DOH//1.1.1.1 in serial query mode > app/dns: record not found
+2026/12/28 13:33:18.430219 [Info] proxy/dns: ip query > app/dns: returning nil for domain www.msftconnecttest.com > app/dns: record not found
+2026/12/28 13:33:18.489470 [Info] app/proxyman/outbound: app/proxyman/outbound: failed to process outbound traffic > proxy/freedom: failed to open connection to tcp:1.1.1.1:443 > common/retry: [dial tcp 1.1.1.1:443: connectex: An attempt was made to access a socket in a way forbidden by its access permissions.] > common/retry: all retry attempts failed
+2026/12/28 13:33:18.489470 [Error] app/dns: failed to retrieve response for client.wns.windows.com. > Post "https://1.1.1.1/dns-query": io: read/write on closed pipe
+2026/12/28 13:33:18.489470 [Info] app/dns: failed to lookup ip for domain client.wns.windows.com at server DOH//1.1.1.1 in serial query mode > app/dns: record not found
+2026/12/28 13:33:18.489985 [Info] proxy/dns: ip query > app/dns: returning nil for domain client.wns.windows.com > app/dns: record not found
+2026/12/28 13:33:18.535555 [Info] app/dns: DOH//1.1.1.1 querying: results-receiver.actions.githubusercontent.com.
+2026/12/28 13:33:18.537096 [Info] app/dispatcher: taking detour [out] for [tcp:1.1.1.1:443]
+2026/12/28 13:33:18.537096 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:18.537096 from DNS accepted https://1.1.1.1/dns-query [dns-in -> out]
+2026/12/28 13:33:18.538650 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:18.643564 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:18.851467 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:19.153193 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:19.167494 [Info] app/dns: DOH//1.1.1.1 querying: broker.actions.githubusercontent.com.
+2026/12/28 13:33:19.167494 [Info] app/dispatcher: taking detour [out] for [tcp:1.1.1.1:443]
+2026/12/28 13:33:19.167494 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:19.167494 from DNS accepted https://1.1.1.1/dns-query [dns-in -> out]
+2026/12/28 13:33:19.168812 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:19.262061 [Info] app/dns: DOH//1.1.1.1 querying: client.wns.windows.com.
+2026/12/28 13:33:19.262061 [Info] app/dispatcher: taking detour [out] for [tcp:1.1.1.1:443]
+2026/12/28 13:33:19.262061 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:19.262061 from DNS accepted https://1.1.1.1/dns-query [dns-in -> out]
+2026/12/28 13:33:19.263904 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:19.270313 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:19.293445 [Info] app/dns: DOH//1.1.1.1 querying: www.msftconnecttest.com.
+2026/12/28 13:33:19.293445 [Info] app/dispatcher: taking detour [out] for [tcp:1.1.1.1:443]
+2026/12/28 13:33:19.293445 from DNS accepted https://1.1.1.1/dns-query [dns-in -> out]
+2026/12/28 13:33:19.293445 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:19.294693 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:19.365317 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:19.396306 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:19.471727 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:19.555447 [Info] app/proxyman/outbound: app/proxyman/outbound: failed to process outbound traffic > proxy/freedom: failed to open connection to tcp:1.1.1.1:443 > common/retry: [dial tcp 1.1.1.1:443: connectex: An attempt was made to access a socket in a way forbidden by its access permissions.] > common/retry: all retry attempts failed
+2026/12/28 13:33:19.555447 [Error] app/dns: failed to retrieve response for results-receiver.actions.githubusercontent.com. > Post "https://1.1.1.1/dns-query": io: read/write on closed pipe
+2026/12/28 13:33:19.555447 [Info] app/dns: failed to lookup ip for domain results-receiver.actions.githubusercontent.com at server DOH//1.1.1.1 in serial query mode > app/dns: record not found
+2026/12/28 13:33:19.555447 [Info] app/dns: failed to lookup ip for domain results-receiver.actions.githubusercontent.com at server DOH//1.1.1.1 in serial query mode > app/dns: record not found
+2026/12/28 13:33:19.555447 [Info] proxy/dns: ip query > app/dns: returning nil for domain results-receiver.actions.githubusercontent.com > app/dns: record not found
+2026/12/28 13:33:19.555447 [Info] proxy/dns: ip query > app/dns: returning nil for domain results-receiver.actions.githubusercontent.com > app/dns: record not found
+2026/12/28 13:33:19.567091 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:19.597968 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:19.773909 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:19.868881 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:19.899727 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:20.176362 [Info] app/proxyman/outbound: app/proxyman/outbound: failed to process outbound traffic > proxy/freedom: failed to open connection to tcp:1.1.1.1:443 > common/retry: [dial tcp 1.1.1.1:443: connectex: An attempt was made to access a socket in a way forbidden by its access permissions.] > common/retry: all retry attempts failed
+2026/12/28 13:33:20.176362 [Error] app/dns: failed to retrieve response for broker.actions.githubusercontent.com. > Post "https://1.1.1.1/dns-query": io: read/write on closed pipe
+2026/12/28 13:33:20.176362 [Info] app/dns: failed to lookup ip for domain broker.actions.githubusercontent.com at server DOH//1.1.1.1 in serial query mode > app/dns: record not found
+2026/12/28 13:33:20.176362 [Info] proxy/dns: ip query > app/dns: returning nil for domain broker.actions.githubusercontent.com > app/dns: record not found
+2026/12/28 13:33:20.270971 [Info] app/proxyman/outbound: app/proxyman/outbound: failed to process outbound traffic > proxy/freedom: failed to open connection to tcp:1.1.1.1:443 > common/retry: [dial tcp 1.1.1.1:443: connectex: An attempt was made to access a socket in a way forbidden by its access permissions.] > common/retry: all retry attempts failed
+2026/12/28 13:33:20.270971 [Error] app/dns: failed to retrieve response for client.wns.windows.com. > Post "https://1.1.1.1/dns-query": io: read/write on closed pipe
+2026/12/28 13:33:20.270971 [Info] app/dns: failed to lookup ip for domain client.wns.windows.com at server DOH//1.1.1.1 in serial query mode > app/dns: record not found
+2026/12/28 13:33:20.270971 [Info] proxy/dns: ip query > app/dns: returning nil for domain client.wns.windows.com > app/dns: record not found
+2026/12/28 13:33:20.300951 [Info] app/proxyman/outbound: app/proxyman/outbound: failed to process outbound traffic > proxy/freedom: failed to open connection to tcp:1.1.1.1:443 > common/retry: [dial tcp 1.1.1.1:443: connectex: An attempt was made to access a socket in a way forbidden by its access permissions.] > common/retry: all retry attempts failed
+2026/12/28 13:33:20.300951 [Error] app/dns: failed to retrieve response for www.msftconnecttest.com. > Post "https://1.1.1.1/dns-query": io: read/write on closed pipe
+2026/12/28 13:33:20.300951 [Info] app/dns: failed to lookup ip for domain www.msftconnecttest.com at server DOH//1.1.1.1 in serial query mode > app/dns: record not found
+2026/12/28 13:33:20.300951 [Info] proxy/dns: ip query > app/dns: returning nil for domain www.msftconnecttest.com > app/dns: record not found
+2026/12/28 13:33:20.556177 [Info] app/dns: DOH//1.1.1.1 querying: results-receiver.actions.githubusercontent.com.
+2026/12/28 13:33:20.556177 [Info] app/dispatcher: taking detour [out] for [tcp:1.1.1.1:443]
+2026/12/28 13:33:20.556177 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:20.556177 from DNS accepted https://1.1.1.1/dns-query [dns-in -> out]
+2026/12/28 13:33:20.558353 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:20.660064 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:20.862296 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:21.170189 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 13:33:21.197865 [Info] proxy/freedom: connection opened to tcp:1.1.1.1:443, local endpoint 10.1.0.8:49954, remote endpoint 1.1.1.1:443
+2026/12/28 13:33:21.282981 [Info] app/dns: DOH//1.1.1.1 got answer: results-receiver.actions.githubusercontent.com. TypeA -> [140.82.114.21], rtt: 726.7764ms, lock: 0s
