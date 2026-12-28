@@ -1,0 +1,525 @@
+42.425177702Z","Action":"pass","Package":"github.com/yuhai-vpn/server/internal/admin","Test":"TestVersionDraftValidation","Elapsed":0}
+2026-12-28T13:30:42.4343064Z {"Time":"2026-12-28T13:30:42.425193485Z","Action":"run","Package":"github.com/yuhai-vpn/server/internal/admin","Test":"TestVersionDraftStrictBodyAndDetailShape"}
+2026-12-28T13:30:42.4344288Z {"Time":"2026-12-28T13:30:42.425204261Z","Action":"output","Package":"github.com/yuhai-vpn/server/internal/admin","Test":"TestVersionDraftStrictBodyAndDetailShape","Output":"=== RUN   TestVersionDraftStrictBodyAndDetailShape\n"}
+2026-12-28T13:30:42.4345757Z {"Time":"2026-12-28T13:30:42.426436297Z","Action":"output","Package":"github.com/yuhai-vpn/server/internal/admin","Test":"TestVersionDraftStrictBodyAndDetailShape","Output":"--- PASS: TestVersionDraftStrictBodyAndDetailShape (0.00s)\n"}
+2026-12-28T13:30:42.4347020Z {"Time":"2026-12-28T13:30:42.426523048Z","Action":"pass","Package":"github.com/yuhai-vpn/server/internal/admin","Test":"TestVersionDraftStrictBodyAndDetailShape","Elapsed":0}
+2026-12-28T13:30:42.4348053Z {"Time":"2026-12-28T13:30:42.426533923Z","Action":"output","Package":"github.com/yuhai-vpn/server/internal/admin","Output":"PASS\n"}
+2026-12-28T13:30:43.4803037Z {"Time":"2026-12-28T13:30:43.480004422Z","Action":"output","Package":"github.com/yuhai-vpn/server/internal/admin","Output":"ok  \tgithub.com/yuhai-vpn/server/internal/admin\t85.525s\n"}
+2026-12-28T13:30:43.4804049Z {"Time":"2026-12-28T13:30:43.480036032Z","Action":"pass","Package":"github.com/yuhai-vpn/server/internal/admin","Elapsed":85.525}
+2026-12-28T13:30:43.7001221Z ##[group]Run cd server && go run golang.org/x/vuln/cmd/govulncheck@v1.1.4 ./...
+2026-12-28T13:30:43.7001738Z [36;1mcd server && go run golang.org/x/vuln/cmd/govulncheck@v1.1.4 ./...[0m
+2026-12-28T13:30:43.7023900Z shell: /usr/bin/bash -e {0}
+2026-12-28T13:30:43.7024165Z env:
+2026-12-28T13:30:43.7024762Z   TEST_DATABASE_URL: ***localhost:15432/yuhai?sslmode=disable
+2026-12-28T13:30:43.7025415Z   TEST_MIGRATE_DATABASE_URL: ***localhost:15432/yuhai?sslmode=disable
+2026-12-28T13:30:43.7025845Z   TEST_REDIS_URL: redis://localhost:6379/1
+2026-12-28T13:30:43.7026120Z ##[endgroup]
+2026-12-28T13:30:43.7782345Z go: downloading golang.org/x/vuln v1.1.4
+2026-12-28T13:30:44.0709251Z go: downloading golang.org/x/telemetry v0.0.0-20240522233618-39ace7a40ae7
+2026-12-28T13:30:44.0787625Z go: downloading golang.org/x/mod v0.22.0
+2026-12-28T13:30:44.0788477Z go: downloading golang.org/x/tools v0.29.0
+2026-12-28T13:30:44.2300178Z go: downloading golang.org/x/sync v0.10.0
+2026-12-28T13:30:51.9391026Z No vulnerabilities found.
+2026-12-28T13:30:52.0321929Z ##[group]Run actions/upload-artifact@v4
+2026-12-28T13:30:52.0322226Z with:
+2026-12-28T13:30:52.0322440Z   name: go-security-test-log
+2026-12-28T13:30:52.0322685Z   path: server/race.json
+2026-12-28T13:30:52.0322917Z   if-no-files-found: warn
+2026-12-28T13:30:52.0323143Z   compression-level: 6
+2026-12-28T13:30:52.0323365Z   overwrite: false
+2026-12-28T13:30:52.0323576Z   include-hidden-files: false
+2026-12-28T13:30:52.0323802Z env:
+2026-12-28T13:30:52.0324299Z   TEST_DATABASE_URL: ***localhost:15432/yuhai?sslmode=disable
+2026-12-28T13:30:52.0324877Z   TEST_MIGRATE_DATABASE_URL: ***localhost:15432/yuhai?sslmode=disable
+2026-12-28T13:30:52.0325258Z   TEST_REDIS_URL: redis://localhost:6379/1
+2026-12-28T13:30:52.0325534Z ##[endgroup]
+2026-12-28T13:30:52.2082563Z (node:23011) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-28T13:30:52.2094266Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-28T13:30:52.2141181Z With the provided path, there will be 1 file uploaded
+2026-12-28T13:30:52.2157179Z Artifact name is valid!
+2026-12-28T13:30:52.2157769Z Root directory input is valid!
+2026-12-28T13:30:52.5697144Z Beginning upload of artifact content to blob storage
+2026-12-28T13:30:52.6041881Z (node:23011) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-28T13:30:52.9377713Z Uploaded bytes 95187
+2026-12-28T13:30:53.0046100Z Finished uploading artifact content to blob storage!
+2026-12-28T13:30:53.0047020Z SHA256 digest of uploaded artifact zip is 4b23a849e47851cf6404d90bf5efa63700f964dee90c39751eb70c67b1810728
+2026-12-28T13:30:53.0048786Z Finalizing artifact upload
+2026-12-28T13:30:53.3921761Z Artifact go-security-test-log.zip successfully finalized. Artifact ID 18053737748
+2026-12-28T13:30:53.3931801Z Artifact go-security-test-log has been successfully uploaded! Final size is 95187 bytes. Artifact ID is 18053737748
+2026-12-28T13:30:53.3934022Z Artifact download URL: https://github.com/xiaolajiao898-creator/yuhai-vpn/actions/runs/52304276696/artifacts/18053737748
+2026-12-28T13:30:53.4077583Z Post job cleanup.
+2026-12-28T13:30:53.5403247Z (node:23023) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-28T13:30:53.5404407Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-28T13:30:53.5495221Z [command]/opt/hostedtoolcache/go/1.26.12/x64/bin/go env GOMODCACHE
+2026-12-28T13:30:53.5547215Z [command]/opt/hostedtoolcache/go/1.26.12/x64/bin/go env GOCACHE
+2026-12-28T13:30:53.5593631Z /home/runner/go/pkg/mod
+2026-12-28T13:30:53.5623701Z /home/runner/.cache/go-build
+2026-12-28T13:30:53.5633838Z Primary key was not generated. Please check the log messages above for more errors or information
+2026-12-28T13:30:53.5800529Z Post job cleanup.
+2026-12-28T13:30:53.6835447Z [command]/usr/bin/git version
+2026-12-28T13:30:53.6880290Z git version 2.56.1
+2026-12-28T13:30:53.6921121Z Temporarily overriding HOME='/home/runner/work/_temp/76f0067f-2b3c-4701-b472-b40f87070c3b' before making global git config changes
+2026-12-28T13:30:53.6922712Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-28T13:30:53.6930442Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/yuhai-vpn/yuhai-vpn
+2026-12-28T13:30:53.6970073Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-28T13:30:53.7010707Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-28T13:30:53.7297310Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-28T13:30:53.7338218Z http.https://github.com/.extraheader
+2026-12-28T13:30:53.7360318Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-28T13:30:53.7397856Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-28T13:30:53.7702461Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-28T13:30:53.7755559Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-28T13:30:53.8153978Z Print service container logs: 81544d92d21541b7ba84bfb69f2090bc_postgres17alpine_61155b
+2026-12-28T13:30:53.8158412Z ##[command]/usr/bin/docker logs --details b513e3eef923b74858a193cb5eb560b8b225f1c6f21377916ab719cc270c4d9c
+2026-12-28T13:30:53.8313941Z  sh: line 0: locale: not found
+2026-12-28T13:30:53.8314488Z  The files belonging to this database system will be owned by user "postgres".
+2026-12-28T13:30:53.8315147Z  2026-12-28 13:24:50.890 UTC [35] WARNING:  no usable system locales were found
+2026-12-28T13:30:53.8315613Z  initdb: warning: enabling "trust" authentication for local connections
+2026-12-28T13:30:53.8316292Z  initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+2026-12-28T13:30:53.8317123Z  2026-12-28 13:24:51.617 UTC [1] LOG:  starting PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-28T13:30:53.8317834Z  2026-12-28 13:24:51.617 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-28T13:30:53.8318286Z  2026-12-28 13:24:51.617 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-28T13:30:53.8318778Z  2026-12-28 13:24:51.618 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+2026-12-28T13:30:53.8319315Z  2026-12-28 13:24:51.621 UTC [57] LOG:  database system was shut down at 2026-12-28 13:24:51 UTC
+2026-12-28T13:30:53.8320310Z  2026-12-28 13:24:51.627 UTC [1] LOG:  database system is ready to accept connections
+2026-12-28T13:30:53.8320844Z  2026-12-28 13:26:14.267 UTC [176] ERROR:  relation "goose_db_version" does not exist at character 36
+2026-12-28T13:30:53.8321497Z  2026-12-28 13:26:14.267 UTC [176] STATEMENT:  SELECT version_id, is_applied from goose_db_version ORDER BY id DESC
+2026-12-28T13:30:53.8322045Z  2026-12-28 13:29:15.318 UTC [443] ERROR:  value too long for type character(64)
+2026-12-28T13:30:53.8322783Z  2026-12-28 13:29:15.318 UTC [443] STATEMENT:  
+2026-12-28T13:30:53.8323261Z  			INSERT INTO device_bind_logs (user_id, device_id, action, operator_type, ip_hash, idempotency_key)
+2026-12-28T13:30:53.8323804Z  			VALUES ($1, $2, $3, $4, NULLIF($5,''), $6) ON CONFLICT (idempotency_key) DO NOTHING
+2026-12-28T13:30:53.8324442Z  2026-12-28 13:29:18.254 UTC [460] ERROR:  duplicate key value violates unique constraint "password_reset_challenges_tx_id_key"
+2026-12-28T13:30:53.8325599Z  2026-12-28 13:29:18.254 UTC [460] DETAIL:  Key (tx_id)=(tx-fcb1bd07-3d0b-4b36-9c84-ce44a3001e43) already exists.
+2026-12-28T13:30:53.8326380Z  2026-12-28 13:29:18.254 UTC [460] STATEMENT:  UPDATE password_reset_challenges SET status='COMPLETED', tx_id=$2, completed_at=$3
+2026-12-28T13:30:53.8326941Z  	 WHERE id=$1 AND status IN ('PENDING','EXPIRED')
+2026-12-28T13:30:53.8327327Z  2026-12-28 13:29:19.673 UTC [486] ERROR:  表 admin_audit_logs 只允许追加，禁止 UPDATE
+2026-12-28T13:30:53.8327813Z  2026-12-28 13:29:19.673 UTC [486] CONTEXT:  PL/pgSQL function forbid_mutation() line 3 at RAISE
+2026-12-28T13:30:53.8328439Z  2026-12-28 13:29:19.673 UTC [486] STATEMENT:  UPDATE "audit_test_5768eeea9ca04242"."admin_audit_logs" SET result='FAILED'
+2026-12-28T13:30:53.8328992Z  2026-12-28 13:29:19.673 UTC [486] ERROR:  表 admin_audit_logs 只允许追加，禁止 DELETE
+2026-12-28T13:30:53.8329463Z  2026-12-28 13:29:19.673 UTC [486] CONTEXT:  PL/pgSQL function forbid_mutation() line 3 at RAISE
+2026-12-28T13:30:53.8330172Z  2026-12-28 13:29:19.673 UTC [486] STATEMENT:  DELETE FROM "audit_test_5768eeea9ca04242"."admin_audit_logs"
+2026-12-28T13:30:53.8331008Z  2026-12-28 13:29:19.774 UTC [495] ERROR:  new row for relation "admin_audit_logs" violates check constraint "reject_fixture_audit"
+2026-12-28T13:30:53.8333309Z  2026-12-28 13:29:19.774 UTC [495] DETAIL:  Failing row contains (1, 7, app.version.publish, app_version, 9, 1ea142454fa34e8ab5d6274d0cc040a1, 2001:db8::1, fixture agent, {"status": "DRAFT"}, {"status": "PUBLISHED", "version_code": "9007199254740993"}, SUCCESS, t, null, 0000000000000000000000000000000000000000000000000000000000000000, cc0cde4755a1a32421619d31c172f052be22a3b1e3955ed6a6c7f0662d78014a, 2035-01-02 03:04:05.123456+00).
+2026-12-28T13:30:53.8334845Z  2026-12-28 13:29:19.774 UTC [495] STATEMENT:  INSERT INTO admin_audit_logs
+2026-12-28T13:30:53.8335597Z  		 (id,admin_user_id,action_code,target_type,target_id,request_id,ip,user_agent,before_data,after_data,result,step_up_verified,approval_id,prev_hash,row_hash,created_at)
+2026-12-28T13:30:53.8336481Z  		 OVERRIDING SYSTEM VALUE VALUES($1,$2,$3,NULLIF($4,''),$5,$6,NULLIF($7,'')::inet,NULLIF($8,''),$9,$10,$11,$12,$13,$14,$15,$16)
+2026-12-28T13:30:53.8337052Z  2026-12-28 13:29:24.048 UTC [569] ERROR:  permission denied for table admin_users
+2026-12-28T13:30:53.8337496Z  2026-12-28 13:29:24.048 UTC [569] STATEMENT:  SELECT * FROM admin_users
+2026-12-28T13:30:53.8337933Z  2026-12-28 13:29:24.049 UTC [569] ERROR:  permission denied for table admin_users
+2026-12-28T13:30:53.8338399Z  2026-12-28 13:29:24.049 UTC [569] STATEMENT:  INSERT INTO admin_users(id) VALUES (1)
+2026-12-28T13:30:53.8338866Z  2026-12-28 13:29:24.049 UTC [569] ERROR:  permission denied for table admin_users
+2026-12-28T13:30:53.8339303Z  2026-12-28 13:29:24.049 UTC [569] STATEMENT:  UPDATE admin_users SET id=2
+2026-12-28T13:30:53.8339946Z  2026-12-28 13:29:24.050 UTC [569] ERROR:  permission denied for table admin_users
+2026-12-28T13:30:53.8340382Z  2026-12-28 13:29:24.050 UTC [569] STATEMENT:  DELETE FROM admin_users
+2026-12-28T13:30:53.8340827Z  2026-12-28 13:29:24.051 UTC [569] ERROR:  permission denied for table admin_roles
+2026-12-28T13:30:53.8341255Z  2026-12-28 13:29:24.051 UTC [569] STATEMENT:  SELECT * FROM admin_roles
+2026-12-28T13:30:53.8341671Z  2026-12-28 13:29:24.052 UTC [569] ERROR:  permission denied for table admin_roles
+2026-12-28T13:30:53.8342132Z  2026-12-28 13:29:24.052 UTC [569] STATEMENT:  INSERT INTO admin_roles(id) VALUES (1)
+2026-12-28T13:30:53.8342739Z  2026-12-28 13:29:24.053 UTC [569] ERROR:  permission denied for table admin_roles
+2026-12-28T13:30:53.8343187Z  2026-12-28 13:29:24.053 UTC [569] STATEMENT:  UPDATE admin_roles SET id=2
+2026-12-28T13:30:53.8343622Z  2026-12-28 13:29:24.053 UTC [569] ERROR:  permission denied for table admin_roles
+2026-12-28T13:30:53.8344056Z  2026-12-28 13:29:24.053 UTC [569] STATEMENT:  DELETE FROM admin_roles
+2026-12-28T13:30:53.8344508Z  2026-12-28 13:29:24.054 UTC [569] ERROR:  permission denied for table admin_permissions
+2026-12-28T13:30:53.8344981Z  2026-12-28 13:29:24.054 UTC [569] STATEMENT:  SELECT * FROM admin_permissions
+2026-12-28T13:30:53.8345439Z  2026-12-28 13:29:24.054 UTC [569] ERROR:  permission denied for table admin_permissions
+2026-12-28T13:30:53.8345932Z  2026-12-28 13:29:24.054 UTC [569] STATEMENT:  INSERT INTO admin_permissions(id) VALUES (1)
+2026-12-28T13:30:53.8346425Z  2026-12-28 13:29:24.055 UTC [569] ERROR:  permission denied for table admin_permissions
+2026-12-28T13:30:53.8346894Z  2026-12-28 13:29:24.055 UTC [569] STATEMENT:  UPDATE admin_permissions SET id=2
+2026-12-28T13:30:53.8347354Z  2026-12-28 13:29:24.055 UTC [569] ERROR:  permission denied for table admin_permissions
+2026-12-28T13:30:53.8347824Z  2026-12-28 13:29:24.055 UTC [569] STATEMENT:  DELETE FROM admin_permissions
+2026-12-28T13:30:53.8348300Z  2026-12-28 13:29:24.056 UTC [569] ERROR:  permission denied for table admin_role_permissions
+2026-12-28T13:30:53.8348787Z  2026-12-28 13:29:24.056 UTC [569] STATEMENT:  SELECT * FROM admin_role_permissions
+2026-12-28T13:30:53.8349277Z  2026-12-28 13:29:24.056 UTC [569] ERROR:  permission denied for table admin_role_permissions
+2026-12-28T13:30:53.8349937Z  2026-12-28 13:29:24.056 UTC [569] STATEMENT:  INSERT INTO admin_role_permissions(id) VALUES (1)
+2026-12-28T13:30:53.8350471Z  2026-12-28 13:29:24.056 UTC [569] ERROR:  permission denied for table admin_role_permissions
+2026-12-28T13:30:53.8350980Z  2026-12-28 13:29:24.056 UTC [569] STATEMENT:  UPDATE admin_role_permissions SET id=2
+2026-12-28T13:30:53.8351469Z  2026-12-28 13:29:24.057 UTC [569] ERROR:  permission denied for table admin_role_permissions
+2026-12-28T13:30:53.8352081Z  2026-12-28 13:29:24.057 UTC [569] STATEMENT:  DELETE FROM admin_role_permissions
+2026-12-28T13:30:53.8352557Z  2026-12-28 13:29:24.057 UTC [569] ERROR:  permission denied for table admin_user_roles
+2026-12-28T13:30:53.8353018Z  2026-12-28 13:29:24.057 UTC [569] STATEMENT:  SELECT * FROM admin_user_roles
+2026-12-28T13:30:53.8353460Z  2026-12-28 13:29:24.058 UTC [569] ERROR:  permission denied for table admin_user_roles
+2026-12-28T13:30:53.8353957Z  2026-12-28 13:29:24.058 UTC [569] STATEMENT:  INSERT INTO admin_user_roles(id) VALUES (1)
+2026-12-28T13:30:53.8354438Z  2026-12-28 13:29:24.058 UTC [569] ERROR:  permission denied for table admin_user_roles
+2026-12-28T13:30:53.8354889Z  2026-12-28 13:29:24.058 UTC [569] STATEMENT:  UPDATE admin_user_roles SET id=2
+2026-12-28T13:30:53.8355338Z  2026-12-28 13:29:24.058 UTC [569] ERROR:  permission denied for table admin_user_roles
+2026-12-28T13:30:53.8355795Z  2026-12-28 13:29:24.058 UTC [569] STATEMENT:  DELETE FROM admin_user_roles
+2026-12-28T13:30:53.8356225Z  2026-12-28 13:29:24.059 UTC [569] ERROR:  permission denied for table admin_sessions
+2026-12-28T13:30:53.8356672Z  2026-12-28 13:29:24.059 UTC [569] STATEMENT:  SELECT * FROM admin_sessions
+2026-12-28T13:30:53.8357098Z  2026-12-28 13:29:24.060 UTC [569] ERROR:  permission denied for table admin_sessions
+2026-12-28T13:30:53.8357560Z  2026-12-28 13:29:24.060 UTC [569] STATEMENT:  INSERT INTO admin_sessions(id) VALUES (1)
+2026-12-28T13:30:53.8358035Z  2026-12-28 13:29:24.060 UTC [569] ERROR:  permission denied for table admin_sessions
+2026-12-28T13:30:53.8358503Z  2026-12-28 13:29:24.060 UTC [569] STATEMENT:  UPDATE admin_sessions SET id=2
+2026-12-28T13:30:53.8358937Z  2026-12-28 13:29:24.061 UTC [569] ERROR:  permission denied for table admin_sessions
+2026-12-28T13:30:53.8359368Z  2026-12-28 13:29:24.061 UTC [569] STATEMENT:  DELETE FROM admin_sessions
+2026-12-28T13:30:53.8360376Z  2026-12-28 13:29:24.062 UTC [569] ERROR:  permission denied for table admin_step_up_tokens
+2026-12-28T13:30:53.8360853Z  2026-12-28 13:29:24.062 UTC [569] STATEMENT:  SELECT * FROM admin_step_up_tokens
+2026-12-28T13:30:53.8361339Z  2026-12-28 13:29:24.062 UTC [569] ERROR:  permission denied for table admin_step_up_tokens
+2026-12-28T13:30:53.8361853Z  2026-12-28 13:29:24.062 UTC [569] STATEMENT:  INSERT INTO admin_step_up_tokens(id) VALUES (1)
+2026-12-28T13:30:53.8362359Z  2026-12-28 13:29:24.062 UTC [569] ERROR:  permission denied for table admin_step_up_tokens
+2026-12-28T13:30:53.8362848Z  2026-12-28 13:29:24.062 UTC [569] STATEMENT:  UPDATE admin_step_up_tokens SET id=2
+2026-12-28T13:30:53.8363317Z  2026-12-28 13:29:24.063 UTC [569] ERROR:  permission denied for table admin_step_up_tokens
+2026-12-28T13:30:53.8363780Z  2026-12-28 13:29:24.063 UTC [569] STATEMENT:  DELETE FROM admin_step_up_tokens
+2026-12-28T13:30:53.8364241Z  2026-12-28 13:29:24.064 UTC [569] ERROR:  permission denied for table admin_mfa_tickets
+2026-12-28T13:30:53.8364701Z  2026-12-28 13:29:24.064 UTC [569] STATEMENT:  SELECT * FROM admin_mfa_tickets
+2026-12-28T13:30:53.8365157Z  2026-12-28 13:29:24.064 UTC [569] ERROR:  permission denied for table admin_mfa_tickets
+2026-12-28T13:30:53.8365646Z  2026-12-28 13:29:24.064 UTC [569] STATEMENT:  INSERT INTO admin_mfa_tickets(id) VALUES (1)
+2026-12-28T13:30:53.8366127Z  2026-12-28 13:29:24.064 UTC [569] ERROR:  permission denied for table admin_mfa_tickets
+2026-12-28T13:30:53.8366580Z  2026-12-28 13:29:24.064 UTC [569] STATEMENT:  UPDATE admin_mfa_tickets SET id=2
+2026-12-28T13:30:53.8367052Z  2026-12-28 13:29:24.065 UTC [569] ERROR:  permission denied for table admin_mfa_tickets
+2026-12-28T13:30:53.8367496Z  2026-12-28 13:29:24.065 UTC [569] STATEMENT:  DELETE FROM admin_mfa_tickets
+2026-12-28T13:30:53.8367943Z  2026-12-28 13:29:24.066 UTC [569] ERROR:  permission denied for table admin_login_limits
+2026-12-28T13:30:53.8368407Z  2026-12-28 13:29:24.066 UTC [569] STATEMENT:  SELECT * FROM admin_login_limits
+2026-12-28T13:30:53.8368870Z  2026-12-28 13:29:24.066 UTC [569] ERROR:  permission denied for table admin_login_limits
+2026-12-28T13:30:53.8369492Z  2026-12-28 13:29:24.066 UTC [569] STATEMENT:  INSERT INTO admin_login_limits(id) VALUES (1)
+2026-12-28T13:30:53.8370184Z  2026-12-28 13:29:24.067 UTC [569] ERROR:  permission denied for table admin_login_limits
+2026-12-28T13:30:53.8370646Z  2026-12-28 13:29:24.067 UTC [569] STATEMENT:  UPDATE admin_login_limits SET id=2
+2026-12-28T13:30:53.8371112Z  2026-12-28 13:29:24.067 UTC [569] ERROR:  permission denied for table admin_login_limits
+2026-12-28T13:30:53.8371577Z  2026-12-28 13:29:24.067 UTC [569] STATEMENT:  DELETE FROM admin_login_limits
+2026-12-28T13:30:53.8372010Z  2026-12-28 13:29:24.068 UTC [569] ERROR:  permission denied for table admin_approvals
+2026-12-28T13:30:53.8372458Z  2026-12-28 13:29:24.068 UTC [569] STATEMENT:  SELECT * FROM admin_approvals
+2026-12-28T13:30:53.8372907Z  2026-12-28 13:29:24.068 UTC [569] ERROR:  permission denied for table admin_approvals
+2026-12-28T13:30:53.8373387Z  2026-12-28 13:29:24.068 UTC [569] STATEMENT:  INSERT INTO admin_approvals(id) VALUES (1)
+2026-12-28T13:30:53.8373856Z  2026-12-28 13:29:24.069 UTC [569] ERROR:  permission denied for table admin_approvals
+2026-12-28T13:30:53.8374303Z  2026-12-28 13:29:24.069 UTC [569] STATEMENT:  UPDATE admin_approvals SET id=2
+2026-12-28T13:30:53.8374750Z  2026-12-28 13:29:24.069 UTC [569] ERROR:  permission denied for table admin_approvals
+2026-12-28T13:30:53.8375182Z  2026-12-28 13:29:24.069 UTC [569] STATEMENT:  DELETE FROM admin_approvals
+2026-12-28T13:30:53.8375655Z  2026-12-28 13:29:24.070 UTC [569] ERROR:  permission denied for table admin_management_requests
+2026-12-28T13:30:53.8376144Z  2026-12-28 13:29:24.070 UTC [569] STATEMENT:  SELECT * FROM admin_management_requests
+2026-12-28T13:30:53.8376632Z  2026-12-28 13:29:24.070 UTC [569] ERROR:  permission denied for table admin_management_requests
+2026-12-28T13:30:53.8377167Z  2026-12-28 13:29:24.070 UTC [569] STATEMENT:  INSERT INTO admin_management_requests(id) VALUES (1)
+2026-12-28T13:30:53.8377822Z  2026-12-28 13:29:24.071 UTC [569] ERROR:  permission denied for table admin_management_requests
+2026-12-28T13:30:53.8378323Z  2026-12-28 13:29:24.071 UTC [569] STATEMENT:  UPDATE admin_management_requests SET id=2
+2026-12-28T13:30:53.8378832Z  2026-12-28 13:29:24.071 UTC [569] ERROR:  permission denied for table admin_management_requests
+2026-12-28T13:30:53.8379368Z  2026-12-28 13:29:24.071 UTC [569] STATEMENT:  DELETE FROM admin_management_requests
+2026-12-28T13:30:53.8380085Z  2026-12-28 13:29:24.072 UTC [569] ERROR:  permission denied for table admin_version_mutations
+2026-12-28T13:30:53.8380582Z  2026-12-28 13:29:24.072 UTC [569] STATEMENT:  SELECT * FROM admin_version_mutations
+2026-12-28T13:30:53.8381076Z  2026-12-28 13:29:24.072 UTC [569] ERROR:  permission denied for table admin_version_mutations
+2026-12-28T13:30:53.8381616Z  2026-12-28 13:29:24.072 UTC [569] STATEMENT:  INSERT INTO admin_version_mutations(id) VALUES (1)
+2026-12-28T13:30:53.8382159Z  2026-12-28 13:29:24.073 UTC [569] ERROR:  permission denied for table admin_version_mutations
+2026-12-28T13:30:53.8382648Z  2026-12-28 13:29:24.073 UTC [569] STATEMENT:  UPDATE admin_version_mutations SET id=2
+2026-12-28T13:30:53.8383129Z  2026-12-28 13:29:24.074 UTC [569] ERROR:  permission denied for table admin_version_mutations
+2026-12-28T13:30:53.8383603Z  2026-12-28 13:29:24.074 UTC [569] STATEMENT:  DELETE FROM admin_version_mutations
+2026-12-28T13:30:53.8384077Z  2026-12-28 13:29:24.074 UTC [569] ERROR:  permission denied for table admin_device_mutations
+2026-12-28T13:30:53.8384567Z  2026-12-28 13:29:24.074 UTC [569] STATEMENT:  SELECT * FROM admin_device_mutations
+2026-12-28T13:30:53.8385037Z  2026-12-28 13:29:24.075 UTC [569] ERROR:  permission denied for table admin_device_mutations
+2026-12-28T13:30:53.8385540Z  2026-12-28 13:29:24.075 UTC [569] STATEMENT:  INSERT INTO admin_device_mutations(id) VALUES (1)
+2026-12-28T13:30:53.8386055Z  2026-12-28 13:29:24.076 UTC [569] ERROR:  permission denied for table admin_device_mutations
+2026-12-28T13:30:53.8386649Z  2026-12-28 13:29:24.076 UTC [569] STATEMENT:  UPDATE admin_device_mutations SET id=2
+2026-12-28T13:30:53.8387126Z  2026-12-28 13:29:24.077 UTC [569] ERROR:  permission denied for table admin_device_mutations
+2026-12-28T13:30:53.8387605Z  2026-12-28 13:29:24.077 UTC [569] STATEMENT:  DELETE FROM admin_device_mutations
+2026-12-28T13:30:53.8388070Z  2026-12-28 13:29:24.078 UTC [569] ERROR:  permission denied for table admin_node_mutations
+2026-12-28T13:30:53.8388541Z  2026-12-28 13:29:24.078 UTC [569] STATEMENT:  SELECT * FROM admin_node_mutations
+2026-12-28T13:30:53.8389017Z  2026-12-28 13:29:24.080 UTC [569] ERROR:  permission denied for table admin_node_mutations
+2026-12-28T13:30:53.8389516Z  2026-12-28 13:29:24.080 UTC [569] STATEMENT:  INSERT INTO admin_node_mutations(id) VALUES (1)
+2026-12-28T13:30:53.8390208Z  2026-12-28 13:29:24.081 UTC [569] ERROR:  permission denied for table admin_node_mutations
+2026-12-28T13:30:53.8390685Z  2026-12-28 13:29:24.081 UTC [569] STATEMENT:  UPDATE admin_node_mutations SET id=2
+2026-12-28T13:30:53.8391157Z  2026-12-28 13:29:24.081 UTC [569] ERROR:  permission denied for table admin_node_mutations
+2026-12-28T13:30:53.8391612Z  2026-12-28 13:29:24.081 UTC [569] STATEMENT:  DELETE FROM admin_node_mutations
+2026-12-28T13:30:53.8392109Z  2026-12-28 13:29:24.082 UTC [569] ERROR:  permission denied for table admin_node_security_mutations
+2026-12-28T13:30:53.8392638Z  2026-12-28 13:29:24.082 UTC [569] STATEMENT:  SELECT * FROM admin_node_security_mutations
+2026-12-28T13:30:53.8393156Z  2026-12-28 13:29:24.082 UTC [569] ERROR:  permission denied for table admin_node_security_mutations
+2026-12-28T13:30:53.8393724Z  2026-12-28 13:29:24.082 UTC [569] STATEMENT:  INSERT INTO admin_node_security_mutations(id) VALUES (1)
+2026-12-28T13:30:53.8394272Z  2026-12-28 13:29:24.083 UTC [569] ERROR:  permission denied for table admin_node_security_mutations
+2026-12-28T13:30:53.8394909Z  2026-12-28 13:29:24.083 UTC [569] STATEMENT:  UPDATE admin_node_security_mutations SET id=2
+2026-12-28T13:30:53.8395436Z  2026-12-28 13:29:24.083 UTC [569] ERROR:  permission denied for table admin_node_security_mutations
+2026-12-28T13:30:53.8395943Z  2026-12-28 13:29:24.083 UTC [569] STATEMENT:  DELETE FROM admin_node_security_mutations
+2026-12-28T13:30:53.8396439Z  2026-12-28 13:29:24.084 UTC [569] ERROR:  permission denied for table admin_risk_mutations
+2026-12-28T13:30:53.8396907Z  2026-12-28 13:29:24.084 UTC [569] STATEMENT:  SELECT * FROM admin_risk_mutations
+2026-12-28T13:30:53.8397372Z  2026-12-28 13:29:24.085 UTC [569] ERROR:  permission denied for table admin_risk_mutations
+2026-12-28T13:30:53.8397882Z  2026-12-28 13:29:24.085 UTC [569] STATEMENT:  INSERT INTO admin_risk_mutations(id) VALUES (1)
+2026-12-28T13:30:53.8398391Z  2026-12-28 13:29:24.085 UTC [569] ERROR:  permission denied for table admin_risk_mutations
+2026-12-28T13:30:53.8398866Z  2026-12-28 13:29:24.085 UTC [569] STATEMENT:  UPDATE admin_risk_mutations SET id=2
+2026-12-28T13:30:53.8399348Z  2026-12-28 13:29:24.085 UTC [569] ERROR:  permission denied for table admin_risk_mutations
+2026-12-28T13:30:53.8399903Z  2026-12-28 13:29:24.085 UTC [569] STATEMENT:  DELETE FROM admin_risk_mutations
+2026-12-28T13:30:53.8400373Z  2026-12-28 13:29:24.086 UTC [569] ERROR:  permission denied for table admin_invite_mutations
+2026-12-28T13:30:53.8400850Z  2026-12-28 13:29:24.086 UTC [569] STATEMENT:  SELECT * FROM admin_invite_mutations
+2026-12-28T13:30:53.8401319Z  2026-12-28 13:29:24.087 UTC [569] ERROR:  permission denied for table admin_invite_mutations
+2026-12-28T13:30:53.8401826Z  2026-12-28 13:29:24.087 UTC [569] STATEMENT:  INSERT INTO admin_invite_mutations(id) VALUES (1)
+2026-12-28T13:30:53.8402347Z  2026-12-28 13:29:24.087 UTC [569] ERROR:  permission denied for table admin_invite_mutations
+2026-12-28T13:30:53.8402830Z  2026-12-28 13:29:24.087 UTC [569] STATEMENT:  UPDATE admin_invite_mutations SET id=2
+2026-12-28T13:30:53.8403321Z  2026-12-28 13:29:24.087 UTC [569] ERROR:  permission denied for table admin_invite_mutations
+2026-12-28T13:30:53.8403889Z  2026-12-28 13:29:24.087 UTC [569] STATEMENT:  DELETE FROM admin_invite_mutations
+2026-12-28T13:30:53.8404348Z  2026-12-28 13:29:24.088 UTC [569] ERROR:  permission denied for table admin_plan_mutations
+2026-12-28T13:30:53.8404804Z  2026-12-28 13:29:24.088 UTC [569] STATEMENT:  SELECT * FROM admin_plan_mutations
+2026-12-28T13:30:53.8405266Z  2026-12-28 13:29:24.088 UTC [569] ERROR:  permission denied for table admin_plan_mutations
+2026-12-28T13:30:53.8405754Z  2026-12-28 13:29:24.088 UTC [569] STATEMENT:  INSERT INTO admin_plan_mutations(id) VALUES (1)
+2026-12-28T13:30:53.8406252Z  2026-12-28 13:29:24.089 UTC [569] ERROR:  permission denied for table admin_plan_mutations
+2026-12-28T13:30:53.8406726Z  2026-12-28 13:29:24.089 UTC [569] STATEMENT:  UPDATE admin_plan_mutations SET id=2
+2026-12-28T13:30:53.8407189Z  2026-12-28 13:29:24.089 UTC [569] ERROR:  permission denied for table admin_plan_mutations
+2026-12-28T13:30:53.8407648Z  2026-12-28 13:29:24.089 UTC [569] STATEMENT:  DELETE FROM admin_plan_mutations
+2026-12-28T13:30:53.8408113Z  2026-12-28 13:29:24.090 UTC [569] ERROR:  permission denied for table admin_config_mutations
+2026-12-28T13:30:53.8408585Z  2026-12-28 13:29:24.090 UTC [569] STATEMENT:  SELECT * FROM admin_config_mutations
+2026-12-28T13:30:53.8409049Z  2026-12-28 13:29:24.090 UTC [569] ERROR:  permission denied for table admin_config_mutations
+2026-12-28T13:30:53.8409563Z  2026-12-28 13:29:24.090 UTC [569] STATEMENT:  INSERT INTO admin_config_mutations(id) VALUES (1)
+2026-12-28T13:30:53.8410190Z  2026-12-28 13:29:24.091 UTC [569] ERROR:  permission denied for table admin_config_mutations
+2026-12-28T13:30:53.8410670Z  2026-12-28 13:29:24.091 UTC [569] STATEMENT:  UPDATE admin_config_mutations SET id=2
+2026-12-28T13:30:53.8411162Z  2026-12-28 13:29:24.091 UTC [569] ERROR:  permission denied for table admin_config_mutations
+2026-12-28T13:30:53.8411631Z  2026-12-28 13:29:24.091 UTC [569] STATEMENT:  DELETE FROM admin_config_mutations
+2026-12-28T13:30:53.8412201Z  2026-12-28 13:29:24.092 UTC [569] ERROR:  permission denied for table admin_finance_mutations
+2026-12-28T13:30:53.8412686Z  2026-12-28 13:29:24.092 UTC [569] STATEMENT:  SELECT * FROM admin_finance_mutations
+2026-12-28T13:30:53.8413164Z  2026-12-28 13:29:24.092 UTC [569] ERROR:  permission denied for table admin_finance_mutations
+2026-12-28T13:30:53.8413683Z  2026-12-28 13:29:24.092 UTC [569] STATEMENT:  INSERT INTO admin_finance_mutations(id) VALUES (1)
+2026-12-28T13:30:53.8414206Z  2026-12-28 13:29:24.092 UTC [569] ERROR:  permission denied for table admin_finance_mutations
+2026-12-28T13:30:53.8414686Z  2026-12-28 13:29:24.092 UTC [569] STATEMENT:  UPDATE admin_finance_mutations SET id=2
+2026-12-28T13:30:53.8415165Z  2026-12-28 13:29:24.093 UTC [569] ERROR:  permission denied for table admin_finance_mutations
+2026-12-28T13:30:53.8415651Z  2026-12-28 13:29:24.093 UTC [569] STATEMENT:  DELETE FROM admin_finance_mutations
+2026-12-28T13:30:53.8416130Z  2026-12-28 13:29:24.093 UTC [569] ERROR:  permission denied for table admin_export_mutations
+2026-12-28T13:30:53.8416615Z  2026-12-28 13:29:24.093 UTC [569] STATEMENT:  SELECT * FROM admin_export_mutations
+2026-12-28T13:30:53.8417093Z  2026-12-28 13:29:24.094 UTC [569] ERROR:  permission denied for table admin_export_mutations
+2026-12-28T13:30:53.8417608Z  2026-12-28 13:29:24.094 UTC [569] STATEMENT:  INSERT INTO admin_export_mutations(id) VALUES (1)
+2026-12-28T13:30:53.8418120Z  2026-12-28 13:29:24.094 UTC [569] ERROR:  permission denied for table admin_export_mutations
+2026-12-28T13:30:53.8418608Z  2026-12-28 13:29:24.094 UTC [569] STATEMENT:  UPDATE admin_export_mutations SET id=2
+2026-12-28T13:30:53.8419087Z  2026-12-28 13:29:24.094 UTC [569] ERROR:  permission denied for table admin_export_mutations
+2026-12-28T13:30:53.8419550Z  2026-12-28 13:29:24.094 UTC [569] STATEMENT:  DELETE FROM admin_export_mutations
+2026-12-28T13:30:53.8420185Z  2026-12-28 13:29:24.106 UTC [569] ERROR:  permission denied for table balance_ledger
+2026-12-28T13:30:53.8420632Z  2026-12-28 13:29:24.106 UTC [569] STATEMENT:  UPDATE balance_ledger SET id=2
+2026-12-28T13:30:53.8421150Z  2026-12-28 13:29:24.109 UTC [569] ERROR:  permission denied for table balance_ledger
+2026-12-28T13:30:53.8421593Z  2026-12-28 13:29:24.109 UTC [569] STATEMENT:  DELETE FROM balance_ledger
+2026-12-28T13:30:53.8422016Z  2026-12-28 13:29:24.114 UTC [569] ERROR:  permission denied for table balance_ledger
+2026-12-28T13:30:53.8422439Z  2026-12-28 13:29:24.114 UTC [569] STATEMENT:  TRUNCATE balance_ledger
+2026-12-28T13:30:53.8422889Z  2026-12-28 13:29:24.139 UTC [569] ERROR:  permission denied for table subscription_ledger
+2026-12-28T13:30:53.8423354Z  2026-12-28 13:29:24.139 UTC [569] STATEMENT:  UPDATE subscription_ledger SET id=2
+2026-12-28T13:30:53.8423824Z  2026-12-28 13:29:24.140 UTC [569] ERROR:  permission denied for table subscription_ledger
+2026-12-28T13:30:53.8424291Z  2026-12-28 13:29:24.140 UTC [569] STATEMENT:  DELETE FROM subscription_ledger
+2026-12-28T13:30:53.8424746Z  2026-12-28 13:29:24.140 UTC [569] ERROR:  permission denied for table subscription_ledger
+2026-12-28T13:30:53.8425200Z  2026-12-28 13:29:24.140 UTC [569] STATEMENT:  TRUNCATE subscription_ledger
+2026-12-28T13:30:53.8425645Z  2026-12-28 13:29:24.147 UTC [569] ERROR:  permission denied for table device_bind_logs
+2026-12-28T13:30:53.8426099Z  2026-12-28 13:29:24.147 UTC [569] STATEMENT:  UPDATE device_bind_logs SET id=2
+2026-12-28T13:30:53.8426542Z  2026-12-28 13:29:24.151 UTC [569] ERROR:  permission denied for table device_bind_logs
+2026-12-28T13:30:53.8426988Z  2026-12-28 13:29:24.151 UTC [569] STATEMENT:  DELETE FROM device_bind_logs
+2026-12-28T13:30:53.8427419Z  2026-12-28 13:29:24.151 UTC [569] ERROR:  permission denied for table device_bind_logs
+2026-12-28T13:30:53.8427854Z  2026-12-28 13:29:24.151 UTC [569] STATEMENT:  TRUNCATE device_bind_logs
+2026-12-28T13:30:53.8428294Z  2026-12-28 13:29:24.154 UTC [569] ERROR:  permission denied for table admin_audit_logs
+2026-12-28T13:30:53.8428918Z  2026-12-28 13:29:24.154 UTC [569] STATEMENT:  UPDATE admin_audit_logs SET id=2
+2026-12-28T13:30:53.8429359Z  2026-12-28 13:29:24.155 UTC [569] ERROR:  permission denied for table admin_audit_logs
+2026-12-28T13:30:53.8430047Z  2026-12-28 13:29:24.155 UTC [569] STATEMENT:  DELETE FROM admin_audit_logs
+2026-12-28T13:30:53.8430490Z  2026-12-28 13:29:24.156 UTC [569] ERROR:  permission denied for table admin_audit_logs
+2026-12-28T13:30:53.8430925Z  2026-12-28 13:29:24.156 UTC [569] STATEMENT:  TRUNCATE admin_audit_logs
+2026-12-28T13:30:53.8431486Z  2026-12-28 13:29:26.796 UTC [625] ERROR:  duplicate key value violates unique constraint "device_credentials_wg_pubkey_key"
+2026-12-28T13:30:53.8432207Z  2026-12-28 13:29:26.796 UTC [625] DETAIL:  Key (wg_pubkey)=(NMKpOc+ktmY+Vs6NsgMXMpLkoNT7Zr8SCF4pcknAAEs=) already exists.
+2026-12-28T13:30:53.8432923Z  2026-12-28 13:29:26.796 UTC [625] STATEMENT:  UPDATE device_credentials SET wg_pubkey=$1,wg_address=$2::inet,rotated_at=$3
+2026-12-28T13:30:53.8433443Z  	 WHERE id=$4 AND status='ACTIVE'
+2026-12-28T13:30:53.8433923Z  2026-12-28 13:29:31.908 UTC [730] ERROR:  duplicate key value violates unique constraint "idx_admin_pending_version_publish"
+2026-12-28T13:30:53.8434494Z  2026-12-28 13:29:31.908 UTC [730] DETAIL:  Key (target_id)=(1) already exists.
+2026-12-28T13:30:53.8435459Z  2026-12-28 13:29:31.908 UTC [730] STATEMENT:  INSERT INTO admin_approvals(action_code,target_type,target_id,payload,payload_hash,reason,requested_by,requested_at,expires_at) VALUES('app_versions.publish','app_version',$1,'{}',$2,'fixture',$3,$4,$5)
+2026-12-28T13:30:53.8436583Z  2026-12-28 13:29:33.479 UTC [754] ERROR:  new row for relation "invite_rewards" violates check constraint "reject_fixture_release"
+2026-12-28T13:30:53.8437636Z  2026-12-28 13:29:33.479 UTC [754] DETAIL:  Failing row contains (1, 1, {"rule": {"id": 1, "name": "test", "ends_at": null, "version": 1..., 1, 2, 1, first_paid, BALANCE, 500000, RELEASED, [], 2026-09-13 12:00:00+00, null, 2026-09-13 12:00:00+00, 2026-09-13 12:00:00+00).
+2026-12-28T13:30:53.8439049Z  2026-12-28 13:29:33.479 UTC [754] STATEMENT:  UPDATE invite_rewards SET status=$2,risk_flags=risk_flags||$3::jsonb,cancel_reason=$4,released_at=CASE WHEN $2='RELEASED' THEN $5 ELSE released_at END WHERE id=$1 AND status='PENDING'
+2026-12-28T13:30:53.8440023Z  2026-12-28 13:29:41.929 UTC [872] ERROR:  permission denied for table nodes
+2026-12-28T13:30:53.8440478Z  2026-12-28 13:29:41.929 UTC [872] STATEMENT:  UPDATE nodes SET status='ONLINE'
+2026-12-28T13:30:53.8440937Z  2026-12-28 13:29:41.929 UTC [872] ERROR:  permission denied for table node_heartbeats
+2026-12-28T13:30:53.8441388Z  2026-12-28 13:29:41.929 UTC [872] STATEMENT:  DELETE FROM node_heartbeats
+2026-12-28T13:30:53.8441938Z  2026-12-28 13:29:42.283 UTC [883] ERROR:  new row for relation "nodes" violates check constraint "reject_fixture_version"
+2026-12-28T13:30:53.8443283Z  2026-12-28 13:29:42.283 UTC [883] DETAIL:  Failing row contains (9007199254740993, 1, fixture, HK, Hong Kong, ASIA, private-host.invalid, 443, MAINTENANCE, 100, 100, f, 30, 12, 50990c049d2372b42b8a9a2f572ab07ed6112c2904cef17926f8746c426d5298, 2.0.0, 2032-01-02 03:04:35+00, 0, 2026-12-28 13:29:42.096178+00, 2032-01-02 03:04:35+00, null, null).
+2026-12-28T13:30:53.8444662Z  2026-12-28 13:29:42.283 UTC [883] STATEMENT:  UPDATE nodes SET agent_version=$2,online_count=$3,load_score=$4,last_heartbeat_at=$5,updated_at=$5 WHERE id=$1
+2026-12-28T13:30:53.8445293Z  2026-12-28 13:29:44.758 UTC [951] ERROR:  outbox persist denied
+2026-12-28T13:30:53.8445727Z  2026-12-28 13:29:44.758 UTC [951] CONTEXT:  PL/pgSQL function reject_ack() line 1 at RAISE
+2026-12-28T13:30:53.8446430Z  2026-12-28 13:29:44.758 UTC [951] STATEMENT:  UPDATE outbox_events SET status = 'DONE', last_error = NULL WHERE id = $1 AND attempts = $2 AND status = 'PENDING'
+2026-12-28T13:30:53.8447064Z  2026-12-28 13:29:44.888 UTC [956] ERROR:  outbox persist denied
+2026-12-28T13:30:53.8447500Z  2026-12-28 13:29:44.888 UTC [956] CONTEXT:  PL/pgSQL function reject_ack() line 1 at RAISE
+2026-12-28T13:30:53.8447985Z  2026-12-28 13:29:44.888 UTC [956] STATEMENT:  
+2026-12-28T13:30:53.8448292Z  					UPDATE outbox_events SET last_error = $2,
+2026-12-28T13:30:53.8448661Z  					       status = CASE WHEN attempts >= $3 THEN 'DEAD' ELSE 'PENDING' END,
+2026-12-28T13:30:53.8449023Z  					       next_retry_at = $5
+2026-12-28T13:30:53.8449318Z  					 WHERE id = $1 AND attempts = $4 AND status = 'PENDING'
+2026-12-28T13:30:53.8449911Z  2026-12-28 13:29:45.211 UTC [963] ERROR:  new row for relation "outbox_events" violates check constraint "reject_claim"
+2026-12-28T13:30:53.8450712Z  2026-12-28 13:29:45.211 UTC [963] DETAIL:  Failing row contains (1, ORDER_COMPLETED, fixture, 1, {}, PENDING, 1, 2035-04-05 06:12:08+00, null, 2026-12-28 13:29:45.199277+00).
+2026-12-28T13:30:53.8451323Z  2026-12-28 13:29:45.211 UTC [963] STATEMENT:  
+2026-12-28T13:30:53.8451691Z  			UPDATE outbox_events SET attempts = attempts + 1, next_retry_at = $2
+2026-12-28T13:30:53.8452064Z  			 WHERE status = 'PENDING' AND id IN (
+2026-12-28T13:30:53.8452344Z  			   SELECT id FROM outbox_events
+2026-12-28T13:30:53.8452705Z  			    WHERE status = 'PENDING' AND next_retry_at <= $4 AND event_type = ANY($3)
+2026-12-28T13:30:53.8453144Z  			    ORDER BY next_retry_at, id LIMIT $1 FOR UPDATE SKIP LOCKED)
+2026-12-28T13:30:53.8453583Z  			RETURNING id, event_type, aggregate_type, aggregate_id, payload, attempts
+2026-12-28T13:30:53.8454193Z  2026-12-28 13:29:45.316 UTC [962] ERROR:  new row for relation "outbox_events" violates check constraint "reject_fixture_completion"
+2026-12-28T13:30:53.8455035Z  2026-12-28 13:29:45.316 UTC [962] DETAIL:  Failing row contains (1, ORDER_COMPLETED, order, 1, {}, PENDING, 0, 2026-12-28 13:29:45.276676+00, null, 2026-12-28 13:29:45.276676+00).
+2026-12-28T13:30:53.8455647Z  2026-12-28 13:29:45.316 UTC [962] STATEMENT:  
+2026-12-28T13:30:53.8456040Z  			INSERT INTO outbox_events (event_type, aggregate_type, aggregate_id, payload)
+2026-12-28T13:30:53.8456548Z  			VALUES ($1, $2, $3, $4) ON CONFLICT (event_type, aggregate_type, aggregate_id) DO NOTHING
+2026-12-28T13:30:53.8457002Z  2026-12-28 13:29:51.686 UTC [55] LOG:  checkpoint starting: time
+2026-12-28T13:30:53.8457523Z  2026-12-28 13:29:54.260 UTC [1121] ERROR:  permission denied for table device_credentials
+2026-12-28T13:30:53.8458080Z  2026-12-28 13:29:54.260 UTC [1121] STATEMENT:  SELECT proxy_secret_enc FROM device_credentials
+2026-12-28T13:30:53.8458736Z  2026-12-28 13:29:55.465 UTC [1147] ERROR:  new row for relation "worldvpn_grants" violates check constraint "worldvpn_grants_status_check"
+2026-12-28T13:30:53.8459874Z  2026-12-28 13:29:55.465 UTC [1147] DETAIL:  Failing row contains (1, ORDER, 1, 1, 1, BOGUS, , 2026-12-28 13:29:55.45095+00, 2026-12-28 13:29:55.463709+00, wvpn-7, \x08746573742d6b6579e0c6b0ccd1747abb1d6144cd1ef5ac8e045ad35d31a7..., null, ).
+2026-12-28T13:30:53.8460809Z  2026-12-28 13:29:55.465 UTC [1147] STATEMENT:  UPDATE worldvpn_grants SET status='BOGUS' WHERE id=$1
+2026-12-28T13:30:53.8461385Z  2026-12-28 13:30:00.009 UTC [1200] ERROR:  relation "worldvpn_peers" does not exist at character 9
+2026-12-28T13:30:53.8461840Z  2026-12-28 13:30:00.009 UTC [1200] STATEMENT:  
+2026-12-28T13:30:53.8462146Z  	UPDATE worldvpn_peers
+2026-12-28T13:30:53.8462455Z  	   SET release_requested_at = COALESCE(release_requested_at, $3)
+2026-12-28T13:30:53.8462850Z  	 WHERE user_id = $1 AND device_id = $2 AND released_at IS NULL
+2026-12-28T13:30:53.8463317Z  2026-12-28 13:30:00.410 UTC [1208] ERROR:  relation "worldvpn_peers" does not exist at character 9
+2026-12-28T13:30:53.8463748Z  2026-12-28 13:30:00.410 UTC [1208] STATEMENT:  
+2026-12-28T13:30:53.8464031Z  	UPDATE worldvpn_peers
+2026-12-28T13:30:53.8464335Z  	   SET release_requested_at = COALESCE(release_requested_at, $3)
+2026-12-28T13:30:53.8464724Z  	 WHERE user_id = $1 AND device_id = $2 AND released_at IS NULL
+2026-12-28T13:30:53.8465173Z  2026-12-28 13:30:00.431 UTC [1208] ERROR:  relation "worldvpn_peers" does not exist at character 9
+2026-12-28T13:30:53.8465605Z  2026-12-28 13:30:00.431 UTC [1208] STATEMENT:  
+2026-12-28T13:30:53.8465973Z  	UPDATE worldvpn_peers
+2026-12-28T13:30:53.8466263Z  	   SET release_requested_at = COALESCE(release_requested_at, $3)
+2026-12-28T13:30:53.8466660Z  	 WHERE user_id = $1 AND device_id = $2 AND released_at IS NULL
+2026-12-28T13:30:53.8467109Z  2026-12-28 13:30:03.107 UTC [1236] ERROR:  relation "worldvpn_peers" does not exist at character 9
+2026-12-28T13:30:53.8467530Z  2026-12-28 13:30:03.107 UTC [1236] STATEMENT:  
+2026-12-28T13:30:53.8467817Z  	UPDATE worldvpn_peers
+2026-12-28T13:30:53.8468116Z  	   SET release_requested_at = COALESCE(release_requested_at, $3)
+2026-12-28T13:30:53.8468496Z  	 WHERE user_id = $1 AND device_id = $2 AND released_at IS NULL
+2026-12-28T13:30:53.8469028Z  2026-12-28 13:30:03.109 UTC [1236] ERROR:  new row for relation "node_user_events" violates check constraint "reject_fixture"
+2026-12-28T13:30:53.8469799Z  2026-12-28 13:30:03.109 UTC [1236] DETAIL:  Failing row contains (1, 1, 0, REVOKE, 2036-07-18 13:20:00+00).
+2026-12-28T13:30:53.8470441Z  2026-12-28 13:30:03.109 UTC [1236] STATEMENT:  INSERT INTO node_user_events(credential_id,effective_tier,reason,created_at)
+2026-12-28T13:30:53.8471031Z  		 SELECT c.id,0,'REVOKE',$2 FROM device_credentials c WHERE c.device_id=$1
+2026-12-28T13:30:53.8471648Z  		 AND COALESCE((SELECT e.effective_tier FROM node_user_events e WHERE e.credential_id=c.id ORDER BY e.id DESC LIMIT 1),-1)<>0
+2026-12-28T13:30:53.8472297Z  2026-12-28 13:30:03.400 UTC [1239] ERROR:  relation "worldvpn_peers" does not exist at character 9
+2026-12-28T13:30:53.8472735Z  2026-12-28 13:30:03.400 UTC [1239] STATEMENT:  
+2026-12-28T13:30:53.8473015Z  	UPDATE worldvpn_peers
+2026-12-28T13:30:53.8473314Z  	   SET release_requested_at = COALESCE(release_requested_at, $3)
+2026-12-28T13:30:53.8473712Z  	 WHERE user_id = $1 AND device_id = $2 AND released_at IS NULL
+2026-12-28T13:30:53.8474160Z  2026-12-28 13:30:03.698 UTC [1242] ERROR:  relation "worldvpn_peers" does not exist at character 9
+2026-12-28T13:30:53.8474585Z  2026-12-28 13:30:03.698 UTC [1242] STATEMENT:  
+2026-12-28T13:30:53.8474876Z  	UPDATE worldvpn_peers
+2026-12-28T13:30:53.8475258Z  	   SET release_requested_at = COALESCE(release_requested_at, $3)
+2026-12-28T13:30:53.8475647Z  	 WHERE user_id = $1 AND device_id = $2 AND released_at IS NULL
+2026-12-28T13:30:53.8476087Z  2026-12-28 13:30:04.005 UTC [1245] ERROR:  relation "worldvpn_peers" does not exist at character 9
+2026-12-28T13:30:53.8476511Z  2026-12-28 13:30:04.005 UTC [1245] STATEMENT:  
+2026-12-28T13:30:53.8476791Z  	UPDATE worldvpn_peers
+2026-12-28T13:30:53.8477092Z  	   SET release_requested_at = COALESCE(release_requested_at, $3)
+2026-12-28T13:30:53.8477503Z  	 WHERE user_id = $1 AND device_id = $2 AND released_at IS NULL
+2026-12-28T13:30:53.8477960Z  2026-12-28 13:30:04.306 UTC [1249] ERROR:  relation "worldvpn_peers" does not exist at character 9
+2026-12-28T13:30:53.8478389Z  2026-12-28 13:30:04.306 UTC [1249] STATEMENT:  
+2026-12-28T13:30:53.8478689Z  	UPDATE worldvpn_peers
+2026-12-28T13:30:53.8478980Z  	   SET release_requested_at = COALESCE(release_requested_at, $3)
+2026-12-28T13:30:53.8479366Z  	 WHERE user_id = $1 AND device_id = $2 AND released_at IS NULL
+2026-12-28T13:30:53.8479932Z  2026-12-28 13:30:04.953 UTC [1264] ERROR:  relation "worldvpn_peers" does not exist at character 9
+2026-12-28T13:30:53.8480348Z  2026-12-28 13:30:04.953 UTC [1264] STATEMENT:  
+2026-12-28T13:30:53.8480623Z  	UPDATE worldvpn_peers
+2026-12-28T13:30:53.8480919Z  	   SET release_requested_at = COALESCE(release_requested_at, $3)
+2026-12-28T13:30:53.8481297Z  	 WHERE user_id = $1 AND device_id = $2 AND released_at IS NULL
+2026-12-28T13:30:53.8481742Z  2026-12-28 13:30:05.278 UTC [1267] ERROR:  relation "worldvpn_peers" does not exist at character 9
+2026-12-28T13:30:53.8482176Z  2026-12-28 13:30:05.278 UTC [1267] STATEMENT:  
+2026-12-28T13:30:53.8482454Z  	UPDATE worldvpn_peers
+2026-12-28T13:30:53.8482744Z  	   SET release_requested_at = COALESCE(release_requested_at, $3)
+2026-12-28T13:30:53.8483124Z  	 WHERE user_id = $1 AND device_id = $2 AND released_at IS NULL
+2026-12-28T13:30:53.8483650Z  2026-12-28 13:30:05.296 UTC [1269] ERROR:  relation "worldvpn_peers" does not exist at character 9
+2026-12-28T13:30:53.8484076Z  2026-12-28 13:30:05.296 UTC [1269] STATEMENT:  
+2026-12-28T13:30:53.8484350Z  	UPDATE worldvpn_peers
+2026-12-28T13:30:53.8484653Z  	   SET release_requested_at = COALESCE(release_requested_at, $3)
+2026-12-28T13:30:53.8485040Z  	 WHERE user_id = $1 AND device_id = $2 AND released_at IS NULL
+2026-12-28T13:30:53.8485492Z  2026-12-28 13:30:05.318 UTC [1269] ERROR:  relation "worldvpn_peers" does not exist at character 9
+2026-12-28T13:30:53.8485925Z  2026-12-28 13:30:05.318 UTC [1269] STATEMENT:  
+2026-12-28T13:30:53.8486204Z  	UPDATE worldvpn_peers
+2026-12-28T13:30:53.8486491Z  	   SET release_requested_at = COALESCE(release_requested_at, $3)
+2026-12-28T13:30:53.8486852Z  This user must also own the server process.
+2026-12-28T13:30:53.8487127Z  
+2026-12-28T13:30:53.8487407Z  The database cluster will be initialized with locale "en_US.utf8".
+2026-12-28T13:30:53.8487831Z  The default database encoding has accordingly been set to "UTF8".
+2026-12-28T13:30:53.8488238Z  The default text search configuration will be set to "english".
+2026-12-28T13:30:53.8488560Z  
+2026-12-28T13:30:53.8488760Z  Data page checksums are disabled.
+2026-12-28T13:30:53.8489011Z  
+2026-12-28T13:30:53.8489300Z  fixing permissions on existing directory /var/lib/postgresql/data ... ok
+2026-12-28T13:30:53.8489774Z  creating subdirectories ... ok
+2026-12-28T13:30:53.8490093Z  selecting dynamic shared memory implementation ... posix
+2026-12-28T13:30:53.8490438Z  selecting default "max_connections" ... 100
+2026-12-28T13:30:53.8490738Z  selecting default "shared_buffers" ... 128MB
+2026-12-28T13:30:53.8491049Z  selecting default time zone ... UTC
+2026-12-28T13:30:53.8491328Z  creating configuration files ... ok
+2026-12-28T13:30:53.8491609Z  running bootstrap script ... ok
+2026-12-28T13:30:53.8491912Z  performing post-bootstrap initialization ... ok
+2026-12-28T13:30:53.8492241Z  syncing data to disk ... ok
+2026-12-28T13:30:53.8492478Z  
+2026-12-28T13:30:53.8492658Z  
+2026-12-28T13:30:53.8492986Z  Success. You can now start the database server using:
+2026-12-28T13:30:53.8493286Z  
+2026-12-28T13:30:53.8493532Z      pg_ctl -D /var/lib/postgresql/data -l logfile start
+2026-12-28T13:30:53.8493825Z  
+2026-12-28T13:30:53.8494365Z  waiting for server to start....2026-12-28 13:24:51.348 UTC [41] LOG:  starting PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-28T13:30:53.8495105Z  2026-12-28 13:24:51.349 UTC [41] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+2026-12-28T13:30:53.8495633Z  2026-12-28 13:24:51.352 UTC [44] LOG:  database system was shut down at 2026-12-28 13:24:51 UTC
+2026-12-28T13:30:53.8496125Z  2026-12-28 13:24:51.356 UTC [41] LOG:  database system is ready to accept connections
+2026-12-28T13:30:53.8496484Z   done
+2026-12-28T13:30:53.8496666Z  server started
+2026-12-28T13:30:53.8496875Z  CREATE DATABASE
+2026-12-28T13:30:53.8497070Z  
+2026-12-28T13:30:53.8497235Z  
+2026-12-28T13:30:53.8497555Z  /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+2026-12-28T13:30:53.8497934Z  
+2026-12-28T13:30:53.8498277Z  waiting for server to shut down....2026-12-28 13:24:51.488 UTC [41] LOG:  received fast shutdown request
+2026-12-28T13:30:53.8498779Z  2026-12-28 13:24:51.489 UTC [41] LOG:  aborting any active transactions
+2026-12-28T13:30:53.8499321Z  2026-12-28 13:24:51.492 UTC [41] LOG:  background worker "logical replication launcher" (PID 47) exited with exit code 1
+2026-12-28T13:30:53.8499962Z  2026-12-28 13:24:51.492 UTC [42] LOG:  shutting down
+2026-12-28T13:30:53.8500348Z  2026-12-28 13:24:51.493 UTC [42] LOG:  checkpoint starting: shutdown immediate
+2026-12-28T13:30:53.8501357Z  2026-12-28 13:24:51.508 UTC [42] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.012 s, sync=0.003 s, total=0.017 s; sync files=301, longest=0.001 s, average=0.001 s; distance=4339 kB, estimate=4339 kB; lsn=0/1942C20, redo lsn=0/1942C20
+2026-12-28T13:30:53.8502416Z  2026-12-28 13:24:51.515 UTC [41] LOG:  database system is shut down
+2026-12-28T13:30:53.8502747Z   done
+2026-12-28T13:30:53.8502942Z  server stopped
+2026-12-28T13:30:53.8503146Z  
+2026-12-28T13:30:53.8503378Z  PostgreSQL init process complete; ready for start up.
+2026-12-28T13:30:53.8503683Z  
+2026-12-28T13:30:53.8503989Z  	 WHERE user_id = $1 AND device_id = $2 AND released_at IS NULL
+2026-12-28T13:30:53.8504557Z  2026-12-28 13:30:07.147 UTC [1294] ERROR:  new row for relation "egress_endpoints" violates check constraint "egress_endpoints_check"
+2026-12-28T13:30:53.8505976Z  2026-12-28 13:30:07.147 UTC [1294] DETAIL:  Failing row contains (1, HTTP 203.0.113.30, HTTP, 203.0.113.30, 3128, null, , , THIRD_PARTY, t, {}, \x0866656b2d74657374693bfa4c3bc2ea432eccebcb22dfc43ff14a91d81516..., ***, 092d232edfdab7579828fe631e34583b8fb81ab3abc55bb8eae2a3415e9b7d1b, 1, DISABLED, 0, IMPORT, null, 2036-07-18 13:20:00+00, 2036-07-18 13:20:00+00).
+2026-12-28T13:30:53.8507308Z  2026-12-28 13:30:07.147 UTC [1294] STATEMENT:  UPDATE egress_endpoints SET supports_udp=true WHERE id=$1
+2026-12-28T13:30:53.8507968Z  2026-12-28 13:30:09.635 UTC [1323] ERROR:  duplicate key value violates unique constraint "receive_addresses_address_key"
+2026-12-28T13:30:53.8508626Z  2026-12-28 13:30:09.635 UTC [1323] DETAIL:  Key (address)=(TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t) already exists.
+2026-12-28T13:30:53.8509164Z  2026-12-28 13:30:09.635 UTC [1323] STATEMENT:  INSERT INTO receive_addresses
+2026-12-28T13:30:53.8509761Z  	 (network, address, label, signature, sig_key_id, valid_until, status, created_at, updated_at)
+2026-12-28T13:30:53.8510221Z  	 VALUES ($1, $2, $3, NULL, NULL, $4, 'PAUSED', $5, $5)
+2026-12-28T13:30:53.8510601Z  	 RETURNING id, id::text, network, address, label, status, valid_until
+2026-12-28T13:30:53.8511166Z  2026-12-28 13:30:10.238 UTC [1339] ERROR:  duplicate key value violates unique constraint "receive_addresses_address_key"
+2026-12-28T13:30:53.8511738Z  2026-12-28 13:30:10.238 UTC [1339] DETAIL:  Key (address)=(MOCKDUP1) already exists.
+2026-12-28T13:30:53.8512359Z  2026-12-28 13:30:10.238 UTC [1339] STATEMENT:  INSERT INTO receive_addresses(network,address,label,signature,
+2026-12-28T13:30:53.8512888Z  	 sig_key_id,valid_until,status,approval_id,created_at,updated_at)
+2026-12-28T13:30:53.8513246Z  	 VALUES($1,$2,$3,$4,$5,$6,'PAUSED',$7,$8,$8)
+2026-12-28T13:30:53.8513720Z  2026-12-28 13:30:12.194 UTC [1363] ERROR:  duplicate key value violates unique constraint "shared_pay_addresses_pkey"
+2026-12-28T13:30:53.8514305Z  2026-12-28 13:30:12.194 UTC [1363] DETAIL:  Key (address)=(TExchangeHotWallet1) already exists.
+2026-12-28T13:30:53.8514906Z  2026-12-28 13:30:12.194 UTC [1363] STATEMENT:  INSERT INTO shared_pay_addresses(address,note,auto_detected,created_at)
+2026-12-28T13:30:53.8515489Z  	 VALUES($1,$2,false,$3) RETURNING address,note,auto_detected,created_at,id
+2026-12-28T13:30:53.8515928Z  2026-12-28 13:30:14.632 UTC [1387] ERROR:  permission denied for table orders
+2026-12-28T13:30:53.8516435Z  2026-12-28 13:30:14.632 UTC [1387] STATEMENT:  UPDATE orders SET status='CANCELLED' WHERE order_no=$1
+2026-12-28T13:30:53.8517092Z  2026-12-28 13:30:25.235 UTC [1549] ERROR:  duplicate key value violates unique constraint "node_inbounds_node_id_protocol_port_key"
+2026-12-28T13:30:53.8517764Z  2026-12-28 13:30:25.235 UTC [1549] DETAIL:  Key (node_id, protocol, port)=(1, WIREGUARD, 51820) already exists.
+2026-12-28T13:30:53.8518454Z  2026-12-28 13:30:25.235 UTC [1549] STATEMENT:  INSERT INTO node_inbounds(node_id,protocol,port,public_params,priority,status,created_at)
+2026-12-28T13:30:53.8519149Z  	 VALUES($1,$2,$3,$4::jsonb,$5,$6,$7) RETURNING id::text,protocol,port,priority,status,public_params
+2026-12-28T13:30:53.8519819Z  2026-12-28 13:30:25.887 UTC [1558] ERROR:  duplicate key value violates unique constraint "plans_code_key"
+2026-12-28T13:30:53.8520332Z  2026-12-28 13:30:25.887 UTC [1558] DETAIL:  Key (code)=(STD_1M) already exists.
+2026-12-28T13:30:53.8520928Z  2026-12-28 13:30:25.887 UTC [1558] STATEMENT:  INSERT INTO plans(code,name,plan_type,tier,duration_days,
+2026-12-28T13:30:53.8521548Z  	 period_quota_bytes,pack_bytes,validity_days,device_limit,extra_devices,price_micro,display_config,
+2026-12-28T13:30:53.8522045Z  	 sort_order,status,version,created_at,updated_at)
+2026-12-28T13:30:53.8522483Z  	 VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,jsonb_build_object('badge',$12::text),$13,'DRAFT',1,$14,$14)
+2026-12-28T13:30:53.8522984Z  	 RETURNING id::text,code,name,plan_type,tier,duration_days,period_quota_bytes,
+2026-12-28T13:30:53.8523446Z  	 pack_bytes,validity_days,device_limit,extra_devices,price_micro,
+2026-12-28T13:30:53.8523910Z  	 display_config->>'badge',sort_order,status,version,created_at,updated_at
+2026-12-28T13:30:53.8524520Z  2026-12-28 13:30:28.059 UTC [1579] ERROR:  duplicate key value violates unique constraint "blacklist_target_type_target_value_idx"
+2026-12-28T13:30:53.8525178Z  2026-12-28 13:30:28.059 UTC [1579] DETAIL:  Key (target_type, target_value)=(USER, 12345) already exists.
+2026-12-28T13:30:53.8525821Z  2026-12-28 13:30:28.059 UTC [1579] STATEMENT:  INSERT INTO blacklist(target_type,target_value,effects,reason,status,
+2026-12-28T13:30:53.8526380Z  	 expires_at,created_by,created_at) VALUES($1,$2,$3,$4,'ACTIVE',$5,$6,$7)
+2026-12-28T13:30:53.8526921Z  	 RETURNING id::text,target_type,target_value,effects,reason,status,expires_at,created_at,removed_at
+2026-12-28T13:30:53.8527506Z  2026-12-28 13:30:40.806 UTC [1739] ERROR:  cannot execute UPDATE in a read-only transaction
+2026-12-28T13:30:53.8528050Z  2026-12-28 13:30:40.806 UTC [1739] STATEMENT:  UPDATE user_balances SET available_micro=0 WHERE user_id=$1
+2026-12-28T13:30:53.8528719Z  2026-12-28 13:30:41.562 UTC [1749] ERROR:  duplicate key value violates unique constraint "app_versions_platform_version_code_key"
+2026-12-28T13:30:53.8529384Z  2026-12-28 13:30:41.562 UTC [1749] DETAIL:  Key (platform, version_code)=(ANDROID, 123) already exists.
+2026-12-28T13:30:53.8530663Z  2026-12-28 13:30:41.562 UTC [1749] STATEMENT:  INSERT INTO app_versions(platform,version_name,version_code,min_supported_code,download_url,file_sha256,cert_sha256,release_notes,status,created_at) VALUES($1,$2,$3,$4,$5,$6,$7,$8,'DRAFT',$9) RETURNING id
+2026-12-28T13:30:53.8537618Z Stop and remove container: 81544d92d21541b7ba84bfb69f2090bc_postgres17alpine_61155b
+2026-12-28T13:30:53.8543768Z ##[command]/usr/bin/docker rm --force b513e3eef923b74858a193cb5eb560b8b225f1c6f21377916ab719cc270c4d9c
+2026-12-28T13:30:54.0480167Z b513e3eef923b74858a193cb5eb560b8b225f1c6f21377916ab719cc270c4d9c
+2026-12-28T13:30:54.0509520Z Print service container logs: f0c645bf21484da0b7c437ec9af90ffb_redis7alpine_1953c7
+2026-12-28T13:30:54.0511569Z ##[command]/usr/bin/docker logs --details 7c008c7d9c9c4ab316568fac942403b8ef924bef164c31353bf95e7b4dd210c0
+2026-12-28T13:30:54.0662808Z  1:C 28 Dec 2026 13:24:52.267 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+2026-12-28T13:30:54.0664452Z  1:C 28 Dec 2026 13:24:52.267 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+2026-12-28T13:30:54.0664979Z  1:C 28 Dec 2026 13:24:52.267 * Redis version=7.4.12, bits=64, commit=00000000, modified=0, pid=1, just started
+2026-12-28T13:30:54.0665737Z  1:C 28 Dec 2026 13:24:52.267 # Warning: no config file specified, using the default config. In order to specify a config file use redis-server /path/to/redis.conf
+2026-12-28T13:30:54.0666406Z  1:M 28 Dec 2026 13:24:52.268 * monotonic clock: POSIX clock_gettime
+2026-12-28T13:30:54.0666799Z  1:M 28 Dec 2026 13:24:52.268 * Running mode=standalone, port=6379.
+2026-12-28T13:30:54.0667157Z  1:M 28 Dec 2026 13:24:52.269 * Server initialized
+2026-12-28T13:30:54.0667855Z  1:M 28 Dec 2026 13:24:52.269 * Ready to accept connections tcp
+2026-12-28T13:30:54.0668255Z  1:M 28 Dec 2026 13:29:53.087 * 100 changes in 300 seconds. Saving...
+2026-12-28T13:30:54.0668643Z  1:M 28 Dec 2026 13:29:53.087 * Background saving started by pid 16
+2026-12-28T13:30:54.0668991Z  16:C 28 Dec 2026 13:29:53.093 * DB saved on disk
+2026-12-28T13:30:54.0669396Z  16:C 28 Dec 2026 13:29:53.093 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+2026-12-28T13:30:54.0670159Z  1:M 28 Dec 2026 13:29:53.188 * Background saving terminated with success
+2026-12-28T13:30:54.0678503Z Stop and remove container: f0c645bf21484da0b7c437ec9af90ffb_redis7alpine_1953c7
+2026-12-28T13:30:54.0679449Z ##[command]/usr/bin/docker rm --force 7c008c7d9c9c4ab316568fac942403b8ef924bef164c31353bf95e7b4dd210c0
+2026-12-28T13:30:54.1869454Z 7c008c7d9c9c4ab316568fac942403b8ef924bef164c31353bf95e7b4dd210c0
+2026-12-28T13:30:54.1891710Z Remove container network: github_network_2b8a7efd0b564d43a05416c4c12f841b
+2026-12-28T13:30:54.1896205Z ##[command]/usr/bin/docker network rm github_network_2b8a7efd0b564d43a05416c4c12f841b
+2026-12-28T13:30:54.2424985Z github_network_2b8a7efd0b564d43a05416c4c12f841b
+2026-12-28T13:30:54.2503855Z Cleaning up orphan processes
+2026-12-28T13:30:54.2853631Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-go@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
