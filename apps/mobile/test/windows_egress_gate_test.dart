@@ -63,6 +63,9 @@ class _RecordingEngine implements WireGuardVpnEngine {
   @override
   Future<void> releaseTraffic() async {}
   @override
+  bool get roams => false;
+
+  @override
   Future<int> networkEpoch() async => 0;
 
   @override

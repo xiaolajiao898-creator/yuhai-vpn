@@ -259,6 +259,11 @@ class NativeVpnEngine implements WireGuardVpnEngine {
   @override
   bool get canRecover => _android;
 
+  /// 内核连服务器的连接没有绑在哪个网络上，系统现在用哪个就走哪个：WireGuard 的下一个包就从新网络出去，
+  /// 服务器自己认得；别的协议，新开的连接走新网络。
+  @override
+  bool get roams => _android;
+
   @override
   Future<void> applyPolicy({required bool leakProtect}) async {
     _leakProtect = leakProtect;

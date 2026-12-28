@@ -38,6 +38,9 @@ class DemoVpnEngine implements VpnEngine {
   @override
   Future<void> releaseTraffic() async => _held = false;
   @override
+  bool get roams => false;
+
+  @override
   Future<int> networkEpoch() async => 0;
   @override
   Future<bool> prepare() async => !_gone;

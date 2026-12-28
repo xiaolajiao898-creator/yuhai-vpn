@@ -837,8 +837,14 @@ class ConnectionController extends Notifier<VpnStatus> {
     if (!_armed || _disposed || _userStop || _recovering) return;
     if (state != VpnStatus.connected && state != VpnStatus.reconnecting) return;
     final moved = await _networkMoved();
-    if (!_armed || _disposed || _userStop || _recovering) return;
-    if (moved) await _recover(networkChanged: true);
+    if (!moved || !_armed || _disposed || _userStop || _recovering) return;
+    _failedAt.clear(); // 换了网络，原来连不上的可能就连得上了
+    if (ref.read(vpnEngineProvider).roams) {
+      // 隧道多半自己就接上了，用户都感觉不到。马上探一次，真的接不上再重连。
+      checkNow();
+    } else {
+      await _recover(networkChanged: true);
+    }
   }
 
   /// 上次问过以后，系统的网络变过没有。
@@ -940,7 +946,6 @@ class ConnectionController extends Notifier<VpnStatus> {
       final current = lines.where((node) => node.id == currentId).firstOrNull;
       if (networkChanged) {
         _tries = _failuresOnLine = 1;
-        _failedAt.clear(); // 换了网络，原来连不上的可能就连得上了
       } else {
         _tries++;
         if (_failuresOnLine == 0 || (_lineTried && online != false)) {

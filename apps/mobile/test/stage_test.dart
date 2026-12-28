@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:yuhai_vpn/ui/stage/pace.dart';
 import 'package:yuhai_vpn/ui/stage/places.dart';
 import 'package:yuhai_vpn/ui/stage/planet_math.dart';
 import 'package:yuhai_vpn/ui/stage/sprite.dart';
@@ -195,6 +196,66 @@ void main() {
         player.dispose();
       });
     });
+  });
+
+  group('没有显卡加速的机器', () {
+    tearDown(StagePace.reset);
+    List<Duration> ms(int each, int count) =>
+        List.filled(count, Duration(milliseconds: each));
+
+    test('头几帧慢不算；量够了就定下来，不再改', () {
+      StagePace.reset();
+      StagePace.note([...ms(300, 10), ...ms(8, 29)]);
+      expect(StagePace.slow, isFalse);
+      StagePace.note(ms(8, 1)); // 量够了：画得动
+      StagePace.note(ms(200, 100)); // 后来偶尔卡住，不改主意
+      expect(StagePace.slow, isFalse);
+
+      StagePace.reset();
+      StagePace.note(ms(92, 39));
+      expect(StagePace.slow, isFalse);
+      StagePace.note(ms(92, 1));
+      expect(StagePace.slow, isTrue);
+    });
+
+    for (final slow in [false, true]) {
+      testWidgets(slow ? '站着的时候停住不动，点连接照样跑起来' : '一般的机器站着的时候也在动',
+          (tester) async {
+        await tester.runAsync(() async {
+          StagePace.reset(slow);
+          final stage = StageController(vsync: tester, still: false);
+          var frames = 0;
+          stage
+            ..addListener(() => frames++)
+            ..setLayout(const StageLayout(
+                cx: 200,
+                limb: 300,
+                radius: 900,
+                foot: Offset(200, 310),
+                person: 250))
+            ..start(
+                mode: StageMode.off,
+                place: placeOf('SG'),
+                home: placeOf('MY'));
+          Future<int> during(int ms) async {
+            await Future<void>.delayed(Duration(milliseconds: ms));
+            final n = frames;
+            frames = 0;
+            return n;
+          }
+
+          await during(2500); // 第一次解码、接上待机
+          expect(await during(1200), slow ? 0 : greaterThan(5));
+          stage.setMode(StageMode.go, placeOf('SG'));
+          for (var i = 0; i < 40; i++) {
+            await Future<void>.delayed(const Duration(milliseconds: 20));
+            await tester.pump(const Duration(milliseconds: 20));
+          }
+          expect(frames, greaterThan(5));
+          stage.dispose();
+        });
+      });
+    }
   });
 
   group('星球', () {

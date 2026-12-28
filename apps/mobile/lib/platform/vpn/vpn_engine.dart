@@ -82,6 +82,9 @@ abstract interface class VpnEngine {
 
   /// 系统网络变化的代数。没有这个能力时保持 0。
   Future<int> networkEpoch() async => 0;
+
+  /// 换了网络（Wi-Fi 换成流量），隧道自己接得上，不用拆了重连。
+  bool get roams => false;
 }
 
 /// Native engines keep each account/device's private key inside native storage.

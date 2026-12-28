@@ -342,6 +342,10 @@ class WindowsXrayEngine implements WireGuardVpnEngine, HandshakeReporter {
     _guard.release();
   }
 
+  /// 连着的时候，内核连服务器的连接绑在当时那块网卡上，换了网卡就要重连。
+  @override
+  bool get roams => false;
+
   @override
   Future<int> networkEpoch() async {
     if (_disposed || !Platform.isWindows) return 0;

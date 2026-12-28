@@ -234,10 +234,18 @@ jobs:
           pattern: "{YuhaiVPN-Windows-candidate-x64,lab-windows-tools}"
           merge-multiple: true
 
+      # The Windows version people have now: upgrading from it must work.
+      - name: Fetch the public installer
+        if: matrix.part == 'main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download beta-win-156 -R $env:GITHUB_REPOSITORY -p "*.exe" -D in/public
+
       - name: Run the installer and the app
         run: |
           python -m pip install --quiet --disable-pip-version-check pillow
-          python apps/mobile/ci/windows.py --part ${{ matrix.part }} --setup in/YuhaiVPN-Windows-candidate-x64.exe --lab in/app.so --egresscheck in/egresscheck.exe --out lab-out/windows-${{ matrix.part }}
+          $old = if (Test-Path in/public) { @("--old", (Get-ChildItem in/public/*.exe | Select-Object -First 1).FullName) } else { @() }
+          python apps/mobile/ci/windows.py --part ${{ matrix.part }} --setup in/YuhaiVPN-Windows-candidate-x64.exe @old --lab in/app.so --egresscheck in/egresscheck.exe --out lab-out/windows-${{ matrix.part }}
 
       - uses: actions/upload-artifact@v4
         if: always()

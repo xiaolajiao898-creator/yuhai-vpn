@@ -258,7 +258,45 @@ def setup(path, *flags, seconds=240):
 OUT = "."
 
 
+def remove():
+    """静默卸载，等程序文件真的没了。"""
+    p = subprocess.run([DIR + r"\unins000.exe", "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"], timeout=180)
+    assert p.returncode == 0, f"卸载程序返回 {p.returncode}"
+    until(lambda: not os.path.exists(EXE), 60, "程序文件删掉")
+    time.sleep(3)
+
+
 def installed(r, a):
+    def older():
+        """从现在公开的版本升上来：旧版开着，参数和 App 里点「升级」时一样。"""
+        number = lambda: ps(f"(Get-Item '{EXE}').VersionInfo.FileVersion")  # noqa: E731
+        setup(a.old, "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART")
+        was, files = number(), {f for _, _, fs in os.walk(DIR) for f in fs}
+        subprocess.Popen([EXE])
+        until(lambda: u32.FindWindowW(CLASS, "宇海"), 60, "旧版的窗口")
+        time.sleep(6)
+        r.shot("现在公开的旧版", whole=True)
+        old = pids()
+        setup(a.setup, "/SILENT", "/CLOSEAPPLICATIONS", "/RESTARTAPPLICATIONS")
+        until(lambda: pids() and pids() != old and Window.visible(), 60, "新版本自己打开")
+        time.sleep(5)
+        assert len(pids()) == 1 and Window.alive(), f"开了 {len(pids())} 个，或者窗口没有响应"
+        r.shot("从旧版升级以后", whole=True)
+        now = number()
+        assert now != was, f"升级以后还是 {now}"
+        gone = {f for f in files if f.startswith("NotoSansSC") or f == "aili.webp" or f.startswith("share_plus")}
+        left = gone & {f for _, _, fs in os.walk(DIR) for f in fs}
+        assert gone and not left, f"旧版的文件没清掉：{left or '没找到旧版的文件，这一项没测到东西'}"
+        stop()
+        remove()
+        return f"{was} → {now}：旧版自己关掉，新版自己打开，旧版留下的 {len(gone)} 个文件清了"
+
+    if a.old:
+        r.step("从公开的旧版升级", older)
+        stop()
+        if os.path.exists(EXE):
+            remove()
+
     def install():
         setup(a.setup, "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART")
         need = ["yuhai_vpn.exe", "xray.exe", "wintun.dll", "msvcp140.dll", "vcruntime140.dll", "vcruntime140_1.dll",
@@ -713,10 +751,7 @@ def removed(r):
     def uninstall():
         subprocess.Popen([EXE])
         until(Window.visible, 40, "App 的窗口")
-        p = subprocess.run([DIR + r"\unins000.exe", "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"], timeout=180)
-        assert p.returncode == 0, f"卸载程序返回 {p.returncode}"
-        until(lambda: not os.path.exists(EXE), 60, "程序文件删掉")
-        time.sleep(3)
+        remove()
         left = [os.path.join(d, f) for d, _, fs in os.walk(DIR) for f in fs]
         assert not left, f"留下了 {left[:5]}"
         assert not os.path.exists(r"C:\ProgramData\YuhaiVPN"), "留下了配置目录"
@@ -735,6 +770,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--part", choices=["main", "official"], required=True)
     p.add_argument("--setup", required=True)
+    p.add_argument("--old", help="现在公开的安装包，有就先试从它升级")
     p.add_argument("--lab", required=True)
     p.add_argument("--egresscheck", required=True)
     p.add_argument("--out", required=True)

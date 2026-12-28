@@ -7,6 +7,7 @@ import java.net.InetSocketAddress;
 import java.net.Socket;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.util.concurrent.ConcurrentSkipListSet;
 import java.util.concurrent.atomic.AtomicInteger;
 import javax.net.ssl.HttpsURLConnection;
 import javax.net.ssl.SSLSocket;
@@ -17,6 +18,7 @@ import javax.net.ssl.SSLSocketFactory;
  *
  *   Fetch get  网址 秒数            → 一行：状态码 域名毫秒 连接毫秒 全部毫秒 字节数 正文开头；打不开是 000 和原因
  *   Fetch hunt 地址:端口 秒数       → 每 30 毫秒试着连出去一次。真的收到对方的话才算，一共几次、都在什么时候
+ *   Fetch gaps 地址:端口 秒数       → 同样一直试，最后说中间最久隔了多少毫秒没有回答：换网络时断了多久
  *
  * 不用安卓自带的 nc：它发完就关掉自己那一半，走 Shadowsocks 时内核会把整条连接一起关掉，收不到回答。
  */
@@ -28,7 +30,7 @@ public class Fetch {
         int seconds = Integer.parseInt(a[2]);
         Thread work = new Thread(() -> {
             if (a[0].equals("get")) say(get(a[1], seconds));
-            else hunt(a[1], seconds);
+            else hunt(a[1], seconds, a[0].equals("gaps"));
         });
         work.setDaemon(true);
         work.start();
@@ -108,11 +110,12 @@ public class Fetch {
         }
     }
 
-    private static void hunt(String target, int seconds) {
+    private static void hunt(String target, int seconds, boolean gaps) {
         int colon = target.lastIndexOf(':');
         InetSocketAddress to = new InetSocketAddress(target.substring(0, colon), Integer.parseInt(target.substring(colon + 1)));
         long end = ms() + seconds * 1000L;
         AtomicInteger tries = new AtomicInteger(), got = new AtomicInteger();
+        ConcurrentSkipListSet<Long> when = new ConcurrentSkipListSet<>();
         Thread[] all = new Thread[20];
         say("开始 " + System.currentTimeMillis());
         for (int i = 0; i < all.length; i++) {
@@ -127,7 +130,10 @@ public class Fetch {
                         s.setSoTimeout(1500);
                         s.getOutputStream().write("GET / HTTP/1.0\r\nHost: lab\r\n\r\n".getBytes(StandardCharsets.UTF_8));
                         // 内核在跑的时候谁都连得上（由它代答），所以要真的收到东西才算。
-                        if (s.getInputStream().read() >= 0) { got.incrementAndGet(); say("收到 " + System.currentTimeMillis()); }
+                        if (s.getInputStream().read() >= 0) {
+                            got.incrementAndGet();
+                            if (gaps) when.add(ms()); else say("收到 " + System.currentTimeMillis());
+                        }
                     } catch (IOException e) { /* 出不去，正是要的 */ }
                     long rest = 600 - (ms() - began);
                     if (rest > 0) try { Thread.sleep(rest); } catch (InterruptedException e) { return; }
@@ -137,6 +143,11 @@ public class Fetch {
             all[i].start();
         }
         for (Thread t : all) try { t.join(); } catch (InterruptedException e) { return; }
+        if (gaps) {
+            long worst = 0, last = when.isEmpty() ? 0 : when.first();
+            for (long t : when) { worst = Math.max(worst, t - last); last = t; }
+            say("最久 " + Math.max(worst, end - last));
+        }
         say("结束 试了 " + tries.get() + " 次，收到 " + got.get() + " 次");
     }
 }

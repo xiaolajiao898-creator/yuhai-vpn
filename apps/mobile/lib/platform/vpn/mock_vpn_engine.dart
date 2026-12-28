@@ -50,6 +50,9 @@ class MockVpnEngine implements VpnEngine {
   Future<void> releaseTraffic() async {}
 
   @override
+  bool get roams => false;
+
+  @override
   Future<int> networkEpoch() async => 0;
 
   VpnStatus get current => _current;

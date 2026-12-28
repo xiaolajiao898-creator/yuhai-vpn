@@ -17,7 +17,7 @@ import android.os.Build
  * 自带的清理一扫，进程说关就关，VPN 一断，流量就从本地网络出去了。
  */
 internal object Notice {
-    enum class State { CONNECTING, CONNECTED, SILENT, OFFLINE, HELD }
+    enum class State { IDLE, CONNECTING, CONNECTED, SILENT, OFFLINE, HELD }
 
     private const val CHANNEL = "vpn"
     private const val ID = 1
@@ -70,6 +70,7 @@ internal object Notice {
     private fun build(context: Context, state: State, place: String, since: Long): Notification {
         val where = where(place)
         val (title, text) = when (state) {
+            State.IDLE -> "VPN 还没连上" to "系统里开着「始终开启 VPN」，点开 App 连接"
             State.CONNECTING -> "正在连接$where" to "正在建立加密隧道"
             State.CONNECTED -> "已连接$where" to "上网都走加密隧道"
             State.SILENT -> "线路没有回应$where" to "正在等它恢复，点开 App 可以重新连"
@@ -87,8 +88,10 @@ internal object Notice {
             .setWhen(since)
             .setShowWhen(state == State.CONNECTED)
             .setUsesChronometer(state == State.CONNECTED)
-            .addAction(Notification.Action.Builder(null, if (state == State.HELD) "断开并恢复网络" else "断开", stop).build())
-            .apply { if (Build.VERSION.SDK_INT >= 31) setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE) }
+            .apply {
+                if (state != State.IDLE) addAction(Notification.Action.Builder(null, if (state == State.HELD) "断开并恢复网络" else "断开", stop).build())
+                if (Build.VERSION.SDK_INT >= 31) setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE)
+            }
             .build()
     }
 }

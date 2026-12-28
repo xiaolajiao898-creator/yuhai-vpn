@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 
 import '../tokens.dart';
+import 'pace.dart';
 import 'sprite.dart';
 import 'stage.dart';
 
@@ -35,6 +36,7 @@ class _AiliBustState extends State<AiliBust> {
     super.didChangeDependencies();
     final run = TickerMode.valuesOf(context).enabled &&
         !context.stillMotion &&
+        !StagePace.slow &&
         !PlanetStage.debugStill;
     _timer?.cancel();
     _timer = null;

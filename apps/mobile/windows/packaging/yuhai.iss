@@ -53,6 +53,11 @@ WindowsVersionNotSupported=宇海VPN 需要 64 位的 Windows 10 / 11（Intel �
 [Tasks]
 Name: "desktopicon"; Description: "创建桌面图标"; GroupDescription: "附加图标:"; Flags: checkedonce
 
+[InstallDelete]
+; 升级时先清掉旧版本的图片、字体和插件，新版本里没有的不会一直留着。登录和设置不在这里。
+Type: filesandordirs; Name: "{app}\data\flutter_assets"
+Type: files; Name: "{app}\*_plugin.dll"
+
 [Files]
 Source: "{#ReleaseDir}\*"; Excludes: "msvcp140.dll,vcruntime140.dll,vcruntime140_1.dll"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 ; Flutter 程序依赖 VC++ 2015–2022 运行库（x64）。没装过运行库的电脑打开会报「找不到 VCRUNTIME140_1.dll」，

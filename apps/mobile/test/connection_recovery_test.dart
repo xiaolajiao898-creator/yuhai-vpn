@@ -26,6 +26,8 @@ class RecoveringEngine implements VpnEngine {
   int holds = 0, releases = 0;
   int? tunnelLatency = 1;
   int epoch = 1;
+  @override
+  bool roams = false;
   bool protect = true;
   bool failSameLine = false;
   bool failAll = false;
@@ -389,6 +391,47 @@ void main() {
       async.elapse(const Duration(seconds: 4));
       expect(engine.log.take(2), ['拦住', '连 a']);
       expect(container.read(connectionControllerProvider), VpnStatus.connected);
+    });
+  });
+
+  test('换了网络，隧道自己接得上（安卓）：马上探一次，不拆不重连', () {
+    live((async, engine, container) {
+      engine.roams = true;
+      async.elapse(const Duration(seconds: 5));
+      final before = engine.probes;
+      engine.epoch++;
+      async.elapse(const Duration(seconds: 4));
+      expect(engine.probes, before + 1);
+      expect(engine.log, isEmpty);
+      expect(container.read(connectionControllerProvider), VpnStatus.connected);
+      // 换过去以后真的不通，几秒就重连，不用等下一个 20 秒。
+      _online = true;
+      engine
+        ..tunnelLatency = null
+        ..epoch += 1;
+      async.elapse(const Duration(seconds: 8));
+      expect(engine.log.first, '拦住');
+    });
+  });
+
+  test('网络整个没了再回来（安卓）：隧道一直留着，回来就接着用', () {
+    live((async, engine, container) {
+      engine.roams = true;
+      async.elapse(const Duration(seconds: 5));
+      engine
+        ..epoch += 1
+        ..tunnelLatency = null;
+      _online = false;
+      async.elapse(const Duration(minutes: 3));
+      expect(
+          container.read(connectionControllerProvider), VpnStatus.reconnecting);
+      engine
+        ..epoch += 1
+        ..tunnelLatency = 40;
+      _online = true;
+      async.elapse(const Duration(seconds: 4));
+      expect(container.read(connectionControllerProvider), VpnStatus.connected);
+      expect(engine.log, isEmpty);
     });
   });
 

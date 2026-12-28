@@ -230,7 +230,12 @@ class XrayVpnService : VpnService() {
     override fun onCreate() { super.onCreate(); XrayTunnel.attach(this) }
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         XrayTunnel.attach(this)
-        if (intent?.action == STOP) WireGuardChannel.stopFromNotice()
+        when (intent?.action) {
+            STOP -> WireGuardChannel.stopFromNotice()
+            // 系统的「始终开启 VPN」自己把服务叫起来：开机以后，或者刚打开那个开关。连接资料要登录才拿得到，
+            // 这里连不了；如果还开着「无 VPN 时阻止连接」，手机这时上不了网，得告诉用户点开 App。
+            SERVICE_INTERFACE -> if (!XrayTunnel.running && !XrayTunnel.holding) Notice.show(this, Notice.State.IDLE, "", 0)
+        }
         return START_NOT_STICKY
     }
     // 被系统或其他 VPN 应用接管：如实通知上层，不自动重连。

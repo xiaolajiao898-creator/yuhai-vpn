@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../tokens.dart';
+import 'pace.dart';
 import 'places.dart';
 import 'planet_math.dart';
 import 'sprite.dart';
@@ -151,8 +152,8 @@ class StageController extends ChangeNotifier {
   double? _queueIn;
   String _queued = '';
 
-  /// 连上之后光圈动一阵就停住，省电。
-  static const _pulseSeconds = 24.0;
+  /// 连上之后光圈动一阵就停住，省电。画不动的机器上不动。
+  static double get _pulseSeconds => StagePace.slow ? 0 : 24;
 
   ui.Image? _planet;
   Size? _planetSize;
@@ -393,6 +394,7 @@ class StageController extends ChangeNotifier {
       }
     } else {
       if (_ticker.isActive) _ticker.stop();
+      if (StagePace.slow && _sprite.shown?.clip.name == 'idle') return; // 停在这一格
       _timer ??= Timer(const Duration(milliseconds: 25), () {
         _timer = null;
         _step();
@@ -530,7 +532,8 @@ class StageController extends ChangeNotifier {
     if (_planetMoving && !still) {
       _planet?.dispose();
       _planet = null;
-      draw(canvas);
+      // 画不动的机器上按一半的大小画，再放大：反正在动，看不出来。
+      StagePace.slow ? _coarse(canvas, area, dpr, dark) : draw(canvas);
       return;
     }
     // 星球不动时只画一次，之后每帧直接贴图。
@@ -569,6 +572,29 @@ class StageController extends ChangeNotifier {
         Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
         Rect.fromLTWH(area.left, area.top, image.width / dpr, image.height / dpr),
         Paint());
+  }
+
+  void _coarse(Canvas canvas, Rect area, double dpr, bool dark) {
+    final k = dpr / 2;
+    final w = (area.width * k).ceil(), h = (area.height * k).ceil();
+    if (w < 1 || h < 1) return;
+    _uniforms(k, dark);
+    final rec = ui.PictureRecorder();
+    Canvas(rec)
+      ..translate(-area.left * k, -area.top * k)
+      ..drawRect(
+          Rect.fromLTRB(area.left * k, area.top * k, area.right * k,
+              area.bottom * k),
+          Paint()..shader = _shader);
+    final picture = rec.endRecording();
+    final image = picture.toImageSync(w, h);
+    picture.dispose();
+    canvas.drawImageRect(
+        image,
+        Rect.fromLTWH(0, 0, w.toDouble(), h.toDouble()),
+        Rect.fromLTWH(area.left, area.top, w / k, h / k),
+        Paint()..filterQuality = FilterQuality.low);
+    image.dispose();
   }
 
   /// 影子由这里画，不放进动作画面里：边缘才够柔，也能跟着每只脚的高低变淡。
@@ -726,6 +752,7 @@ class _PlanetStageState extends State<PlanetStage>
   @override
   void initState() {
     super.initState();
+    StagePace.start();
     _life = AppLifecycleListener(onStateChange: (s) {
       _front = s == AppLifecycleState.resumed || s == AppLifecycleState.inactive;
       _sync();
@@ -763,6 +790,7 @@ class _PlanetStageState extends State<PlanetStage>
 
   @override
   void dispose() {
+    StagePace.stop();
     _life.dispose();
     _stage?.dispose();
     super.dispose();
