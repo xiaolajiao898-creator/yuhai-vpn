@@ -171,7 +171,7 @@ jobs:
           echo "YH_CLIENT_BUILD=$build" | tee -a "$GITHUB_STEP_SUMMARY"
           echo "YH_CLIENT_BUILD=$build" >> "$GITHUB_ENV"
           flutter build apk --debug --target-platform android-x64 \
-            --build-name=1.1.0 --build-number="$build" \
+            --build-name=2.0.0 --build-number="$build" \
             --dart-define=YH_API_BASE=https://api.yhvpn.io
       - name: 安装包只含 x86_64 的 Xray 与 WireGuard
         run: |
@@ -209,7 +209,7 @@ jobs:
             exit 1
           fi
           flutter build apk --release --split-per-abi --target-platform android-x64 \
-            --build-name=1.1.0 --build-number="$build" \
+            --build-name=2.0.0 --build-number="$build" \
             --dart-define=YH_API_BASE=https://api.yhvpn.io
       - name: 核对 release 包名、调试签名和体积
         run: |
@@ -290,7 +290,7 @@ jobs:
             exit 1
           fi
           flutter build apk --release --split-per-abi --target-platform android-arm64 \
-            --build-name=1.1.0 --build-number="$build" \
+            --build-name=2.0.0 --build-number="$build" \
             --dart-define=YH_API_BASE=https://api.yhvpn.io
           apk=build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
           if [ ! -f "$apk" ]; then

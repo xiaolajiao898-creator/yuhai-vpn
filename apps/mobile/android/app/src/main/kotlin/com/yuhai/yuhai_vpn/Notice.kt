@@ -40,7 +40,7 @@ internal object Notice {
         try {
             context.getSystemService(NotificationManager::class.java).notify(GONE, base(context)
                 .setContentTitle("VPN 断开了${where(place)}")
-                .setContentText("线路没有回应，现在走的是手机自己的网络")
+                .setContentText("现在没有加密，点开重新连接")
                 .setAutoCancel(true)
                 .build())
         } catch (t: Throwable) {
@@ -70,18 +70,22 @@ internal object Notice {
     private fun build(context: Context, state: State, place: String, since: Long): Notification {
         val where = where(place)
         val (title, text) = when (state) {
-            State.IDLE -> "VPN 还没连上" to "系统里开着「始终开启 VPN」，点开 App 连接"
+            State.IDLE -> "VPN 还没连上" to "点开 App 连接"
             State.CONNECTING -> "正在连接$where" to "正在建立加密隧道"
             State.CONNECTED -> "已连接$where" to "上网都走加密隧道"
-            State.SILENT -> "线路没有回应$where" to "正在等它恢复，点开 App 可以重新连"
+            State.SILENT -> "线路没有回应$where" to "正在等它恢复，点开可以重连"
             State.OFFLINE -> "暂时没有网络$where" to "网络恢复后自动接上"
-            State.HELD -> "网络先拦住了" to "断网保护开着，连上或断开以后才恢复"
+            State.HELD -> "网络先拦住了" to "断网保护开着，连上或断开才恢复"
         }
+        // 收着的通知一行只放得下十五六个字，再长就写在展开后的那一段里。
+        val more = if (state != State.IDLE) null
+            else "系统里开着「始终开启 VPN」。点开 App 连接，不然手机可能上不了网。"
         val stop = PendingIntent.getService(context, 1,
             Intent(context, XrayVpnService::class.java).setAction(XrayVpnService.STOP), PendingIntent.FLAG_IMMUTABLE)
         return base(context)
             .setContentTitle(title)
             .setContentText(text)
+            .setStyle(more?.let { Notification.BigTextStyle().bigText(it) })
             .setCategory(Notification.CATEGORY_SERVICE)
             .setOngoing(true)
             .setOnlyAlertOnce(true)

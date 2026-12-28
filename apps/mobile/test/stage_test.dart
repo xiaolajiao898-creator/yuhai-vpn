@@ -205,11 +205,14 @@ void main() {
 
     test('头几帧慢不算；量够了就定下来，不再改', () {
       StagePace.reset();
-      StagePace.note([...ms(300, 10), ...ms(8, 29)]);
-      expect(StagePace.slow, isFalse);
-      StagePace.note(ms(8, 1)); // 量够了：画得动
+      StagePace.note([...ms(300, 10), ...ms(8, 90)]); // 三轮都画得动
       StagePace.note(ms(200, 100)); // 后来偶尔卡住，不改主意
       expect(StagePace.slow, isFalse);
+
+      // 头一轮画的东西还少，后面才慢下来：照样认得出。
+      StagePace.reset();
+      StagePace.note([...ms(8, 40), ...ms(92, 30)]);
+      expect(StagePace.slow, isTrue);
 
       StagePace.reset();
       StagePace.note(ms(92, 39));

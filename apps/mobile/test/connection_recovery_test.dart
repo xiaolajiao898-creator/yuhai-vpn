@@ -255,10 +255,15 @@ void main() {
       container.read(connectionControllerProvider.notifier).toggle();
       async.elapse(const Duration(seconds: 4));
       engine.epoch = 2;
+      final said = <String?>[];
+      container.listen(connectionNoticeProvider, (_, now) => said.add(now));
       async.elapse(const Duration(seconds: 8));
       expect(engine.profiles.length, greaterThan(1));
       expect(engine.profiles.last.nodeId, 'a');
-      expect(container.read(connectionNoticeProvider), contains('网络已切换'));
+      expect(said.first, contains('网络已切换'));
+      expect(container.read(connectionControllerProvider), VpnStatus.connected);
+      // 连上了就不再写着「重连中」。
+      expect(container.read(connectionNoticeProvider), isNull);
       _finish(async, container, engine);
     });
   });
@@ -365,7 +370,7 @@ void main() {
     live((async, engine, container) {
       engine.tunnelLatency = null;
       _online = false;
-      async.elapse(const Duration(seconds: 25));
+      async.elapse(const Duration(seconds: 21)); // 探一次不通，直接连服务器也不通，就够了
       expect(
           container.read(connectionControllerProvider), VpnStatus.reconnecting);
       expect(container.read(connectionNoticeProvider), contains('连不上网'));

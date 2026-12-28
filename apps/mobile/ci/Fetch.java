@@ -112,7 +112,10 @@ public class Fetch {
 
     private static void hunt(String target, int seconds, boolean gaps) {
         int colon = target.lastIndexOf(':');
-        InetSocketAddress to = new InetSocketAddress(target.substring(0, colon), Integer.parseInt(target.substring(colon + 1)));
+        String host = target.substring(0, colon);
+        InetSocketAddress to = new InetSocketAddress(host, Integer.parseInt(target.substring(colon + 1)));
+        // Host 要写真的地址：有的线路会照着它去连，写个假名字，服务器那头就找不到地方。
+        byte[] ask = ("GET / HTTP/1.0\r\nHost: " + host + "\r\n\r\n").getBytes(StandardCharsets.UTF_8);
         long end = ms() + seconds * 1000L;
         AtomicInteger tries = new AtomicInteger(), got = new AtomicInteger();
         ConcurrentSkipListSet<Long> when = new ConcurrentSkipListSet<>();
@@ -128,7 +131,7 @@ public class Fetch {
                     try (Socket s = new Socket()) {
                         s.connect(to, 500);
                         s.setSoTimeout(1500);
-                        s.getOutputStream().write("GET / HTTP/1.0\r\nHost: lab\r\n\r\n".getBytes(StandardCharsets.UTF_8));
+                        s.getOutputStream().write(ask);
                         // 内核在跑的时候谁都连得上（由它代答），所以要真的收到东西才算。
                         if (s.getInputStream().read() >= 0) {
                             got.incrementAndGet();

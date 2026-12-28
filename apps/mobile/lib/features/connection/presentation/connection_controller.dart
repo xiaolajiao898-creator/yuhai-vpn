@@ -727,6 +727,22 @@ class ConnectionController extends Notifier<VpnStatus> {
   void _settled(VpnEngine engine) {
     _clean();
     _arm(engine);
+    final said = _passing;
+    _passing = null;
+    final notice = ref.read(connectionNoticeProvider);
+    if (said == null || notice == null || !notice.startsWith(said)) return;
+    // 后面可能还接着线路自己的提示（例如不支持 UDP），那个要留下。
+    final rest = notice.substring(said.length).replaceFirst(' · ', '');
+    ref.read(connectionNoticeProvider.notifier).state =
+        rest.isEmpty ? null : rest;
+  }
+
+  /// 重连途中写在界面上的话（「重连中 · 已保护」）。连上就拿掉，不然已经连着了还写着重连中。
+  /// 「已切换线路」不是这一种，连上以后留着。
+  String? _passing;
+  void _sayPassing(String text) {
+    _passing = text;
+    ref.read(connectionNoticeProvider.notifier).state = text;
   }
 
   void _disarm() {
@@ -770,7 +786,7 @@ class ConnectionController extends Notifier<VpnStatus> {
   /// 断线自检：平时 20 秒经隧道探一次。有一次没通，过几秒马上再探；连着两次没通就重连。
   /// 引擎自己报「重连中」（例如 WireGuard 三分钟没有新握手）时也接着探测，一直不通就由这里接手。
   ///
-  /// 重连之前先看设备自己有没有网。没有的话（电梯、车库、地铁里）隧道留着不动，几秒探一次：网络一回来
+  /// 没通的时候先看设备自己有没有网。没有的话（电梯、车库、地铁里）隧道留着不动，几秒探一次：网络一回来
   /// 多半马上就通，正在下的东西、正在打的电话也接得上。这时候去拆了重连，反而要等更久。
   Future<void> _checkTunnel() async {
     bool watching() =>
@@ -796,14 +812,11 @@ class ConnectionController extends Notifier<VpnStatus> {
         }
         return;
       }
-      if (++_badStreak < tunnelBadStreak) {
-        _checkAgain();
-        return;
-      }
+      _badStreak++;
       online = await ref.read(onlineProvider)();
       if (!watching()) return;
       if (online == false) {
-        _badStreak = tunnelBadStreak - 1;
+        _badStreak = 0;
         _waiting = true;
         state = VpnStatus.reconnecting;
         ref.read(connectionNoticeProvider.notifier).state = offlineNotice;
@@ -815,6 +828,10 @@ class ConnectionController extends Notifier<VpnStatus> {
         _waiting = false;
         _badStreak = tunnelBadStreak - 1;
         _checkAgain(const Duration(seconds: 1));
+        return;
+      }
+      if (_badStreak < tunnelBadStreak) {
+        _checkAgain();
         return;
       }
     } finally {
@@ -872,10 +889,9 @@ class ConnectionController extends Notifier<VpnStatus> {
         if (!current()) return false;
         if (ok == false) {
           offline = true;
-          ref.read(connectionNoticeProvider.notifier).state =
-              ref.read(trafficHeldProvider)
-                  ? '$offlineNotice · 已保护'
-                  : offlineNotice;
+          _sayPassing(ref.read(trafficHeldProvider)
+              ? '$offlineNotice · 已保护'
+              : offlineNotice);
           // 也可能只是我们的服务器连不上：隔一分钟还是试一次。
           if (last && waited >= const Duration(minutes: 1)) return false;
           continue;
@@ -965,10 +981,9 @@ class ConnectionController extends Notifier<VpnStatus> {
           lines: lines,
           avoid: _triedLines,
         );
-        ref.read(connectionNoticeProvider.notifier).state = protectionNotice(
-            d.notice,
-            wanted: d.protected,
-            held: held);
+        _sayPassing(
+            protectionNotice(d.notice, wanted: d.protected, held: held));
+        if (d.action != RecoveryAction.retrySame) _passing = null;
         return d;
       }
 

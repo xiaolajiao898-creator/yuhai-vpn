@@ -514,6 +514,7 @@ class StageController extends ChangeNotifier {
       }
     }
     _paintAili(canvas, l, dpr);
+    if (_shader != null && _sprite.shown != null && !still) StagePace.start();
   }
 
   void _paintPlanet(
@@ -752,7 +753,6 @@ class _PlanetStageState extends State<PlanetStage>
   @override
   void initState() {
     super.initState();
-    StagePace.start();
     _life = AppLifecycleListener(onStateChange: (s) {
       _front = s == AppLifecycleState.resumed || s == AppLifecycleState.inactive;
       _sync();

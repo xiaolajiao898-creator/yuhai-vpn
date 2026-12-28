@@ -144,7 +144,7 @@ jobs:
           if ($build -le 156) { throw "build number must be greater than 156 (got $build)" }
           "YH_CLIENT_BUILD=$build" | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY -Append
           Add-Content -Path $env:GITHUB_ENV -Value "YH_CLIENT_BUILD=$build" -Encoding ascii
-          flutter build windows --release --build-name=1.1.0 --build-number=$build @defines
+          flutter build windows --release --build-name=2.0.0 --build-number=$build @defines
           python tool/assert_baked_api.py build/windows/x64/runner/Release/data/app.so
 
       - name: Require bundled engine files
@@ -192,7 +192,7 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           $PSNativeCommandUseErrorActionPreference = $true
-          flutter build windows --release -t lib/preview_main.dart --build-name=1.1.0 --build-number=$env:YH_CLIENT_BUILD
+          flutter build windows --release -t lib/preview_main.dart --build-name=2.0.0 --build-number=$env:YH_CLIENT_BUILD
           New-Item -ItemType Directory -Force -Path ../../lab-tools | Out-Null
           Copy-Item build/windows/x64/runner/Release/data/app.so ../../lab-tools/app.so
           Push-Location ../../server

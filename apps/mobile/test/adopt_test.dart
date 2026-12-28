@@ -37,9 +37,11 @@ void main() {
     native = running();
     messenger.setMockMethodCallHandler(channel, (call) async {
       calls.add(call);
-      return call.method == 'adopt' || call.method == 'activeState'
-          ? native
-          : null;
+      return switch (call.method) {
+        'adopt' || 'activeState' => native,
+        'probeTunnel' => 35, // 接过来以后马上会探一次：隧道是通的
+        _ => null,
+      };
     });
     engine = NativeVpnEngine(
         methodChannel: channel, events: events.stream, onAndroid: true);

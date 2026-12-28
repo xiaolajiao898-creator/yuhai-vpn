@@ -12,6 +12,7 @@ import os
 import re
 import subprocess
 import sys
+import threading
 import time
 import traceback
 
@@ -762,6 +763,20 @@ def _tunnel(r, lab, query, only=None):
         linked(*line)
         r.app.get("/go", path="/home")
         old = r.app.get("/state")["seconds"] or 0
+        alone, done = [0.0], threading.Event()
+
+        def phone():
+            """手机自己没有网的时间，不能算在 VPN 头上。"""
+            last = time.time()
+            while not done.is_set():
+                none = "none" in sh("dumpsys connectivity | grep -m1 'Active default network'")
+                now = time.time()
+                alone[0] += (now - last) if none else 0
+                last = now
+                time.sleep(.1)
+
+        eye = threading.Thread(target=phone, daemon=True)
+        eye.start()
         watch = subprocess.Popen(["adb", "shell", f"CLASSPATH={JAR} app_process / Fetch gaps {L.MARK}:80 45"],
                                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         time.sleep(5)
@@ -769,12 +784,15 @@ def _tunnel(r, lab, query, only=None):
         time.sleep(15)
         sh("svc wifi enable")
         out = watch.communicate(timeout=90)[0].decode("utf-8", "replace")
+        done.set()
+        eye.join(5)
         s = r.app.get("/state")
         worst = int(re.search(r"最久 (\d+)", out)[1]) / 1000
         assert "，收到 0 次" not in out, out[-200:]
         assert s["status"] == "connected" and (s["seconds"] or 0) >= old + 40, f"重连过了：{old} → {s}"
-        assert worst < 6, f"断了 {worst:.1f} 秒"
-        return f"来回换了两次，最久 {worst:.1f} 秒上不了网，隧道没有拆过"
+        own = alone[0]
+        assert worst < own + 3, f"断了 {worst:.1f} 秒，其中手机自己没网 {own:.1f} 秒"
+        return f"来回换了两次，最久 {worst:.1f} 秒上不了网（手机自己没网 {own:.1f} 秒），隧道没有拆过"
 
     step("Wi-Fi 换成流量再换回来（WireGuard）", roam, "日本", "w3")
     step("Wi-Fi 换成流量再换回来（Shadowsocks）", roam, "新加坡", "e1")
@@ -851,7 +869,12 @@ def main():
     adb("logcat", "-c")
     adb("logcat", "-b", "crash", "-c")
     sh(f"pm uninstall {PKG}")
-    print(adb("install", "-r", "-t", a.app, timeout=300).strip())
+    try:
+        print(adb("install", "-r", "-t", a.app, timeout=150).strip())
+    except subprocess.TimeoutExpired:  # 模拟器偶尔会卡在这里，重开一次 adb 就好
+        adb("kill-server")
+        adb("wait-for-device")
+        print("再装一次：", adb("install", "-r", "-t", a.app, timeout=300).strip())
     if a.fetch:
         adb("push", a.fetch, JAR)
         sh(f"chmod 444 {JAR}")  # 安卓 14 起不肯加载可写的代码
