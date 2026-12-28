@@ -1,8 +1,10 @@
 package com.yuhai.yuhai_vpn
 
+import android.Manifest
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
@@ -44,11 +46,13 @@ import javax.crypto.spec.GCMParameterSpec
  *
  * 生命周期：通道按进程只有一个（[attach]），隧道状态不随 Activity 销毁而丢失。
  * Activity 销毁（例如从最近任务划掉）只调用 [detach] 解除界面绑定，不断开隧道；
- * 重新打开后由新的 Activity 再 [attach]，仍可正常断开/重连这条隧道。
+ * 重新打开后由新的 Activity 再 [attach]，新界面调一次 adopt，把还在跑的隧道接过去：线路、时长、流量都接着显示。
  */
 class WireGuardChannel private constructor(private val appContext: Context) : MethodChannel.MethodCallHandler, EventChannel.StreamHandler {
     companion object {
         const val PERMISSION_REQUEST = 23071
+        private const val NOTICE_REQUEST = 23072
+        private val LINE = Regex("^[A-Za-z0-9_-]{1,40}$")
         private val TELEGRAM_USER = Regex("^[A-Za-z][A-Za-z0-9_]{4,31}$")
         @Volatile private var shared: WireGuardChannel? = null
 
@@ -60,7 +64,16 @@ class WireGuardChannel private constructor(private val appContext: Context) : Me
             channel.bind(activity)
             return channel
         }
+
+        /** 通知栏上点了「断开」。界面不一定开着，所以这里自己断干净，再告诉界面一声。 */
+        fun stopFromNotice() { shared?.stopByUser() }
     }
+
+    /** 哪条线路：编号给重新打开的界面认，地名写在通知栏上。 */
+    private class Line(val id: String, val place: String)
+    /** 界面说接下来要连的（只在主线程用），连的时候才变成 [line]。 */
+    private var next: Line? = null
+    private var line: Line? = null
     /** 仅用于申请 VPN 权限（startActivityForResult）；界面不在时为 null。 */
     @Volatile private var activity: Activity? = null
     private var bound = false
@@ -183,13 +196,22 @@ class WireGuardChannel private constructor(private val appContext: Context) : Me
                 val gen = WireGuardPolicy.integer(call.argument<Any>("generation")) ?: -1
                 if (gen <= generation.get()) { failure(result,"CONNECT_FAILED"); return }
                 generation.set(gen)
-                executor.execute { connect(call, result, gen) }
+                val to = next
+                executor.execute { connect(call, result, gen, to) }
             }
             "connectXray" -> {
                 val gen = WireGuardPolicy.integer(call.argument<Any>("generation")) ?: -1
                 if (gen <= generation.get()) { failure(result,"CONNECT_FAILED"); return }
                 generation.set(gen)
-                executor.execute { connectXray(call, result, gen) }
+                val to = next
+                executor.execute { connectXray(call, result, gen, to) }
+            }
+            // 接下来要连的是哪条线路，紧跟着就会来 connect。
+            "describe" -> {
+                val id = call.argument<String>("line") ?: ""
+                val place = call.argument<String>("place") ?: ""
+                next = if (LINE.matches(id) && place.length <= 40) Line(id, place) else null
+                result.success(null)
             }
             "disconnect" -> {
                 val gen = WireGuardPolicy.integer(call.argument<Any>("generation")) ?: -1
@@ -216,7 +238,14 @@ class WireGuardChannel private constructor(private val appContext: Context) : Me
                 try { success(result, holdNow()) }
                 catch (t: Throwable) { NativeFailures.rethrowIfFatal(t); success(result, false) }
             }
-            // 界面重新打开（新的 Dart 引擎）时读一次：隧道或黑洞可能在界面关闭期间仍在。
+            // 界面重新打开（新的 Dart 引擎）时调一次：隧道或黑洞可能在界面关闭期间仍在。把它接到新界面的代次上，
+            // 之后的流量、掉线、连上都照样报给新界面。
+            "adopt" -> {
+                val gen = WireGuardPolicy.integer(call.argument<Any>("generation")) ?: -1
+                if (gen <= generation.get()) { result.success(null); return }
+                generation.set(gen)
+                executor.execute { adopt(result, gen) }
+            }
             "activeState" -> executor.execute {
                 try {
                     val running = up && XrayTunnel.running
@@ -242,18 +271,10 @@ class WireGuardChannel private constructor(private val appContext: Context) : Me
                     result.success(mapOf("running" to true, "alwaysOn" to alwaysOn, "lockdown" to lockdown))
                 }
             }
-            "openVpnSettings" -> {
-                try {
-                    val intent = Intent(Settings.ACTION_VPN_SETTINGS)
-                    val host = activity
-                    if (host != null) host.startActivity(intent)
-                    else appContext.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-                    result.success(true)
-                } catch (t: Throwable) {
-                    NativeFailures.rethrowIfFatal(t)
-                    result.success(false)
-                }
-            }
+            "openVpnSettings" -> result.success(launch(Intent(Settings.ACTION_VPN_SETTINGS)))
+            // 省电策略、自启动都在系统的应用信息页里。
+            "openAppSettings" -> result.success(launch(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                Uri.fromParts("package", appContext.packageName, null))))
             // 客服入口。只收用户名、自己拼地址，不接受任意链接，免得被拿来打开别的东西。
             "openTelegram" -> {
                 val user = call.argument<String>("user") ?: ""
@@ -264,8 +285,8 @@ class WireGuardChannel private constructor(private val appContext: Context) : Me
         }
     }
     /** 交给能打开这个地址的 App；一个都没有时返回 false。 */
-    private fun view(address: String): Boolean = try {
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(address))
+    private fun view(address: String) = launch(Intent(Intent.ACTION_VIEW, Uri.parse(address)))
+    private fun launch(intent: Intent): Boolean = try {
         val host = activity
         if (host != null) host.startActivity(intent)
         else appContext.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
@@ -274,6 +295,55 @@ class WireGuardChannel private constructor(private val appContext: Context) : Me
         NativeFailures.rethrowIfFatal(t)
         false
     }
+
+    private fun adopt(result: MethodChannel.Result, gen: Long) {
+        try {
+            val running = up && XrayTunnel.running
+            val id = identity
+            success(result, mapOf(
+                "tunnel" to running,
+                "connected" to (running && connected),
+                "held" to (!running && XrayTunnel.holding),
+                "identity" to id,
+                "line" to line?.id,
+                "since" to startedAt))
+            if (!running || id == null) return
+            if (!connected) confirm(gen, id)
+            main.postDelayed({ sample(gen, id) }, 1000)
+        } catch (t: Throwable) { NativeFailures.rethrowIfFatal(t); success(result, null) }
+    }
+
+    private fun stopByUser() {
+        try {
+            executor.execute {
+                try { stop(); identity = null } catch (t: Throwable) { NativeFailures.rethrowIfFatal(t) }
+                main.post { sink?.success(mapOf("type" to "stopped")) }
+            }
+        } catch (t: Throwable) { NativeFailures.rethrowIfFatal(t) }
+    }
+
+    /** 通知栏那一条写成现在的样子。没在连的时候服务也不在，不用管。 */
+    private fun notice(state: Notice.State) {
+        val service = XrayTunnel.serviceOrNull() ?: return
+        Notice.show(service, state, line?.place ?: "", startedAt)
+    }
+
+    /** 安卓 13 起，发通知要用户同意。头一次连上以后问一次；不同意也照样连，只是通知栏里看不到。 */
+    private fun askNotice() {
+        if (Build.VERSION.SDK_INT < 33) return
+        val host = activity ?: return
+        if (host.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) return
+        val prefs = appContext.getSharedPreferences("yuhai.notice", 0)
+        if (prefs.getBoolean("asked", false)) return
+        prefs.edit().putBoolean("asked", true).apply()
+        host.requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), NOTICE_REQUEST)
+    }
+
+    /** 刚同意：同意之前挂上的那一条不会自己冒出来，再挂一次。 */
+    fun onPermissionsResult(requestCode: Int) {
+        if (requestCode == NOTICE_REQUEST) later { if (up) notice(if (connected) Notice.State.CONNECTED else Notice.State.CONNECTING) }
+    }
+
     fun onActivityResult(requestCode: Int, resultCode: Int): Boolean {
         if (requestCode != PERMISSION_REQUEST) return false
         permission?.success(resultCode == Activity.RESULT_OK); permission = null; permissionInFlight = false; return true
@@ -281,13 +351,17 @@ class WireGuardChannel private constructor(private val appContext: Context) : Me
     private fun stop() {
         connected = false
         up = false
+        line = null
         XrayTunnel.stop(appContext)
     }
     /** 拦住其他应用的流量：停内核，留下没人读的接口。 */
     private fun holdNow(): Boolean {
         connected = false
         up = false
-        return XrayTunnel.hold(appContext)
+        val held = XrayTunnel.hold(appContext)
+        // 换线路、重连多半一两秒就好，拦得久了通知栏才改口。
+        if (held) main.postDelayed({ later { if (XrayTunnel.holding) notice(Notice.State.HELD) } }, 1500)
+        return held
     }
     /** 出了问题：保护开着就拦住，没开就放回手机自己的网络。用户点断开才一定走 stop。 */
     private fun giveUp() {
@@ -298,7 +372,7 @@ class WireGuardChannel private constructor(private val appContext: Context) : Me
     /** 一份校验过的连接资料。[config] 等旧隧道停下以后才算，里面要查服务器的域名。 */
     private class Ready(val identity: String, val expires: Long, val config: () -> String)
 
-    private fun connect(call: MethodCall, result: MethodChannel.Result, gen: Long) = open(result, gen, "CONNECT_FAILED") {
+    private fun connect(call: MethodCall, result: MethodChannel.Result, gen: Long, to: Line?) = open(result, gen, to, "CONNECT_FAILED") {
         val profile = WireGuardPolicy.parse(call.arguments as? Map<*, *> ?: emptyMap<Any, Any>(), System.currentTimeMillis())
         val server = Key.fromBase64(profile.publicKey)
         val pair = profile.issuedPrivateKey?.let { KeyPair(Key.fromBase64(it)) } ?: keyPair(profile.identity)
@@ -310,12 +384,12 @@ class WireGuardChannel private constructor(private val appContext: Context) : Me
         }
     }
 
-    private fun connectXray(call: MethodCall, result: MethodChannel.Result, gen: Long) = open(result, gen, "PROFILE_INVALID") {
+    private fun connectXray(call: MethodCall, result: MethodChannel.Result, gen: Long, to: Line?) = open(result, gen, to, "PROFILE_INVALID") {
         val profile = XrayPolicy.parse(call.arguments as? Map<*, *> ?: emptyMap<Any, Any>(), System.currentTimeMillis())
         Ready(profile.identity, profile.expires) { profile.config }
     }
 
-    private fun open(result: MethodChannel.Result, gen: Long, invalid: String, read: () -> Ready) {
+    private fun open(result: MethodChannel.Result, gen: Long, to: Line?, invalid: String, read: () -> Ready) {
         try {
             if (gen != generation.get()) { failure(result, "CONNECT_FAILED"); return }
             val ready = try { read() }
@@ -328,10 +402,12 @@ class WireGuardChannel private constructor(private val appContext: Context) : Me
             val id = ready.identity
             identity = id; startedAt = System.currentTimeMillis(); lastMono = SystemClock.elapsedRealtime()
             lastRx = 0; lastTx = 0; samples = 0
+            line = to
             event(gen, id, mapOf("type" to "status", "status" to "connecting"))
             up = true
             XrayTunnel.start(appContext, ready.config())
             if (gen != generation.get()) { stop(); failure(result, "CONNECT_FAILED"); return }
+            notice(Notice.State.CONNECTING)
             success(result, null)
             confirm(gen, id)
             main.postDelayed({ sample(gen, id) }, 1000)
@@ -361,6 +437,8 @@ class WireGuardChannel private constructor(private val appContext: Context) : Me
                     connected = true
                     event(gen, id, mapOf("type" to "status", "status" to "connected", "handshakeConfirmed" to true,
                         "handshakeAt" to Instant.ofEpochMilli(System.currentTimeMillis()).toString()))
+                    notice(Notice.State.CONNECTED)
+                    main.post { askNotice() }
                 } else {
                     giveUp()
                     event(gen, id, mapOf("type" to "error", "code" to "HANDSHAKE_TIMEOUT"))
@@ -395,6 +473,7 @@ class WireGuardChannel private constructor(private val appContext: Context) : Me
                             if (gen == generation.get() && up && connected && !XrayTunnel.leakProtect) {
                                 connected = false; startedAt = System.currentTimeMillis()
                                 event(gen, id, mapOf("type" to "status", "status" to "reconnecting"))
+                                notice(Notice.State.CONNECTING)
                                 confirm(gen, id)
                             }
                         }

@@ -49,6 +49,10 @@ class MainActivity : FlutterFragmentActivity() {
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         if (vpn?.onActivityResult(requestCode, resultCode) != true) super.onActivityResult(requestCode, resultCode, data)
     }
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        vpn?.onPermissionsResult(requestCode)
+    }
     // 界面销毁（含从最近任务划掉）不断开 VPN：只解除界面绑定，隧道由 VpnService 继续承载。
     override fun onDestroy() { vpn?.detach(this); vpn = null; super.onDestroy() }
 }

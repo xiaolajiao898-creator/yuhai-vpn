@@ -25,7 +25,7 @@ PAGES = [
     ("首页", "/home"), ("线路", "/lines"), ("我的", "/me"), ("套餐", "/plans"), ("订单", "/orders"),
     ("付款", f"/orders/{ORDER}/pay"), ("兑换", "/redeem"), ("设备", "/me/devices"), ("用量", "/me/usage"),
     ("记录", "/me/ledger"), ("邀请", "/me/invite"), ("奖励", "/me/invite/rewards"), ("连接设置", "/me/connection"),
-    ("账户", "/me/account"), ("帮助", "/me/help"), ("关于", "/me/about"), ("网络自检", "/check"),
+    ("账户", "/me/account"), ("关于", "/me/about"), ("网络自检", "/check"),
 ]
 
 
@@ -154,6 +154,53 @@ class Run:
         assert got and self.last["size"] == mb << 20, f"没下完：{self.why}"
         return self.last["size"] * 8e-3 / max(self.last["all"] - self.last["connect"], 1)
 
+    # ---- 系统界面：授权框、通知栏 ----
+
+    def ui(self):
+        """屏幕上现在有哪些控件：[(编号, 文字, 说明, (左, 上, 右, 下))]。"""
+        sh("uiautomator dump /sdcard/ui.xml", 60)
+        out = []
+        for node in re.findall(r"<node [^>]*>", sh("cat /sdcard/ui.xml")):
+            get = lambda k: (re.search(rf' {k}="([^"]*)"', node) or ["", ""])[1]  # noqa: E731, B023
+            box = tuple(map(int, re.findall(r"\d+", get("bounds"))))
+            if len(box) == 4:
+                out.append((get("resource-id"), get("text"), get("content-desc"), box))
+        return out
+
+    def press(self, box):
+        sh(f"input tap {(box[0] + box[2]) // 2} {(box[1] + box[3]) // 2}")
+
+    def told(self):
+        """通知栏里我们那一条的标题；没有返回 None。"""
+        for block in sh("dumpsys notification --noredact").split("NotificationRecord(")[1:]:
+            if f"pkg={PKG} " in block[:300]:
+                m = re.search(r"android\.title=\w+ \((.*?)\)\n", block)
+                return m[1] if m else ""
+        return None
+
+    def shade(self, text):
+        """拉下通知栏，点我们那一条上的按钮。"""
+        sh("cmd statusbar expand-notifications")
+        time.sleep(2)
+        try:
+            for _ in range(5):
+                ui = self.ui()
+                hit = [b for _, t, d, b in ui if text in (t, d)]
+                if hit:
+                    self.shot("通知栏")
+                    return self.press(hit[0])
+                # 收着的时候看不到按钮：点我们那一条旁边的小箭头展开。
+                mine = [b for _, t, _, b in ui if "已连接" in t]
+                arrows = [b for i, _, _, b in ui if i.endswith("expand_button")]
+                if mine and arrows:
+                    self.press(min(arrows, key=lambda b: abs(b[1] - mine[0][1])))
+                time.sleep(1.5)
+            self.shot("通知栏里没找到")
+            raise AssertionError(f"通知栏里没有「{text}」：{[t for _, t, _, _ in ui if t][:20]}")
+        finally:
+            time.sleep(.5)
+            sh("cmd statusbar collapse")
+
     def tun(self):
         """隧道接口从建好到现在收了多少字节，系统自己数的。"""
         rows = re.findall(r"^\s*tun\d+:\s*(\d+)", sh("su 0 cat /proc/net/dev"), re.M)
@@ -194,6 +241,7 @@ def pages(r, a):
             r.app.get("/go", path=path)
             time.sleep(1.6)
             r.shot(f"{name}-{title}")
+            assert not r.app.get("/find", text="没有这个页面"), f"{title} {path} 是个空地址"
         e = r.app.get("/errors")
         if e:
             raise AssertionError(e[:3])
@@ -321,32 +369,43 @@ def _tunnel(r, lab, query):
     is_mark = lambda got: got == "200 " + lab.token  # noqa: E731
     is_web = lambda got: bool(got) and got.startswith("204")  # noqa: E731
 
-    def allow():
-        """第一次连接会弹系统的 VPN 授权框，真的去点「确定」。"""
+    def allow(button, name):
+        """系统弹出来的授权框，真的去点「同意」。"""
         time.sleep(2.5)
         for _ in range(5):
-            sh("uiautomator dump /sdcard/ui.xml", 40)
-            xml = sh("cat /sdcard/ui.xml")
-            m = re.search(r'resource-id="android:id/button1"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml)
-            if m:
-                r.shot("系统授权框")
-                x1, y1, x2, y2 = map(int, m.groups())
-                sh(f"input tap {(x1 + x2) // 2} {(y1 + y2) // 2}")
+            hit = [b for i, _, _, b in r.ui() if i.endswith(button)]
+            if hit:
+                r.shot(name)
+                r.press(hit[0])
                 return True
             time.sleep(1)
         return False
 
-    def connect(country, line, first=False):
+    asks = int(sh("getprop ro.build.version.sdk")) >= 33  # 安卓 13 起，发通知要用户同意
+
+    def pick(country):
+        """在线路页点一条线路，在屏幕下面的话往上滑。"""
         r.app.get("/go", path="/lines")
         time.sleep(1.5)
-        r.tap(country)
+        for _ in range(4):
+            try:
+                return r.tap(country, 3)
+            except TimeoutError:
+                sh("input swipe 360 1150 360 700 300")
+                time.sleep(.8)
+        raise AssertionError(f"线路页里找不到{country}")
+
+    def connect(country, line, first=False):
+        pick(country)
         time.sleep(1.2)
         r.tap("连接")
-        asked = allow() if first else None
+        asked = allow("id/button1", "VPN授权框") if first else None
         s, took = r.app.wait("connected", "error", seconds=60)
         if s["status"] != "connected":
             raise AssertionError(f"{s['failure']} {s['diagnostics']}")
         assert s["line"] == line, f"连到了 {s['line']}"
+        if first and asks:
+            assert allow("id/permission_allow_button", "通知授权框"), "头一次连上，没有问能不能发通知"
         inside = r.soon(is_mark, L.MARK, 80)
         named = r.soon(is_web, "www.gstatic.com", 80, "/generate_204")
         # 真的网站，每个域名都是头一次查：查得慢，用起来就是「连上了但网页打不开」。
@@ -366,6 +425,8 @@ def _tunnel(r, lab, query):
         high = r.tun()
         assert low > 29 << 20 and low * .9 < shown < high * 1.1, \
             f"App 里显示收了 {shown >> 20} MB，系统数的是 {low >> 20}～{high >> 20} MB"
+        told = r.told()
+        assert told and told.startswith("已连接") and country in told, f"通知栏里写的是 {told!r}"
         extra = "" if asked is None else ("，系统授权框点过了" if asked else "，没有看到系统授权框")
         return (f"{took:.1f} 秒连上，标记对（{inside:.1f} 秒），上网正常（{named:.1f} 秒），"
                 f"三个网站查域名 {slow} 毫秒，约 {speed:.0f} Mbps{extra}")
@@ -374,10 +435,14 @@ def _tunnel(r, lab, query):
         r.tap("断开")
         r.app.wait("disconnected", seconds=20)
         time.sleep(1)
+        gone()
+        return "本地网络恢复，通知也收了"
+
+    def gone():
         assert r.fetch("10.0.2.2", L.OPEN) == "200 OPEN", "断开后本地网络没恢复"
         got = r.fetch(L.MARK, 80, seconds=4)
         assert got is None or lab.token not in got, "断开了还能走隧道"
-        return "本地网络恢复"
+        assert r.told() is None, f"断开了，通知还挂着：{r.told()!r}"
 
     if not r.step("连 Shadowsocks（新加坡）", connect, "新加坡", "e1", True):
         sh(f"appops set {PKG} ACTIVATE_VPN allow")
@@ -388,9 +453,7 @@ def _tunnel(r, lab, query):
 
     def switch(country, line):
         """连着的时候换线：换的那一会儿流量要一直拦着，一次都不能漏出去。"""
-        r.app.get("/go", path="/lines")
-        time.sleep(1.5)
-        r.tap(country)
+        pick(country)
         time.sleep(1)
         r.shot(f"换线确认-{country}")
         hunt = Hunt(20)
@@ -408,27 +471,51 @@ def _tunnel(r, lab, query):
         r.soon(is_web, "www.gstatic.com", 80, "/generate_204")
         r.shot(f"换好了-{country}")
         assert not s["held"], "已经连上了，还说流量拦着"
+        told = r.told()
+        assert told and told.startswith("已连接") and country in told, f"通知栏里写的是 {told!r}"
         return f"{took:.1f} 秒换好，标记对，上网正常；这中间试了 {hunt.none()} 次，没有一次从外面出去"
 
     r.step("连着换线：VLESS → WireGuard（日本）", switch, "日本", "w3")
     r.step("连着换线：WireGuard → Shadowsocks（新加坡）", switch, "新加坡", "e1")
 
-    def swipe():
-        """从最近任务划掉 App，VPN 要还在；再打开，界面要认得这条连接。"""
+    def away():
+        """从最近任务里把 App 划掉。"""
         sh("input keyevent KEYCODE_HOME; sleep 1; input keyevent KEYCODE_APP_SWITCH")
         time.sleep(2.5)
         r.shot("最近任务")
         sh("input swipe 360 800 360 60 150")
         time.sleep(3)
-        got = r.fetch(L.MARK, 80)
+
+    def swipe():
+        """划掉 App，VPN 和通知都要还在；再打开，要接上原来的线路、时长和流量。"""
+        old = r.app.get("/state")
+        away()
+        got, told = r.fetch(L.MARK, 80), r.told()
         r.start(query, stop=False)
-        s, _ = r.app.wait("connected", seconds=20)
+        r.app.wait("connected", seconds=20)
+        time.sleep(3)
+        s = r.app.get("/state")
         r.shot("重新打开后")
+        assert s["up_s"] < 30, "界面没有真的被划掉，这一项没测到东西"
         assert got == "200 " + lab.token, f"划掉以后隧道断了：{got!r}"
-        return "划掉后隧道还在，重新打开显示已连接" + ("" if s["up_s"] < 25 else "（界面没有真的被划掉，这一项不算数）")
+        assert told and told.startswith("已连接"), f"划掉以后通知没了：{told!r}"
+        same = {k: (old[k], s[k]) for k in ("line", "seconds", "down")}
+        assert s["line"] == old["line"] and (s["seconds"] or 0) > old["seconds"] and (s["down"] or 0) >= old["down"], \
+            f"没接上原来的连接：{same}"
+        return f"划掉后隧道和通知都在；重新打开接上了原来的线路，时长 {old['seconds']} → {s['seconds']} 秒，流量接着算"
 
     r.step("划掉 App 再打开", swipe)
-    r.step("断开", off)
+
+    def notice():
+        """通知栏上点「断开」：App 开着时，界面要跟着变。"""
+        r.shade("断开")
+        r.app.wait("disconnected", seconds=20)
+        time.sleep(1)
+        r.shot("从通知栏断开以后")
+        gone()
+        return "从通知栏断开，界面跟着变，本地网络恢复"
+
+    r.step("从通知栏断开", notice)
 
     def cut():
         """线路突然断：要发现、要拦住流量，线路恢复后要自己连回来。"""
@@ -505,7 +592,20 @@ def _tunnel(r, lab, query):
         return "熄屏 40 秒后还能上网"
 
     r.step("熄屏再亮", sleep_)
-    r.step("最后断开", off)
+
+    def last():
+        """App 已经划掉了，从通知栏点「断开」：没有界面也要断干净，再打开是未连接。"""
+        away()
+        r.shade("断开")
+        time.sleep(3)
+        gone()
+        r.start(query, stop=False)
+        s = r.app.get("/state")
+        r.shot("断开后再打开")
+        assert s["status"] == "disconnected" and not s["held"], s
+        return "没有界面也断干净了，通知收走，再打开是未连接"
+
+    r.step("App 划掉以后，从通知栏断开", last)
 
 
 # ---- 正式代码的测试包 ----

@@ -4,6 +4,10 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- 连着的时候通知栏里常驻一条，见 Notice.kt。VPN 用的是系统专门留给它的那一类前台服务。 -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SYSTEM_EXEMPTED" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <application
         android:label="${appLabel}"
         android:allowBackup="false"
@@ -28,6 +32,7 @@
         <service android:name=".XrayCoreService" android:exported="false" android:process=":core" />
         <!-- 所有线路共用的系统 VPN 接口：只由本应用启动，系统以 BIND_VPN_SERVICE 绑定。 -->
         <service android:name=".XrayVpnService"
+            android:foregroundServiceType="systemExempted"
             android:permission="android.permission.BIND_VPN_SERVICE" android:exported="false">
             <intent-filter><action android:name="android.net.VpnService" /></intent-filter>
         </service>

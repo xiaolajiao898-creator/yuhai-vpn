@@ -15,6 +15,7 @@ import '../../../platform/vpn/windows_xray_engine.dart';
 import '../../home/data/access_state.dart';
 import '../../home/data/me_api.dart';
 import '../../nodes/data/auto_select.dart';
+import '../../nodes/data/countries.dart';
 import '../../nodes/data/node_selection.dart';
 import '../../nodes/data/node_shortcuts.dart';
 import '../../nodes/data/nodes_api.dart';
@@ -149,6 +150,10 @@ class ConnectionController extends Notifier<VpnStatus> {
     _attemptLine = line;
     _attemptStart = DateTime.now();
     ref.read(activeLineProvider.notifier).state = line;
+    final engine = ref.read(vpnEngineProvider);
+    if (engine is NativeVpnEngine) {
+      engine.describe(line.id, countryName(line.countryCode));
+    }
   }
 
   void _noteHandshakeTimeout(Object error, String? lineId) {
@@ -239,6 +244,13 @@ class ConnectionController extends Notifier<VpnStatus> {
         }
       }
     });
+    final stopped = engine is NativeVpnEngine
+        ? engine.stopped.listen((_) {
+            if (active && state != VpnStatus.disconnected) {
+              unawaited(_userRelease());
+            }
+          })
+        : null;
     // SessionController explicitly invalidates this controller on logout/revoke.
     // Listening back to sessionProvider would create a Riverpod dependency cycle.
     ref.onDispose(() {
@@ -251,6 +263,7 @@ class ConnectionController extends Notifier<VpnStatus> {
       _acceptEngineEvents = false;
       sub.cancel();
       failures.cancel();
+      stopped?.cancel();
       if (nativeStarted) {
         unawaited(_releaseWholesale());
         unawaited(engine.disconnect().catchError((Object _) {}));
@@ -261,8 +274,8 @@ class ConnectionController extends Notifier<VpnStatus> {
   }
 
   /// 安卓：从最近任务划掉界面不会断开 VPN（隧道由系统 VpnService 承载），断网保护的黑洞接口
-  /// 也可能还在。新界面打开时读一次原生状态，免得显示「未连接」却拦着网络，或已连着却没法断开。
-  /// 旧界面的原生事件属于旧代次，新界面收不到；接手的隧道靠周期探测发现掉线。
+  /// 也可能还在。新界面打开时接过来：连着哪条线路、连了多久、走了多少流量都接着显示，
+  /// 不会显示「未连接」却拦着网络，也不会已连着却没法断开。
   ///
   /// Windows：上次没有正常断开时，WireGuard 隧道服务可能还留着，先收掉，界面上的「未连接」才是真的。
   Future<void> _adoptNativeSession(VpnEngine engine) async {
@@ -275,16 +288,18 @@ class ConnectionController extends Notifier<VpnStatus> {
     }
     if (engine is! NativeVpnEngine) return;
     final generation = _generation;
-    final native = await engine.activeState();
+    final native = await engine.adopt();
     if (native == null ||
         _disposed ||
         generation != _generation ||
         state != VpnStatus.disconnected) {
       return;
     }
+    if (native.tunnel || native.held) unawaited(_showLine(native.line));
     if (native.tunnel) {
       _wholesaleUnknown = true;
       _userStop = false;
+      _acceptEngineEvents = true;
       state = native.connected ? VpnStatus.connected : VpnStatus.reconnecting;
       _arm(engine);
     } else if (native.held) {
@@ -293,6 +308,22 @@ class ConnectionController extends Notifier<VpnStatus> {
       ref.read(connectionNoticeProvider.notifier).state =
           '上次的连接已经断开，断网保护仍在拦住流量。点连接重新连上，或点「断开并恢复本地网络」。';
       state = VpnStatus.error;
+    }
+  }
+
+  /// 接过来的隧道连的是这条线路，界面照着显示。
+  Future<void> _showLine(String? id) async {
+    if (id == null) return;
+    final generation = _generation;
+    try {
+      final lines = await ref.read(nodesProvider.future);
+      final line = lines.where((n) => n.id == id).firstOrNull;
+      // 等的时候用户可能已经断开，或者换了线路。
+      if (line == null || _disposed || generation != _generation) return;
+      _rememberLines(lines);
+      ref.read(activeLineProvider.notifier).state = line;
+    } catch (_) {
+      // 线路列表取不到：先不写名字，连接不受影响。
     }
   }
 

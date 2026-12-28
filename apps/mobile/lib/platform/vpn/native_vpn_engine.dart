@@ -13,6 +13,8 @@ import 'wireguard_profile.dart';
 /// connect(WireGuardProfile.nativeArguments(generation)) -> null;
 /// disconnect({generation}) -> null, only after the tunnel is down;
 /// probe({host, port, timeoutMs}) -> milliseconds or null.
+/// describe({line, place}) -> null：接下来要连的线路，原生那边写进通知栏，也留给下次打开的界面认。
+/// adopt({generation}) -> 还在跑的隧道接到这个界面上，见 [NativeVpnEngine.adopt]。
 /// connectXray(EgressProfile.nativeArguments(generation)) -> null（出口线路）。
 /// 两种线路在原生侧走同一个内核、同一个系统 VPN 接口，共用代次；「connected」都只在
 /// 经线路的真实 HTTPS 请求成功后上报，handshakeAt 为该请求成功时间。见 docs/安卓客户端.md。
@@ -23,6 +25,7 @@ import 'wireguard_profile.dart';
 /// UTC ISO8601 from a current-session handshake for connected}.
 /// Stats events use {type: 'stats', upBytes, downBytes, upSpeed, downSpeed,
 /// since: epochMilliseconds}. Error events use {type: 'error', code}.
+/// {type: 'stopped'} 没有身份和代次：用户在通知栏上点了「断开」，原生那边已经断开。
 /// Native code must serialize connection mutations, reject older generations,
 /// isolate keys by identity, and never return/log its private key.
 class NativeVpnEngine implements WireGuardVpnEngine {
@@ -32,7 +35,9 @@ class NativeVpnEngine implements WireGuardVpnEngine {
     Stream<dynamic>? events,
     DateTime Function()? now,
     int Function()? nextGeneration,
+    bool? onAndroid,
   })  : _methods = methodChannel,
+        _android = onAndroid ?? (!kIsWeb && Platform.isAndroid),
         _now = now ?? DateTime.now,
         _nextGeneration = nextGeneration ?? _allocateGeneration {
     _events = (events ?? eventChannel.receiveBroadcastStream()).listen(
@@ -49,10 +54,12 @@ class NativeVpnEngine implements WireGuardVpnEngine {
   static int _allocateGeneration() => ++_sequence;
   final int Function() _nextGeneration;
   final MethodChannel _methods;
+  final bool _android;
   final DateTime Function() _now;
   final _status = StreamController<VpnStatus>.broadcast();
   final _stats = StreamController<VpnStats>.broadcast();
   final _failures = StreamController<VpnFailure>.broadcast();
+  final _stopped = StreamController<void>.broadcast();
   late final StreamSubscription<dynamic> _events;
   int _generation = 0;
   bool _disposed = false;
@@ -72,6 +79,9 @@ class NativeVpnEngine implements WireGuardVpnEngine {
   Stream<VpnStats> get stats => _stats.stream;
   @override
   Stream<VpnFailure> get failures => _failures.stream;
+
+  /// 用户在通知栏上点了「断开」。原生那边已经断开了，界面和自动重连要跟着停下来。
+  Stream<void> get stopped => _stopped.stream;
 
   void _set(VpnStatus status) {
     if (_disposed) return;
@@ -247,7 +257,7 @@ class NativeVpnEngine implements WireGuardVpnEngine {
   }
 
   @override
-  bool get canRecover => !kIsWeb && Platform.isAndroid;
+  bool get canRecover => _android;
 
   @override
   Future<void> applyPolicy({required bool leakProtect}) async {
@@ -282,7 +292,16 @@ class NativeVpnEngine implements WireGuardVpnEngine {
   }
 
   @override
-  Future<bool> holding() async => (await activeState())?.held ?? false;
+  Future<bool> holding() async {
+    if (!canRecover) return false;
+    try {
+      final raw = await _invoke<Map<Object?, Object?>>('activeState', {})
+          .timeout(const Duration(seconds: 5));
+      return raw?['held'] == true;
+    } catch (_) {
+      return false;
+    }
+  }
 
   @override
   Future<void> releaseTraffic() async {
@@ -292,18 +311,47 @@ class NativeVpnEngine implements WireGuardVpnEngine {
     } catch (_) {}
   }
 
-  /// 原生侧现在的状态。界面被划掉后隧道或黑洞接口仍可能在，新界面打开时读一次。
-  /// tunnel：内核在跑；held：只剩没人读的接口拦着流量。拿不到时返回 null。
-  Future<({bool tunnel, bool connected, bool held})?> activeState() async {
+  /// 接下来要连的是哪条线路，[connect] 之前调。原生那边把地名写在通知栏上，编号留给 [adopt]。
+  void describe(String line, String place) {
+    if (!canRecover) return;
+    unawaited(_invoke<void>('describe', {'line': line, 'place': place})
+        .catchError((Object _) {}));
+  }
+
+  /// 界面刚打开时调一次。从最近任务划掉 App 不会断开 VPN，隧道或断网保护的黑洞接口可能还在：
+  /// 在的话接到这个界面上，时长、流量、掉线这些事件接着收得到。
+  /// tunnel：内核在跑；held：只剩没人读的接口拦着流量；line：连的是哪条线路。拿不到时返回 null。
+  Future<({bool tunnel, bool connected, bool held, String? line})?>
+      adopt() async {
     if (!canRecover) return null;
+    final generation = _generation = _nextGeneration();
     try {
-      final raw = await _invoke<Map<Object?, Object?>>('activeState', {})
+      final raw = await _invoke<Map<Object?, Object?>>(
+              'adopt', {'generation': generation})
           .timeout(const Duration(seconds: 5));
+      if (_disposed || generation != _generation) return null; // 用户已经点了连接
       final tunnel = raw?['tunnel'];
       final connected = raw?['connected'];
       final held = raw?['held'];
+      final identity = raw?['identity'];
+      final line = raw?['line'];
+      final since = raw?['since'];
       if (tunnel is! bool || connected is! bool || held is! bool) return null;
-      return (tunnel: tunnel, connected: connected, held: held);
+      if (tunnel && identity is String) {
+        _identity = identity;
+        _startedAt = since is int && since > 0
+            ? DateTime.fromMillisecondsSinceEpoch(since, isUtc: true)
+            : _now();
+        _current = connected ? VpnStatus.connected : VpnStatus.connecting;
+      } else {
+        _identity = null;
+      }
+      return (
+        tunnel: tunnel,
+        connected: connected,
+        held: held,
+        line: line is String ? line : null
+      );
     } catch (_) {
       return null;
     }
@@ -320,6 +368,10 @@ class NativeVpnEngine implements WireGuardVpnEngine {
   }
 
   void _event(dynamic value) {
+    if (!_disposed && value is Map && value['type'] == 'stopped') {
+      _stopped.add(null);
+      return;
+    }
     if (_disposed ||
         value is! Map ||
         _identity == null ||
@@ -397,5 +449,6 @@ class NativeVpnEngine implements WireGuardVpnEngine {
     unawaited(_status.close());
     unawaited(_stats.close());
     unawaited(_failures.close());
+    unawaited(_stopped.close());
   }
 }

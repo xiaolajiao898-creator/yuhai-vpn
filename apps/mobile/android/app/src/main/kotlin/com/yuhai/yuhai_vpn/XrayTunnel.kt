@@ -1,5 +1,6 @@
 package com.yuhai.yuhai_vpn
 
+import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.net.ConnectivityManager
@@ -203,6 +204,7 @@ internal object XrayTunnel {
         // 先解除引用：旧实例的异步销毁不会被误当成新连接要用的服务。
         val old = synchronized(lock) { val s = service; service = null; s }
         if (old != null) {
+            old.stopForeground(Service.STOP_FOREGROUND_REMOVE)
             old.stopSelf()
             context.stopService(Intent(context, XrayVpnService::class.java))
         }
@@ -211,9 +213,12 @@ internal object XrayTunnel {
 
 /** 只负责向系统申请 VPN 接口与接收撤销通知；内核与状态都在 XrayTunnel。 */
 class XrayVpnService : VpnService() {
+    companion object { const val STOP = "com.yuhai.vpn.STOP" }
+
     override fun onCreate() { super.onCreate(); XrayTunnel.attach(this) }
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         XrayTunnel.attach(this)
+        if (intent?.action == STOP) WireGuardChannel.stopFromNotice()
         return START_NOT_STICKY
     }
     // 被系统或其他 VPN 应用接管：如实通知上层，不自动重连。

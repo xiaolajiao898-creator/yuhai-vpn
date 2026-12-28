@@ -2,7 +2,9 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'tunnel_dns.dart';
 import 'windows_system_tools.dart';
+import 'windows_xray_config.dart';
 
 /// xray 标准输入。配置只从这里进去，不落盘。
 abstract interface class ConfigWriter {
@@ -95,8 +97,10 @@ Future<SpawnedXray> launchXrayProcess({
   );
 }
 
-/// 经 TUN 源地址发一次真实 HTTPS。本机没有 172.19.0.1 时绑定失败，不能把直连成功当成已连接。
+/// 经 TUN 源地址发一次真实 HTTPS，域名也只问隧道里的 DNS。
+/// 本机没有 172.19.0.1 时绑定失败，不能把直连成功当成已连接。
 Future<bool> probeTunnelHttps() async {
+  const inside = '172.19.0.1';
   const urls = [
     'https://www.gstatic.com/generate_204',
     'https://cp.cloudflare.com/generate_204',
@@ -106,12 +110,15 @@ Future<bool> probeTunnelHttps() async {
     Socket? plain;
     SecureSocket? socket;
     try {
+      final found = await lookupThroughTunnel(uri.host,
+          source: inside, server: windowsTunDns.first);
+      if (found.isEmpty) continue;
       // 先绑在隧道地址上再升级 TLS。本机没有 172.19.0.1 时这一步失败，
       // 直连成功不能被当成已经连上。
       plain = await Socket.connect(
-        uri.host,
+        found.first,
         443,
-        sourceAddress: '172.19.0.1',
+        sourceAddress: inside,
         timeout: const Duration(seconds: 8),
       ).timeout(const Duration(seconds: 10));
       socket = await SecureSocket.secure(plain, host: uri.host)

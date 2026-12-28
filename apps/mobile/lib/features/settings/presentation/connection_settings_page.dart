@@ -81,6 +81,14 @@ class _ConnectionSettingsPageState
                 strong: false,
                 onTap: () => showYhSheet<void>(context,
                     builder: (_) => const _StrictSheet())),
+            if (defaultTargetPlatform == TargetPlatform.android)
+              YhRow(
+                  key: const ValueKey('keep-alive-guidance'),
+                  icon: YhIcons.deviceMobile,
+                  title: '锁屏后老是断开',
+                  strong: false,
+                  onTap: () => showYhSheet<void>(context,
+                      builder: (_) => const _KeepAliveSheet())),
           ]),
           const YhSection('方便'),
           YhList(children: [
@@ -184,41 +192,72 @@ class _StrictSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final skin = context.skin;
     final android = defaultTargetPlatform == TargetPlatform.android;
-    Widget item(String title, String body) => Padding(
-          padding: const EdgeInsets.only(bottom: 14),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(title, style: YhType.item.copyWith(color: skin.ink)),
-            const SizedBox(height: 2),
-            Text(body,
-                style: YhType.body
-                    .copyWith(fontSize: 14, height: 1.6, color: skin.ink2)),
-          ]),
-        );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const SheetTitle('想保护得更严'),
-        item('断网保护管什么', '掉线、重连的时候拦住本地网络，直到新线路接上，或者你点「断开」。'),
-        item('它管不到什么', 'App 被系统结束、或手机刚开机还没打开 App 时，它不在运行，拦不住。'),
+        const _Tip('断网保护管什么', '掉线、重连的时候拦住本地网络，直到新线路接上，或者你点「断开」。'),
+        const _Tip('它管不到什么', 'App 被系统结束、或手机刚开机还没打开 App 时，它不在运行，拦不住。'),
         if (android) ...[
-          item('打开系统的锁',
+          const _Tip('打开系统的锁',
               '在系统的 VPN 设置里点宇海VPN 右边的齿轮，打开「始终开启的 VPN」和「屏蔽未使用 VPN 的所有连接」。'),
           const SizedBox(height: 4),
-          YhButton('去系统设置', onTap: () async {
-            try {
-              await const MethodChannel('yuhai/vpn')
-                  .invokeMethod<bool>('openVpnSettings');
-            } catch (_) {
-              if (context.mounted) {
-                showToast(context, '没能打开，请到系统设置里找 VPN');
-              }
-            }
-          }),
+          YhButton('去系统设置',
+              onTap: () => _openSystem(
+                  context, 'openVpnSettings', '没能打开，请到系统设置里找 VPN')),
         ] else
-          item('电脑上怎么拦', '重连期间用系统防火墙拦住其他程序的全部网络连接；宇海VPN 退出后规则自动消失，不会把网络锁死。'),
+          const _Tip('电脑上怎么拦', '重连期间用系统防火墙拦住其他程序的全部网络连接；宇海VPN 退出后规则自动消失，不会把网络锁死。'),
       ],
     );
   }
+}
+
+/// 安卓手机为了省电会关后台程序，国产系统尤其凶。应用自己改不了，只能教用户去哪里改。
+class _KeepAliveSheet extends StatelessWidget {
+  const _KeepAliveSheet();
+
+  @override
+  Widget build(BuildContext context) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const SheetTitle('锁屏后老是断开'),
+          const _Tip('多半是手机在省电', '手机会把后台的程序关掉，VPN 也跟着断。下面几处改一次就行，各家手机的叫法不太一样。'),
+          const _Tip('省电策略', '在应用设置里找「省电」或「电池」，改成「无限制」或「允许后台活动」。'),
+          const _Tip('自启动', '小米、OPPO、vivo、华为的应用设置里还有「自启动」，把它打开。'),
+          const _Tip('最近任务', '长按宇海VPN，点一下小锁，一键清理的时候就不会关掉它。'),
+          const SizedBox(height: 4),
+          YhButton('去应用设置',
+              onTap: () => _openSystem(
+                  context, 'openAppSettings', '没能打开，请到系统设置里找宇海VPN')),
+        ],
+      );
+}
+
+class _Tip extends StatelessWidget {
+  const _Tip(this.title, this.body);
+  final String title, body;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(bottom: 14),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(title, style: YhType.item.copyWith(color: context.skin.ink)),
+          const SizedBox(height: 2),
+          Text(body,
+              style: YhType.body.copyWith(
+                  fontSize: 14, height: 1.6, color: context.skin.ink2)),
+        ]),
+      );
+}
+
+/// 打开系统的设置页；打不开就告诉用户自己去哪里找。
+Future<void> _openSystem(
+    BuildContext context, String page, String failed) async {
+  var ok = false;
+  try {
+    ok = await const MethodChannel('yuhai/vpn').invokeMethod<bool>(page) ??
+        false;
+  } catch (_) {}
+  if (!ok && context.mounted) showToast(context, failed);
 }

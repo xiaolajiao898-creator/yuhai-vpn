@@ -69,6 +69,9 @@ class PreviewControl {
       'status': _app.read(connectionControllerProvider).name,
       'line': _app.read(activeLineProvider)?.id,
       'held': _app.read(trafficHeldProvider),
+      'seconds': _stats == null
+          ? null
+          : DateTime.now().difference(_stats!.since).inSeconds,
       'down': _stats?.downBytes,
       'up': _stats?.upBytes,
       'notice': _app.read(connectionNoticeProvider),

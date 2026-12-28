@@ -32,7 +32,6 @@ abstract final class Routes {
   static const connection = '/me/connection';
   static const account = '/me/account';
   static const about = '/me/about';
-  static const help = '/me/help';
 
   static String payFor(String orderNo) =>
       pay.replaceFirst(':orderNo', Uri.encodeComponent(orderNo));

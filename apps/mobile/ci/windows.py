@@ -605,10 +605,16 @@ def main_lines(t):
         assert s["status"] == "connected" and s["line"] == line, s
         got = fetch(t.mark)
         assert got == "200 " + t.lab.token, f"换好以后标记不对：{got!r}"
+        # 拦着的时候系统查域名会卡住，放开以后要马上好。
+        ask = time.time()
+        got = fetch(t.web, 20)
+        ask = time.time() - ask
+        assert got and got.startswith("204"), f"换好以后查域名、上网不行：{got!r}"
         time.sleep(2)
         r.shot(f"换好了-{country}")
         assert not s["held"], "已经连上了，还说流量拦着"
-        return f"{took:.1f} 秒换好，标记对；这中间试了 {hunt.none()} 次，没有一次从外面出去"
+        assert took < 8, f"换得太慢：{took:.1f} 秒"
+        return f"{took:.1f} 秒换好，标记对，打开网页 {ask:.1f} 秒；这中间试了 {hunt.none()} 次，没有一次从外面出去"
 
     r.step("连着换线：VLESS → WireGuard（日本）", switch, "日本", "w3")
     r.step("连着换线：WireGuard → Shadowsocks（新加坡）", switch, "新加坡", "e1")
