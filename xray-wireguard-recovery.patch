@@ -1,0 +1,18 @@
+diff --git a/proxy/wireguard/netstack.go b/proxy/wireguard/netstack.go
+index 813f467..15c8b2f 100644
+--- a/proxy/wireguard/netstack.go
++++ b/proxy/wireguard/netstack.go
+@@ -66,6 +66,13 @@ func CreateNetTUN(localAddresses, dnsServers []netip.Addr, mtu int, handleLocal
+ 	if tcpipErr != nil {
+ 		return nil, nil, nil, fmt.Errorf("could not enable TCP SACK: %v", tcpipErr)
+ 	}
++	// RACK/TLP loss recovery stalls connections for good after a burst of losses.
++	// The TUN inbound already turns it off for the same reason (proxy/tun/stack_gvisor.go).
++	recoveryOpt := tcpip.TCPRecovery(0)
++	tcpipErr = dev.stack.SetTransportProtocolOption(tcp.ProtocolNumber, &recoveryOpt)
++	if tcpipErr != nil {
++		return nil, nil, nil, fmt.Errorf("could not disable TCP RACK: %v", tcpipErr)
++	}
+ 	dev.notifyHandle = dev.ep.AddNotify(dev)
+ 	tcpipErr = dev.stack.CreateNIC(1, dev.ep)
+ 	if tcpipErr != nil {
