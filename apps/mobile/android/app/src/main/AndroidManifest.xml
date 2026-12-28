@@ -25,6 +25,8 @@
             android:excludeFromRecents="true"
             android:noHistory="true"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <!-- Xray 内核单独一个进程：安卓 10 起，它和 WireGuard 的库不能放在同一个进程里（见 XrayCore.kt）。 -->
+        <service android:name=".XrayCoreService" android:exported="false" android:process=":core" />
         <service android:name=".XrayVpnService"
             android:permission="android.permission.BIND_VPN_SERVICE" android:exported="false">
             <intent-filter><action android:name="android.net.VpnService" /></intent-filter>

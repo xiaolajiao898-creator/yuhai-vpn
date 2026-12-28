@@ -6,9 +6,6 @@ import android.net.VpnService
 import android.os.Build
 import android.os.ParcelFileDescriptor
 import android.os.SystemClock
-import libv2ray.CoreCallbackHandler
-import libv2ray.CoreController
-import libv2ray.Libv2ray
 
 /**
  * 新接口已经建立之后，才允许关掉旧接口。保护开启时，失败要留下黑洞接口，不能先拆掉再申请。
@@ -24,7 +21,7 @@ internal fun interfaceStep(protect: Boolean, newReady: Boolean, oldOpen: Boolean
 
 /**
  * Xray 内核 + 系统 VPN 接口的生命周期。所有方法都只在 WireGuardChannel 的单线程执行器上调用，
- * 与 WireGuard 隧道的增删串行，天然不会同时存在两条隧道。
+ * 与 WireGuard 隧道的增删串行，天然不会同时存在两条隧道。内核本身在 :core 进程里，见 XrayCore.kt。
  *
  * 路由：IPv4 与 IPv6 全部进入 TUN（与 WireGuard 路径一致，IPv6 不能绕过）；本应用自身排除在外，
  * 内核连出口服务器的流量因此走物理网络而不会回环。DNS 指向 1.1.1.1 / 8.8.8.8，
@@ -42,9 +39,11 @@ internal fun interfaceStep(protect: Boolean, newReady: Boolean, oldOpen: Boolean
 internal object XrayTunnel {
     private val lock = Object()
     private var service: XrayVpnService? = null
-    @Volatile private var controller: CoreController? = null
+    /** 内核正在跑的时候才不为空。 */
+    @Volatile private var controller: XrayCore? = null
+    /** :core 进程。重连时留着接着用，真的断开或换成 WireGuard 时放掉。 */
+    private var process: XrayCore? = null
     private var tun: ParcelFileDescriptor? = null
-    private var envReady = false
     @Volatile var onRevoked: (() -> Unit)? = null
     @Volatile var leakProtect: Boolean = true
     /** tun 是否仍是系统当前的 VPN 接口（没有被 WireGuard 的接口接管）。 */
@@ -78,21 +77,15 @@ internal object XrayTunnel {
             error("vpn permission missing")
         }
         try {
-            if (!envReady) {
-                Libv2ray.initCoreEnv(context.filesDir.absolutePath, "")
-                envReady = true
-            }
-            val core = Libv2ray.newCoreController(object : CoreCallbackHandler {
-                override fun startup(): Long = 0
-                override fun shutdown(): Long = 0
-                override fun onEmitStatus(p0: Long, p1: String?): Long = 0
-            })
-            core.startLoop(config, fd.fd)
-            check(core.isRunning)
+            // 上次的 :core 要是已经没了（崩溃、被系统结束），重新开一个。
+            if (process?.alive == false) releaseProcess()
+            val core = process ?: XrayCore.open(context).also { process = it }
+            core.start(config, fd)
             controller = core
         } catch (e: Throwable) {
             NativeFailures.rethrowIfFatal(e)
             controller = null
+            releaseProcess()
             if (leakProtect) {
                 // 不读这个 fd，流量继续掉进黑洞。不要先关掉再重建。
                 if (tun !== fd) tun = fd
@@ -122,6 +115,7 @@ internal object XrayTunnel {
     /** WireGuard 接口 establish 成功之后调用：系统已切到 WireGuard，旧 TUN 只剩失效的 fd，关掉它。 */
     fun superseded() {
         stopCoreOnly()
+        releaseProcess()
         ownsInterface = false
         try { tun?.close() } catch (t: Throwable) { NativeFailures.rethrowIfFatal(t) }
         tun = null
@@ -134,13 +128,13 @@ internal object XrayTunnel {
     fun probe(): Long? {
         val core = controller ?: return null
         for (url in listOf("https://www.gstatic.com/generate_204", "https://cp.cloudflare.com/generate_204")) {
-            val ms = try { core.measureDelay(url) } catch (t: Throwable) { NativeFailures.rethrowIfFatal(t); -1L }
+            val ms = core.measureDelay(url)
             if (ms >= 0) return ms
         }
         return null
     }
 
-    fun traffic(): Pair<Long, Long> = XrayPolicy.trafficDelta(controller?.queryAllOutboundTrafficStats())
+    fun traffic(): Pair<Long, Long> = XrayPolicy.trafficDelta(controller?.traffic())
 
     private fun openInterface(context: Context): ParcelFileDescriptor? {
         if (synchronized(lock) { service } == null) {
@@ -171,12 +165,18 @@ internal object XrayTunnel {
     private fun stopCoreOnly() {
         val core = controller
         controller = null
-        try { core?.stopLoop() } catch (t: Throwable) { NativeFailures.rethrowIfFatal(t) }
+        core?.stop()
+    }
+
+    private fun releaseProcess() {
+        process?.close()
+        process = null
     }
 
     private fun stopCore() {
         stopCoreOnly()
-        // 内核不持有 fd 的所有权（Android TUN 的 Close 为空操作），必须在停内核之后由我们关闭。
+        releaseProcess()
+        // 内核那边只有接口的一份副本，已经自己关掉；这一份关了，系统才会收回 VPN。
         try { tun?.close() } catch (t: Throwable) { NativeFailures.rethrowIfFatal(t) }
         tun = null
         ownsInterface = false

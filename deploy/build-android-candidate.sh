@@ -26,18 +26,18 @@ AAR_URL="https://github.com/2dust/AndroidLibXrayLite/releases/download/v26.9.9/l
 AAR_SHA="9ecf4c921568d8f4cb8550d3bafe08ff6f1d1984f45a6ad183dcdf52ee9302de"
 
 [ -x "$JAVA_HOME/bin/java" ] || die "找不到 JDK 17：${JAVA_HOME:-未设置}（可设置 JAVA_HOME）"
-[ -x "$FLUTTER_HOME/bin/flutter" ] || die "找不到 Flutter：$FLUTTER_HOME（可设置 FLUTTER_HOME）"
-[ -d "$ANDROID_HOME/platforms" ] || die "找不到 Android SDK：$ANDROID_HOME（可设置 ANDROID_SDK_ROOT）"
-[ -f "$SIGN/release.jks" ] && [ -f "$SIGN/signing.env" ] || die "找不到正式签名钥匙（$SIGN，可设置 YUHAI_ANDROID_KEY_DIR）"
+[ -x "$FLUTTER_HOME/bin/flutter" ] || die "找不到 Flutter：${FLUTTER_HOME}（可设置 FLUTTER_HOME）"
+[ -d "$ANDROID_HOME/platforms" ] || die "找不到 Android SDK：${ANDROID_HOME}（可设置 ANDROID_SDK_ROOT）"
+[ -f "$SIGN/release.jks" ] && [ -f "$SIGN/signing.env" ] || die "找不到正式签名钥匙（${SIGN}，可设置 YUHAI_ANDROID_KEY_DIR）"
 FUNDPUB=$(grep '^FUND_ADDRESS_PUBKEY_B64=' "$FUND_KEY_FILE" 2>/dev/null | cut -d= -f2-)
-[ -n "$FUNDPUB" ] || die "找不到收款签名公钥（$FUND_KEY_FILE，可设置 YUHAI_FUND_KEY_FILE）"
+[ -n "$FUNDPUB" ] || die "找不到收款签名公钥（${FUND_KEY_FILE}，可设置 YUHAI_FUND_KEY_FILE）"
 : > "$LOG"
 
 echo "==> 1/6 准备 Xray 内核（第一次约 1 分钟，62MB）"
 LIB="$APP/android/app/libs/libv2ray.aar"
 mkdir -p "$(dirname "$LIB")"
 if [ ! -f "$LIB" ] || [ "$(shasum -a 256 "$LIB" | cut -d' ' -f1)" != "$AAR_SHA" ]; then
-  curl -fL --retry 3 -o "$LIB.part" "$AAR_URL" >>"$LOG" 2>&1 || die "内核下载失败（详见 $LOG）"
+  curl -fL --retry 3 -o "$LIB.part" "$AAR_URL" >>"$LOG" 2>&1 || die "内核下载失败（详见 ${LOG}）"
   [ "$(shasum -a 256 "$LIB.part" | cut -d' ' -f1)" = "$AAR_SHA" ] || { rm -f "$LIB.part"; die "内核校验不符，已丢弃"; }
   mv -f "$LIB.part" "$LIB"
 fi
@@ -52,7 +52,7 @@ export YH_CANDIDATE=multiproto
 echo "==> 2/6 下载依赖（约 1 分钟）"
 cd "$APP"
 flutter --no-version-check config --no-analytics >/dev/null 2>&1 || true
-flutter --no-version-check pub get >>"$LOG" 2>&1 || die "依赖下载失败（详见 $LOG）"
+flutter --no-version-check pub get >>"$LOG" 2>&1 || die "依赖下载失败（详见 ${LOG}）"
 
 echo "==> 3/6 静态检查（约 1 分钟）"
 flutter --no-version-check analyze >>"$LOG" 2>&1 || { tail -n 30 "$LOG"; die "静态检查未通过"; }
@@ -79,7 +79,7 @@ AS=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner
 AAPT=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)aapt2
 "$AS" verify "$APK" || die "签名校验失败"
 PKG=$("$AAPT" dump badging "$APK" 2>/dev/null | grep -Eo "package: name='[^']+'" | cut -d"'" -f2)
-[ "$PKG" = "com.yuhai.yuhai_vpn.candidate" ] || die "包名不对（$PKG），为防覆盖正式版已停止"
+[ "$PKG" = "com.yuhai.yuhai_vpn.candidate" ] || die "包名不对（${PKG}），为防覆盖正式版已停止"
 # 先取完整清单再检查：管道里 grep -q 提前退出会让 unzip 收到 SIGPIPE，在 pipefail 下误判失败。
 LIST=$(unzip -l "$APK")
 grep -q "lib/arm64-v8a/libgojni.so" <<<"$LIST" || die "安装包里没有 Xray 内核"

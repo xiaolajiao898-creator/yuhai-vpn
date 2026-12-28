@@ -18,8 +18,8 @@ SDKM="${SDKMANAGER:-$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager}"
 
 [ "$(uname -m)" = "arm64" ] || die "这台 Mac 不是苹果芯片，本脚本只准备了苹果芯片用的系统镜像"
 [ -x "$JAVA_HOME/bin/java" ] || die "找不到 JDK 17：${JAVA_HOME:-未设置}（可设置 JAVA_HOME）"
-[ -x "$SDKM" ] || die "找不到 sdkmanager：$SDKM（可设置 SDKMANAGER）"
-[ -f "$APK" ] || die "找不到安装包 $APK，请先运行 build-android-candidate.sh（或设置 APK=路径）"
+[ -x "$SDKM" ] || die "找不到 sdkmanager：${SDKM}（可设置 SDKMANAGER）"
+[ -f "$APK" ] || die "找不到安装包 ${APK}，请先运行 build-android-candidate.sh（或设置 APK=路径）"
 
 echo "==> 1/4 准备模拟器与系统镜像（第一次约 10-20 分钟，约 2GB）"
 yes | "$SDKM" --sdk_root="$ANDROID_HOME" --licenses >/dev/null 2>&1 || true
@@ -28,7 +28,7 @@ AVDM="$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager"
 if ! "$AVDM" list avd 2>/dev/null | grep -q "Name: $AVD"; then
   echo no | "$AVDM" create avd -n "$AVD" -k "$IMG" -d pixel_7 >/dev/null || die "创建模拟器失败"
 fi
-echo "  模拟器已就绪：$AVD（Android 15，64 位 ARM）"
+echo "  模拟器已就绪：${AVD}（Android 15，64 位 ARM）"
 
 echo "==> 2/4 启动模拟器（约 1-2 分钟，会弹出一个手机窗口）"
 if ! adb devices | grep -q "^emulator-"; then

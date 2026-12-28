@@ -752,6 +752,26 @@ void main() {
     });
   });
 
+  group('连上没有：看到回答就算，不等对方挂断', () {
+    Future<bool> ask(List<String> chunks, {bool hangUp = false}) {
+      final wire = StreamController<List<int>>();
+      chunks.map(utf8.encode).forEach(wire.add);
+      if (hangUp) wire.close();
+      return probeAnswered(wire.stream, timeout: const Duration(milliseconds: 200));
+    }
+
+    test('收到 204，对方一直不挂断（走 Shadowsocks 就是这样）', () async {
+      expect(await ask(['HTTP/1.1 204 No Content\r\nServer: x\r\n\r\n']), isTrue);
+      expect(await ask(['HTTP/1.1 2', '04 No Content\r\n']), isTrue);
+    });
+
+    test('别的回答、没有回答、直接挂断都不算', () async {
+      expect(await ask(['HTTP/1.1 302 Found\r\nLocation: /login\r\n\r\n']), isFalse);
+      expect(await ask([]), isFalse);
+      expect(await ask([], hangUp: true), isFalse);
+    });
+  });
+
   test('Windows 上 Job Object 能在句柄关闭时结束子进程', () async {
     if (!Platform.isWindows) return;
     final supervisor = WindowsJobSupervisor();

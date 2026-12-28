@@ -26,7 +26,7 @@ for i in $(seq 1 60); do
   a=$(getent ahostsv4 yhvpn.io | awk 'NR==1{print $1}' || true)
   b=$(getent ahostsv4 www.yhvpn.io | awk 'NR==1{print $1}' || true)
   if [ "$a" = "$IP" ] && [ "$b" = "$IP" ]; then echo "  解析已生效"; break; fi
-  [ "$i" = 60 ] && { echo "[失败] 解析还没生效（yhvpn.io=$a www=$b），过几分钟再运行一次"; exit 1; }
+  [ "$i" = 60 ] && { echo "[失败] 解析还没生效（yhvpn.io=$a www=${b}），过几分钟再运行一次"; exit 1; }
   sleep 5
 done
 

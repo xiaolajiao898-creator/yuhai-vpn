@@ -181,5 +181,5 @@ REMOTE
 code=$?
 echo
 if [ "$code" = 0 ]; then echo "✅ 装好了：以后每天凌晨 4:20 自动备份。这个窗口可以关了。"
-else echo "[没装成] 代码 $code，把上面的内容发给 Claude。"; fi
+else echo "[没装成] 代码 ${code}，把上面的内容发给 Claude。"; fi
 exit "$code"

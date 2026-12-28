@@ -10,7 +10,7 @@ for i in $(seq 1 60); do
   a=$(getent ahostsv4 "$API" | awk 'NR==1{print $1}' || true)
   b=$(getent ahostsv4 "$ADMIN" | awk 'NR==1{print $1}' || true)
   if [ "$a" = "$IP" ] && [ "$b" = "$IP" ]; then echo "  解析已生效"; break; fi
-  [ "$i" = 60 ] && { echo "[失败] 域名还没解析到 $IP（现在：api=$a admin=$b），过几分钟再运行一次"; exit 1; }
+  [ "$i" = 60 ] && { echo "[失败] 域名还没解析到 ${IP}（现在：api=$a admin=${b}），过几分钟再运行一次"; exit 1; }
   sleep 5
 done
 

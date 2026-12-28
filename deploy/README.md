@@ -16,3 +16,15 @@
 本次授权范围为完成接线且奖励保持关闭，未启动或部署 worker。后续启用前需另行确认运营规则、金额/比例、冻结期、限额、套餐和审核处理方式。不能把示例规则当作真实活动上线，也不能把本项目 worker 与其他下发软件混用。
 
 隔离集成测试使用 `TEST_DATABASE_URL`、`TEST_MIGRATE_DATABASE_URL` 和 `TEST_REDIS_URL`；测试角色与业务运行连接分离。不要把正式库或共享 Redis 的配置传给测试。新增 API 测试只清理自己随机命名的数据，不执行 Redis 清空操作。
+
+## 主服务器日常（都是在 Mac 上双击的文件，生成在本地，不含地址、密码和钥匙）
+
+| 做什么 | 生成 | 说明 |
+|---|---|---|
+| 更新服务器程序 | `bash deploy/server-upgrade/make.sh 输出目录` | 先备份，再用备份的副本整套试跑，通过才换上；逐项检查不过自动换回。更新成功后把 `new.sum` 写进 `live.sum`、新版本号写进 `live.version` |
+| 官网上线 / 换回 | `bash deploy/site-release/make.sh 输出目录` | 有一页打不开就自动换回 |
+| 数据库每天自动备份 | `deploy/setup-db-backup.sh` | 每天 04:20，装好先还原核对一次 |
+| 自动报警 | `bash deploy/server-watch/make.sh 输出目录` | 每 2 分钟查一遍；机器人口令只由本人在「接上报警机器人」窗口里粘贴 |
+| 备份再存一份到 Mac | `bash deploy/mac-backup/make.sh 输出目录` | 每天一份，留 60 份；顺便从外面看官网和接口 |
+
+改了脚本以后先在假服务器上演练，再在线上跑。报警的测试：`python3 -B deploy/server-watch/test_watch.py`。

@@ -18,9 +18,9 @@ OUT_DIR="${OUT_DIR:-$HOME/Desktop}"
 LOG="$DEPLOY/app-check.log"
 API="https://api.yhvpn.io"
 
-[ -x "$FLUTTER_HOME/bin/flutter" ] || die "找不到 Flutter：$FLUTTER_HOME（可设置 FLUTTER_HOME）"
+[ -x "$FLUTTER_HOME/bin/flutter" ] || die "找不到 Flutter：${FLUTTER_HOME}（可设置 FLUTTER_HOME）"
 FUNDPUB=$(grep '^FUND_ADDRESS_PUBKEY_B64=' "$FUND_KEY_FILE" 2>/dev/null | cut -d= -f2-)
-[ -n "$FUNDPUB" ] || die "找不到收款签名公钥（$FUND_KEY_FILE，可设置 YUHAI_FUND_KEY_FILE）"
+[ -n "$FUNDPUB" ] || die "找不到收款签名公钥（${FUND_KEY_FILE}，可设置 YUHAI_FUND_KEY_FILE）"
 cd "$APP" || die "找不到 App 源码"
 
 echo "==> 1/4 准备电脑版工程"

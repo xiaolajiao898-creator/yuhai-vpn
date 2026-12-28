@@ -105,7 +105,7 @@ class Run:
             body, _, code = out.rpartition(" ")
             return f"{code} {body}".strip() if code.isdigit() and code != "000" else None
         out = sh(f"printf 'GET {path} HTTP/1.0\\r\\nHost: {host}\\r\\nConnection: close\\r\\n\\r\\n' | "
-                 f"timeout {seconds + 4} nc -w {seconds} {host} {port} 2>/dev/null", seconds + 30)
+                 f"timeout {seconds} nc -w {seconds} {host} {port} 2>/dev/null", seconds + 30)
         head, sep, body = out.partition("\n\n")
         if not sep and "HTTP/1" not in head:
             return None
@@ -113,12 +113,15 @@ class Run:
 
     def download(self, host, mb):
         """下载这么多 MB，返回每秒多少兆比特。"""
-        t = time.time()
         if self.curl:
+            t = time.time()
             size = sh(f"curl -s -m 60 -o /dev/null -w '%{{size_download}}' 'http://{host}/big?mb={mb}'", 120).strip()
-        else:
-            size = sh(f"printf 'GET /big?mb={mb} HTTP/1.0\\r\\n\\r\\n' | nc -w 20 {host} 80 | wc -c", 120).strip()
-        return int(size) * 8 / 1e6 / (time.time() - t) if size.isdigit() else 0
+            return int(size) * 8 / 1e6 / (time.time() - t) if size.isdigit() else 0
+        # 收够字节就停表：走 Shadowsocks 时，对方挂断的消息传不过来，nc 会一直等下去。
+        out = sh(f"date +%s%N; printf 'GET /big?mb={mb} HTTP/1.0\\r\\n\\r\\n' | timeout 40 nc -w 20 {host} 80 | "
+                 f"(head -c {mb << 20} | wc -c; date +%s%N)", 90).split()
+        ok = len(out) == 3 and all(x.isdigit() for x in out) and int(out[1]) == mb << 20
+        return int(out[1]) * 8e3 / (int(out[2]) - int(out[0])) if ok else 0
 
     def finish(self, kind):
         with open(os.path.join(self.out, "logcat.txt"), "w") as f:

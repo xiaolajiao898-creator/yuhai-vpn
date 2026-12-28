@@ -24,7 +24,7 @@ UP="$OUT/更新服务器.command"
 {
 cat <<HEAD
 #!/bin/bash
-# 宇海VPN 更新服务器（版本 $COMMIT，数据库 $FROM → $TO）。双击运行，约 3 分钟，接口中间会停几秒，网站不受影响。
+# 宇海VPN 更新服务器（版本 ${COMMIT}，数据库 $FROM → ${TO}）。双击运行，约 3 分钟，接口中间会停几秒，网站不受影响。
 # 做的事：核对 → 上传 → 服务器自己先备份、再用备份的副本试跑一遍 → 换上新程序 → 逐项检查，有一项不对就自动换回旧程序。
 # 用的是这台 Mac 上已经配好的 ssh 连接「vpn」，文件里没有地址、密码和钥匙。
 set -euo pipefail
@@ -59,7 +59,7 @@ while :; do
     if [ "$n" -gt "$seen" ]; then printf '%s\n' "$log" | sed -n "$((seen+1)),${n}p" | tee -a "$OUT"; seen=$n; quiet=0; else quiet=$((quiet+1)); fi
     [ -n "$st" ] && [ "$st" != running ] && break
     [ "$quiet" -lt 120 ] || stop "服务器那边 6 分钟没有动静，把这份结果发给 Claude。"
-  else miss=$((miss+1)); echo "  网络断了一下，服务器那边还在继续（$miss）"; [ "$miss" -lt 40 ] || stop "一直连不上。服务器会自己跑完或换回去，过一会儿再看。"; fi
+  else miss=$((miss+1)); echo "  网络断了一下，服务器那边还在继续（${miss}）"; [ "$miss" -lt 40 ] || stop "一直连不上。服务器会自己跑完或换回去，过一会儿再看。"; fi
   sleep 3
 done
 say "结果：$st"; echo; echo "这个窗口可以关。"

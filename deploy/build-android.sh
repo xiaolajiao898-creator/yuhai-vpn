@@ -21,11 +21,11 @@ API="https://api.yhvpn.io"
 OUT="$OUT_DIR/宇海VPN-安卓正式版.apk"
 
 [ -x "$JAVA_HOME/bin/java" ] || die "找不到 JDK 17：${JAVA_HOME:-未设置}（可设置 JAVA_HOME）"
-[ -x "$FLUTTER_HOME/bin/flutter" ] || die "找不到 Flutter：$FLUTTER_HOME（可设置 FLUTTER_HOME）"
-[ -d "$ANDROID_HOME/platforms" ] || die "找不到 Android SDK：$ANDROID_HOME（可设置 ANDROID_SDK_ROOT）"
+[ -x "$FLUTTER_HOME/bin/flutter" ] || die "找不到 Flutter：${FLUTTER_HOME}（可设置 FLUTTER_HOME）"
+[ -d "$ANDROID_HOME/platforms" ] || die "找不到 Android SDK：${ANDROID_HOME}（可设置 ANDROID_SDK_ROOT）"
 [ -d "$APP" ] || die "找不到 App 源码：$APP"
 FUNDPUB=$(grep '^FUND_ADDRESS_PUBKEY_B64=' "$FUND_KEY_FILE" 2>/dev/null | cut -d= -f2-)
-[ -n "$FUNDPUB" ] || die "找不到收款签名公钥（$FUND_KEY_FILE，可设置 YUHAI_FUND_KEY_FILE）"
+[ -n "$FUNDPUB" ] || die "找不到收款签名公钥（${FUND_KEY_FILE}，可设置 YUHAI_FUND_KEY_FILE）"
 
 echo "==> 1/4 准备正式签名钥匙（只在第一次生成）"
 if [ ! -f "$SIGN/release.jks" ]; then

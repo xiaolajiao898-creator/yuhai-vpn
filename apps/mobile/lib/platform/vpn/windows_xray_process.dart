@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -102,11 +103,12 @@ Future<bool> probeTunnelHttps() async {
   ];
   for (final raw in urls) {
     final uri = Uri.parse(raw);
+    Socket? plain;
     SecureSocket? socket;
     try {
       // 先绑在隧道地址上再升级 TLS。本机没有 172.19.0.1 时这一步失败，
       // 直连成功不能被当成已经连上。
-      final plain = await Socket.connect(
+      plain = await Socket.connect(
         uri.host,
         443,
         sourceAddress: '172.19.0.1',
@@ -117,21 +119,34 @@ Future<bool> probeTunnelHttps() async {
       final path = uri.path.isEmpty ? '/' : uri.path;
       socket.add(utf8.encode(
           'GET $path HTTP/1.1\r\nHost: ${uri.host}\r\nConnection: close\r\nUser-Agent: YuhaiVPN\r\n\r\n'));
-      final collected = <int>[];
-      await socket.timeout(const Duration(seconds: 10)).forEach((chunk) {
-        if (collected.length < 128) collected.addAll(chunk);
-      });
-      final head = String.fromCharCodes(collected.take(80));
-      if (RegExp(r'^HTTP/1\.[01] (204|200)\b').hasMatch(head)) return true;
+      if (await probeAnswered(socket)) return true;
     } catch (_) {
       // 下一条探测地址。
     } finally {
-      try {
-        await socket?.close();
-      } catch (_) {}
+      socket?.destroy();
+      plain?.destroy();
     }
   }
   return false;
+}
+
+/// 看到 HTTP 状态行就有结论，不等对方挂断。
+///
+/// 对方挂断的消息不一定传得过来：走 Shadowsocks 时，要等我们自己先挂断才会到。以前一直读到
+/// 连接结束才算数，明明收到了 204，还是等满 10 秒当成失败，这类线路在 Windows 上就怎么也连不上。
+Future<bool> probeAnswered(Stream<List<int>> bytes,
+    {Duration timeout = const Duration(seconds: 10)}) async {
+  final head = <int>[];
+  try {
+    await for (final chunk in bytes.timeout(timeout)) {
+      head.addAll(chunk);
+      if (head.length >= 80 || head.contains(0x0a)) break;
+    }
+  } on TimeoutException {
+    return false;
+  }
+  return RegExp(r'^HTTP/1\.[01] (204|200)\b')
+      .hasMatch(String.fromCharCodes(head.take(80)));
 }
 
 /// Wintun 计数。ReceivedBytes 是系统从网卡收到的（下行），SentBytes 是系统送进网卡的（上行）。

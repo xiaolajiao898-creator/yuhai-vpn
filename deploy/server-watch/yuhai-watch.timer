@@ -1,0 +1,10 @@
+[Unit]
+Description=每 2 分钟检查一次宇海VPN
+
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=2min
+AccuracySec=15s
+
+[Install]
+WantedBy=timers.target

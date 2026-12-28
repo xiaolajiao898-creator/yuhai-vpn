@@ -1,0 +1,427 @@
+#!/usr/bin/python3 -I
+# 宇海VPN 自动报警。由 yuhai-watch.timer 每 2 分钟在服务器上跑一次，只看，不改任何东西。
+# 一项连着两次不对才报（避免抖一下就响）；没好之前每 6 小时提醒一次；好了报一声；每天早上 9 点报一次平安。
+# 用法：yuhai-watch run（定时用）| check（看现在每一项）| setup（接 Telegram，口令从标准输入读）| test（发一条测试）
+# 机器人口令和聊天编号只放在 /etc/yuhai-vpn/watch.env（只有 root 能读）。还没接的时候照样检查，只是不发。
+import datetime as D
+import glob
+import json
+import os
+import re
+import secrets
+import shutil
+import socket
+import ssl
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+E = os.environ.get
+ETC, VAR, BACKUP = E('WATCH_ETC', '/etc/yuhai-vpn'), E('WATCH_VAR', '/var/lib/yuhai-watch'), E('WATCH_BACKUP', '/root/yuhai-backups/daily')
+TG = E('WATCH_TG', 'https://api.telegram.org')
+SITES = [('site', '官网', 'https://yhvpn.io/'), ('api', '接口（外网）', 'https://api.yhvpn.io/healthz'), ('admin', '后台（外网）', 'https://admin.yhvpn.io/')]
+UNITS = [('yuhai-vpn-api', '接口程序'), ('yuhai-vpn-admin', '后台程序'), ('yuhai-vpn-worker', '后台任务程序'),
+         ('postgresql@16-main', '数据库'), ('redis-server', '缓存'), ('caddy', '网站入口')]
+DOWN = {'inactive': '停了', 'failed': '启动失败', 'activating': '起不来，正在反复重启', 'deactivating': '正在停'}
+API, ADMIN = 'http://127.0.0.1:18080', 'http://127.0.0.1:18081'
+LOW_CREDIT, REMIND, MAXQ = 10, 6 * 3600, 30
+TZ = D.timezone(D.timedelta(hours=8))
+NOW = time.time()
+
+
+def hm(t=None): return D.datetime.fromtimestamp(NOW if t is None else t, TZ).strftime('%m-%d %H:%M')
+
+
+def span(s):
+    m = int(s // 60)
+    return '%d 分钟' % max(m, 1) if m < 90 else ('%d 小时' % round(m / 60) if m < 2880 else '%d 天' % round(m / 1440))
+
+
+def read(path):
+    with open(path, encoding='utf-8') as f:
+        return f.read()
+
+
+def sh(*a, t=25, **k):
+    try:
+        r = subprocess.run(a, capture_output=True, text=True, timeout=t, **k)
+        return r.returncode, r.stdout.strip()
+    except (OSError, subprocess.TimeoutExpired):
+        return 99, ''
+
+
+def db(sql):
+    """只读查库，查一行 JSON；查不到返回 None。"""
+    who = {} if E('WATCH_PSQL') else {'user': 'postgres', 'group': 'postgres', 'extra_groups': []}
+    c, o = sh(*(E('WATCH_PSQL') or 'psql -X -At -d yuhai').split(), '-c', 'SET default_transaction_read_only=on', '-c', sql, cwd='/', **who)
+    try:
+        return json.loads(o.splitlines()[-1]) if c == 0 else None
+    except (ValueError, IndexError):
+        return None
+
+
+def http(url, t=12, n=4000, **head):
+    """返回（状态码，正文或原因）。打不开时状态码是 0。"""
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'yuhai-watch', **head}), timeout=t) as r:
+            return r.status, r.read(n).decode('utf-8', 'replace')
+    except urllib.error.HTTPError as e:
+        return e.code, ''
+    except urllib.error.URLError as e:
+        r = e.reason
+        return 0, '证书有问题' if isinstance(r, ssl.SSLError) else '超时' if isinstance(r, (TimeoutError, socket.timeout)) else '连不上'
+    except Exception as e:
+        return 0, '超时' if isinstance(e, TimeoutError) else '连不上'
+
+
+def env(name):
+    out = {}
+    try:
+        for l in read(os.path.join(ETC, name)).splitlines():
+            k, s, v = l.strip().partition('=')
+            if s and re.fullmatch(r'[A-Z][A-Z0-9_]*', k):
+                out[k] = v[1:-1] if len(v) > 1 and v[0] == v[-1] and v[0] in '"\'' else v
+    except OSError:
+        pass
+    return out
+
+
+def load():
+    try:
+        s = json.loads(read(VAR + '/state.json'))
+    except (OSError, ValueError):
+        s = {}
+    for k, v in (('checks', {}), ('at', {}), ('val', {}), ('queue', [])):
+        s.setdefault(k, v)
+    return s
+
+
+def save(s):
+    os.makedirs(VAR, exist_ok=True)
+    with open(VAR + '/state.new', 'w', encoding='utf-8') as f:
+        json.dump(s, f, ensure_ascii=False)
+    os.replace(VAR + '/state.new', VAR + '/state.json')
+
+
+# ---------------------------------------------------------------- 每一项怎么查
+
+# exc 只数像是客人付错的：收款钱包也收别的钱，和任何订单都不沾边的转账不算。
+NUM = """SELECT json_build_object(
+ 'scan',(SELECT extract(epoch FROM now()-min(coalesce(c.last_success_at,r.created_at)))::bigint FROM receive_addresses r
+   LEFT JOIN chain_scan_cursors c ON c.receive_address_id=r.id WHERE r.network='TRON' AND r.status IN ('ACTIVE','PAUSED')),
+ 'exc',(SELECT count(*) FROM deposit_exceptions e JOIN chain_transfers t ON t.id=e.chain_transfer_id WHERE e.status='OPEN'
+   AND (e.reason<>'NO_MATCHING_ORDER' OR EXISTS (SELECT 1 FROM orders o WHERE o.receive_address_id=t.receive_address_id
+     AND o.pay_method='USDT_TRC20' AND o.status NOT IN ('PAID','COMPLETED') AND abs(t.amount_micro-o.pay_amount_micro)<=greatest(2000000,o.pay_amount_micro/10)
+     AND t.block_time BETWEEN o.created_at-interval '5 min' AND o.created_at+interval '2 days'))),
+ 'paid',(SELECT count(*) FROM orders WHERE status='PAID' AND paid_at<now()-interval '10 min'),
+ 'pend',(SELECT count(*) FROM worldvpn_grants WHERE status='PENDING' AND created_at<now()-interval '10 min'),
+ 'review',(SELECT count(*) FROM worldvpn_grants WHERE status='REVIEW'),
+ 'dead',(SELECT count(*) FROM outbox_events WHERE status='DEAD'))"""
+
+
+def checks(s, every=False):
+    """逐项检查。产出（编号，名字，正常吗，哪里不对，连着几次才报）。正常吗=None 表示这次没查，保持上次的样子。"""
+    def due(k, sec):  # 不用每次都查的项：正常时按 sec 查，上次不对就 10 分钟再查一次
+        bad = any(v.get('fail') for n, v in s['checks'].items() if n.split(':')[0] == k)
+        if every or NOW - s['at'].get(k, 0) >= (600 if bad else sec) - 30:
+            s['at'][k] = NOW
+            return True
+        return False
+
+    up = dict(zip([u for u, _ in UNITS], (sh('systemctl', 'is-active', *[u for u, _ in UNITS])[1].split() + [''] * 9)))
+    for u, name in UNITS:
+        yield 'svc:' + u, name, up[u] == 'active', DOWN.get(up[u], '没有在运行'), 2
+    for k, name, base, u in (('api', '接口程序查库', API, 'yuhai-vpn-api'), ('admin', '后台程序查库', ADMIN, 'yuhai-vpn-admin')):
+        if up[u] != 'active' or up['postgresql@16-main'] != 'active' or up['redis-server'] != 'active':
+            yield 'ready:' + k, name, None, '', 2
+            continue
+        c, _ = http(base + '/readyz')
+        yield 'ready:' + k, name, c == 200, '程序开着，但读不了数据库或缓存（%s）' % c, 2
+    for k, name, url in SITES:
+        if up['caddy'] != 'active' or (k == 'api' and up['yuhai-vpn-api'] != 'active'):
+            yield 'web:' + k, name, None, '', 2
+            continue
+        c, b = http(url)
+        yield 'web:' + k, name, c == 200 and (k != 'site' or '宇海VPN' in b), '从外网打不开：%s' % (b if c == 0 else '返回 %s' % c), 2
+
+    d = shutil.disk_usage('/')
+    s['val']['disk'] = round(100 * d.used / d.total)
+    yield 'disk', '硬盘', d.free > 0.1 * d.total and d.free > 2 << 30, '用了 %d%%，只剩 %.1f GB' % (s['val']['disk'], d.free / 2**30), 1
+    m = dict(re.findall(r'^(MemTotal|MemAvailable):\s+(\d+)', read('/proc/meminfo'), re.M))
+    yield 'mem', '内存', int(m['MemAvailable']) > 0.06 * int(m['MemTotal']), '只剩 %d MB 可用' % (int(m['MemAvailable']) // 1024), 3
+
+    fs = sorted(glob.glob(BACKUP + '/yuhai-*.dump'), key=os.path.getmtime)[-2:]
+    age = NOW - os.path.getmtime(fs[-1]) if fs else 9e9
+    if fs:
+        s['val']['backup'] = os.path.getmtime(fs[-1])
+    small = len(fs) == 2 and os.path.getsize(fs[1]) < 0.5 * os.path.getsize(fs[0])
+    yield 'backup', '每天备份', age < 26 * 3600 and not small, '最新一份突然小了一半以上' if small else '已经 %s没有新备份' % span(age) if fs else '一份备份都没有', 1
+
+    q = db(NUM) if up['postgresql@16-main'] == 'active' else {}
+    if q is None:
+        yield 'db', '查数据库', False, '查不出数据', 2
+    elif q:
+        yield 'db', '查数据库', True, '', 2
+        yield 'scan', '自动查收款', (q['scan'] or 0) < 900, '已经 %s没查成，这段时间的付款不会自动到账' % span(q['scan'] or 0), 2
+        yield 'exc', '付款对不上订单', not q['exc'], '有 %d 笔像是客人付错了金额或付晚了，要到后台「异常付款」里处理' % q['exc'], 1
+        yield 'paid', '付了款没开通', not q['paid'], '有 %d 笔付款超过 10 分钟还没开通' % q['paid'], 1
+        yield 'pend', '批发线路开通', not q['pend'], '有 %d 笔卡住超过 10 分钟' % q['pend'], 1
+        yield 'review', '批发续费', not q['review'], '有 %d 笔要人工核对' % q['review'], 1
+        yield 'dead', '内部通知', not q['dead'], '有 %d 条重试多次都没成' % q['dead'], 1
+
+    if up['yuhai-vpn-worker'] == 'active':
+        ls = [l for l in sh('journalctl', '-u', 'yuhai-vpn-worker', '--since', '-25min', '-o', 'cat', '--no-pager')[1].splitlines()
+              if '"worker heartbeat"' in l or '"worker started"' in l]
+        yield 'beat', '后台任务报到', bool(ls), '25 分钟没有报到，可能卡住了', 2
+        try:
+            bad = [x for x in json.loads(ls[-1]).get('failing', '').split(',') if x and x != 'chain_scan']
+        except (ValueError, IndexError):
+            bad = []
+        yield 'jobs', '后台任务', not bad, '一直失败：%s' % '、'.join(bad), 1
+    log = sh('journalctl', '-u', 'yuhai-vpn-api', '-u', 'yuhai-vpn-admin', '--since', '-10min', '-o', 'cat', '--no-pager')[1].splitlines()
+    err = [l for l in log if '"level":"ERROR"' in l]
+    n5 = sum(1 for l in log if re.search(r'"status":5\d\d', l))
+    what = ''
+    if err:
+        try:
+            what = '：' + str(json.loads(err[-1]).get('msg', ''))[:60]
+        except ValueError:
+            pass
+    yield 'errs', '接口报错', len(err) < 3 and n5 < 5, '10 分钟里出错 %d 次%s' % (max(len(err), n5), what), 1
+
+    if due('cert', 3600):
+        for _, name, url in SITES:
+            host = urllib.parse.urlsplit(url).hostname
+            try:
+                with ssl.create_default_context().wrap_socket(socket.create_connection((host, 443), 10), server_hostname=host) as c:
+                    left = (ssl.cert_time_to_seconds(c.getpeercert()['notAfter']) - NOW) / 86400
+            except Exception:
+                continue  # 打不开的情况上面已经报了
+            yield 'cert:' + host, host + ' 的证书', left > 14, '还有 %d 天到期，没有自动换新' % left, 1
+    if up['yuhai-vpn-api'] == 'active' and due('dl', 3600):
+        for p, name in (('android', '安卓安装包'), ('windows', 'Windows 安装包')):
+            c, _ = http('%s/v1/app/download/%s' % (API, p), t=20, n=1, Range='bytes=0-0')
+            yield 'dl:' + p, name, c in (200, 206), '下载不了（%s）' % (c or '连不上'), 2
+    if due('credit', 3600):
+        got = credit()
+        if got is not None:
+            ok, v = got
+            yield 'wsapi', '批发接口', ok, '查不到点数：%s' % v, 2
+            if ok:
+                s['val']['credit'] = v
+                yield 'points', '批发点数', v >= LOW_CREDIT, '只剩 %g 点，用完就开通不了新用户' % v, 1
+
+
+def credit():
+    """查批发点数，只读，不扣点。没配批发账号返回 None。"""
+    e = env('worldvpn.env')
+    u, p = e.get('WORLDVPN_RESELLER_USERNAME', ''), e.get('WORLDVPN_RESELLER_PASSWORD', '')
+    base = (e.get('WORLDVPN_API_BASE') or E('WATCH_WV') or 'https://www.worldvpn.net/api').rstrip('/')
+    if not (u and p and base.startswith(('https://', 'http://127.0.0.1'))) or e.get('WORLDVPN_SANDBOX') != 'false':
+        return None
+    try:
+        req = urllib.request.Request(base + '/getCredit', urllib.parse.urlencode({'resellerUsername': u, 'resellerPassword': p}).encode(),
+                                     {'Accept': 'application/json', 'User-Agent': 'yuhai-vpn/worldvpn'})
+        with urllib.request.urlopen(req, timeout=25) as r:
+            return True, float(json.loads(r.read(100000))['credit'])
+    except (ValueError, KeyError, TypeError):
+        return False, '对方没给数字'
+    except Exception:
+        return False, '连不上'
+
+
+# ---------------------------------------------------------------- 每天的数字
+
+DAY = """SELECT json_build_object('all',(SELECT count(*) FROM users),
+ 'active',(SELECT count(*) FROM subscriptions WHERE expire_at>now() AND tier>0),
+ 'users',(SELECT count(*) FROM users WHERE created_at>={a} AND created_at<{b}),
+ 'trial',(SELECT count(*) FROM trial_grants WHERE granted_at>={a} AND granted_at<{b}),
+ 'paid',(SELECT count(*) FROM orders WHERE paid_at>={a} AND paid_at<{b}),
+ 'sum',(SELECT coalesce(sum(pay_amount_micro),0) FROM orders WHERE paid_at>={a} AND paid_at<{b}),
+ 'ok',(SELECT count(*) FROM client_connect_diagnostics WHERE stage='connected' AND created_at>={a} AND created_at<{b}),
+ 'ng',(SELECT count(*) FROM client_connect_diagnostics WHERE stage<>'connected' AND created_at>={a} AND created_at<{b}))"""
+
+
+def numbers(s, day, word):
+    t0 = int(D.datetime.combine(day, D.time(), TZ).timestamp())
+    q = db(DAY.format(a='to_timestamp(%d)' % t0, b='to_timestamp(%d)' % (t0 + 86400)))
+    out = []
+    if q:
+        out.append('%s：新用户 %d，领试用 %d，付款 %d 笔%s，连接成功 %d 次、失败 %d 次' % (
+            word, q['users'], q['trial'], q['paid'], '共 %g U' % (q['sum'] / 1e6) if q['paid'] else '', q['ok'], q['ng']))
+        out.append('现在：一共 %d 个用户，%d 个在用套餐%s' % (q['all'], q['active'], '；批发点数 %g' % s['val']['credit'] if 'credit' in s['val'] else ''))
+    v = s['val']
+    out.append('硬盘用了 %s%%%s' % (v.get('disk', '?'), '，最近备份 ' + hm(v['backup']) if v.get('backup') else ''))
+    if os.path.exists('/var/run/reboot-required'):
+        out.append('提醒：系统安全更新装好了，要重启一次才生效（不急，挑没人用的时候）')
+    return out
+
+
+def problems(s): return [(v['name'], v['why'], v['since']) for v in s['checks'].values() if v.get('told')]
+
+
+def summary(s, head, day, word):
+    p = problems(s)
+    return '\n'.join([head + ('一切正常' if not p else '还有 %d 件事没好' % len(p))] + ['🔴 %s：%s（从 %s 开始）' % (n, w, hm(t)) for n, w, t in p] + numbers(s, day, word))
+
+
+# ---------------------------------------------------------------- Telegram
+
+def tg(tok, method, wait=15, **p):
+    try:
+        with urllib.request.urlopen('%s/bot%s/%s' % (TG, tok, method), urllib.parse.urlencode(p).encode(), wait) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        return {'ok': False, 'why': '返回 %d' % e.code, 'code': e.code}
+    except Exception as e:
+        return {'ok': False, 'why': type(e).__name__, 'code': 0}
+
+
+def send(s, conf):
+    """把排队的消息发出去；发不出去的留着下次再发。"""
+    s['queue'] = s['queue'][-MAXQ:]
+    while s['queue'] and conf.get('TG_TOKEN') and conf.get('TG_CHAT'):
+        r = tg(conf['TG_TOKEN'], 'sendMessage', chat_id=conf['TG_CHAT'], text=s['queue'][0][:3900], disable_web_page_preview='true')
+        if not r.get('ok') and r.get('code') != 400:
+            print('Telegram 没发出去：' + r['why'])
+            return False
+        s['queue'].pop(0)
+    return True
+
+
+def replies(s, conf):
+    """在聊天里发「状态」，两分钟内回一份现在的情况。只理自己接的那个聊天。"""
+    if not (conf.get('TG_TOKEN') and conf.get('TG_CHAT')):
+        return
+    r = tg(conf['TG_TOKEN'], 'getUpdates', offset=s.get('upd', 0), timeout=0, allowed_updates='["message"]')
+    ask = False
+    for u in r.get('result', []) if r.get('ok') else []:
+        s['upd'] = u['update_id'] + 1
+        m = u.get('message') or {}
+        ask |= str((m.get('chat') or {}).get('id')) == conf['TG_CHAT'] and (m.get('text') or '').strip().lower() in ('状态', '/status', 'status')
+    if ask:
+        s['queue'].append(summary(s, '宇海VPN 现在（%s 查的）：' % hm(), D.datetime.fromtimestamp(NOW, TZ).date(), '今天'))
+
+
+# ---------------------------------------------------------------- 主流程
+
+def judge(s, results):
+    """对照上次的样子，决定这次要说什么。"""
+    new, again, fine = [], [], []
+    for key, name, ok, why, need in results:
+        v = s['checks'].setdefault(key, {})
+        if ok is None:
+            continue
+        if ok:
+            if v.get('told'):
+                fine.append('✅ %s 好了（前后约 %s）' % (name, span(NOW - v['since'])))
+            s['checks'][key] = {}
+            continue
+        v.update(fail=v.get('fail', 0) + 1, name=name, why=why, since=v.get('since', NOW))
+        if v.get('told') and NOW - v['told'] >= REMIND:
+            again.append('🔴 %s：%s' % (name, why))
+            v['told'] = NOW
+        elif not v.get('told') and v['fail'] >= need:
+            new.append('🔴 %s：%s' % (name, why))
+            v['told'] = NOW
+    if new:
+        s['queue'].append('\n'.join(['宇海VPN 报警 %s' % hm()] + new + ['好了会再告诉你。不会处理就把这条发给 Claude。']))
+    if again:
+        s['queue'].append('\n'.join(['宇海VPN 还没好 %s' % hm()] + again))
+    if fine:
+        s['queue'].append('\n'.join(['宇海VPN 恢复 %s' % hm()] + fine))
+    return new, again, fine
+
+
+def run():
+    s = load()
+    judge(s, checks(s))
+    boot = read('/proc/sys/kernel/random/boot_id').strip()
+    if s.get('boot') and s['boot'] != boot:
+        fine = not any(v.get('fail') for v in s['checks'].values())
+        s['queue'].append('宇海VPN：服务器在 %s 左右重启过一次。%s' % (
+            hm(NOW - float(read('/proc/uptime').split()[0])), '各项都正常。' if fine else '有的项目还没好，等下会再报。'))
+    s['boot'] = boot
+    today = D.datetime.fromtimestamp(NOW, TZ)
+    if today.hour >= 9 and s.get('daily') != str(today.date()):
+        if s.get('daily') or today.hour == 9:  # 刚装上那天不补发
+            s['queue'].append(summary(s, '☀️ 宇海VPN 早上好：', today.date() - D.timedelta(days=1), '昨天'))
+        s['daily'] = str(today.date())
+    conf = env('watch.env')
+    replies(s, conf)
+    send(s, conf)
+    save(s)
+    p = [v['name'] for v in s['checks'].values() if v.get('fail')]
+    print('查完：' + ('全部正常' if not p else '不对的有 ' + '、'.join(p)) + ('' if conf.get('TG_TOKEN') else '（还没接 Telegram）'))
+
+
+def check():
+    s, bad = load(), 0
+    for _, name, ok, why, _ in checks(s, every=True):
+        bad += ok is False
+        print('  %s %s%s' % ('好  ' if ok else '没查' if ok is None else '不对', name, '' if ok or ok is None else '：' + why))
+    print('  ' + '\n  '.join(numbers(s, D.datetime.fromtimestamp(NOW, TZ).date(), '今天')))
+    print('  共 %d 项不对' % bad if bad else '  全部正常')
+    return 1 if bad else 0
+
+
+def setup():
+    tok = sys.stdin.readline().strip()
+    if not re.fullmatch(r'\d{6,14}:[A-Za-z0-9_-]{30,64}', tok):
+        print('这一串不像机器人口令。口令长这样：一串数字，冒号，再一长串字母。', flush=True)
+        return 2
+    me = tg(tok, 'getMe')
+    if not me.get('ok'):
+        print('Telegram 不认这个口令，看看有没有复制全。' if me.get('code') in (401, 404) else '服务器连不上 Telegram（%s），过一会儿再试。' % me['why'], flush=True)
+        return 2
+    code = secrets.token_hex(5)
+    print('机器人：@%s' % me['result']['username'])
+    print('LINK https://t.me/%s?start=%s' % (me['result']['username'], code), flush=True)
+    tg(tok, 'deleteWebhook')
+    off, chat, end = 0, None, time.time() + 600
+    while chat is None and time.time() < end:
+        r = tg(tok, 'getUpdates', 35, offset=off, timeout=20, allowed_updates='["message"]')
+        if not r.get('ok'):
+            time.sleep(3)
+        for u in r.get('result', []) if r.get('ok') else []:
+            off = u['update_id'] + 1
+            m = u.get('message') or {}
+            if code in (m.get('text') or '') and (m.get('chat') or {}).get('type') == 'private':
+                chat = m['chat']['id']
+    if chat is None:
+        print('等了 10 分钟没收到。再双击一次重来就行。', flush=True)
+        return 3
+    path = os.path.join(ETC, 'watch.env')
+    fd = os.open(path + '.new', os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, 'w') as f:
+        f.write('TG_TOKEN=%s\nTG_CHAT=%s\n' % (tok, chat))
+    os.chmod(path + '.new', 0o600)
+    os.replace(path + '.new', path)
+    s = load()
+    s.update(upd=off, queue=[summary(s, '宇海VPN 报警接好了。现在：', D.datetime.fromtimestamp(NOW, TZ).date(), '今天') +
+             '\n\n以后出事会发到这里，每天早上 9 点报一次平安。想随时看，发「状态」两个字，两分钟内回你。'])
+    ok = send(s, env('watch.env'))
+    save(s)
+    print('测试消息已经发到你的 Telegram。' if ok else '口令存好了，但测试消息没发出去，下一轮会再发。', flush=True)
+    return 0
+
+
+def test():
+    s, conf = load(), env('watch.env')
+    if not conf.get('TG_TOKEN'):
+        print('还没接 Telegram')
+        return 2
+    s['queue'].append('宇海VPN 测试消息 %s：能收到就说明报警是通的。' % hm())
+    ok = send(s, conf)
+    save(s)
+    print('发出去了' if ok else '没发出去')
+    return 0 if ok else 1
+
+
+if __name__ == '__main__':
+    os.umask(0o077)
+    f = {'run': run, 'check': check, 'setup': setup, 'test': test}.get((sys.argv[1:] or ['run'])[0])
+    sys.exit(f() if f else '用法：yuhai-watch run | check | setup | test')

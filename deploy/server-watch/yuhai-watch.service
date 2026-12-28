@@ -1,0 +1,20 @@
+[Unit]
+Description=宇海VPN 自动报警（只检查，不改东西）
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/yuhai-watch run
+TimeoutStartSec=110
+Nice=5
+UMask=0077
+StateDirectory=yuhai-watch
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+NoNewPrivileges=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
