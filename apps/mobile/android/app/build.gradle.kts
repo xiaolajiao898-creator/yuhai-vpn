@@ -9,6 +9,9 @@ import java.security.MessageDigest
 val multiprotoCandidate = System.getenv("YH_CANDIDATE") == "multiproto"
 // 模拟器测试包：release 模式但用公开的调试证书签名，不读取正式钥匙。正式构建不要设置。
 val debugSignedRelease = System.getenv("YH_RELEASE_DEBUG_SIGN") == "1"
+// 给人在真手机上试的包：名字和包名都另取，和手机上已经装着的那个并存。包名一样、签名不一样的话装不上，
+// 要先卸载旧的，用账户密钥登录的人一卸载就进不去了。
+val trialBuild = System.getenv("YH_TRIAL") == "1"
 // Xray 内核（官方 26.9.9 加一处补丁，见 ../core），构建前核对 SHA-256。
 val xrayAar = "libs/libv2ray.aar"
 val xrayAarSha256 = "aa646f48a03987a9ecdee5e38df9a19b445b9dd8c3e1f5d85e4a849cf81dba8b"
@@ -42,10 +45,10 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
-        manifestPlaceholders["appLabel"] = "宇海VPN"
+        manifestPlaceholders["appLabel"] = if (trialBuild) "宇海VPN 试用" else "宇海VPN"
         // 仅 CI 模拟器探测打开。正式构建不设置，活动保持禁用。
         manifestPlaceholders["vpnProbeEnabled"] = if (System.getenv("YH_VPN_PROBE") == "1") "true" else "false"
-        if (multiprotoCandidate) applicationIdSuffix = ".candidate"
+        if (multiprotoCandidate) applicationIdSuffix = if (trialBuild) ".trial" else ".candidate"
     }
 
     // 原生库在安装包里压缩存放：下载体积明显变小（官网服务器带宽有限），安装时由系统解压。

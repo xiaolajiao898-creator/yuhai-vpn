@@ -1,5 +1,5 @@
 #!/bin/bash
-# 真机 arm64-v8a release。公开调试证书签名，包名带 .candidate，可与正式版并存。
+# 真机 arm64-v8a 试用包。公开调试证书签名，包名带 .trial，和手机上已经装着的并存。
 # 不读取正式钥匙，不打开模拟器探测入口，API 只指向 https://api.yhvpn.io。
 set -euo pipefail
 
@@ -69,6 +69,7 @@ cd apps/mobile
 export YH_CANDIDATE=multiproto
 export YH_ABI=arm64-v8a
 export YH_RELEASE_DEBUG_SIGN=1
+export YH_TRIAL=1
 export YH_API_BASE="${YH_API_BASE:-https://api.yhvpn.io}"
 unset YH_VPN_PROBE || true
 mapfile -t defines < <(python3 "$root/apps/mobile/tool/release_defines.py")
@@ -105,7 +106,7 @@ if [ ! -x "${bt}aapt" ] || [ ! -x "${bt}apksigner" ]; then
   exit 1
 fi
 "${bt}aapt" dump badging "$apk" > /tmp/badging-arm64.txt
-grep -q "name='com.yuhai.yuhai_vpn.candidate'" /tmp/badging-arm64.txt
+grep -q "name='com.yuhai.yuhai_vpn.trial'" /tmp/badging-arm64.txt
 grep -q "native-code: 'arm64-v8a'" /tmp/badging-arm64.txt
 if grep -q 'application-debuggable' /tmp/badging-arm64.txt; then
   echo "release 包不应是 debuggable"
@@ -116,4 +117,4 @@ grep -q 'CN=Android Debug' /tmp/certs-arm64.txt
 python3 "$root/apps/mobile/tool/assert_baked_api.py" "$apk"
 bytes="$(stat -c%s "$apk")"
 hash="$(sha256sum "$apk" | awk '{print $1}')"
-echo "yuhai-candidate-arm64-v8a-release-debugsigned bytes=$bytes sha256=$hash"
+echo "yuhai-trial-arm64-v8a bytes=$bytes sha256=$hash"
