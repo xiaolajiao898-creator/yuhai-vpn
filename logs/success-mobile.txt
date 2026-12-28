@@ -1,0 +1,451 @@
+2026-12-28T13:25:52.1881276Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/home_test.dart: 首页文字：每种状态只说真实情况
+2026-12-28T13:25:52.2717939Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/app_pages_test.dart: 手机 390×844，light：登录后的每一页
+2026-12-28T13:25:52.7766014Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/windows_wireguard_engine_test.dart: wg dump 解析：取第一个 peer 的握手时间与收发字节
+2026-12-28T13:25:52.8130921Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/windows_wireguard_engine_test.dart: 同一身份的公钥稳定，不同身份互不相同，私钥只进密钥存储
+2026-12-28T13:25:52.8200008Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/app_pages_test.dart: 手机 390×844，dark：登录后的每一页
+2026-12-28T13:25:52.8341309Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/windows_wireguard_engine_test.dart: 安装失败会写明退出码，配置用 CRLF 且不含打不开的 IPv6
+2026-12-28T13:25:52.8388088Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/windows_wireguard_engine_test.dart: 上次没断干净 打开 App 时收掉留下的隧道服务和带钥匙的配置，只收一次
+2026-12-28T13:25:52.8443776Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/windows_wireguard_engine_test.dart: 上次没断干净 没有留下什么就不动
+2026-12-28T13:25:52.8484294Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/windows_wireguard_engine_test.dart: 上次没断干净 隧道服务装好后改成不随开机启动
+2026-12-28T13:25:52.9188949Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/app_pages_test.dart: 手机 390×844：没登录时的每一页
+2026-12-28T13:25:53.3664361Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/app_pages_test.dart: 手机 390×844，字号 2.0，light：登录后的每一页
+2026-12-28T13:25:53.3884839Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/windows_xray_engine_test.dart: Windows Xray 配置 补上 Windows TUN 字段，mtu 仍是单个数字，不改凭据
+2026-12-28T13:25:53.4020501Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/windows_xray_engine_test.dart: Windows Xray 配置 危险形状、mtu 数组和未知顶层字段一律拒绝，异常里不带凭据
+2026-12-28T13:25:53.4176070Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/windows_xray_engine_test.dart: WindowsXrayEngine 配置只进标准输入，探测成功后才算已连接，统计不另开端口
+2026-12-28T13:25:53.4218126Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/windows_xray_engine_test.dart: WindowsXrayEngine 确认连上以后域名查询只走隧道，断开和内核退出时撤掉
+2026-12-28T13:25:53.4250101Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/windows_xray_engine_test.dart: WindowsXrayEngine 探测一直失败则超时并结束进程，不报告已连接
+2026-12-28T13:25:53.4400483Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/windows_xray_engine_test.dart: WindowsXrayEngine 进程自己退出时报网络不可用
+2026-12-28T13:25:53.4450921Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/windows_xray_engine_test.dart: WindowsXrayEngine 作业纳管失败时不把配置写进进程
+2026-12-28T13:25:53.4481939Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/windows_xray_engine_test.dart: WindowsXrayEngine mtu 数组和过期资料不会启动进程
+2026-12-28T13:25:53.4614751Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/windows_xray_engine_test.dart: WindowsXrayEngine 没有 WireGuard 节点时不把 WireGuard 配置交给 xray，有节点时才委托原引擎
+2026-12-28T13:25:53.4683539Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/windows_xray_engine_test.dart: WindowsXrayEngine 电脑上没装 WireGuard 官方组件 批发线路交给随包的 xray 连，钥匙只进标准输入，探测成功才算连上
+2026-12-28T13:25:53.5037981Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/windows_xray_engine_test.dart: WindowsXrayEngine 电脑上没装 WireGuard 官方组件 自建线路用本机自己的钥匙
+2026-12-28T13:25:53.5080632Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/windows_xray_engine_test.dart: WindowsXrayEngine 电脑上没装 WireGuard 官方组件 服务器是域名时先查成 IP，IPv4 优先
+2026-12-28T13:25:53.5138757Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/windows_xray_engine_test.dart: WindowsXrayEngine 电脑上没装 WireGuard 官方组件 域名查不到时用记下的地址，也没记过就说网络有问题
+2026-12-28T13:25:53.5177743Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/windows_xray_engine_test.dart: WindowsXrayEngine 电脑上没装 WireGuard 官方组件 还在查域名时点了断开，就不再往下连
+2026-12-28T13:25:53.5212693Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/windows_xray_engine_test.dart: WindowsXrayEngine 缺少组件或没有管理员权限时准备失败
+2026-12-28T13:25:53.5307381Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/windows_xray_engine_test.dart: WindowsXrayEngine 断网保护拦着时用记下的服务器地址 没拦着时只记下服务器域名的地址，交给 xray 的配置原样不变
+2026-12-28T13:25:53.5337047Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/windows_xray_engine_test.dart: WindowsXrayEngine 断网保护拦着时用记下的服务器地址 没拦着时 WireGuard 照用资料里的 endpoint
+2026-12-28T13:25:53.5367818Z ##[endgroup]
+2026-12-28T13:25:53.5368509Z ##[group]⏭️ Skipped tests
+2026-12-28T13:25:53.5369398Z ⏭️ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/windows_xray_engine_test.dart: WindowsXrayEngine 断网保护拦着时用记下的服务器地址 拦着、查不到域名时，Xray 配置带上记下的 IP，地址和凭据不变 (skipped)
+2026-12-28T13:25:53.5370550Z ⏭️ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/windows_xray_engine_test.dart: WindowsXrayEngine 断网保护拦着时用记下的服务器地址 拦着、查不到域名时，WireGuard 的 endpoint 换成记下的 IP (skipped)
+2026-12-28T13:25:53.5413088Z ##[endgroup]
+2026-12-28T13:25:53.5413898Z ##[group]✅ Passing tests
+2026-12-28T13:25:53.5414968Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/windows_xray_engine_test.dart: WindowsXrayEngine 断网保护拦着时用记下的服务器地址 刷新线路列表时只预先查域名，IP 不查；上一轮还没查完不重复查
+2026-12-28T13:25:53.5416160Z ##[endgroup]
+2026-12-28T13:25:53.5416989Z ##[group]⏭️ Skipped tests
+2026-12-28T13:25:53.5418055Z ⏭️ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/windows_xray_engine_test.dart: WindowsXrayEngine 断网保护拦着时用记下的服务器地址 没连过的出口线路：列表刷新时预先查过，拦着时也能换成 IP (skipped)
+2026-12-28T13:25:53.5419557Z ⏭️ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/windows_xray_engine_test.dart: WindowsXrayEngine 断网保护拦着时用记下的服务器地址 没连过的批发线路：endpoint 查不到也没记过时，用列表里的服务器 IP (skipped)
+2026-12-28T13:25:53.5485022Z ##[endgroup]
+2026-12-28T13:25:53.5485837Z ##[group]✅ Passing tests
+2026-12-28T13:25:53.5486984Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/windows_xray_engine_test.dart: 连上没有：看到回答就算，不等对方挂断 收到 204，对方一直不挂断（走 Shadowsocks 就是这样）
+2026-12-28T13:25:53.7492098Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/app_pages_test.dart: 手机 390×844，字号 2.0，dark：登录后的每一页
+2026-12-28T13:25:53.7551472Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/windows_xray_engine_test.dart: 连上没有：看到回答就算，不等对方挂断 别的回答、没有回答、直接挂断都不算
+2026-12-28T13:25:53.7598586Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/windows_xray_engine_test.dart: Windows 上 Job Object 能在句柄关闭时结束子进程
+2026-12-28T13:25:53.8508563Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/app_pages_test.dart: 手机 390×844，字号 2.0：没登录时的每一页
+2026-12-28T13:25:54.3199505Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/app_pages_test.dart: 手机横屏 844×390，light：登录后的每一页
+2026-12-28T13:25:54.5014818Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/wireguard_profile_test.dart: 批发配置把接口私钥交给现有引擎，自建配置仍然不带私钥
+2026-12-28T13:25:54.5064827Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/wireguard_profile_test.dart: 只把当前设备当前节点的公开资料送往原生，校准时钟保留有效时间
+2026-12-28T13:25:54.5130470Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/wireguard_profile_test.dart: 拒绝过期、跨节点、私钥或未知字段、混入模拟协议及畸形网络配置
+2026-12-28T13:25:54.7219355Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/app_pages_test.dart: 手机横屏 844×390，dark：登录后的每一页
+2026-12-28T13:25:54.8205490Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/app_pages_test.dart: 手机横屏 844×390：没登录时的每一页
+2026-12-28T13:25:55.1762143Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/app_pages_test.dart: 平板 820×1180，light：登录后的每一页
+2026-12-28T13:25:55.4928970Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/app_pages_test.dart: 平板 820×1180，dark：登录后的每一页
+2026-12-28T13:25:55.5818410Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/app_pages_test.dart: 平板 820×1180：没登录时的每一页
+2026-12-28T13:25:55.5822105Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/settings_test.dart: 读不出来可以重试；断网保护和自动重连默认开着
+2026-12-28T13:25:55.7073820Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/settings_test.dart: 点整行都能切换，存好了才变；没存上就保持原样并提示
+2026-12-28T13:25:55.8275159Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/settings_test.dart: 安卓上有「锁屏后老是断开」：说清楚去哪里改，打不开系统设置时也有话说
+2026-12-28T13:25:55.9923710Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/settings_test.dart: 选协议：矮屏幕上滚到最后一个也能选
+2026-12-28T13:25:56.0479656Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/app_pages_test.dart: 电脑窗口 560×520：每一页
+2026-12-28T13:25:56.3925230Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/settings_test.dart: 切到深色，整个 App 马上变，重开还是深色
+2026-12-28T13:25:56.3983719Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/settings_test.dart: 编进包里的网址只认普通的 HTTPS
+2026-12-28T13:25:56.6048901Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/app_pages_test.dart: 电脑窗口 860×600：每一页
+2026-12-28T13:25:57.1526608Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/app_pages_test.dart: 电脑窗口 1080×700：每一页
+2026-12-28T13:25:57.5198681Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/keyboard_test.dart: 确认框：回车就是点主按钮
+2026-12-28T13:25:57.5977501Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/app_pages_test.dart: 电脑窗口 1920×1080：每一页
+2026-12-28T13:25:57.6094945Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/keyboard_test.dart: 确认框：Esc 是取消
+2026-12-28T13:25:57.6748487Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/keyboard_test.dart: 确认框：删除这类事，回车不算数
+2026-12-28T13:25:57.7317813Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/app_pages_test.dart: 账户状态 active：首页、我的、套餐、体检
+2026-12-28T13:25:57.7487736Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/keyboard_test.dart: 确认框：用 Tab 选到「先不换」再回车，就是不换
+2026-12-28T13:25:57.8404986Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/app_pages_test.dart: 账户状态 trial：首页、我的、套餐、体检
+2026-12-28T13:25:57.9521150Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/app_pages_test.dart: 账户状态 noPlan：首页、我的、套餐、体检
+2026-12-28T13:25:58.0707432Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/app_pages_test.dart: 账户状态 trialEnded：首页、我的、套餐、体检
+2026-12-28T13:25:58.2634076Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/app_pages_test.dart: 账户状态 expired：首页、我的、套餐、体检
+2026-12-28T13:25:58.2984783Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/keyboard_test.dart: 注册：窗口矮的时候，Tab 还是先到第三格，再到按钮
+2026-12-28T13:25:58.3758460Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/app_pages_test.dart: 账户状态 quota：首页、我的、套餐、体检
+2026-12-28T13:25:58.4897436Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/app_pages_test.dart: 账户状态 suspended：首页、我的、套餐、体检
+2026-12-28T13:25:58.5168607Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/keyboard_test.dart: 注册：被挡住的那一格出错时，会滚到看得见的地方
+2026-12-28T13:25:58.7008616Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/app_pages_test.dart: 所有接口都失败时，每一页都有重试，不崩溃
+2026-12-28T13:25:58.7623233Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/keyboard_test.dart: 登录：电脑上打开就能直接输入，手机上不自动弹键盘
+2026-12-28T13:25:58.9968114Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/app_pages_test.dart: 没有任何记录的新账户，每一页都有说明
+2026-12-28T13:25:59.5303115Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/software_device_key_test.dart: 电脑版设备密钥：SPKI 公钥可解析，签名可被验证，重置后换钥
+2026-12-28T13:25:59.9960690Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/format_test.dart: 流量：三位有效数字，按 1024 换算
+2026-12-28T13:25:59.9979812Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/format_test.dart: 时长和倒计时不出现负数
+2026-12-28T13:26:00.0002765Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/format_test.dart: 还剩多久：天、小时、分钟，快到了也不显示 0
+2026-12-28T13:26:00.0021365Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/format_test.dart: 金额不丢尾数，不加千分位
+2026-12-28T13:26:00.0053288Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/format_test.dart: 日期按本地时区；今天、昨天、更早各有说法
+2026-12-28T13:26:00.0078914Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/format_test.dart: 地址分成一样长的两行，其他长度原样
+2026-12-28T13:26:00.0111987Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/format_test.dart: 套餐换算 合每月多少、比按月买省多少，从长到短排
+2026-12-28T13:26:00.0126971Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/format_test.dart: 套餐换算 没有月卡时不编「省多少」；周卡不算每月
+2026-12-28T13:26:00.0145405Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/format_test.dart: 套餐换算 有两种等级时，只和同一种的月卡比，不虚标
+2026-12-28T13:26:00.5655977Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/credential_rules_test.dart: TRON 地址本地校验与服务端一致
+2026-12-28T13:26:00.5698040Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/credential_rules_test.dart: 密码规则
+2026-12-28T13:26:01.1688360Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/support_test.dart: 客服链接是我们自己的 Telegram，格式合法
+2026-12-28T13:26:01.1721007Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/support_test.dart: 安卓上直接唤起 Telegram：只把用户名交给系统
+2026-12-28T13:26:02.0393369Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/support_test.dart: 「我的」里能找到客服，并写出账号
+2026-12-28T13:26:02.1122282Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/support_test.dart: 没登录时只能找客服解决的错误，旁边直接有入口
+2026-12-28T13:26:02.6798607Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/checkout_test.dart: 价格都来自接口；默认选最长的，换一个价格跟着变
+2026-12-28T13:26:02.7536023Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/session_lifecycle_test.dart: 恢复沿用本机设备身份，设备替换不再换钥匙
+2026-12-28T13:26:02.7611382Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/session_lifecycle_test.dart: 密码登录沿用设备身份，40901 只轮换一次
+2026-12-28T13:26:02.7637910Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/session_lifecycle_test.dart: 设备标识在安全存储被清空后仍从普通偏好读回
+2026-12-28T13:26:02.7664177Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/session_lifecycle_test.dart: 只有安全存储里还有设备标识时会回填到普通偏好
+2026-12-28T13:26:02.7676273Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/checkout_test.dart: 后台标了推荐的，默认选它
+2026-12-28T13:26:02.7684326Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/session_lifecycle_test.dart: 设备已满但列表解析失败时仍给出上限提示
+2026-12-28T13:26:02.7706828Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/session_lifecycle_test.dart: 已登录时恢复不会破坏当前密钥、身份或会话
+2026-12-28T13:26:02.7762739Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/session_lifecycle_test.dart: 并发恢复拒绝第二次，避免请求中途重新生成设备密钥
+2026-12-28T13:26:02.8096009Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/session_lifecycle_test.dart: 40107 清理路由会话并断开连接，销毁监听后不留下回调
+2026-12-28T13:26:02.8133126Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/session_lifecycle_test.dart: 旧请求迟到的401不会清除新登录或触发失效回调
+2026-12-28T13:26:02.8174280Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/session_lifecycle_test.dart: 退出后迟到的刷新结果不会复活已注销会话
+2026-12-28T13:26:02.8228014Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/session_lifecycle_test.dart: 同时刷新共用一个请求，不重放一次性刷新令牌
+2026-12-28T13:26:02.8254260Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/session_lifecycle_test.dart: 旧账户请求返回40101时不能重试为新登录
+2026-12-28T13:26:02.8285385Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/session_lifecycle_test.dart: 旧账户请求返回40105时不能重试为新登录
+2026-12-28T13:26:02.8335261Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/session_lifecycle_test.dart: 写请求刷新途中更换登录不会重放
+2026-12-28T13:26:02.8374705Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/session_lifecycle_test.dart: 条件GET刷新途中更换登录不会重放
+2026-12-28T13:26:02.8422049Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/checkout_test.dart: 没有套餐在卖：不编价格，给兑换码入口；客服入口只在配置了时出现
+2026-12-28T13:26:02.8425984Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/session_lifecycle_test.dart: 条件GET最多刷新重试一次，持续401不会无限递归
+2026-12-28T13:26:02.9183287Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/checkout_test.dart: 加载失败可以重试
+2026-12-28T13:26:03.0687043Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/checkout_test.dart: 先要报价再下单：写清用到哪天、付多少，然后去付款页
+2026-12-28T13:26:03.2567267Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/checkout_test.dart: 余额不够时不能选余额；够的时候马上开通，去结果页
+2026-12-28T13:26:03.3709181Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/checkout_test.dart: 价格刚更新：自动重新报价，提醒看一眼，不会按旧价下单
+2026-12-28T13:26:03.3869042Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/egress_profile_test.dart: 出口连接资料 服务端形状的资料被接受，配置原样传给原生层
+2026-12-28T13:26:03.3919726Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/egress_profile_test.dart: 出口连接资料 形状不对、过期、篡改或危险配置一律拒绝
+2026-12-28T13:26:03.3955375Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/egress_profile_test.dart: 线路列表中的出口 可用出口在安卓可选，在其他平台如实标为不支持
+2026-12-28T13:26:03.3999482Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/egress_profile_test.dart: 线路列表中的出口 现网出口缺少 capacity_users 时仍可选线，人数上限按未知
+2026-12-28T13:26:03.4028647Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/egress_profile_test.dart: 线路列表中的出口 畸形出口条目整体拒绝，不静默丢弃
+2026-12-28T13:26:03.4118071Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/egress_profile_test.dart: 原生引擎的出口连接 走 connectXray，只有经出口的真实请求确认后才算已连接
+2026-12-28T13:26:03.4150716Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/egress_profile_test.dart: 原生引擎的出口连接 被系统接管时如实报错
+2026-12-28T13:26:03.4616730Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/checkout_test.dart: 网络断了：留在原地能重试，用的还是同一份报价
+2026-12-28T13:26:03.5711770Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/checkout_test.dart: 下单中连点只下一单
+2026-12-28T13:26:03.7535364Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/checkout_test.dart: 订单太多、余额突然不够，都说清楚怎么办
+2026-12-28T13:26:03.8349316Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/checkout_test.dart: 试用 还没开通又有资格：最上面是免费试用；价格照样看得到
+2026-12-28T13:26:03.9378695Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/checkout_test.dart: 试用 用过的、已经有套餐的，不再显示试用
+2026-12-28T13:26:04.4580867Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/update_policy_test.dart: 本地构建号决定可选升级、强制升级或已是最新
+2026-12-28T13:26:04.4617260Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/update_policy_test.dart: 只接受 yhvpn.io 和 api.yhvpn.io
+2026-12-28T13:26:04.4654729Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/update_policy_test.dart: 跳转后的地址也必须在允许的站点里
+2026-12-28T13:26:04.4725890Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/update_policy_test.dart: 校验不一致就删除文件
+2026-12-28T13:26:04.4752302Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/update_policy_test.dart: 校验一致才留下文件
+2026-12-28T13:26:04.7502403Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/account_test.dart: 退出账户 先断开，再告诉服务器，最后清本机；没备份密钥的要多提醒
+2026-12-28T13:26:04.8812527Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/account_test.dart: 退出账户 服务器没答应：本机登录保留，能重试
+2026-12-28T13:26:05.0074897Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/account_test.dart: 退出账户 还在等系统授权时退出：迟到的授权不会又连上
+2026-12-28T13:26:05.0869417Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/account_test.dart: 修改密码 只有地址登录的账户才有这一项
+2026-12-28T13:26:05.4204385Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/account_test.dart: 修改密码 新密码不合格不提交；旧密码不对单独提示；成功后关掉
+2026-12-28T13:26:05.4867380Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/account_test.dart: 设备 加载失败能重试；本机没有移除按钮
+2026-12-28T13:26:05.5945116Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/account_test.dart: 设备 移除要确认，成功后名额跟着变
+2026-12-28T13:26:05.6562349Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/account_test.dart: 设备 移除成功但列表没刷新出来：不会说成移除失败
+2026-12-28T13:26:05.6981687Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/onboarding_test.dart: 欢迎页：主口号、试用说明和三个入口
+2026-12-28T13:26:05.7107075Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/account_test.dart: 设备 取消了系统验证：不移除
+2026-12-28T13:26:05.7694444Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/account_test.dart: 设备 系统验证用不了：不移除
+2026-12-28T13:26:06.1757408Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/onboarding_test.dart: 注册 填错时说清哪里错，不发请求
+2026-12-28T13:26:06.2340061Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/device_label_test.dart: 设备名：有型号就用型号；以前只报了系统名的，换成能看懂的说法
+2026-12-28T13:26:06.2382057Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/device_label_test.dart: Windows 的名字和版本从系统给的一长串里取
+2026-12-28T13:26:06.4222892Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/onboarding_test.dart: 注册 成功后去首页；处理中连点只提交一次
+2026-12-28T13:26:06.6638383Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/onboarding_test.dart: 注册 地址注册过：按钮变成去登录，地址带过去
+2026-12-28T13:26:06.7670506Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/onboarding_test.dart: 登录 40113：地址或密码不对。
+2026-12-28T13:26:06.8430679Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/windows_traffic_guard_test.dart: 放行规则比拦截规则重，空名单不能假装已保护
+2026-12-28T13:26:06.8467479Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/windows_traffic_guard_test.dart: 找不到隧道网卡时不装域名规则，也不假装装上了
+2026-12-28T13:26:06.8660924Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/onboarding_test.dart: 登录 42901：试的次数太多了，请过一会儿再来。
+2026-12-28T13:26:06.9605572Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/onboarding_test.dart: 登录 40305：这个账户停用了，请联系客服。
+2026-12-28T13:26:07.0566197Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/onboarding_test.dart: 登录 断网时说网络的事，不说密码错
+2026-12-28T13:26:07.2742524Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/onboarding_test.dart: 登录 设备满了：选一台移除就能登录；关掉表示这次不登录
+2026-12-28T13:26:07.3847249Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/onboarding_test.dart: 登录 设备满了但服务端没给列表：只说明，不弹空面板
+2026-12-28T13:26:07.4262490Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/onboarding_test.dart: 登录 从注册页带来的地址已经填好，并打了勾
+2026-12-28T13:26:07.4890263Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/onboarding_test.dart: 用密钥恢复 空着不能点；成功去首页
+2026-12-28T13:26:07.5771947Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/onboarding_test.dart: 用密钥恢复 设备满了同样可以选一台移除
+2026-12-28T13:26:07.6331139Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/onboarding_test.dart: 用密钥恢复 试太多次有说明
+2026-12-28T13:26:07.6970025Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/onboarding_test.dart: 找回密码 转账说明完整：数量、地址、期限、只转 TRX
+2026-12-28T13:26:07.8364360Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/onboarding_test.dart: 找回密码 还没查到就每 6 秒自动再查；查到了直接登录
+2026-12-28T13:26:07.9195470Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/records_test.dart: 余额和账单 往下翻不丢旧账单，小数一位不少，不加千分位
+2026-12-28T13:26:08.0078524Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/onboarding_test.dart: 找回密码 点「先不等了」之后不再查
+2026-12-28T13:26:08.0149616Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/records_test.dart: 余额和账单 换了栏目，旧栏目迟到的结果不会混进来
+2026-12-28T13:26:08.0927260Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/records_test.dart: 余额和账单 失败后可以重试
+2026-12-28T13:26:08.1250125Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/onboarding_test.dart: 找回密码 等的过程中离开这一页，不再查也不报错
+2026-12-28T13:26:08.1998611Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/records_test.dart: 付款记录 没付完的能点进去；付过的不能再进付款页，但能复制哈希
+2026-12-28T13:26:08.2390472Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/onboarding_test.dart: 找回密码 地址没注册、没开放、次数太多都有说明
+2026-12-28T13:26:08.2829969Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/records_test.dart: 用量 换成 30 天之后，7 天迟到的结果和错误都不影响
+2026-12-28T13:26:08.3213015Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/onboarding_test.dart: 保存密钥：没勾选不能走，勾了才放行
+2026-12-28T13:26:08.3879326Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/records_test.dart: 用量 柱子上的数用同一个单位；点一天看那天，再点一次回到合计
+2026-12-28T13:26:08.3890801Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/onboarding_test.dart: 小屏幕弹出键盘时，主按钮跟着内容滚，输入框不被挡住
+2026-12-28T13:26:08.4321026Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/records_test.dart: 用量 没有记录：说没有用过
+2026-12-28T13:26:08.4681497Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/records_test.dart: 用量 全是 0 的记录：说没有用过
+2026-12-28T13:26:08.5405122Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/records_test.dart: 用量 失败可以重试，用的还是当前选的天数
+2026-12-28T13:26:08.5457329Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/records_test.dart: 用量 同一台设备跨天合并，移除的设备也留着；格式不对就拒绝
+2026-12-28T13:26:08.9991357Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/adopt_test.dart: 接过来以后，流量和时长接着收得到；旧代次的不收
+2026-12-28T13:26:09.0056611Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/adopt_test.dart: 还没连上时划掉的：接过来以后，连上的消息照样收得到
+2026-12-28T13:26:09.0096964Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/adopt_test.dart: 没有隧道在跑、或者原生那边答不上来：什么都不接
+2026-12-28T13:26:09.0589453Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/adopt_test.dart: 连着主界面 重新打开就是「已连接」，写着原来那条线路，也不会改动用户选的「自动」
+2026-12-28T13:26:09.0631935Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/adopt_test.dart: 连着主界面 断网保护还拦着：说清楚是哪条线路断的，给恢复的按钮
+2026-12-28T13:26:09.0670542Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/adopt_test.dart: 连着主界面 连着的时候整个 App 被清掉、VPN 也没能自己回来：说清楚，不自动连
+2026-12-28T13:26:09.0748074Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/adopt_test.dart: 连着主界面 通知栏上点了断开：界面跟着变，不会自己又连回去
+2026-12-28T13:26:09.2360189Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/tunnel_host_pins_test.dart: Xray 配置里的服务器域名 只取代理出站的域名，IP 和直连出站不算
+2026-12-28T13:26:09.2444438Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/tunnel_host_pins_test.dart: Xray 配置里的服务器域名 写进 dns.hosts，代理出站改用 Xray 自己的 DNS；地址和 SNI 不变，仍通过校验
+2026-12-28T13:26:09.2468340Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/tunnel_host_pins_test.dart: Xray 配置里的服务器域名 已有的 hosts 条目和服务端指定的解析方式不覆盖
+2026-12-28T13:26:09.2498031Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/tunnel_host_pins_test.dart: Xray 配置里的服务器域名 只有 IPv6 时写 IPv6；没有要换的域名时配置原样返回
+2026-12-28T13:26:09.2528810Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/tunnel_host_pins_test.dart: WireGuard endpoint 域名换成 IP，端口不变；IPv6 加方括号
+2026-12-28T13:26:09.2647153Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/tunnel_host_pins_test.dart: WireGuard endpoint 配置里只接受 IP 字面量的替换，其余照写资料里的 endpoint
+2026-12-28T13:26:09.2682701Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/tunnel_host_pins_test.dart: TunnelHostMemory 记下查到的地址，IPv4 在前；服务器地址是 IP 时不查
+2026-12-28T13:26:09.2713987Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/tunnel_host_pins_test.dart: TunnelHostMemory 拦着时查得到就不换，查不到才用记下的地址
+2026-12-28T13:26:09.3241531Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/tunnel_host_pins_test.dart: TunnelHostMemory 系统迟迟不答复时，等一会儿就用记下的地址
+2026-12-28T13:26:09.5690821Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/node_selection_test.dart: 重启后恢复上次选择
+2026-12-28T13:26:09.6033467Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/node_selection_test.dart: 退出后进行中的读取不能把线路写回来
+2026-12-28T13:26:09.9598725Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/real_connection_test.dart: 真实连接顺序为原生公钥、签名幂等上传、本人配置、原生握手
+2026-12-28T13:26:09.9732143Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/real_connection_test.dart: 公钥返回前取消、改线路或退出，都不会上传公钥或连接
+2026-12-28T13:26:09.9798457Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/real_connection_test.dart: 材料返回途中换账户不能连接，旧账户公钥不会上传到新账户
+2026-12-28T13:26:09.9919300Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/real_connection_test.dart: 配置响应期间取消连接，迟到材料不能启动隧道
+2026-12-28T13:26:10.0047492Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/real_connection_test.dart: 套餐错误准确报告且不进入原生连接
+2026-12-28T13:26:10.0088821Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/real_connection_test.dart: 用户明确选用尚未实现的协议不会偷偷改为 WireGuard
+2026-12-28T13:26:10.1960057Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/auto_select_test.dart: 只有出口时自动选择仍然可用
+2026-12-28T13:26:10.1983060Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/auto_select_test.dart: 自动选择优先测速成功的节点，否则选推荐出口
+2026-12-28T13:26:10.5334969Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/api_redirect_test.dart: 307 cannot forward a signed recovery body to another endpoint
+2026-12-28T13:26:10.7249407Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/tray_test.dart: 图标和菜单只说真实状态；连着、正在连、网络被拦着时关窗口只是收起来
+2026-12-28T13:26:11.1520488Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/session_guard_test.dart: 退避到 30 秒封顶，卡死探测认得出
+2026-12-28T13:26:11.1537223Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/session_guard_test.dart: 探测没通，但这几秒里走了很多流量：线路是活的
+2026-12-28T13:26:11.1571959Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/session_guard_test.dart: 国家相同才算同一地区，空国家才退回地区名
+2026-12-28T13:26:11.1597367Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/session_guard_test.dart: 保护开着且不自动重连时只黑洞，不恢复本地网络
+2026-12-28T13:26:11.1625058Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/session_guard_test.dart: 前两次重试当前线路，之后换同国未满载线路
+2026-12-28T13:26:11.1642980Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/session_guard_test.dart: 确定设备有网时只重试一次就换；隔多久再试只看一共试了几次
+2026-12-28T13:26:11.1660521Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/session_guard_test.dart: 同一地区没有线路时不跨境，网络变化先重试当前线路
+2026-12-28T13:26:11.1676996Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/session_guard_test.dart: WorldVPN 认不出地名的线路（ZZ / OTHER）不算同一地区，只重试当前线路
+2026-12-28T13:26:11.1700734Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/session_guard_test.dart: 换线先挑这一轮没试过的，同种线路优先，全试过再回头
+2026-12-28T13:26:11.1727408Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/session_guard_test.dart: 保护没装上时不说已保护
+2026-12-28T13:26:11.6339371Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/api_config_test.dart: release rejects development addresses and ambiguous API URLs
+2026-12-28T13:26:11.6373943Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/api_config_test.dart: debug cleartext is limited to exact development loopback hosts
+2026-12-28T13:26:12.0867532Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/tray_test.dart: 和 Windows 窗口配合 从菜单连接、断开，图标上的状态跟着走，相同的不重复发
+2026-12-28T13:26:12.1238991Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/native_vpn_engine_test.dart: 原生接收配置不等于已连接，只有当前身份和本次握手可置已连接
+2026-12-28T13:26:12.1283519Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/native_vpn_engine_test.dart: 断开后再连不接受旧代事件或统计，原生故障信息不透传配置
+2026-12-28T13:26:12.1331904Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/native_vpn_engine_test.dart: 原生引擎拒绝模拟配置，探测返回真实原生结果
+2026-12-28T13:26:12.2794193Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/native_vpn_engine_test.dart: 握手超时触发真实断开并报告失败，迟到握手无效
+2026-12-28T13:26:12.2936569Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/native_vpn_engine_test.dart: 重建原生引擎后代次仍递增
+2026-12-28T13:26:12.2977198Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/native_vpn_engine_test.dart: 断开等待原生完成，等待期间迟到握手不能恢复 connected
+2026-12-28T13:26:12.3071636Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/native_vpn_engine_test.dart: generation 分配有间隙时握手超时仍必须上报
+2026-12-28T13:26:12.5033962Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/tray_test.dart: 和 Windows 窗口配合 连着的时候从菜单退出：先断开，再关程序
+2026-12-28T13:26:12.7915430Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/tray_test.dart: 和 Windows 窗口配合 套餐到期时点菜单里的「连接」：打开窗口说明，不去连
+2026-12-28T13:26:13.2518091Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/network_epoch_test.dart: 隧道网卡不计入网络切换
+2026-12-28T13:26:13.7531951Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/connection_guard_test.dart: 不支持原生 VPN 的平台没有模拟引擎，也不会产生假的延迟
+2026-12-28T13:26:13.7756997Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/connection_guard_test.dart: 手选线路用于演示配置，自动模式选择本次测速最快线路
+2026-12-28T13:26:13.8012323Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/connection_guard_test.dart: 延迟全部失败时按服务端顺序试连，失败再试下一条，最多 3 条
+2026-12-28T13:26:13.8087302Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/connection_guard_test.dart: 第二次核对发现节点下线不能连接，真实协议也不能送入模拟引擎
+2026-12-28T13:26:13.8135534Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/connection_guard_test.dart: 取消和销毁后迟到的权限结果不能重新连接
+2026-12-28T13:26:13.8166073Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/connection_guard_test.dart: 权限等待期间更换线路，旧选择不会建立连接
+2026-12-28T13:26:13.9465093Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/connection_guard_test.dart: 旧模拟握手不能抢先完成新连接，销毁后无迟到回调
+2026-12-28T13:26:13.9655685Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/connection_guard_test.dart: 握手超时换同一地区的下一条，不跨地区
+2026-12-28T13:26:13.9740575Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/connection_guard_test.dart: 连续 3 条线路握手都超时，提示当前网络可能拦截了 UDP
+2026-12-28T13:26:13.9754725Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/connection_guard_test.dart: 模拟引擎明确拒绝真实协议
+2026-12-28T13:26:14.2858379Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/shell_test.dart: 手机：三个入口来回切，搜索的内容还在；再点一次当前入口回到开头
+2026-12-28T13:26:14.5208586Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/shell_test.dart: 手机：二级页面盖住底部入口，返回后还在原来那一页
+2026-12-28T13:26:14.6152254Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/api_address_memory_test.dart: 查得到域名时照常按域名连接，并记下查到的地址
+2026-12-28T13:26:14.6252201Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/api_address_memory_test.dart: 查不到域名时，用上次记下的地址直连
+2026-12-28T13:26:14.6302427Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/api_address_memory_test.dart: 没记下地址时查不到域名，和原来一样报错
+2026-12-28T13:26:14.7085574Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/shell_test.dart: 手机：直接打开二级页面时，返回键回到首页，不会退出
+2026-12-28T13:26:14.7424125Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/api_address_memory_test.dart: 已记得地址、系统迟迟不答复时，等一会儿就改用记下的地址
+2026-12-28T13:26:14.7579719Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/api_address_memory_test.dart: 记下的地址 IPv4 在前，连不上就换下一个
+2026-12-28T13:26:14.7681555Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/api_address_memory_test.dart: 网址本身是 IP 时不查域名
+2026-12-28T13:26:14.7756793Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/api_address_memory_test.dart: 经代理时直接连代理，不查域名
+2026-12-28T13:26:14.9818338Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/api_address_memory_test.dart: 连接超时时会取消正在进行的连接
+2026-12-28T13:26:15.0186534Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/api_address_memory_test.dart: ApiClient 传入后，请求经过它连接
+2026-12-28T13:26:15.2966702Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/shell_test.dart: 电脑：左侧导航一直在，哪一页就亮哪一项
+2026-12-28T13:26:15.5535896Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/app_version_test.dart: 版本号拼成「版本名+构建号」，只留可打印字符，最多 32 位
+2026-12-28T13:26:15.5570983Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/app_version_test.dart: 构建号取 + 后面的数字，取不到为 0
+2026-12-28T13:26:15.5737097Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/app_version_test.dart: 没有覆盖时不再冒充 1.0.0+100
+2026-12-28T13:26:15.6128852Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/shell_test.dart: 电脑窗口拖窄：换成底部入口，拖宽又回来，停在同一页
+2026-12-28T13:26:15.8031458Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/shell_test.dart: 地址不存在时能回首页；会话没了立刻回到欢迎页
+2026-12-28T13:26:16.4303585Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/connection_recovery_test.dart: 卡死两次后重连当前线路，只有断开才放开网络
+2026-12-28T13:26:16.4440280Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/connection_recovery_test.dart: 同一线路连续失败后切到同一国家的另一条
+2026-12-28T13:26:16.4483003Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/connection_recovery_test.dart: 网络切换先重连当前线路
+2026-12-28T13:26:16.4515649Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/connection_recovery_test.dart: 关闭自动重连时只拦住流量，不自己重连
+2026-12-28T13:26:16.4601183Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/connection_recovery_test.dart: 重连时取线路失败也按退避继续重试，服务端恢复后连上，期间一直拦着
+2026-12-28T13:26:16.4641125Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/connection_recovery_test.dart: 有一次没通，三秒后再探：通了就当没事，还不通就重连
+2026-12-28T13:26:16.4719841Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/connection_recovery_test.dart: 正在下大文件，探测排不上队：不算断
+2026-12-28T13:26:16.4776793Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/connection_recovery_test.dart: 手机自己没网：隧道留着等，网络回来马上接着用，不重连
+2026-12-28T13:26:16.4815519Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/connection_recovery_test.dart: 网络刚回来那一下还没探通，下一下通了：界面改回已连接
+2026-12-28T13:26:16.4872448Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/connection_recovery_test.dart: 网络回来了，线路还是不通：这时才重连
+2026-12-28T13:26:16.4907582Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/connection_recovery_test.dart: 换了网络，隧道自己接得上（安卓）：马上探一次，不拆不重连
+2026-12-28T13:26:16.4976771Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/connection_recovery_test.dart: 网络整个没了再回来（安卓）：隧道一直留着，回来就接着用
+2026-12-28T13:26:16.5017998Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/connection_recovery_test.dart: 重连的时候手机没网：不白试，不换线路；网一回来马上连原来那条
+2026-12-28T13:26:16.5081283Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/connection_recovery_test.dart: 退避等到一半换了网络：不等了，马上连
+2026-12-28T13:26:16.5178719Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/connection_recovery_test.dart: 我们的服务器没回应，不怪线路：不换；一直连不上服务器，每分钟还是试一次
+2026-12-28T13:26:16.5217630Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/connection_recovery_test.dart: 手机有网，重连一次还是不通：换同一国家的下一条
+2026-12-28T13:26:16.5282418Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/connection_recovery_test.dart: 自动选择：最快的那条没有回应，自己换一条，不用再点
+2026-12-28T13:26:16.5334525Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/connection_recovery_test.dart: 自动选择：哪条都没有回应，试三次就停下来说清楚
+2026-12-28T13:26:16.5372923Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/connection_recovery_test.dart: 自动选择换到一半点了取消：停下，网络放开
+2026-12-28T13:26:16.5419501Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/connection_recovery_test.dart: 自动选择：用着的那条没了回应，直接换下一条；过一会儿换了网络再从头挑
+2026-12-28T13:26:16.5446078Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/connection_recovery_test.dart: 自己点的线路没有回应：不擅自换
+2026-12-28T13:26:16.5466960Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/connection_recovery_test.dart: 回到前台马上探一次；没连着的时候不探
+2026-12-28T13:26:16.5489186Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/connection_recovery_test.dart: 系统撤掉 VPN 后不自动重连
+2026-12-28T13:26:16.5524576Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/connection_recovery_test.dart: 连着换线：先拦住再连新的，中间没有断开过
+2026-12-28T13:26:16.5554586Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/connection_recovery_test.dart: 换线没连上：接着拦，也照实说，点断开才放开
+2026-12-28T13:26:16.5575716Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/connection_recovery_test.dart: 换线途中点了断开：不留下拦截
+2026-12-28T13:26:16.5599873Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/connection_recovery_test.dart: 断网保护关着时换线：先断开再连
+2026-12-28T13:26:16.5652710Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/connection_recovery_test.dart: 引擎没连上时替用户拦住了流量：界面要知道
+2026-12-28T13:26:16.5680982Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/connection_recovery_test.dart: 还没连上就失败时不会进入重连循环
+2026-12-28T13:26:17.0418016Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/preview_lab_test.dart: 没有实测台参数时还是示例数据
+2026-12-28T13:26:17.0547600Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/preview_lab_test.dart: 线路和连接材料能过正式的校验
+2026-12-28T13:26:17.0564049Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/preview_lab_test.dart: 诊断记下来给测试脚本看，别的接口不管
+2026-12-28T13:26:17.8141474Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/mock_vpn_engine_test.dart: connect → connected → disconnect
+2026-12-28T13:26:18.0594961Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/mock_vpn_engine_test.dart: probe is stable per host
+2026-12-28T13:26:18.2848013Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/pay_page_test.dart: 地址签名对得上：显示地址、二维码和「已核验」，二维码里只有地址
+2026-12-28T13:26:18.5768069Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/pay_page_test.dart: 签名对不上：地址、二维码、数量一个都不显示，也不说在等转账
+2026-12-28T13:26:18.6913250Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/auth_failure_test.dart: 配置错误和网络错误使用不同提示
+2026-12-28T13:26:18.7031861Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/auth_failure_test.dart: 异常写入本地日志，日志里没有口令
+2026-12-28T13:26:18.8383630Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/pay_page_test.dart: 签名用的钥匙不认识：同样不显示地址
+2026-12-28T13:26:19.1066919Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/pay_page_test.dart: 没带签名：照常显示，但提醒去官方渠道核对
+2026-12-28T13:26:19.1362668Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/tunnel_dns_test.dart: 问一个域名：请求和回答都按标准来
+2026-12-28T13:26:19.1386884Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/tunnel_dns_test.dart: 别人的回答、半截的回答、乱来的内容：不当真，也不出错
+2026-12-28T13:26:19.3678271Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/pay_page_test.dart: 没带签名、包里也没有公钥：不乱提醒
+2026-12-28T13:26:19.6165113Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/pay_page_test.dart: 服务端没给地址：不显示空白，直接说先别转
+2026-12-28T13:26:19.7485369Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/tunnel_dns_test.dart: 真的发一次 头一个丢了会再问
+2026-12-28T13:26:19.9281536Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/pay_page_test.dart: 数量显示全部小数，复制的也是同一个数
+2026-12-28T13:26:21.2537206Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/tunnel_dns_test.dart: 真的发一次 一直没人答：到时间就算了
+2026-12-28T13:26:21.2582610Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/tunnel_dns_test.dart: 真的发一次 隧道网卡还没建好：马上返回，不等
+2026-12-28T13:26:21.7421863Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/address_proof_test.dart: verify signed address; reject tampered / expired / unknown key
+2026-12-28T13:26:22.3016937Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/check_test.dart: 结论只报最要紧的一个 从近到远：没网、域名、服务器、账户、线路、UDP
+2026-12-28T13:26:22.3034511Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/check_test.dart: 结论只报最要紧的一个 服务器连得上，就不怪公共地址或域名
+2026-12-28T13:26:22.3052446Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/check_test.dart: 结论只报最要紧的一个 不能测线路、线路都不走 UDP 时，不冤枉网络
+2026-12-28T13:26:22.3069221Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/check_test.dart: 结论只报最要紧的一个 UDP 被拦：有 TCP 线路就给换线按钮，没有就让换网络
+2026-12-28T13:26:22.3077177Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/pay_page_test.dart: 到时间了服务端还没改状态：也马上收起地址
+2026-12-28T13:26:22.3090692Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/check_test.dart: 结论只报最要紧的一个 账户问题各有各的办法；停用的给客服
+2026-12-28T13:26:22.3109208Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/check_test.dart: 结论只报最要紧的一个 已经连上时先看隧道，其他项不会误报
+2026-12-28T13:26:22.3129541Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/check_test.dart: STUN 报文 请求是 20 字节，带固定的魔数和编号
+2026-12-28T13:26:22.3146550Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/check_test.dart: STUN 报文 只认对这次请求的成功回应
+2026-12-28T13:26:22.5638843Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/pay_page_test.dart: 倒计时按服务器时间算，手机时间不准也没关系
+2026-12-28T13:26:22.8154446Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/pay_page_test.dart: CONFIRMING ：不再显示地址，也不能取消
+2026-12-28T13:26:23.0675955Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/pay_page_test.dart: PAID ：不再显示地址，也不能取消
+2026-12-28T13:26:23.2739016Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/check_test.dart: 体检页 都好：给「现在就连」，点了就去首页并开始连
+2026-12-28T13:26:23.3231845Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/pay_page_test.dart: EXPIRED ：不再显示地址，也不能取消
+2026-12-28T13:26:23.4254305Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/check_test.dart: 体检页 没网：四项都查完，只说一个原因
+2026-12-28T13:26:23.5850094Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/pay_page_test.dart: CANCELLED ：不再显示地址，也不能取消
+2026-12-28T13:26:23.6718642Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/check_test.dart: 体检页 UDP 被拦：换 TCP 线路会选中那条线再连
+2026-12-28T13:26:23.8359889Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/pay_page_test.dart: PENDING EXCEPTION_REVIEW：不再显示地址，也不能取消
+2026-12-28T13:26:23.8667840Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/check_test.dart: 体检页 账户到期：说清是账户的事，带去续费
+2026-12-28T13:26:24.0315360Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/check_test.dart: 体检页 连着的时候查的是隧道
+2026-12-28T13:26:24.0918816Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/pay_page_test.dart: 每 3 秒查一次，带上次的标记；上一次没回来就不再发
+2026-12-28T13:26:24.3448000Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/pay_page_test.dart: 有了结果就停止查询
+2026-12-28T13:26:24.6266732Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/pay_page_test.dart: 第一次就加载失败：给重试；已经有订单时断网不打扰
+2026-12-28T13:26:24.9162315Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/pay_page_test.dart: 开通之后去结果页
+2026-12-28T13:26:25.2090432Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/invite_test.dart: 有链接就发链接，没有就发邀请码；数字照服务端给的写
+2026-12-28T13:26:25.3039033Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/pay_page_test.dart: 取消要先确认；说清楚转过账就别取消
+2026-12-28T13:26:25.5282328Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/invite_test.dart: 奖励没开放：照样能绑，但说清楚现在不发奖励
+2026-12-28T13:26:25.5984526Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/pay_page_test.dart: 取消失败：留在原地，地址还在
+2026-12-28T13:26:25.6176225Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/invite_test.dart: DISABLED：不给输入框，说明为什么
+2026-12-28T13:26:25.7025235Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/invite_test.dart: EXPIRED：不给输入框，说明为什么
+2026-12-28T13:26:25.7763273Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/invite_test.dart: BOUND：不给输入框，说明为什么
+2026-12-28T13:26:25.8318922Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/invite_test.dart: PAID：不给输入框，说明为什么
+2026-12-28T13:26:25.8868908Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/invite_test.dart: BLOCKED：不给输入框，说明为什么
+2026-12-28T13:26:26.0245044Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/invite_test.dart: 点了「粘贴」才读剪贴板；绑定前必须再确认一次
+2026-12-28T13:26:26.0957607Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/diagnostic_outbox_test.dart: 发得出去就不进发件箱，请求体带线路、国家和耗时
+2026-12-28T13:26:26.1056267Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/diagnostic_outbox_test.dart: 发不出去先存着，之后按先后补发并注明原发生时间
+2026-12-28T13:26:26.1100163Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/diagnostic_outbox_test.dart: 补发遇到失败就停，剩下的留到下次；别的账户的直接丢
+2026-12-28T13:26:26.1120701Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/diagnostic_outbox_test.dart: 「连上了」的上报发不出去就算了，不占发件箱
+2026-12-28T13:26:26.1183211Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/diagnostic_outbox_test.dart: 最多存 20 条、只留 3 天，坏数据当空
+2026-12-28T13:26:26.1706192Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/invite_test.dart: 剪贴板慢了，不会盖掉手动输入的内容
+2026-12-28T13:26:26.3658446Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/invite_test.dart: 没确认绑上时重试用同一个编号，换了码才换编号
+2026-12-28T13:26:26.4978435Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/invite_test.dart: 40402：没有这个邀请码，请核对后再填
+2026-12-28T13:26:26.6424182Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/invite_test.dart: 40903：这个账户已经填过邀请码了
+2026-12-28T13:26:26.7269214Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/node_refresh_test.dart: 批发线路用 w 编号，不改现有节点解析
+2026-12-28T13:26:26.7308121Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/node_refresh_test.dart: 信号按探测耗时分档，不表示带宽
+2026-12-28T13:26:26.7504686Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/node_refresh_test.dart: 节点不完整、重复、假协议和混合可用状态拒绝；空列表保留
+2026-12-28T13:26:26.7575473Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/node_refresh_test.dart: 测速按国家抽样、并发4条，只测可用线路
+2026-12-28T13:26:26.7733680Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/node_refresh_test.dart: 取消不再调度剩余线路，超时和负延迟不能显示成功
+2026-12-28T13:26:26.7778776Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/node_refresh_test.dart: 按国家分散抽样，附近国家排在前面
+2026-12-28T13:26:26.7852326Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/invite_test.dart: 40904：过了期限，或者已经付过款，不能再填
+2026-12-28T13:26:26.8974643Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/invite_test.dart: 42201：不能填自己的邀请码
+2026-12-28T13:26:27.0042890Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/invite_test.dart: 40304：现在不能填，请稍后再看
+2026-12-28T13:26:27.1015426Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/invite_test.dart: 42901：试得太快了，请过一会儿再来
+2026-12-28T13:26:27.2482561Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/invite_test.dart: 提交中不能连点；绑好之后刷新失败，仍然说绑好了
+2026-12-28T13:26:27.3508732Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/invite_test.dart: 格式不对、填自己的码，都到不了确认那一步
+2026-12-28T13:26:27.4015313Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/stage_test.dart: 艾丽的动作文件 idle：头写得对，首尾和中间的帧都能解出来，大小一致
+2026-12-28T13:26:27.4026334Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/invite_test.dart: 奖励记录 没有就说没有，不写 0 USDT
+2026-12-28T13:26:27.4318574Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/stage_test.dart: 艾丽的动作文件 hi：头写得对，首尾和中间的帧都能解出来，大小一致
+2026-12-28T13:26:27.4488213Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/invite_test.dart: 奖励记录 活动信息读不到，也能看以前的奖励
+2026-12-28T13:26:27.4692120Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/stage_test.dart: 艾丽的动作文件 look：头写得对，首尾和中间的帧都能解出来，大小一致
+2026-12-28T13:26:27.4956532Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/stage_test.dart: 艾丽的动作文件 start：头写得对，首尾和中间的帧都能解出来，大小一致
+2026-12-28T13:26:27.5165158Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/stage_test.dart: 艾丽的动作文件 run：头写得对，首尾和中间的帧都能解出来，大小一致
+2026-12-28T13:26:27.5221174Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/invite_test.dart: 奖励记录 下一页去重；审核中的不写成已发放
+2026-12-28T13:26:27.5321685Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/invite_test.dart: 奖励记录 状态和数值：冻结中的不冒充到账
+2026-12-28T13:26:27.5327554Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/invite_test.dart: 邀请码只认 6 位指定字符和固定的分享写法
+2026-12-28T13:26:27.5358385Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/invite_test.dart: 奖励开关默认关，不影响能不能绑
+2026-12-28T13:26:27.5499004Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/stage_test.dart: 艾丽的动作文件 arrive：头写得对，首尾和中间的帧都能解出来，大小一致
+2026-12-28T13:26:27.5677971Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/stage_test.dart: 艾丽的动作文件 bye：头写得对，首尾和中间的帧都能解出来，大小一致
+2026-12-28T13:26:27.5890274Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/stage_test.dart: 艾丽的动作文件 stop：头写得对，首尾和中间的帧都能解出来，大小一致
+2026-12-28T13:26:27.5956239Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/invite_test.dart: 奖励记录的入口
+2026-12-28T13:26:27.6107671Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/stage_test.dart: 艾丽的动作文件 oops：头写得对，首尾和中间的帧都能解出来，大小一致
+2026-12-28T13:26:27.6290658Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/stage_test.dart: 艾丽的动作文件 think：头写得对，首尾和中间的帧都能解出来，大小一致
+2026-12-28T13:26:27.6434153Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/stage_test.dart: 艾丽的动作文件 start_1：头写得对，首尾和中间的帧都能解出来，大小一致
+2026-12-28T13:26:27.6590855Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/stage_test.dart: 艾丽的动作文件 bye_1：头写得对，首尾和中间的帧都能解出来，大小一致
+2026-12-28T13:26:27.6837842Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/stage_test.dart: 艾丽的动作文件 start_2：头写得对，首尾和中间的帧都能解出来，大小一致
+2026-12-28T13:26:27.6986708Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/stage_test.dart: 艾丽的动作文件 bye_2：头写得对，首尾和中间的帧都能解出来，大小一致
+2026-12-28T13:26:27.7156995Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/stage_test.dart: 艾丽的动作文件 start_3：头写得对，首尾和中间的帧都能解出来，大小一致
+2026-12-28T13:26:27.7392867Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/stage_test.dart: 艾丽的动作文件 bye_3：头写得对，首尾和中间的帧都能解出来，大小一致
+2026-12-28T13:26:27.7546148Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/stage_test.dart: 艾丽的动作文件 start_4：头写得对，首尾和中间的帧都能解出来，大小一致
+2026-12-28T13:26:27.7707350Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/stage_test.dart: 艾丽的动作文件 bye_4：头写得对，首尾和中间的帧都能解出来，大小一致
+2026-12-28T13:26:27.7912093Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/stage_test.dart: 艾丽的动作文件 动得快的地方一秒 60 帧，动得慢的地方也不少于 15 帧
+2026-12-28T13:26:27.7980212Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/stage_test.dart: 艾丽的动作文件 待机的每一刻都写了接几号开头，那几段都在
+2026-12-28T13:26:27.8253826Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/stage_test.dart: 艾丽的动作文件 循环一圈回到开头时告诉外面一次，换成别的动作不会多走
+2026-12-28T13:26:27.8327785Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/stage_test.dart: 艾丽的动作文件 不循环的动作播完有下一段可接，接的时间点在那一段里面
+2026-12-28T13:26:27.8679044Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/stage_test.dart: 艾丽的动作文件 每一帧都有两只脚的影子位置；跑起来的地面速度接得上，不会突然变快变慢
+2026-12-28T13:26:27.8737357Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/stage_test.dart: 艾丽的动作文件 站着的时候没连上：跳过开头的刹停，不会突然跑两步
+2026-12-28T13:26:28.1685695Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/stage_test.dart: 艾丽的动作文件 播放：到点换帧，播完自动接下一段，换动作不闪空
+2026-12-28T13:26:28.1814606Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/stage_test.dart: 艾丽的动作文件 素材缺了不会报错，画面保持原样
+2026-12-28T13:26:28.1864750Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/stage_test.dart: 没有显卡加速的机器 头几帧慢不算；量够了就定下来，不再改
+2026-12-28T13:26:28.1896260Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/stage_test.dart: 没有显卡加速的机器 知道用了多少 CPU 的：看每画一帧用掉多少，连着三轮才定
+2026-12-28T13:26:28.2122402Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/egress_auto_connect_test.dart: 只有出口时自动连接调用出口接口
+2026-12-28T13:26:28.2203631Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/egress_auto_connect_test.dart: 没有套餐时自动连接说明要购买或兑换
+2026-12-28T13:26:28.2272704Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/egress_auto_connect_test.dart: 有套餐但没有线路时不是套餐错误
+2026-12-28T13:26:28.6799801Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/tokens_test.dart: 浅色：正文、次要、更次要都看得清
+2026-12-28T13:26:28.6816769Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/tokens_test.dart: 浅色：带颜色的字和它的浅底配得上
+2026-12-28T13:26:28.6829655Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/tokens_test.dart: 深色：正文、次要、更次要都看得清
+2026-12-28T13:26:28.6843676Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/tokens_test.dart: 深色：带颜色的字和它的浅底配得上
+2026-12-28T13:26:28.6857493Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/tokens_test.dart: 主按钮的字压在青柠上
+2026-12-28T13:26:28.6873110Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/tokens_test.dart: 首页的字压在天空上，天空每一段都要够
+2026-12-28T13:26:29.1569711Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/lines_test.dart: 分组和排序 没测过延迟：能用的在前，线路多的在前，用不了的放最后
+2026-12-28T13:26:29.1583392Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/lines_test.dart: 分组和排序 测过延迟：按快慢排，没响应的靠后
+2026-12-28T13:26:29.1601910Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/lines_test.dart: 分组和排序 点国家：先挑没满的，再比延迟，再看推荐
+2026-12-28T13:26:29.1631002Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/lines_test.dart: 分组和排序 「离你近」只按时区估；地区太少就不分
+2026-12-28T13:26:29.8755641Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/lines_test.dart: 点国家就选中里面最快的一条；用不了的点不动
+2026-12-28T13:26:30.0812553Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/lines_test.dart: 搜索：国家、城市、英文名都行；没有就说没有
+2026-12-28T13:26:30.2456926Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/lines_test.dart: 收藏会保存，并出现在「常用」
+2026-12-28T13:26:30.4020809Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/lines_test.dart: 刷新之后，迟到的测速结果不算数；加载失败能重试
+2026-12-28T13:26:30.4797423Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/lines_test.dart: 第一次就加载失败：有重试
+2026-12-28T13:26:30.5422370Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/lines_test.dart: 看着这一页时每 30 秒核对一次，关掉就停
+2026-12-28T13:26:30.7020549Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/lines_test.dart: 连着的时候换线路，先问一声，确认了才换
+2026-12-28T13:26:30.7938318Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/lines_test.dart: 断网保护开着时换线路：说清楚流量会先拦住
+2026-12-28T13:26:30.8699195Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/lines_test.dart: 需要更高套餐的线路，点了去套餐页
+2026-12-28T13:26:30.9463268Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/lines_test.dart: 还没开通时不说「升级」：写开通后就能用，点了给出试用入口
+2026-12-28T13:26:31.0146358Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/lines_test.dart: 套餐到期时写续费后就能用
+2026-12-28T13:26:31.8150036Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/lines_test.dart: 领了试用之后，线路马上重新取，不等下一次定时刷新
+2026-12-28T13:26:32.7887374Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/stage_test.dart: 没有显卡加速的机器 一般的机器站着的时候也在动
+2026-12-28T13:26:37.3596565Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/stage_test.dart: 没有显卡加速的机器 站着的时候停住不动，点连接照样跑起来
+2026-12-28T13:26:37.3662626Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/stage_test.dart: 星球 每个国家的落脚点都在地球上，每面国旗都随包
+2026-12-28T13:26:37.3684179Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/stage_test.dart: 星球 转到东京，东京就在艾丽脚下；转的过程不走样
+2026-12-28T13:26:37.3703159Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/stage_test.dart: 星球 她站的位置挪了，脚下还是同一块地
+2026-12-28T13:26:37.3721126Z ✅ /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/test/stage_test.dart: 星球 面板变高：没挡住脚就不动；要挡住了，人往上挪、缩小一点，头顶不会顶上去
+2026-12-28T13:26:37.3897050Z ##[endgroup]
+2026-12-28T13:26:37.3897206Z 
+2026-12-28T13:26:37.3901666Z 🎉 466 tests passed, 4 skipped.
+2026-12-28T13:26:37.4449005Z Post job cleanup.
+2026-12-28T13:26:37.4504924Z Post job cleanup.
+2026-12-28T13:26:37.5143163Z [command]/usr/bin/git version
+2026-12-28T13:26:37.5159578Z git version 2.56.1
+2026-12-28T13:26:37.5187210Z Temporarily overriding HOME='/home/runner/work/_temp/59d7bbc2-97d2-4d22-9872-f8ea619a330e' before making global git config changes
+2026-12-28T13:26:37.5189071Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-28T13:26:37.5189930Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/yuhai-vpn/yuhai-vpn
+2026-12-28T13:26:37.5216105Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-28T13:26:37.5239608Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-28T13:26:37.5430177Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-28T13:26:37.5445119Z http.https://github.com/.extraheader
+2026-12-28T13:26:37.5452139Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-28T13:26:37.5472721Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-28T13:26:37.5667748Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-28T13:26:37.5689291Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-28T13:26:37.5978931Z Cleaning up orphan processes
+2026-12-28T13:26:37.6230271Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
