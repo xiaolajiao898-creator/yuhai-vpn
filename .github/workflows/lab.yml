@@ -1,0 +1,34 @@
+# 编一次安卓内核，放到 core/libv2ray-26.9.9-yh1 分支。只在 test/lab-* 分支上跑，不发版。
+name: lab
+on: { push: { branches: ['test/lab-*'] } }
+permissions: { contents: write }
+jobs:
+  aar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: '1.27.5', cache: false }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - run: |
+          set -euo pipefail
+          sdk="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          yes | "$sdk/cmdline-tools/latest/bin/sdkmanager" --install "ndk;29.0.14206865" > /dev/null || true
+          test -d "$sdk/ndk/29.0.14206865"
+          export ANDROID_HOME="$sdk" ANDROID_NDK_HOME="$sdk/ndk/29.0.14206865"
+          bash build-libv2ray.sh libv2ray.aar
+          mkdir x && cd x && unzip -q ../libv2ray.aar && find . -type f | xargs ls -l
+          for f in jni/*/libgojni.so; do echo "$f"; readelf -lW "$f" | grep LOAD; done
+          cd .. && sha256sum libv2ray.aar | tee libv2ray.aar.sha256
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          set -euo pipefail
+          b=core/libv2ray-26.9.9-yh1
+          mkdir pub && cp libv2ray.aar libv2ray.aar.sha256 xray-wireguard-recovery.patch build-libv2ray.sh pub/
+          cd pub && git init -q -b main
+          printf '# 安卓用的 Xray 内核\n\n官方 v26.9.9（XTLS/Xray-core 52a412d、2dust/AndroidLibXrayLite d0c6c4a）加一处补丁，由 build-libv2ray.sh 在 GitHub Actions 里编译。\n许可：Xray-core 是 MPL-2.0，AndroidLibXrayLite 是 LGPL-3.0。\n' > README.md
+          git add -A
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -q -m "libv2ray 26.9.9，加 WireGuard 上传卡死的补丁"
+          git push -q -f "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" "HEAD:refs/heads/$b"
