@@ -469,10 +469,15 @@ class Tunnel:
         if internet:
             got = fetch(self.web, 12)
             assert got and got.startswith("204"), f"经隧道解析域名、上网不行：{got!r}"
-            t = time.time()
-            with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(f"http://{L.MARK}/big?mb=60", timeout=60) as f:
-                n = sum(len(x) for x in iter(lambda: f.read(1 << 18), b""))
-            extra = f"，域名和上网正常，约 {n * 8 / 1e6 / (time.time() - t):.0f} Mbps"
+            # 测试机没有显卡，动画靠 CPU 画，会和隧道抢；下载的时候把窗口收起来。
+            # WireGuard 那条的数字受测试服务器限制（它自己也是 xray），换成官方服务器能到 700 Mbps 以上。
+            u32.ShowWindow(Window.handle(), 6)
+            down = subprocess.run(["curl.exe", "-s", "-o", "NUL", "--noproxy", "*", "-m", "60", "-w", "%{size_download} %{speed_download}",
+                                   f"http://{L.MARK}/big?mb=60"], capture_output=True, text=True).stdout.split()
+            Window.front()
+            n = int(down[0])
+            assert n == 60 << 20, f"没下完：{down}"
+            extra = f"，域名和上网正常，约 {float(down[1]) * 8 / 1e6:.0f} Mbps"
         time.sleep(1.5)
         r.shot(f"真连接-{country}")
         if internet:

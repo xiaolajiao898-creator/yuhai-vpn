@@ -1,5 +1,6 @@
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yuhai_vpn/app/routes.dart';
 import 'package:yuhai_vpn/core/safe_link.dart';
@@ -67,17 +68,27 @@ void main() {
   });
 
   testWidgets('安卓上有「锁屏后老是断开」：说清楚去哪里改，打不开系统设置时也有话说', (tester) async {
+    final asked = <String>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        const MethodChannel('yuhai/vpn'), (call) async {
+      asked.add(call.method);
+      return false; // 这台手机没有这个设置页
+    });
     debugDefaultTargetPlatformOverride = TargetPlatform.android;
-    await open(tester, _Store());
-    await tester.tap(find.text('锁屏后老是断开'));
-    await settle(tester, 400);
-    expect(find.text('省电策略'), findsOneWidget);
-    expect(find.text('自启动'), findsOneWidget);
-    await tester.tap(find.text('去应用设置')); // 测试环境没有系统设置
-    await settle(tester, 300);
-    expect(find.textContaining('没能打开'), findsOneWidget);
-    await closeApp(tester);
-    debugDefaultTargetPlatformOverride = null;
+    try {
+      await open(tester, _Store());
+      await tester.tap(find.text('锁屏后老是断开'));
+      await settle(tester, 400);
+      expect(find.text('省电策略'), findsOneWidget);
+      expect(find.text('自启动'), findsOneWidget);
+      await tester.tap(find.text('去应用设置'));
+      await settle(tester, 300);
+      expect(asked, ['openAppSettings']);
+      expect(find.textContaining('没能打开'), findsOneWidget);
+      await closeApp(tester);
+    } finally {
+      debugDefaultTargetPlatformOverride = null;
+    }
   });
 
   testWidgets('选协议：矮屏幕上滚到最后一个也能选', (tester) async {
