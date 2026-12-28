@@ -239,6 +239,14 @@ class XrayVpnService : VpnService() {
         }
         return START_STICKY // 断开时一定会 stopSelf；没有断开就没了的，请系统再叫起来
     }
+    /**
+     * 从最近任务里划掉。平时不用管，隧道照跑；有的手机顺手把进程也关了，重新叫起来以后来的是这一声，
+     * 不是上面那个 null：系统会先补上没送到的，补了就不再另外送。
+     */
+    override fun onTaskRemoved(rootIntent: Intent?) {
+        WireGuardChannel.resume(this, Build.VERSION.SDK_INT >= 29 && isAlwaysOn)
+        super.onTaskRemoved(rootIntent)
+    }
     // 被系统或其他 VPN 应用接管：如实通知上层，不自动重连。
     override fun onRevoke() { XrayTunnel.onRevoked?.invoke(); super.onRevoke() }
     override fun onDestroy() { XrayTunnel.detach(this); super.onDestroy() }

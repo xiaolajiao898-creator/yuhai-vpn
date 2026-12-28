@@ -6,13 +6,7 @@ set -euo pipefail
 root="$(cd "$(dirname "$0")/../../../.." && pwd)"
 cd "$root"
 
-mkdir -p apps/mobile/android/app/libs
-aar=apps/mobile/android/app/libs/libv2ray.aar
-if [ ! -f "$aar" ]; then
-  curl -fL --retry 3 -o "$aar" \
-    https://github.com/2dust/AndroidLibXrayLite/releases/download/v26.9.9/libv2ray.aar
-fi
-echo "9ecf4c921568d8f4cb8550d3bafe08ff6f1d1984f45a6ad183dcdf52ee9302de  $aar" | sha256sum -c
+apps/mobile/core/fetch-libv2ray.sh
 
 sdk="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
 sdkmanager="$sdk/cmdline-tools/latest/bin/sdkmanager"

@@ -6,8 +6,10 @@
 1. Xray-core 26.9.9
    许可证：Mozilla Public License 2.0
    源码：https://github.com/XTLS/Xray-core/tree/52a412d9e2f5c2a5142b1b4e2ab3771dacb8b120
-   构建：CGO_ENABLED=0、GOOS=windows、GOARCH=amd64、-trimpath，由上述提交编译。
-   可执行文件形式与源码形式一并提供获取方式：上述公开提交即为对应源码。
+   构建：CGO_ENABLED=0、GOOS=windows、GOARCH=amd64、-trimpath，由上述提交加一处补丁编译。
+   补丁（网络断过以后，WireGuard 线路的上传有时会卡死）：
+   https://github.com/xiaolajiao898-creator/yuhai-vpn/tree/main/apps/mobile/core
+   可执行文件形式与源码形式一并提供获取方式：上述公开提交和补丁即为对应源码。
 
 2. Wintun 0.14.1（wintun.dll，amd64）
    来源：https://www.wintun.net/builds/wintun-0.14.1.zip

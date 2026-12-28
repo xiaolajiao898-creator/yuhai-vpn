@@ -49,11 +49,13 @@ jobs:
           Push-Location $src
           $sha = (git rev-parse HEAD).Trim()
           if ($sha -ne $env:XRAY_COMMIT) { throw "unexpected xray commit $sha" }
+          # Our one change to the core: see the comment inside the patch.
+          git apply --ignore-whitespace (Join-Path $env:GITHUB_WORKSPACE 'apps/mobile/core/xray-wireguard-recovery.patch')
           $env:CGO_ENABLED = '0'
           $env:GOOS = 'windows'
           $env:GOARCH = 'amd64'
           $env:GOTOOLCHAIN = 'local'
-          go build -trimpath -buildvcs=false -ldflags "-X github.com/xtls/xray-core/core.build=52a412d -s -w -buildid=" -o (Join-Path $env:RUNNER_TEMP 'xray.exe') ./main
+          go build -trimpath -buildvcs=false -ldflags "-X github.com/xtls/xray-core/core.build=52a412d-yh1 -s -w -buildid=" -o (Join-Path $env:RUNNER_TEMP 'xray.exe') ./main
           Pop-Location
           $exe = Join-Path $env:RUNNER_TEMP 'xray.exe'
           $bytes = [System.IO.File]::ReadAllBytes($exe)

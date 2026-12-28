@@ -9,9 +9,9 @@ import java.security.MessageDigest
 val multiprotoCandidate = System.getenv("YH_CANDIDATE") == "multiproto"
 // 模拟器测试包：release 模式但用公开的调试证书签名，不读取正式钥匙。正式构建不要设置。
 val debugSignedRelease = System.getenv("YH_RELEASE_DEBUG_SIGN") == "1"
-// Xray 内核（AndroidLibXrayLite v26.9.9，LGPL-3.0，预编译 AAR）；构建前核对 SHA-256。
+// Xray 内核（官方 26.9.9 加一处补丁，见 ../core），构建前核对 SHA-256。
 val xrayAar = "libs/libv2ray.aar"
-val xrayAarSha256 = "9ecf4c921568d8f4cb8550d3bafe08ff6f1d1984f45a6ad183dcdf52ee9302de"
+val xrayAarSha256 = "aa646f48a03987a9ecdee5e38df9a19b445b9dd8c3e1f5d85e4a849cf81dba8b"
 
 plugins {
     id("com.android.application")
@@ -180,7 +180,7 @@ val verifyReleaseSecurity by tasks.registering {
 val verifyXrayCore by tasks.registering {
     doLast {
         val aar = file(xrayAar)
-        check(aar.isFile) { "缺少 Xray 内核 $xrayAar：请用 deploy/build-android-candidate.sh 构建（会自动下载并核对）" }
+        check(aar.isFile) { "缺少 Xray 内核 $xrayAar：请先跑 apps/mobile/core/fetch-libv2ray.sh（会下载并核对）" }
         val digest = MessageDigest.getInstance("SHA-256").digest(aar.readBytes()).joinToString("") { "%02x".format(it) }
         check(digest == xrayAarSha256) { "Xray 内核 AAR 的 SHA-256 不符：$digest" }
     }

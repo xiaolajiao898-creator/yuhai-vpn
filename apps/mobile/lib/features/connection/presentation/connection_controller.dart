@@ -828,15 +828,10 @@ class ConnectionController extends Notifier<VpnStatus> {
         _checkAgain();
         return;
       }
-      if (_waiting) {
-        // 刚有网。上一次探的时候可能还没有，再探一次才算数。
-        _waiting = false;
-        _badStreak = tunnelBadStreak - 1;
-        _checkAgain(const Duration(seconds: 1));
-        return;
-      }
       if (_badStreak < tunnelBadStreak) {
-        _checkAgain();
+        // 刚有网的话，上一次探的时候可能还没有，马上再探一次才算数。[_waiting] 先留着：
+        // 这一次通了，要靠它把界面改回「已连接」。
+        _waiting ? _checkAgain(const Duration(seconds: 1)) : _checkAgain();
         return;
       }
     } finally {

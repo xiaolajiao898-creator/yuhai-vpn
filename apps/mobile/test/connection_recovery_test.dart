@@ -385,6 +385,23 @@ void main() {
     });
   });
 
+  test('网络刚回来那一下还没探通，下一下通了：界面改回已连接', () {
+    live((async, engine, container) {
+      engine.tunnelLatency = null;
+      _online = false;
+      async.elapse(const Duration(minutes: 1));
+      expect(
+          container.read(connectionControllerProvider), VpnStatus.reconnecting);
+      _online = true; // 直接连服务器已经通了，隧道里的旧连接还要一会儿才醒过来
+      async.elapse(const Duration(seconds: 3));
+      engine.tunnelLatency = 40;
+      async.elapse(const Duration(seconds: 2));
+      expect(container.read(connectionControllerProvider), VpnStatus.connected);
+      expect(container.read(connectionNoticeProvider), isNull);
+      expect(engine.log, isEmpty);
+    });
+  });
+
   test('网络回来了，线路还是不通：这时才重连', () {
     live((async, engine, container) {
       engine.tunnelLatency = null;

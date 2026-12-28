@@ -13,6 +13,7 @@ import '../../update/update_flow.dart';
 void registerBundledLicenses() {
   LicenseRegistry.addLicense(() async* {
     for (final (name, path) in const [
+      ('Xray-core、AndroidLibXrayLite', 'assets/licenses/cores.txt'),
       ('Glow Sans SC', 'assets/fonts/GlowSans-OFL.txt'),
       ('YH Numerals (Mona Sans)', 'assets/fonts/YHNumerals-OFL.txt'),
       ('Phosphor Icons', 'assets/fonts/Phosphor-LICENSE.txt'),

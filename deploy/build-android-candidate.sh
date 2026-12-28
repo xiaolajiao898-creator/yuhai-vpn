@@ -22,8 +22,6 @@ OUT_DIR="${OUT_DIR:-$HOME/Desktop}"
 API="https://api.yhvpn.io"
 OUT="$OUT_DIR/宇海VPN-多协议候选版.apk"
 LOG="$ROOT/deploy/candidate-build.log"
-AAR_URL="https://github.com/2dust/AndroidLibXrayLite/releases/download/v26.9.9/libv2ray.aar"
-AAR_SHA="9ecf4c921568d8f4cb8550d3bafe08ff6f1d1984f45a6ad183dcdf52ee9302de"
 
 [ -x "$JAVA_HOME/bin/java" ] || die "找不到 JDK 17：${JAVA_HOME:-未设置}（可设置 JAVA_HOME）"
 [ -x "$FLUTTER_HOME/bin/flutter" ] || die "找不到 Flutter：${FLUTTER_HOME}（可设置 FLUTTER_HOME）"
@@ -33,15 +31,9 @@ FUNDPUB=$(grep '^FUND_ADDRESS_PUBKEY_B64=' "$FUND_KEY_FILE" 2>/dev/null | cut -d
 [ -n "$FUNDPUB" ] || die "找不到收款签名公钥（${FUND_KEY_FILE}，可设置 YUHAI_FUND_KEY_FILE）"
 : > "$LOG"
 
-echo "==> 1/6 准备 Xray 内核（第一次约 1 分钟，62MB）"
-LIB="$APP/android/app/libs/libv2ray.aar"
-mkdir -p "$(dirname "$LIB")"
-if [ ! -f "$LIB" ] || [ "$(shasum -a 256 "$LIB" | cut -d' ' -f1)" != "$AAR_SHA" ]; then
-  curl -fL --retry 3 -o "$LIB.part" "$AAR_URL" >>"$LOG" 2>&1 || die "内核下载失败（详见 ${LOG}）"
-  [ "$(shasum -a 256 "$LIB.part" | cut -d' ' -f1)" = "$AAR_SHA" ] || { rm -f "$LIB.part"; die "内核校验不符，已丢弃"; }
-  mv -f "$LIB.part" "$LIB"
-fi
-echo "  内核已核对：AndroidLibXrayLite v26.9.9（Xray-core 26.9.9）"
+echo "==> 1/6 准备 Xray 内核（第一次约 1 分钟，40MB）"
+"$APP/core/fetch-libv2ray.sh" >>"$LOG" 2>&1 || die "内核下载失败或校验不符（详见 ${LOG}）"
+echo "  内核已核对：Xray-core 26.9.9 加一处补丁"
 
 # shellcheck disable=SC1091
 . "$SIGN/signing.env"

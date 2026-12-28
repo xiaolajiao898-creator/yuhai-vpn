@@ -205,6 +205,8 @@ class ConnectPanel extends StatelessWidget {
                 '改协议',
                 () => context.push(Routes.connection)
               ),
+            // 手机老把 App 清掉：去看怎么不让它清（「锁屏后老是断开」）。
+            'VPN_LOST' => ('怎么防止', () => context.push(Routes.connection)),
             _ => ('换线路', onLines),
           };
     return Column(children: [

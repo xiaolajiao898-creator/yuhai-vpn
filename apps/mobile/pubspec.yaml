@@ -44,7 +44,8 @@ flutter:
     - assets/aili/
     - assets/flags/
     - assets/images/earth.webp
-    # 字体和图标的许可，在「关于」里能看到
+    # 内核、字体和图标的许可，在「关于」里能看到
+    - assets/licenses/cores.txt
     - assets/fonts/GlowSans-OFL.txt
     - assets/fonts/YHNumerals-OFL.txt
     - assets/fonts/Phosphor-LICENSE.txt

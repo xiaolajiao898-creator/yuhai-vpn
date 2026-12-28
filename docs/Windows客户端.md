@@ -27,11 +27,12 @@ WireGuard 线路（批发线路和自建节点）有两条路，App 自己选，
 # 1. 固定提交编译 xray.exe（不要把 exe 提交进仓库）
 git clone --depth 1 --branch v26.9.9 https://github.com/XTLS/Xray-core.git $env:TEMP\xray-src
 cd $env:TEMP\xray-src
-# 确认 HEAD 是 52a412d9e2f5c2a5142b1b4e2ab3771dacb8b120
+# 确认 HEAD 是 52a412d9e2f5c2a5142b1b4e2ab3771dacb8b120，再打上我们那一处补丁（原因写在补丁里）
+git apply --ignore-whitespace <仓库>\apps\mobile\core\xray-wireguard-recovery.patch
 $env:CGO_ENABLED = '0'
 $env:GOOS = 'windows'
 $env:GOARCH = 'amd64'
-go build -trimpath -buildvcs=false -ldflags "-X github.com/xtls/xray-core/core.build=52a412d -s -w -buildid=" -o xray.exe ./main
+go build -trimpath -buildvcs=false -ldflags "-X github.com/xtls/xray-core/core.build=52a412d-yh1 -s -w -buildid=" -o xray.exe ./main
 
 # 2. 取官方 wintun 0.14.1，核对 SHA-256 后再拷贝 amd64 的 dll
 #    zip  07c256185d6ee3652e09fa55c0b673e2624b565e02c4b9091c79ca7d2f24ef51
@@ -54,7 +55,7 @@ flutter build windows --release
 & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" windows\packaging\yuhai.iss
 ```
 
-安装包在 `apps/mobile/build/windows/installer/YuhaiVPN-Windows-candidate-x64.exe`。Xray 的 MPL-2.0 与 Wintun 许可证在安装向导和程序目录的 `licenses` 里。源码对应 `https://github.com/XTLS/Xray-core/tree/52a412d9e2f5c2a5142b1b4e2ab3771dacb8b120`。
+安装包在 `apps/mobile/build/windows/installer/YuhaiVPN-Windows-candidate-x64.exe`。Xray 的 MPL-2.0 与 Wintun 许可证在安装向导和程序目录的 `licenses` 里。源码对应 `https://github.com/XTLS/Xray-core/tree/52a412d9e2f5c2a5142b1b4e2ab3771dacb8b120` 加 `apps/mobile/core` 里的补丁。
 
 `tun-selftest.json` 只用文档地址（`203.0.113.10`、`www.example.com`）和假的公钥，不能拿来连接。
 

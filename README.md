@@ -37,8 +37,8 @@ make run-worker          # 后台任务
 - 官网：`cd apps/website && npm ci && npm run dev`
 - 客户端：`cd apps/mobile && flutter pub get && flutter run`
 
-Android 多协议版需要 Xray 内核 `libv2ray.aar`（来自 AndroidLibXrayLite，体积较大未入库），
-下载地址与校验值见 `deploy/build-android-candidate.sh`。
+Android 版需要 Xray 内核 `libv2ray.aar`（40 MB，没有入库）：跑一次 `apps/mobile/core/fetch-libv2ray.sh`，会下载并核对。
+它是官方 26.9.9 加一处补丁编出来的，源码、补丁和编译办法都在 `apps/mobile/core`。
 
 打包脚本（`deploy/build-*.sh`、`deploy/android-emulator.sh`）的工具链和钥匙位置都可以用环境变量指定：
 `FLUTTER_HOME`（默认 `~/flutter`）、`JAVA_HOME`（JDK 17）、`ANDROID_SDK_ROOT`（默认 `~/Library/Android/sdk`）、

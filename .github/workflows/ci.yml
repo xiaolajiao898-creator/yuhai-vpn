@@ -100,11 +100,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with: { channel: stable }
       - name: 核对并放入 Xray 内核
-        run: |
-          mkdir -p apps/mobile/android/app/libs
-          curl -fL --retry 3 -o apps/mobile/android/app/libs/libv2ray.aar \
-            https://github.com/2dust/AndroidLibXrayLite/releases/download/v26.9.9/libv2ray.aar
-          echo "9ecf4c921568d8f4cb8550d3bafe08ff6f1d1984f45a6ad183dcdf52ee9302de  apps/mobile/android/app/libs/libv2ray.aar" | sha256sum -c
+        run: apps/mobile/core/fetch-libv2ray.sh
       - name: 构建 x86_64 调试候选包
         working-directory: apps/mobile
         env:
@@ -366,6 +362,7 @@ jobs:
           set -euo pipefail
           git clone -q --depth 1 --branch v26.9.9 https://github.com/XTLS/Xray-core.git "$RUNNER_TEMP/xray"
           test "$(git -C "$RUNNER_TEMP/xray" rev-parse HEAD)" = 52a412d9e2f5c2a5142b1b4e2ab3771dacb8b120
+          git -C "$RUNNER_TEMP/xray" apply "$GITHUB_WORKSPACE/apps/mobile/core/xray-wireguard-recovery.patch"
           mkdir lab-tools
           export CGO_ENABLED=0
           (cd "$RUNNER_TEMP/xray" && go build -trimpath -buildvcs=false -ldflags "-s -w" -o "$GITHUB_WORKSPACE/lab-tools/xray" ./main)
