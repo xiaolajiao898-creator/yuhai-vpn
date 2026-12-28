@@ -1,0 +1,31 @@
+{
+ "status": "disconnected",
+ "line": null,
+ "held": false,
+ "seconds": 10,
+ "down": 17294,
+ "up": 9771,
+ "notice": null,
+ "failure": null,
+ "diagnostics": [
+  {
+   "stage": "connected",
+   "error_code": "",
+   "error_text": "",
+   "service_state": "",
+   "log_summary": "",
+   "line_id": "e1",
+   "country_code": "SG",
+   "elapsed_ms": 2178
+  }
+ ],
+ "page": "/home",
+ "size": [
+  720.0,
+  1600.0,
+  2.0
+ ],
+ "rss_mb": 303,
+ "up_s": 20,
+ "errors": 0
+}

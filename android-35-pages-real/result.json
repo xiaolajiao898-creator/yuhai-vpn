@@ -1,0 +1,17 @@
+[
+ {
+  "name": "冷启动",
+  "ok": null,
+  "detail": "[940, 894, 815] 毫秒（模拟器）"
+ },
+ {
+  "name": "App 还活着",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "没有崩溃",
+  "ok": true,
+  "detail": ""
+ }
+]

@@ -1,0 +1,622 @@
+             ] 18% Downloading android-ndk-r28c-linux
+2026-12-28T13:25:38.0665363Z [=======                                ] 19% Downloading android-ndk-r28c-linux
+2026-12-28T13:25:38.0928718Z [=======                                ] 20% Downloading android-ndk-r28c-linux
+2026-12-28T13:25:38.1198657Z [========                               ] 20% Downloading android-ndk-r28c-linux
+2026-12-28T13:25:38.1872606Z [========                               ] 21% Downloading android-ndk-r28c-linux
+2026-12-28T13:25:38.2411785Z [========                               ] 22% Downloading android-ndk-r28c-linux
+2026-12-28T13:25:38.2955395Z [=========                              ] 23% Downloading android-ndk-r28c-linux
+2026-12-28T13:25:38.3651224Z [=========                              ] 24% Downloading android-ndk-r28c-linux
+2026-12-28T13:25:38.3938224Z [=========                              ] 25% Downloading android-ndk-r28c-linux
+2026-12-28T13:25:38.4207254Z [==========                             ] 25% Downloading android-ndk-r28c-linux
+2026-12-28T13:25:38.4898442Z [==========                             ] 26% Downloading android-ndk-r28c-linux
+2026-12-28T13:25:38.5463933Z [==========                             ] 27% Downloading android-ndk-r28c-linux
+2026-12-28T13:25:38.6151698Z [===========                            ] 28% Downloading android-ndk-r28c-linux
+2026-12-28T13:25:38.6689271Z [===========                            ] 29% Downloading android-ndk-r28c-linux
+2026-12-28T13:25:38.6983957Z [===========                            ] 30% Downloading android-ndk-r28c-linux
+2026-12-28T13:25:38.7412813Z [============                           ] 30% Downloading android-ndk-r28c-linux
+2026-12-28T13:25:38.7963267Z [============                           ] 31% Downloading android-ndk-r28c-linux
+2026-12-28T13:25:38.8517572Z [============                           ] 32% Downloading android-ndk-r28c-linux
+2026-12-28T13:25:38.8521065Z [============                           ] 33% Downloading android-ndk-r28c-linux
+2026-12-28T13:25:39.1604581Z [============                           ] 33% Unzipping...                      
+2026-12-28T13:25:39.1605342Z [============                           ] 33% Unzipping... android-ndk-r28c/    
+2026-12-28T13:25:39.1614463Z [============                           ] 33% Unzipping... android-ndk-r28c/READ
+2026-12-28T13:25:39.1627946Z [=============                          ] 33% Unzipping... android-ndk-r28c/READ
+2026-12-28T13:25:39.1641970Z [=============                          ] 33% Unzipping... android-ndk-r28c/meta
+2026-12-28T13:25:39.2811545Z [=============                          ] 33% Unzipping... android-ndk-r28c/shad
+2026-12-28T13:25:39.2814488Z [=============                          ] 33% Unzipping... android-ndk-r28c/ndk-
+2026-12-28T13:25:39.2824840Z [=============                          ] 33% Unzipping... android-ndk-r28c/wrap
+2026-12-28T13:25:39.2825883Z [=============                          ] 33% Unzipping... android-ndk-r28c/ndk-
+2026-12-28T13:25:39.6256731Z [=============                          ] 33% Unzipping... android-ndk-r28c/tool
+2026-12-28T13:25:40.4337165Z [=============                          ] 34% Unzipping... android-ndk-r28c/tool
+2026-12-28T13:25:41.2512074Z [=============                          ] 35% Unzipping... android-ndk-r28c/tool
+2026-12-28T13:25:41.4611092Z [==============                         ] 35% Unzipping... android-ndk-r28c/tool
+2026-12-28T13:25:41.8043532Z [==============                         ] 36% Unzipping... android-ndk-r28c/tool
+2026-12-28T13:25:43.1075230Z [==============                         ] 37% Unzipping... android-ndk-r28c/tool
+2026-12-28T13:25:44.5418708Z [===============                        ] 38% Unzipping... android-ndk-r28c/tool
+2026-12-28T13:25:45.2100003Z [===============                        ] 39% Unzipping... android-ndk-r28c/tool
+2026-12-28T13:25:45.5089262Z [===============                        ] 40% Unzipping... android-ndk-r28c/tool
+2026-12-28T13:25:45.8900132Z [================                       ] 40% Unzipping... android-ndk-r28c/tool
+2026-12-28T13:25:46.6854190Z [================                       ] 41% Unzipping... android-ndk-r28c/tool
+2026-12-28T13:25:47.3396425Z [================                       ] 42% Unzipping... android-ndk-r28c/tool
+2026-12-28T13:25:48.4694544Z [=================                      ] 43% Unzipping... android-ndk-r28c/tool
+2026-12-28T13:25:49.6127860Z [=================                      ] 44% Unzipping... android-ndk-r28c/tool
+2026-12-28T13:25:51.5718349Z [=================                      ] 45% Unzipping... android-ndk-r28c/tool
+2026-12-28T13:25:53.0050504Z [==================                     ] 45% Unzipping... android-ndk-r28c/tool
+2026-12-28T13:25:53.6797224Z [==================                     ] 46% Unzipping... android-ndk-r28c/tool
+2026-12-28T13:25:54.4075455Z [==================                     ] 47% Unzipping... android-ndk-r28c/tool
+2026-12-28T13:25:55.0818258Z [===================                    ] 48% Unzipping... android-ndk-r28c/tool
+2026-12-28T13:25:55.7805462Z [===================                    ] 49% Unzipping... android-ndk-r28c/tool
+2026-12-28T13:25:56.0572724Z [===================                    ] 50% Unzipping... android-ndk-r28c/tool
+2026-12-28T13:25:56.3405901Z [====================                   ] 50% Unzipping... android-ndk-r28c/tool
+2026-12-28T13:25:57.1533111Z [====================                   ] 51% Unzipping... android-ndk-r28c/tool
+2026-12-28T13:25:57.4776429Z [====================                   ] 52% Unzipping... android-ndk-r28c/tool
+2026-12-28T13:25:58.5022195Z [=====================                  ] 53% Unzipping... android-ndk-r28c/tool
+2026-12-28T13:25:58.8757916Z [=====================                  ] 54% Unzipping... android-ndk-r28c/tool
+2026-12-28T13:25:58.9793397Z [=====================                  ] 54% Unzipping... android-ndk-r28c/buil
+2026-12-28T13:25:59.2440396Z [=====================                  ] 54% Unzipping... android-ndk-r28c/sour
+2026-12-28T13:25:59.2458068Z [=====================                  ] 54% Unzipping... android-ndk-r28c/NOTI
+2026-12-28T13:25:59.2459384Z [=====================                  ] 54% Unzipping... android-ndk-r28c/ndk-
+2026-12-28T13:25:59.2470403Z [=====================                  ] 54% Unzipping... android-ndk-r28c/NOTI
+2026-12-28T13:25:59.2494473Z [=====================                  ] 54% Unzipping... android-ndk-r28c/pyth
+2026-12-28T13:25:59.2831477Z [=====================                  ] 54% Unzipping... android-ndk-r28c/preb
+2026-12-28T13:25:59.2833385Z [=====================                  ] 54% Unzipping... android-ndk-r28c/ndk-
+2026-12-28T13:25:59.2834646Z [=====================                  ] 54% Unzipping... android-ndk-r28c/sour
+2026-12-28T13:25:59.3567324Z [=====================                  ] 54% Unzipping... android-ndk-r28c/simp
+2026-12-28T13:25:59.5152650Z [=====================                  ] 55% Unzipping... android-ndk-r28c/simp
+2026-12-28T13:25:59.6305877Z [=====================                  ] 55% Unzipping... android-ndk-r28c/CHAN
+2026-12-28T13:25:59.6306423Z [=======================================] 100% Unzipping... android-ndk-r28c/CHA
+2026-12-28T13:25:59.8475264Z 
+2026-12-28T13:26:02.3892173Z Resolving dependencies...
+2026-12-28T13:26:02.8234054Z Downloading packages...
+2026-12-28T13:26:05.0962012Z   _fe_analyzer_shared 85.0.0 (112.0.0 available)
+2026-12-28T13:26:05.0962479Z   analyzer 7.6.0 (14.8.0 available)
+2026-12-28T13:26:05.0962821Z   analyzer_plugin 0.13.4 (0.14.21 available)
+2026-12-28T13:26:05.0963270Z   build 2.5.4 (5.0.0 available)
+2026-12-28T13:26:05.0963563Z   build_config 1.1.2 (1.4.0 available)
+2026-12-28T13:26:05.0964172Z   build_daemon 4.1.6 (4.1.7 available)
+2026-12-28T13:26:05.0964492Z   build_resolvers 2.5.4 (3.0.4 available)
+2026-12-28T13:26:05.0964833Z   build_runner 2.5.4 (2.17.2 available)
+2026-12-28T13:26:05.0965195Z   build_runner_core 9.1.2 (9.3.2 available)
+2026-12-28T13:26:05.0965536Z   built_collection 5.1.1 (6.0.0 available)
+2026-12-28T13:26:05.0965862Z   built_value 8.13.0 (8.13.1 available)
+2026-12-28T13:26:05.0966176Z   code_assets 1.2.1 (2.2.0 available)
+2026-12-28T13:26:05.0966511Z   code_builder 4.12.0 (4.13.0 available)
+2026-12-28T13:26:05.0966831Z   crypto 3.0.7 (3.0.8 available)
+2026-12-28T13:26:05.0967133Z   custom_lint_core 0.7.5 (0.8.2 available)
+2026-12-28T13:26:05.0967482Z   custom_lint_visitor 1.0.0+7.7.0 (1.0.0+9.0.0 available)
+2026-12-28T13:26:05.0967742Z   dart_style 3.1.1 (3.1.14 available)
+2026-12-28T13:26:05.0967943Z   dio 5.11.1 (5.12.0 available)
+2026-12-28T13:26:05.0968140Z   dio_web_adapter 2.2.2 (2.2.3 available)
+2026-12-28T13:26:05.0968352Z   flutter_lints 5.0.0 (6.0.0 available)
+2026-12-28T13:26:05.0968570Z   flutter_riverpod 2.6.1 (3.5.0 available)
+2026-12-28T13:26:05.0968799Z   flutter_secure_storage 9.2.4 (11.2.0 available)
+2026-12-28T13:26:05.0969062Z   flutter_secure_storage_linux 1.2.3 (3.0.3 available)
+2026-12-28T13:26:05.0969324Z   flutter_secure_storage_macos 3.1.3 (4.0.0 available)
+2026-12-28T13:26:05.0969751Z   flutter_secure_storage_platform_interface 1.1.2 (2.1.1 available)
+2026-12-28T13:26:05.0970224Z   flutter_secure_storage_web 1.2.1 (2.1.1 available)
+2026-12-28T13:26:05.0970568Z   flutter_secure_storage_windows 3.1.2 (4.2.2 available)
+2026-12-28T13:26:05.0970813Z   freezed 2.5.8 (4.0.3 available)
+2026-12-28T13:26:05.0971028Z   freezed_annotation 2.4.4 (3.1.0 available)
+2026-12-28T13:26:05.0971260Z   frontend_server_client 4.0.0 (4.2.0 available)
+2026-12-28T13:26:05.0971495Z   go_router 14.8.1 (18.2.1 available)
+2026-12-28T13:26:05.0971701Z   hooks 2.0.2 (2.2.0 available)
+2026-12-28T13:26:05.0971886Z   http 1.6.0 (1.7.0 available)
+2026-12-28T13:26:05.0972086Z   http_multi_server 3.2.2 (3.2.3 available)
+2026-12-28T13:26:05.0972313Z   http_parser 4.1.2 (4.1.3 available)
+2026-12-28T13:26:05.0972514Z   intl 0.19.0 (0.20.3 available)
+2026-12-28T13:26:05.0972704Z   jni 1.0.3 (1.3.0 available)
+2026-12-28T13:26:05.0973043Z   jni_flutter 1.0.3 (1.1.1 available)
+2026-12-28T13:26:05.0973261Z   jni_util 1.0.0 (1.0.1 available)
+2026-12-28T13:26:05.0973455Z   js 0.6.7 (0.7.2 available)
+2026-12-28T13:26:05.0973648Z   json_annotation 4.9.0 (4.12.0 available)
+2026-12-28T13:26:05.0973867Z   json_serializable 6.9.5 (6.15.2 available)
+2026-12-28T13:26:05.0974073Z   lints 5.1.1 (6.1.0 available)
+2026-12-28T13:26:05.0974256Z + listen 1.0.1
+2026-12-28T13:26:05.0974421Z   local_auth 2.3.0 (3.0.4 available)
+2026-12-28T13:26:05.0974638Z   local_auth_android 1.0.56 (2.4.0 available)
+2026-12-28T13:26:05.0974860Z   local_auth_darwin 1.6.1 (2.2.0 available)
+2026-12-28T13:26:05.0975081Z   local_auth_windows 1.0.11 (2.0.2 available)
+2026-12-28T13:26:05.0975333Z   material_color_utilities 0.13.0 (0.13.1 available)
+2026-12-28T13:26:05.0975570Z > meta 1.19.0 (was 1.18.3)
+2026-12-28T13:26:05.0975758Z   objective_c 9.5.0 (9.6.4 available)
+2026-12-28T13:26:05.0975974Z   package_config 2.2.0 (3.0.0 available)
+2026-12-28T13:26:05.0976360Z   package_info_plus 8.3.1 (10.2.2 available)
+2026-12-28T13:26:05.0976631Z   package_info_plus_platform_interface 3.2.1 (4.1.0 available)
+2026-12-28T13:26:05.0976894Z   path_provider 2.1.6 (2.1.7 available)
+2026-12-28T13:26:05.0977114Z   path_provider_android 2.3.1 (2.3.2 available)
+2026-12-28T13:26:05.0977358Z   path_provider_foundation 2.6.0 (2.6.1 available)
+2026-12-28T13:26:05.0977599Z   path_provider_linux 2.2.2 (2.2.3 available)
+2026-12-28T13:26:05.0977827Z   path_provider_windows 2.3.0 (2.3.1 available)
+2026-12-28T13:26:05.0978045Z   pointycastle 3.9.1 (4.0.0 available)
+2026-12-28T13:26:05.0978253Z   pubspec_parse 1.6.0 (1.7.0 available)
+2026-12-28T13:26:05.0978453Z   qr 3.0.2 (4.0.1 available)
+2026-12-28T13:26:05.0978641Z   record_use 0.6.0 (1.1.1 available)
+2026-12-28T13:26:05.0978945Z   riverpod 2.6.1 (3.5.0 available)
+2026-12-28T13:26:05.0979170Z   riverpod_analyzer_utils 0.5.9 (1.0.0 available)
+2026-12-28T13:26:05.0979416Z   riverpod_annotation 2.6.1 (4.0.8 available)
+2026-12-28T13:26:05.0979646Z   riverpod_generator 2.6.4 (4.0.10 available)
+2026-12-28T13:26:05.0979883Z   shared_preferences_android 2.4.28 (2.5.5 available)
+2026-12-28T13:26:05.0980148Z   shared_preferences_foundation 2.5.7 (2.6.2 available)
+2026-12-28T13:26:05.0980380Z   shelf 1.4.2 (1.4.3 available)
+2026-12-28T13:26:05.0980570Z   source_gen 2.0.0 (4.3.1 available)
+2026-12-28T13:26:05.0980770Z   source_helper 1.3.7 (1.6.0 available)
+2026-12-28T13:26:05.0980989Z > test_api 0.7.14 (was 0.7.12) (0.7.16 available)
+2026-12-28T13:26:05.0981213Z   uuid 4.6.0 (4.7.0 available)
+2026-12-28T13:26:05.0981399Z > vector_math 2.4.4 (was 2.4.0)
+2026-12-28T13:26:05.0981591Z   vm_service 15.3.0 (15.4.0 available)
+2026-12-28T13:26:05.0981798Z   web 1.1.1 (1.1.2 available)
+2026-12-28T13:26:05.0981984Z   win32 5.15.0 (6.4.0 available)
+2026-12-28T13:26:05.0982274Z Changed 4 dependencies!
+2026-12-28T13:26:05.0982547Z 75 packages have newer versions incompatible with dependency constraints.
+2026-12-28T13:26:05.0983037Z Try `flutter pub outdated` for more information.
+2026-12-28T13:26:05.4633925Z YH_CLIENT_BUILD=287
+2026-12-28T13:27:19.3013981Z Warning: Flutter support for your project's Gradle version (9.3.1) will soon be dropped. Please upgrade your Gradle version to a version of at least 9.5.0 soon.
+2026-12-28T13:27:19.3014927Z Running Gradle task 'assembleDebug'...                          
+2026-12-28T13:27:19.3043759Z Alternatively, use the flag "--android-skip-build-dependency-validation" to bypass this check.
+2026-12-28T13:27:19.3049859Z 
+2026-12-28T13:27:19.3050861Z Potential fix: Your project's gradle version is typically defined in the gradle wrapper file. By default, this can be found at /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/android/gradle/wrapper/gradle-wrapper.properties. 
+2026-12-28T13:27:19.3054841Z For more information, see https://docs.gradle.org/current/userguide/gradle_wrapper.html.
+2026-12-28T13:27:19.3055337Z 
+2026-12-28T13:27:19.3056269Z Warning: Flutter support for your project's Android Gradle Plugin version (Android Gradle Plugin version 9.1.1) will soon be dropped. Please upgrade your Android Gradle Plugin version to a version of at least Android Gradle Plugin version 9.3.1 soon.
+2026-12-28T13:27:19.3057639Z Alternatively, use the flag "--android-skip-build-dependency-validation" to bypass this check.
+2026-12-28T13:27:19.3058055Z 
+2026-12-28T13:27:19.3058930Z Potential fix: Your project's AGP version is typically defined in the plugins block of the `settings.gradle` file (/home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/android/settings.gradle), by a plugin with the id of com.android.application. 
+2026-12-28T13:27:19.3061102Z If you don't see a plugins block, your project was likely created with an older template version. In this case it is most likely defined in the top-level build.gradle file (/home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/android/build.gradle) by the following line in the dependencies block of the buildscript: "classpath 'com.android.tools.build:gradle:<version>'".
+2026-12-28T13:27:19.3063075Z 
+2026-12-28T13:27:19.3063674Z Warning: Flutter support for your project's Kotlin version (2.4.10) will soon be dropped. Please upgrade your Kotlin version to a version of at least 2.4.20 soon.
+2026-12-28T13:27:19.3064718Z Alternatively, use the flag "--android-skip-build-dependency-validation" to bypass this check.
+2026-12-28T13:27:19.3065173Z 
+2026-12-28T13:27:19.3066157Z Potential fix: Your project's KGP version is typically defined in the plugins block of the `settings.gradle` file (/home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/android/settings.gradle), by a plugin with the id of org.jetbrains.kotlin.android. 
+2026-12-28T13:27:19.3068626Z If you don't see a plugins block, your project was likely created with an older template version, in which case it is most likely defined in the top-level build.gradle file (/home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/android/build.gradle) by the ext.kotlin_version property.
+2026-12-28T13:27:19.3069939Z 
+2026-12-28T13:28:02.3894377Z WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): package_info_plus
+2026-12-28T13:28:02.3903940Z Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+2026-12-28T13:28:02.3904529Z 
+2026-12-28T13:28:02.3905111Z Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+2026-12-28T13:28:02.3906087Z If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing
+2026-12-28T13:28:02.3907605Z an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+2026-12-28T13:28:02.3908765Z 
+2026-12-28T13:28:02.3909698Z If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+2026-12-28T13:29:29.1908422Z Checking the license for package CMake 3.22.1 in /usr/local/lib/android/sdk/licenses
+2026-12-28T13:29:29.1933759Z License for package CMake 3.22.1 accepted.
+2026-12-28T13:29:29.1943435Z Preparing "Install CMake 3.22.1 v.3.22.1".
+2026-12-28T13:29:30.3879554Z "Install CMake 3.22.1 v.3.22.1" ready.
+2026-12-28T13:29:30.3880094Z Installing CMake 3.22.1 in /usr/local/lib/android/sdk/cmake/3.22.1
+2026-12-28T13:29:30.3880583Z "Install CMake 3.22.1 v.3.22.1" complete.
+2026-12-28T13:29:30.5893990Z "Install CMake 3.22.1 v.3.22.1" finished.
+2026-12-28T13:29:41.1370594Z Running Gradle task 'assembleDebug'...                            215.2s
+2026-12-28T13:29:41.8388086Z ✓ Built build/app/outputs/flutter-apk/app-debug.apk
+2026-12-28T13:29:41.8546870Z ##[group]Run apk=apps/mobile/build/app/outputs/flutter-apk/app-debug.apk
+2026-12-28T13:29:41.8547288Z [36;1mapk=apps/mobile/build/app/outputs/flutter-apk/app-debug.apk[0m
+2026-12-28T13:29:41.8547606Z [36;1munzip -l "$apk" > /tmp/apk-libs.txt[0m
+2026-12-28T13:29:41.8547881Z [36;1mgrep -q 'lib/x86_64/libgojni.so' /tmp/apk-libs.txt[0m
+2026-12-28T13:29:41.8548258Z [36;1mif grep -q libwg /tmp/apk-libs.txt; then echo "安装包里不该再有第二份 Go 库"; exit 1; fi[0m
+2026-12-28T13:29:41.8548655Z [36;1mif grep -E 'lib/(arm64-v8a|armeabi-v7a|x86)/' /tmp/apk-libs.txt; then[0m
+2026-12-28T13:29:41.8548945Z [36;1m  echo "安装包带了不该有的架构"[0m
+2026-12-28T13:29:41.8549129Z [36;1m  exit 1[0m
+2026-12-28T13:29:41.8549293Z [36;1mfi[0m
+2026-12-28T13:29:41.8620780Z shell: /usr/bin/bash -e {0}
+2026-12-28T13:29:41.8620986Z env:
+2026-12-28T13:29:41.8621231Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-28T13:29:41.8621654Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-28T13:29:41.8622023Z   FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.50.4-x64/flutter
+2026-12-28T13:29:41.8622314Z   PUB_CACHE: /home/runner/.pub-cache
+2026-12-28T13:29:41.8622516Z   YH_CLIENT_BUILD: 287
+2026-12-28T13:29:41.8622692Z ##[endgroup]
+2026-12-28T13:29:41.8833225Z ##[group]Run actions/upload-artifact@v4
+2026-12-28T13:29:41.8833635Z with:
+2026-12-28T13:29:41.8833814Z   name: yuhai-candidate-x86_64-debug
+2026-12-28T13:29:41.8834089Z   path: apps/mobile/build/app/outputs/flutter-apk/app-debug.apk
+2026-12-28T13:29:41.8834362Z   if-no-files-found: warn
+2026-12-28T13:29:41.8834549Z   compression-level: 6
+2026-12-28T13:29:41.8834720Z   overwrite: false
+2026-12-28T13:29:41.8834893Z   include-hidden-files: false
+2026-12-28T13:29:41.8835078Z env:
+2026-12-28T13:29:41.8835305Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-28T13:29:41.8835685Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-28T13:29:41.8836048Z   FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.50.4-x64/flutter
+2026-12-28T13:29:41.8836336Z   PUB_CACHE: /home/runner/.pub-cache
+2026-12-28T13:29:41.8836536Z   YH_CLIENT_BUILD: 287
+2026-12-28T13:29:41.8836704Z ##[endgroup]
+2026-12-28T13:29:42.0435557Z (node:3490) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-28T13:29:42.0436124Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-28T13:29:42.0471814Z With the provided path, there will be 1 file uploaded
+2026-12-28T13:29:42.0487830Z Artifact name is valid!
+2026-12-28T13:29:42.0488517Z Root directory input is valid!
+2026-12-28T13:29:42.3905261Z Beginning upload of artifact content to blob storage
+2026-12-28T13:29:42.6417280Z (node:3490) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-28T13:29:43.4718771Z Uploaded bytes 8388608
+2026-12-28T13:29:43.6100450Z Uploaded bytes 16777216
+2026-12-28T13:29:43.7836584Z Uploaded bytes 25165824
+2026-12-28T13:29:43.8000054Z Uploaded bytes 33554432
+2026-12-28T13:29:43.9487088Z Uploaded bytes 41943040
+2026-12-28T13:29:44.0611954Z Uploaded bytes 50331648
+2026-12-28T13:29:44.2020480Z Uploaded bytes 58720256
+2026-12-28T13:29:44.4276291Z Uploaded bytes 67108864
+2026-12-28T13:29:44.5824078Z Uploaded bytes 75497472
+2026-12-28T13:29:44.7905253Z Uploaded bytes 83886080
+2026-12-28T13:29:45.0331415Z Uploaded bytes 92274688
+2026-12-28T13:29:45.1579426Z Uploaded bytes 96033892
+2026-12-28T13:29:45.2228546Z Finished uploading artifact content to blob storage!
+2026-12-28T13:29:45.2230971Z SHA256 digest of uploaded artifact zip is 8f5ef4181778f047faae9be41979a542c4d21ceadc3695b42f2b425ade774a30
+2026-12-28T13:29:45.2232537Z Finalizing artifact upload
+2026-12-28T13:29:45.6102429Z Artifact yuhai-candidate-x86_64-debug.zip successfully finalized. Artifact ID 18054122603
+2026-12-28T13:29:45.6103537Z Artifact yuhai-candidate-x86_64-debug has been successfully uploaded! Final size is 96033892 bytes. Artifact ID is 18054122603
+2026-12-28T13:29:45.6112690Z Artifact download URL: https://github.com/xiaolajiao898-creator/yuhai-vpn/actions/runs/52304276696/artifacts/18054122603
+2026-12-28T13:29:45.6367028Z ##[group]Run set -euo pipefail
+2026-12-28T13:29:45.6367382Z [36;1mset -euo pipefail[0m
+2026-12-28T13:29:45.6367693Z [36;1mif [ ! -f "$HOME/.android/debug.keystore" ]; then[0m
+2026-12-28T13:29:45.6368043Z [36;1m  mkdir -p "$HOME/.android"[0m
+2026-12-28T13:29:45.6368495Z [36;1m  keytool -genkeypair -keystore "$HOME/.android/debug.keystore" \[0m
+2026-12-28T13:29:45.6369037Z [36;1m    -storepass android -alias androiddebugkey -keypass android \[0m
+2026-12-28T13:29:45.6369519Z [36;1m    -keyalg RSA -keysize 2048 -validity 10000 \[0m
+2026-12-28T13:29:45.6369922Z [36;1m    -dname "CN=Android Debug,O=Android,C=US"[0m
+2026-12-28T13:29:45.6370284Z [36;1mfi[0m
+2026-12-28T13:29:45.6370534Z [36;1mbuild="${YH_CLIENT_BUILD:-}"[0m
+2026-12-28T13:29:45.6370912Z [36;1mif [ -z "$build" ] || [ "$build" -le 156 ]; then[0m
+2026-12-28T13:29:45.6371389Z [36;1m  echo "installer is missing a build number greater than 156"[0m
+2026-12-28T13:29:45.6371832Z [36;1m  exit 1[0m
+2026-12-28T13:29:45.6372343Z [36;1mfi[0m
+2026-12-28T13:29:45.6372756Z [36;1mflutter build apk --release --split-per-abi --target-platform android-x64 \[0m
+2026-12-28T13:29:45.6373495Z [36;1m  --build-name=2.0.0 --build-number="$build" \[0m
+2026-12-28T13:29:45.6373838Z [36;1m  --dart-define=YH_API_BASE=https://api.yhvpn.io[0m
+2026-12-28T13:29:45.6411837Z shell: /usr/bin/bash -e {0}
+2026-12-28T13:29:45.6412041Z env:
+2026-12-28T13:29:45.6412288Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-28T13:29:45.6412666Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-28T13:29:45.6413178Z   FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.50.4-x64/flutter
+2026-12-28T13:29:45.6413475Z   PUB_CACHE: /home/runner/.pub-cache
+2026-12-28T13:29:45.6413687Z   YH_CLIENT_BUILD: 287
+2026-12-28T13:29:45.6413863Z   YH_CANDIDATE: multiproto
+2026-12-28T13:29:45.6414048Z   YH_ABI: x86_64
+2026-12-28T13:29:45.6414211Z   YH_RELEASE_DEBUG_SIGN: 1
+2026-12-28T13:29:45.6414405Z   YH_VPN_PROBE: 1
+2026-12-28T13:29:45.6414568Z ##[endgroup]
+2026-12-28T13:29:45.9672405Z Generating 2,048 bit RSA key pair and self-signed certificate (SHA256withRSA) with a validity of 10,000 days
+2026-12-28T13:29:45.9673741Z 	for: CN=Android Debug, O=Android, C=US
+2026-12-28T13:29:47.7384494Z Warning: Flutter support for your project's Gradle version (9.3.1) will soon be dropped. Please upgrade your Gradle version to a version of at least 9.5.0 soon.
+2026-12-28T13:29:47.7385546Z Running Gradle task 'assembleRelease'...                        
+2026-12-28T13:29:47.7404121Z Alternatively, use the flag "--android-skip-build-dependency-validation" to bypass this check.
+2026-12-28T13:29:47.7406092Z 
+2026-12-28T13:29:47.7407292Z Potential fix: Your project's gradle version is typically defined in the gradle wrapper file. By default, this can be found at /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/android/gradle/wrapper/gradle-wrapper.properties. 
+2026-12-28T13:29:47.7413393Z For more information, see https://docs.gradle.org/current/userguide/gradle_wrapper.html.
+2026-12-28T13:29:47.7414089Z 
+2026-12-28T13:29:47.7415204Z Warning: Flutter support for your project's Android Gradle Plugin version (Android Gradle Plugin version 9.1.1) will soon be dropped. Please upgrade your Android Gradle Plugin version to a version of at least Android Gradle Plugin version 9.3.1 soon.
+2026-12-28T13:29:47.7416826Z Alternatively, use the flag "--android-skip-build-dependency-validation" to bypass this check.
+2026-12-28T13:29:47.7417484Z 
+2026-12-28T13:29:47.7418580Z Potential fix: Your project's AGP version is typically defined in the plugins block of the `settings.gradle` file (/home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/android/settings.gradle), by a plugin with the id of com.android.application. 
+2026-12-28T13:29:47.7421789Z If you don't see a plugins block, your project was likely created with an older template version. In this case it is most likely defined in the top-level build.gradle file (/home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/android/build.gradle) by the following line in the dependencies block of the buildscript: "classpath 'com.android.tools.build:gradle:<version>'".
+2026-12-28T13:29:47.7423780Z 
+2026-12-28T13:29:47.7424550Z Warning: Flutter support for your project's Kotlin version (2.4.10) will soon be dropped. Please upgrade your Kotlin version to a version of at least 2.4.20 soon.
+2026-12-28T13:29:47.7425809Z Alternatively, use the flag "--android-skip-build-dependency-validation" to bypass this check.
+2026-12-28T13:29:47.7426473Z 
+2026-12-28T13:29:47.7427680Z Potential fix: Your project's KGP version is typically defined in the plugins block of the `settings.gradle` file (/home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/android/settings.gradle), by a plugin with the id of org.jetbrains.kotlin.android. 
+2026-12-28T13:29:47.7430022Z If you don't see a plugins block, your project was likely created with an older template version, in which case it is most likely defined in the top-level build.gradle file (/home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/android/build.gradle) by the ext.kotlin_version property.
+2026-12-28T13:29:47.7431560Z 
+2026-12-28T13:29:48.3280232Z WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): package_info_plus
+2026-12-28T13:29:48.3313830Z Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+2026-12-28T13:29:48.3314290Z 
+2026-12-28T13:29:48.3314651Z Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+2026-12-28T13:29:48.3315434Z If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing
+2026-12-28T13:29:48.3316716Z an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+2026-12-28T13:29:48.3317653Z 
+2026-12-28T13:29:48.3318376Z If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+2026-12-28T13:30:14.2270439Z Expected to find fonts for {MaterialIcons, packages/cupertino_icons/CupertinoIcons}, but found (YhIcons). This usually means you are referring to font families in an IconData class but not including them in the assets section of your pubspec.yaml, are missing the package that would include them, or are missing "uses-material-design: true".
+2026-12-28T13:30:14.3285046Z Font asset "YhIcons.ttf" was tree-shaken, reducing it from 25200 to 12564 bytes (50.1% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+2026-12-28T13:30:26.4294175Z Caught exception: Already watching path: /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/android
+2026-12-28T13:31:23.9773243Z Running Gradle task 'assembleRelease'...                           97.3s
+2026-12-28T13:31:24.4423191Z ✓ Built build/app/outputs/flutter-apk/app-x86_64-release.apk (53.7MB)
+2026-12-28T13:31:24.4580005Z ##[group]Run set -euo pipefail
+2026-12-28T13:31:24.4580313Z [36;1mset -euo pipefail[0m
+2026-12-28T13:31:24.4580629Z [36;1mapk=apps/mobile/build/app/outputs/flutter-apk/app-x86_64-release.apk[0m
+2026-12-28T13:31:24.4580952Z [36;1mif [ ! -f "$apk" ]; then[0m
+2026-12-28T13:31:24.4581166Z [36;1m  echo "没有生成 $apk"[0m
+2026-12-28T13:31:24.4581432Z [36;1m  ls -la apps/mobile/build/app/outputs/flutter-apk || true[0m
+2026-12-28T13:31:24.4581709Z [36;1m  exit 1[0m
+2026-12-28T13:31:24.4581873Z [36;1mfi[0m
+2026-12-28T13:31:24.4582052Z [36;1munzip -l "$apk" > /tmp/apk-rel.txt[0m
+2026-12-28T13:31:24.4582325Z [36;1mgrep -q 'lib/x86_64/libgojni.so' /tmp/apk-rel.txt[0m
+2026-12-28T13:31:24.4582686Z [36;1mif grep -q libwg /tmp/apk-rel.txt; then echo "安装包里不该再有第二份 Go 库"; exit 1; fi[0m
+2026-12-28T13:31:24.4583309Z [36;1mif grep -E 'lib/(arm64-v8a|armeabi-v7a|x86)/' /tmp/apk-rel.txt; then[0m
+2026-12-28T13:31:24.4583732Z [36;1m  echo "安装包带了不该有的架构"[0m
+2026-12-28T13:31:24.4584006Z [36;1m  exit 1[0m
+2026-12-28T13:31:24.4584167Z [36;1mfi[0m
+2026-12-28T13:31:24.4584389Z [36;1mif grep -E 'assets/(geoip|geosite)' /tmp/apk-rel.txt; then[0m
+2026-12-28T13:31:24.4584657Z [36;1m  echo "内核数据文件没有被剔除"[0m
+2026-12-28T13:31:24.4584859Z [36;1m  exit 1[0m
+2026-12-28T13:31:24.4585027Z [36;1mfi[0m
+2026-12-28T13:31:24.4585940Z [36;1mpython3 -c 'import sys,zipfile; apk=sys.argv[1]; z=zipfile.ZipFile(apk); natives=[i for i in z.infolist() if i.filename.startswith("lib/") and i.filename.endswith(".so")]; stored=[i.filename for i in natives if i.file_size>=1000000 and i.compress_type==zipfile.ZIP_STORED]; assert natives and not stored, stored; print("native libs", len(natives))' "$apk"[0m
+2026-12-28T13:31:24.4586956Z [36;1msdk="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"[0m
+2026-12-28T13:31:24.4587306Z [36;1mbt="$(ls -d "$sdk"/build-tools/*/ | sort -V | tail -1)"[0m
+2026-12-28T13:31:24.4587610Z [36;1mif [ ! -x "${bt}aapt" ] || [ ! -x "${bt}apksigner" ]; then[0m
+2026-12-28T13:31:24.4588121Z [36;1m  echo "build-tools 缺少 aapt 或 apksigner：$bt"[0m
+2026-12-28T13:31:24.4588375Z [36;1m  exit 1[0m
+2026-12-28T13:31:24.4588542Z [36;1mfi[0m
+2026-12-28T13:31:24.4588749Z [36;1m"${bt}aapt" dump badging "$apk" > /tmp/badging.txt[0m
+2026-12-28T13:31:24.4589082Z [36;1mgrep -q "name='com.yuhai.yuhai_vpn.candidate'" /tmp/badging.txt[0m
+2026-12-28T13:31:24.4589431Z [36;1mif grep -q 'application-debuggable' /tmp/badging.txt; then[0m
+2026-12-28T13:31:24.4589717Z [36;1m  echo "release 包不应是 debuggable"[0m
+2026-12-28T13:31:24.4589927Z [36;1m  exit 1[0m
+2026-12-28T13:31:24.4590089Z [36;1mfi[0m
+2026-12-28T13:31:24.4590314Z [36;1m"${bt}apksigner" verify --print-certs "$apk" > /tmp/certs.txt[0m
+2026-12-28T13:31:24.4590618Z [36;1mgrep -q 'CN=Android Debug' /tmp/certs.txt[0m
+2026-12-28T13:31:24.4590863Z [36;1mbytes="$(stat -c%s "$apk")"[0m
+2026-12-28T13:31:24.4591154Z [36;1mecho "yuhai-candidate-x86_64-release-debugsigned bytes=$bytes"[0m
+2026-12-28T13:31:24.4591496Z [36;1m# 安卓 15 起有的手机内存页是 16 KB，原生库要按 16 KB 对齐才装得进去。只列出来看，不拦。[0m
+2026-12-28T13:31:24.4591820Z [36;1mmkdir -p /tmp/so && unzip -qo "$apk" 'lib/*' -d /tmp/so[0m
+2026-12-28T13:31:24.4592127Z [36;1mfind /tmp/so -name '*.so' | while read -r so; do[0m
+2026-12-28T13:31:24.4592523Z [36;1m  echo "$(basename "$so") 对齐 $(readelf -lW "$so" | awk '/LOAD/{print $NF}' | sort -u | tr '\n' ' ')"[0m
+2026-12-28T13:31:24.4593030Z [36;1mdone | tee -a "$GITHUB_STEP_SUMMARY"[0m
+2026-12-28T13:31:24.4635778Z shell: /usr/bin/bash -e {0}
+2026-12-28T13:31:24.4635996Z env:
+2026-12-28T13:31:24.4636267Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-28T13:31:24.4636678Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-28T13:31:24.4637068Z   FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.50.4-x64/flutter
+2026-12-28T13:31:24.4637364Z   PUB_CACHE: /home/runner/.pub-cache
+2026-12-28T13:31:24.4637587Z   YH_CLIENT_BUILD: 287
+2026-12-28T13:31:24.4637784Z ##[endgroup]
+2026-12-28T13:31:24.5187741Z native libs 5
+2026-12-28T13:31:25.0329392Z yuhai-candidate-x86_64-release-debugsigned bytes=53730413
+2026-12-28T13:31:25.5597648Z libgojni.so 对齐 0x4000 
+2026-12-28T13:31:25.5657360Z libdatastore_shared_counter.so 对齐 0x4000 
+2026-12-28T13:31:25.5716524Z libflutter.so 对齐 0x10000 
+2026-12-28T13:31:25.5777148Z libdartjni.so 对齐 0x4000 
+2026-12-28T13:31:25.5828299Z libapp.so 对齐 0x10000 
+2026-12-28T13:31:25.6805932Z ##[group]Run actions/upload-artifact@v4
+2026-12-28T13:31:25.6806308Z with:
+2026-12-28T13:31:25.6806615Z   name: yuhai-candidate-x86_64-release-debugsigned
+2026-12-28T13:31:25.6807147Z   path: apps/mobile/build/app/outputs/flutter-apk/app-x86_64-release.apk
+2026-12-28T13:31:25.6807649Z   if-no-files-found: warn
+2026-12-28T13:31:25.6807975Z   compression-level: 6
+2026-12-28T13:31:25.6808265Z   overwrite: false
+2026-12-28T13:31:25.6808547Z   include-hidden-files: false
+2026-12-28T13:31:25.6808848Z env:
+2026-12-28T13:31:25.6809225Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-28T13:31:25.6809884Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-28T13:31:25.6810503Z   FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.50.4-x64/flutter
+2026-12-28T13:31:25.6810994Z   PUB_CACHE: /home/runner/.pub-cache
+2026-12-28T13:31:25.6811331Z   YH_CLIENT_BUILD: 287
+2026-12-28T13:31:25.6811601Z ##[endgroup]
+2026-12-28T13:31:25.8706394Z (node:4128) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-28T13:31:25.8733452Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-28T13:31:25.8749644Z With the provided path, there will be 1 file uploaded
+2026-12-28T13:31:25.8754104Z Artifact name is valid!
+2026-12-28T13:31:25.8754877Z Root directory input is valid!
+2026-12-28T13:31:26.2138460Z Beginning upload of artifact content to blob storage
+2026-12-28T13:31:26.4431519Z (node:4128) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-28T13:31:27.1599886Z Uploaded bytes 8388608
+2026-12-28T13:31:27.4649923Z Uploaded bytes 16777216
+2026-12-28T13:31:27.5373655Z Uploaded bytes 25165824
+2026-12-28T13:31:27.6062736Z Uploaded bytes 33554432
+2026-12-28T13:31:27.8074328Z Uploaded bytes 41943040
+2026-12-28T13:31:27.8391044Z Uploaded bytes 50331648
+2026-12-28T13:31:27.9489090Z Uploaded bytes 53009919
+2026-12-28T13:31:28.0154128Z Finished uploading artifact content to blob storage!
+2026-12-28T13:31:28.0156430Z SHA256 digest of uploaded artifact zip is a3323438ab92b4777814be63b8a89c6c8830fbf8bd6aa9d47bd5a7e424b8e921
+2026-12-28T13:31:28.0158262Z Finalizing artifact upload
+2026-12-28T13:31:28.4264273Z Artifact yuhai-candidate-x86_64-release-debugsigned.zip successfully finalized. Artifact ID 18054965489
+2026-12-28T13:31:28.4265384Z Artifact yuhai-candidate-x86_64-release-debugsigned has been successfully uploaded! Final size is 53009919 bytes. Artifact ID is 18054965489
+2026-12-28T13:31:28.4272118Z Artifact download URL: https://github.com/xiaolajiao898-creator/yuhai-vpn/actions/runs/52304276696/artifacts/18054965489
+2026-12-28T13:31:28.4447954Z ##[group]Run set -euo pipefail
+2026-12-28T13:31:28.4448217Z [36;1mset -euo pipefail[0m
+2026-12-28T13:31:28.4448565Z [36;1mflutter build apk --profile -t lib/preview_main.dart --target-platform android-x64 \[0m
+2026-12-28T13:31:28.4448984Z [36;1m  --build-name=2.0.0 --build-number="$YH_CLIENT_BUILD"[0m
+2026-12-28T13:31:28.4449412Z [36;1mmv build/app/outputs/flutter-apk/app-profile.apk build/app/outputs/flutter-apk/demo-x86_64.apk[0m
+2026-12-28T13:31:28.4449827Z [36;1mls -la build/app/outputs/flutter-apk[0m
+2026-12-28T13:31:28.4487873Z shell: /usr/bin/bash -e {0}
+2026-12-28T13:31:28.4488084Z env:
+2026-12-28T13:31:28.4488345Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-28T13:31:28.4488761Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-28T13:31:28.4489154Z   FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.50.4-x64/flutter
+2026-12-28T13:31:28.4489458Z   PUB_CACHE: /home/runner/.pub-cache
+2026-12-28T13:31:28.4489698Z   YH_CLIENT_BUILD: 287
+2026-12-28T13:31:28.4489889Z   YH_CANDIDATE: multiproto
+2026-12-28T13:31:28.4490075Z   YH_ABI: x86_64
+2026-12-28T13:31:28.4490253Z ##[endgroup]
+2026-12-28T13:31:29.8664275Z Running Gradle task 'assembleProfile'...                        
+2026-12-28T13:31:29.8669180Z Warning: Flutter support for your project's Gradle version (9.3.1) will soon be dropped. Please upgrade your Gradle version to a version of at least 9.5.0 soon.
+2026-12-28T13:31:29.8676806Z Alternatively, use the flag "--android-skip-build-dependency-validation" to bypass this check.
+2026-12-28T13:31:29.8677438Z 
+2026-12-28T13:31:29.8678611Z Potential fix: Your project's gradle version is typically defined in the gradle wrapper file. By default, this can be found at /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/android/gradle/wrapper/gradle-wrapper.properties. 
+2026-12-28T13:31:29.8680235Z For more information, see https://docs.gradle.org/current/userguide/gradle_wrapper.html.
+2026-12-28T13:31:29.8680849Z 
+2026-12-28T13:31:29.8681988Z Warning: Flutter support for your project's Android Gradle Plugin version (Android Gradle Plugin version 9.1.1) will soon be dropped. Please upgrade your Android Gradle Plugin version to a version of at least Android Gradle Plugin version 9.3.1 soon.
+2026-12-28T13:31:29.8683737Z Alternatively, use the flag "--android-skip-build-dependency-validation" to bypass this check.
+2026-12-28T13:31:29.8684369Z 
+2026-12-28T13:31:29.8685499Z Potential fix: Your project's AGP version is typically defined in the plugins block of the `settings.gradle` file (/home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/android/settings.gradle), by a plugin with the id of com.android.application. 
+2026-12-28T13:31:29.8688194Z If you don't see a plugins block, your project was likely created with an older template version. In this case it is most likely defined in the top-level build.gradle file (/home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/android/build.gradle) by the following line in the dependencies block of the buildscript: "classpath 'com.android.tools.build:gradle:<version>'".
+2026-12-28T13:31:29.8690193Z 
+2026-12-28T13:31:29.8690960Z Warning: Flutter support for your project's Kotlin version (2.4.10) will soon be dropped. Please upgrade your Kotlin version to a version of at least 2.4.20 soon.
+2026-12-28T13:31:29.8692205Z Alternatively, use the flag "--android-skip-build-dependency-validation" to bypass this check.
+2026-12-28T13:31:29.8692827Z 
+2026-12-28T13:31:29.8694081Z Potential fix: Your project's KGP version is typically defined in the plugins block of the `settings.gradle` file (/home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/android/settings.gradle), by a plugin with the id of org.jetbrains.kotlin.android. 
+2026-12-28T13:31:29.8696690Z If you don't see a plugins block, your project was likely created with an older template version, in which case it is most likely defined in the top-level build.gradle file (/home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/android/build.gradle) by the ext.kotlin_version property.
+2026-12-28T13:31:29.8698062Z 
+2026-12-28T13:31:30.6555286Z WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): package_info_plus
+2026-12-28T13:31:30.6556919Z Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+2026-12-28T13:31:30.6557525Z 
+2026-12-28T13:31:30.6558050Z Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+2026-12-28T13:31:30.6559064Z If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing
+2026-12-28T13:31:30.6560582Z an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+2026-12-28T13:31:30.6561775Z 
+2026-12-28T13:31:30.6562708Z If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+2026-12-28T13:31:50.6585455Z Expected to find fonts for {MaterialIcons, packages/cupertino_icons/CupertinoIcons}, but found (YhIcons). This usually means you are referring to font families in an IconData class but not including them in the assets section of your pubspec.yaml, are missing the package that would include them, or are missing "uses-material-design: true".
+2026-12-28T13:31:50.6588068Z Font asset "YhIcons.ttf" was tree-shaken, reducing it from 25200 to 12564 bytes (50.1% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+2026-12-28T13:32:15.3991098Z Running Gradle task 'assembleProfile'...                           46.5s
+2026-12-28T13:32:15.9544196Z ✓ Built build/app/outputs/flutter-apk/app-profile.apk (64.0MB)
+2026-12-28T13:32:15.9839702Z total 210012
+2026-12-28T13:32:15.9840404Z drwxr-xr-x 2 runner runner     4096 Dec 28 13:32 .
+2026-12-28T13:32:15.9841081Z drwxr-xr-x 8 runner runner     4096 Dec 28 13:30 ..
+2026-12-28T13:32:15.9841725Z -rw-r--r-- 1 runner runner 97271879 Dec 28 13:29 app-debug.apk
+2026-12-28T13:32:15.9842406Z -rw-r--r-- 1 runner runner       40 Dec 28 13:29 app-debug.apk.sha1
+2026-12-28T13:32:15.9843342Z -rw-r--r-- 1 runner runner       40 Dec 28 13:32 app-profile.apk.sha1
+2026-12-28T13:32:15.9844047Z -rw-r--r-- 1 runner runner 53730413 Dec 28 13:31 app-x86_64-release.apk
+2026-12-28T13:32:15.9844767Z -rw-r--r-- 1 runner runner       40 Dec 28 13:31 app-x86_64-release.apk.sha1
+2026-12-28T13:32:15.9845461Z -rw-r--r-- 1 runner runner 64020566 Dec 28 13:32 demo-x86_64.apk
+2026-12-28T13:32:15.9936692Z ##[group]Run actions/upload-artifact@v4
+2026-12-28T13:32:15.9937010Z with:
+2026-12-28T13:32:15.9937235Z   name: yuhai-demo-x86_64
+2026-12-28T13:32:15.9937782Z   path: apps/mobile/build/app/outputs/flutter-apk/demo-x86_64.apk
+2026-12-28T13:32:15.9938177Z   retention-days: 7
+2026-12-28T13:32:15.9938420Z   if-no-files-found: warn
+2026-12-28T13:32:15.9938675Z   compression-level: 6
+2026-12-28T13:32:15.9938920Z   overwrite: false
+2026-12-28T13:32:15.9939168Z   include-hidden-files: false
+2026-12-28T13:32:15.9939432Z env:
+2026-12-28T13:32:15.9939767Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-28T13:32:15.9940314Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-28T13:32:15.9940854Z   FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.50.4-x64/flutter
+2026-12-28T13:32:15.9941273Z   PUB_CACHE: /home/runner/.pub-cache
+2026-12-28T13:32:15.9941572Z   YH_CLIENT_BUILD: 287
+2026-12-28T13:32:15.9941821Z ##[endgroup]
+2026-12-28T13:32:16.2004205Z (node:4424) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-28T13:32:16.2005522Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-28T13:32:16.2100639Z With the provided path, there will be 1 file uploaded
+2026-12-28T13:32:16.2108273Z Artifact name is valid!
+2026-12-28T13:32:16.2108599Z Root directory input is valid!
+2026-12-28T13:32:16.5581480Z Beginning upload of artifact content to blob storage
+2026-12-28T13:32:16.7841334Z (node:4424) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-28T13:32:17.5346987Z Uploaded bytes 8388608
+2026-12-28T13:32:17.8039078Z Uploaded bytes 16777216
+2026-12-28T13:32:17.8694129Z Uploaded bytes 25165824
+2026-12-28T13:32:17.9434506Z Uploaded bytes 33554432
+2026-12-28T13:32:18.0687139Z Uploaded bytes 41943040
+2026-12-28T13:32:18.1566626Z Uploaded bytes 50331648
+2026-12-28T13:32:18.3348682Z Uploaded bytes 58720256
+2026-12-28T13:32:18.5271259Z Uploaded bytes 63040846
+2026-12-28T13:32:18.5889932Z Finished uploading artifact content to blob storage!
+2026-12-28T13:32:18.5892132Z SHA256 digest of uploaded artifact zip is b2290488054b3c5da354240eba71ee96ac4eb42d9ea53e9e1d89ce93c4211560
+2026-12-28T13:32:18.5894019Z Finalizing artifact upload
+2026-12-28T13:32:18.9449236Z Artifact yuhai-demo-x86_64.zip successfully finalized. Artifact ID 18055075826
+2026-12-28T13:32:18.9450073Z Artifact yuhai-demo-x86_64 has been successfully uploaded! Final size is 63040846 bytes. Artifact ID is 18055075826
+2026-12-28T13:32:18.9457468Z Artifact download URL: https://github.com/xiaolajiao898-creator/yuhai-vpn/actions/runs/52304276696/artifacts/18055075826
+2026-12-28T13:32:18.9652550Z ##[group]Run set -euo pipefail
+2026-12-28T13:32:18.9653211Z [36;1mset -euo pipefail[0m
+2026-12-28T13:32:18.9653538Z [36;1mbuild="${YH_CLIENT_BUILD:-}"[0m
+2026-12-28T13:32:18.9653955Z [36;1mif [ -z "$build" ] || [ "$build" -le 156 ]; then[0m
+2026-12-28T13:32:18.9654479Z [36;1m  echo "installer is missing a build number greater than 156"[0m
+2026-12-28T13:32:18.9654954Z [36;1m  exit 1[0m
+2026-12-28T13:32:18.9655227Z [36;1mfi[0m
+2026-12-28T13:32:18.9655697Z [36;1mflutter build apk --release --split-per-abi --target-platform android-arm64 \[0m
+2026-12-28T13:32:18.9656330Z [36;1m  --build-name=2.0.0 --build-number="$build" \[0m
+2026-12-28T13:32:18.9656824Z [36;1m  --dart-define=YH_API_BASE=https://api.yhvpn.io[0m
+2026-12-28T13:32:18.9657381Z [36;1mapk=build/app/outputs/flutter-apk/app-arm64-v8a-release.apk[0m
+2026-12-28T13:32:18.9657851Z [36;1mif [ ! -f "$apk" ]; then[0m
+2026-12-28T13:32:18.9658199Z [36;1m  echo "没有生成 $apk"[0m
+2026-12-28T13:32:18.9658623Z [36;1m  ls -la build/app/outputs/flutter-apk || true[0m
+2026-12-28T13:32:18.9659020Z [36;1m  exit 1[0m
+2026-12-28T13:32:18.9659277Z [36;1mfi[0m
+2026-12-28T13:32:18.9659561Z [36;1munzip -l "$apk" > /tmp/apk-arm64.txt[0m
+2026-12-28T13:32:18.9660033Z [36;1mgrep -q 'lib/arm64-v8a/libgojni.so' /tmp/apk-arm64.txt[0m
+2026-12-28T13:32:18.9660609Z [36;1mif grep -q libwg /tmp/apk-arm64.txt; then echo "安装包里不该再有第二份 Go 库"; exit 1; fi[0m
+2026-12-28T13:32:18.9661487Z [36;1mif grep -E 'lib/(x86_64|armeabi-v7a|x86)/' /tmp/apk-arm64.txt; then[0m
+2026-12-28T13:32:18.9661982Z [36;1m  echo "安装包带了不该有的架构"[0m
+2026-12-28T13:32:18.9662291Z [36;1m  exit 1[0m
+2026-12-28T13:32:18.9662565Z [36;1mfi[0m
+2026-12-28T13:32:18.9663146Z [36;1msdk="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"[0m
+2026-12-28T13:32:18.9663913Z [36;1m"$(ls -d "$sdk"/build-tools/*/ | sort -V | tail -1)aapt" dump badging "$apk" > /tmp/badging-arm64.txt[0m
+2026-12-28T13:32:18.9664645Z [36;1mgrep -q "name='com.yuhai.yuhai_vpn.trial'" /tmp/badging-arm64.txt[0m
+2026-12-28T13:32:18.9665352Z [36;1mecho "yuhai-trial-arm64 build=$build bytes=$(stat -c%s "$apk")" | tee -a "$GITHUB_STEP_SUMMARY"[0m
+2026-12-28T13:32:18.9717749Z shell: /usr/bin/bash -e {0}
+2026-12-28T13:32:18.9718089Z env:
+2026-12-28T13:32:18.9718498Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-28T13:32:18.9719157Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-28T13:32:18.9719816Z   FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.50.4-x64/flutter
+2026-12-28T13:32:18.9720291Z   PUB_CACHE: /home/runner/.pub-cache
+2026-12-28T13:32:18.9720644Z   YH_CLIENT_BUILD: 287
+2026-12-28T13:32:18.9720932Z   YH_CANDIDATE: multiproto
+2026-12-28T13:32:18.9721253Z   YH_ABI: arm64-v8a
+2026-12-28T13:32:18.9721535Z   YH_RELEASE_DEBUG_SIGN: 1
+2026-12-28T13:32:18.9721848Z   YH_TRIAL: 1
+2026-12-28T13:32:18.9722102Z ##[endgroup]
+2026-12-28T13:32:20.2634684Z Warning: Flutter support for your project's Gradle version (9.3.1) will soon be dropped. Please upgrade your Gradle version to a version of at least 9.5.0 soon.
+2026-12-28T13:32:20.2635767Z Running Gradle task 'assembleRelease'...                        
+2026-12-28T13:32:20.2636523Z Alternatively, use the flag "--android-skip-build-dependency-validation" to bypass this check.
+2026-12-28T13:32:20.2637055Z 
+2026-12-28T13:32:20.2638050Z Potential fix: Your project's gradle version is typically defined in the gradle wrapper file. By default, this can be found at /home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/android/gradle/wrapper/gradle-wrapper.properties. 
+2026-12-28T13:32:20.2639482Z For more information, see https://docs.gradle.org/current/userguide/gradle_wrapper.html.
+2026-12-28T13:32:20.2639957Z 
+2026-12-28T13:32:20.2641327Z Warning: Flutter support for your project's Android Gradle Plugin version (Android Gradle Plugin version 9.1.1) will soon be dropped. Please upgrade your Android Gradle Plugin version to a version of at least Android Gradle Plugin version 9.3.1 soon.
+2026-12-28T13:32:20.2643048Z Alternatively, use the flag "--android-skip-build-dependency-validation" to bypass this check.
+2026-12-28T13:32:20.2643573Z 
+2026-12-28T13:32:20.2644604Z Potential fix: Your project's AGP version is typically defined in the plugins block of the `settings.gradle` file (/home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/android/settings.gradle), by a plugin with the id of com.android.application. 
+2026-12-28T13:32:20.2647264Z If you don't see a plugins block, your project was likely created with an older template version. In this case it is most likely defined in the top-level build.gradle file (/home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/android/build.gradle) by the following line in the dependencies block of the buildscript: "classpath 'com.android.tools.build:gradle:<version>'".
+2026-12-28T13:32:20.2648844Z 
+2026-12-28T13:32:20.2649483Z Warning: Flutter support for your project's Kotlin version (2.4.10) will soon be dropped. Please upgrade your Kotlin version to a version of at least 2.4.20 soon.
+2026-12-28T13:32:20.2650597Z Alternatively, use the flag "--android-skip-build-dependency-validation" to bypass this check.
+2026-12-28T13:32:20.2651105Z 
+2026-12-28T13:32:20.2652140Z Potential fix: Your project's KGP version is typically defined in the plugins block of the `settings.gradle` file (/home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/android/settings.gradle), by a plugin with the id of org.jetbrains.kotlin.android. 
+2026-12-28T13:32:20.2654848Z If you don't see a plugins block, your project was likely created with an older template version, in which case it is most likely defined in the top-level build.gradle file (/home/runner/work/yuhai-vpn/yuhai-vpn/apps/mobile/android/build.gradle) by the ext.kotlin_version property.
+2026-12-28T13:32:20.2656088Z 
+2026-12-28T13:32:20.6554180Z WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): package_info_plus
+2026-12-28T13:32:20.6555358Z Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+2026-12-28T13:32:20.6569403Z 
+2026-12-28T13:32:20.6570054Z Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+2026-12-28T13:32:20.6571186Z If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing
+2026-12-28T13:32:20.6572733Z an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+2026-12-28T13:32:20.6574118Z 
+2026-12-28T13:32:20.6575050Z If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+2026-12-28T13:32:41.8595414Z Expected to find fonts for {MaterialIcons, packages/cupertino_icons/CupertinoIcons}, but found (YhIcons). This usually means you are referring to font families in an IconData class but not including them in the assets section of your pubspec.yaml, are missing the package that would include them, or are missing "uses-material-design: true".
+2026-12-28T13:32:41.8624384Z Font asset "YhIcons.ttf" was tree-shaken, reducing it from 25200 to 12564 bytes (50.1% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+2026-12-28T13:32:52.7585351Z Caught exception: Already watching path: /opt/hostedtoolcache/flutter/stable-3.50.4-x64/flutter/packages/flutter_tools/gradle
+2026-12-28T13:33:20.0649997Z Running Gradle task 'assembleRelease'...                           60.6s
+2026-12-28T13:33:20.4567294Z ✓ Built build/app/outputs/flutter-apk/app-arm64-v8a-release.apk (52.5MB)
+2026-12-28T13:33:20.4843324Z yuhai-trial-arm64 build=287 bytes=52475008
+2026-12-28T13:33:20.4890560Z ##[group]Run actions/upload-artifact@v4
+2026-12-28T13:33:20.4890814Z with:
+2026-12-28T13:33:20.4890990Z   name: yuhai-trial-arm64
+2026-12-28T13:33:20.4891302Z   path: apps/mobile/build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+2026-12-28T13:33:20.4891625Z   if-no-files-found: warn
+2026-12-28T13:33:20.4891831Z   compression-level: 6
+2026-12-28T13:33:20.4892020Z   overwrite: false
+2026-12-28T13:33:20.4892212Z   include-hidden-files: false
+2026-12-28T13:33:20.4892417Z env:
+2026-12-28T13:33:20.4892681Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-28T13:33:20.4893384Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-28T13:33:20.4893779Z   FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.50.4-x64/flutter
+2026-12-28T13:33:20.4894089Z   PUB_CACHE: /home/runner/.pub-cache
+2026-12-28T13:33:20.4894314Z   YH_CLIENT_BUILD: 287
+2026-12-28T13:33:20.4894503Z ##[endgroup]
+2026-12-28T13:33:20.6259373Z (node:4725) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-28T13:33:20.6260074Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-28T13:33:20.6296031Z With the provided path, there will be 1 file uploaded
+2026-12-28T13:33:20.6308261Z Artifact name is valid!
+2026-12-28T13:33:20.6308795Z Root directory input is valid!
+2026-12-28T13:33:20.9739891Z Beginning upload of artifact content to blob storage
+2026-12-28T13:33:21.2056767Z (node:4725) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-28T13:33:22.0000159Z Uploaded bytes 8388608
+2026-12-28T13:33:22.1507728Z Uploaded bytes 16777216
+2026-12-28T13:33:22.2697721Z Uploaded bytes 25165824
+2026-12-28T13:33:22.3784204Z Uploaded bytes 33554432
+2026-12-28T13:33:22.5380371Z Uploaded bytes 41943040
+2026-12-28T13:33:22.5916233Z Uploaded bytes 50331648
+2026-12-28T13:33:22.7064619Z Uploaded bytes 51747740
+2026-12-28T13:33:22.7710160Z Finished uploading artifact content to blob storage!
+2026-12-28T13:33:22.7712301Z SHA256 digest of uploaded artifact zip is 572cdcc036a54e236b74c10c83edd165d54cd5550b9b07b77252f051149cefc9
+2026-12-28T13:33:22.7714699Z Finalizing artifact upload
+2026-12-28T13:33:23.1523748Z Artifact yuhai-trial-arm64.zip successfully finalized. Artifact ID 18054246842
+2026-12-28T13:33:23.1524666Z Artifact yuhai-trial-arm64 has been successfully uploaded! Final size is 51747740 bytes. Artifact ID is 18054246842
+2026-12-28T13:33:23.1526006Z Artifact download URL: https://github.com/xiaolajiao898-creator/yuhai-vpn/actions/runs/52304276696/artifacts/18054246842
+2026-12-28T13:33:23.1815814Z Post job cleanup.
+2026-12-28T13:33:23.1882470Z Post job cleanup.
+2026-12-28T13:33:23.3271977Z (node:4739) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-28T13:33:23.3272565Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-28T13:33:23.3441706Z Post job cleanup.
+2026-12-28T13:33:23.4225584Z [command]/usr/bin/git version
+2026-12-28T13:33:23.4262087Z git version 2.56.1
+2026-12-28T13:33:23.4295677Z Temporarily overriding HOME='/home/runner/work/_temp/fe639b04-e381-42f8-9f09-43abee5101df' before making global git config changes
+2026-12-28T13:33:23.4296869Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-28T13:33:23.4300873Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/yuhai-vpn/yuhai-vpn
+2026-12-28T13:33:23.4346445Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-28T13:33:23.4377266Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-28T13:33:23.4629412Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-28T13:33:23.4661495Z http.https://github.com/.extraheader
+2026-12-28T13:33:23.4695088Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-28T13:33:23.4744946Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-28T13:33:23.5006672Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-28T13:33:23.5051558Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-28T13:33:23.5396748Z Cleaning up orphan processes
+2026-12-28T13:33:23.5741887Z Terminate orphan process: pid (2658) (java)
+2026-12-28T13:33:23.5788691Z Terminate orphan process: pid (2789) (java)
+2026-12-28T13:33:23.5817319Z Terminate orphan process: pid (3077) (java)
+2026-12-28T13:33:23.5922458Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-java@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
