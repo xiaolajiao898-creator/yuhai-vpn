@@ -1,0 +1,965 @@
+﻿2026-12-28T10:30:29.0194812Z Current runner version: '2.338.2'
+2026-12-28T10:30:29.0212328Z ##[group]Runner Image Provisioner
+2026-12-28T10:30:29.0212997Z Hosted Compute Agent
+2026-12-28T10:30:29.0213415Z Version: 20261111.635
+2026-12-28T10:30:29.0213865Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-28T10:30:29.0214412Z Build Date: 2026-11-11T01:49:01Z
+2026-12-28T10:30:29.0214885Z Worker ID: {44c3923a-9f6c-481c-9e64-b55135df3efd}
+2026-12-28T10:30:29.0215766Z Region: us-west-2
+2026-12-28T10:30:29.0216202Z Cloud: AWS
+2026-12-28T10:30:29.0216582Z ##[endgroup]
+2026-12-28T10:30:29.0217981Z ##[group]Operating System
+2026-12-28T10:30:29.0218432Z Ubuntu
+2026-12-28T10:30:29.0218791Z 24.04.5
+2026-12-28T10:30:29.0219178Z LTS
+2026-12-28T10:30:29.0219541Z ##[endgroup]
+2026-12-28T10:30:29.0219938Z ##[group]Runner Image
+2026-12-28T10:30:29.0220362Z Image: ubuntu-24.04
+2026-12-28T10:30:29.0220760Z Version: 20261129.29.1
+2026-12-28T10:30:29.0221683Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-28T10:30:29.0222788Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-28T10:30:29.0223473Z ##[endgroup]
+2026-12-28T10:30:29.0224323Z ##[group]GITHUB_TOKEN Permissions
+2026-12-28T10:30:29.0226112Z Actions: read
+2026-12-28T10:30:29.0226545Z Contents: write
+2026-12-28T10:30:29.0226996Z Metadata: read
+2026-12-28T10:30:29.0227381Z ##[endgroup]
+2026-12-28T10:30:29.0229122Z Secret source: Actions
+2026-12-28T10:30:29.0229771Z Cache mode: write
+2026-12-28T10:30:29.0230238Z Prepare workflow directory
+2026-12-28T10:30:29.0589526Z Prepare all required actions
+2026-12-28T10:30:29.0641167Z Getting action download info
+2026-12-28T10:30:29.5219702Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-28T10:30:30.2824726Z Download action repository 'actions/setup-java@v4' (SHA:cf277c60eb25467037889841efdb72551f06f6c3)
+2026-12-28T10:30:30.6666771Z Download action repository 'actions/download-artifact@v4' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+2026-12-28T10:30:31.0262325Z Download action repository 'reactivecircus/android-emulator-runner@v2.34.0' (SHA:1dcd0090116d15e7c562f8db72807de5e036a4ed)
+2026-12-28T10:30:31.5155322Z Complete job name: phone (35)
+2026-12-28T10:30:31.5827261Z ##[group]Run actions/checkout@v4
+2026-12-28T10:30:31.5828350Z with:
+2026-12-28T10:30:31.5829188Z   repository: xiaolajiao898-creator/yuhai-vpn
+2026-12-28T10:30:31.5835711Z   token: ***
+2026-12-28T10:30:31.5836437Z   ssh-strict: true
+2026-12-28T10:30:31.5837170Z   ssh-user: git
+2026-12-28T10:30:31.5837915Z   persist-credentials: true
+2026-12-28T10:30:31.5838699Z   clean: true
+2026-12-28T10:30:31.5839513Z   sparse-checkout-cone-mode: true
+2026-12-28T10:30:31.5840356Z   fetch-depth: 1
+2026-12-28T10:30:31.5841067Z   fetch-tags: false
+2026-12-28T10:30:31.5841853Z   show-progress: true
+2026-12-28T10:30:31.5842587Z   lfs: false
+2026-12-28T10:30:31.5843304Z   submodules: false
+2026-12-28T10:30:31.5844036Z   set-safe-directory: true
+2026-12-28T10:30:31.5844895Z   allow-unsafe-pr-checkout: false
+2026-12-28T10:30:31.5846103Z env:
+2026-12-28T10:30:31.5846757Z   RUN: 52270288407
+2026-12-28T10:30:31.5847487Z   PYTHONUNBUFFERED: 1
+2026-12-28T10:30:31.5848480Z   OUT: /home/runner/work/yuhai-vpn/yuhai-vpn/lab-out/lab-35
+2026-12-28T10:30:31.5849509Z   ONLY: 划掉 从通知栏断开 没有网 熄屏
+2026-12-28T10:30:31.5850310Z ##[endgroup]
+2026-12-28T10:30:33.5959203Z Syncing repository: xiaolajiao898-creator/yuhai-vpn
+2026-12-28T10:30:33.5960892Z ##[group]Getting Git version info
+2026-12-28T10:30:33.5961395Z Working directory is '/home/runner/work/yuhai-vpn/yuhai-vpn'
+2026-12-28T10:30:33.5962152Z [command]/usr/bin/git version
+2026-12-28T10:30:33.6699678Z git version 2.56.1
+2026-12-28T10:30:33.6719238Z ##[endgroup]
+2026-12-28T10:30:33.6734241Z Temporarily overriding HOME='/home/runner/work/_temp/b3df5788-fcb0-4ba3-9240-753c49cd712d' before making global git config changes
+2026-12-28T10:30:33.6739668Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-28T10:30:33.6740487Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/yuhai-vpn/yuhai-vpn
+2026-12-28T10:30:33.6788173Z Deleting the contents of '/home/runner/work/yuhai-vpn/yuhai-vpn'
+2026-12-28T10:30:33.6790550Z ##[group]Initializing the repository
+2026-12-28T10:30:33.6793417Z [command]/usr/bin/git init /home/runner/work/yuhai-vpn/yuhai-vpn
+2026-12-28T10:30:33.7557091Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-28T10:30:33.7557783Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-28T10:30:33.7558294Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-28T10:30:33.7558811Z hint: call:
+2026-12-28T10:30:33.7559033Z hint:
+2026-12-28T10:30:33.7559351Z hint: 	git config --global init.defaultBranch <name>
+2026-12-28T10:30:33.7559657Z hint:
+2026-12-28T10:30:33.7559962Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-28T10:30:33.7560420Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-28T10:30:33.7560762Z hint:
+2026-12-28T10:30:33.7561010Z hint: 	git branch -m <name>
+2026-12-28T10:30:33.7561331Z hint:
+2026-12-28T10:30:33.7561680Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-28T10:30:33.7566900Z Initialized empty Git repository in /home/runner/work/yuhai-vpn/yuhai-vpn/.git/
+2026-12-28T10:30:33.7576036Z [command]/usr/bin/git remote add origin https://github.com/xiaolajiao898-creator/yuhai-vpn
+2026-12-28T10:30:33.7619467Z ##[endgroup]
+2026-12-28T10:30:33.7620101Z ##[group]Disabling automatic garbage collection
+2026-12-28T10:30:33.7622496Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-28T10:30:33.7646413Z ##[endgroup]
+2026-12-28T10:30:33.7647008Z ##[group]Setting up auth
+2026-12-28T10:30:33.7651909Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-28T10:30:33.7679420Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-28T10:30:33.9194226Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-28T10:30:33.9219023Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-28T10:30:33.9372495Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-28T10:30:33.9397583Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-28T10:30:33.9545949Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-28T10:30:33.9572934Z ##[endgroup]
+2026-12-28T10:30:33.9573436Z ##[group]Fetching the repository
+2026-12-28T10:30:33.9580845Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +5accfd5d554b7ecc8981714f7a68931c1dd75b5b:refs/remotes/origin/test/lab-core
+2026-12-28T10:30:34.2933721Z From https://github.com/xiaolajiao898-creator/yuhai-vpn
+2026-12-28T10:30:34.2934355Z  * [new ref]         5accfd5d554b7ecc8981714f7a68931c1dd75b5b -> origin/test/lab-core
+2026-12-28T10:30:34.2938011Z ##[endgroup]
+2026-12-28T10:30:34.2939201Z ##[group]Determining the checkout info
+2026-12-28T10:30:34.2940005Z ##[endgroup]
+2026-12-28T10:30:34.2945526Z [command]/usr/bin/git sparse-checkout disable
+2026-12-28T10:30:34.2993097Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-28T10:30:34.3017766Z ##[group]Checking out the ref
+2026-12-28T10:30:34.3020492Z [command]/usr/bin/git checkout --progress --force -B test/lab-core refs/remotes/origin/test/lab-core
+2026-12-28T10:30:34.3070286Z Switched to a new branch 'test/lab-core'
+2026-12-28T10:30:34.3076343Z branch 'test/lab-core' set up to track 'origin/test/lab-core'.
+2026-12-28T10:30:34.3079884Z ##[endgroup]
+2026-12-28T10:30:34.3109874Z [command]/usr/bin/git log -1 --format=%H
+2026-12-28T10:30:34.3127508Z 5accfd5d554b7ecc8981714f7a68931c1dd75b5b
+2026-12-28T10:30:34.3335985Z ##[group]Run actions/setup-java@v4
+2026-12-28T10:30:34.3336269Z with:
+2026-12-28T10:30:34.3336503Z   distribution: temurin
+2026-12-28T10:30:34.3336744Z   java-version: 17
+2026-12-28T10:30:34.3336964Z   java-package: jdk
+2026-12-28T10:30:34.3337211Z   check-latest: false
+2026-12-28T10:30:34.3337429Z   server-id: github
+2026-12-28T10:30:34.3337712Z   server-username: GITHUB_ACTOR
+2026-12-28T10:30:34.3338000Z   server-password: GITHUB_TOKEN
+2026-12-28T10:30:34.3338275Z   overwrite-settings: true
+2026-12-28T10:30:34.3338521Z   job-status: success
+2026-12-28T10:30:34.3340305Z   token: ***
+2026-12-28T10:30:34.3340574Z env:
+2026-12-28T10:30:34.3340824Z   RUN: 52270288407
+2026-12-28T10:30:34.3341059Z   PYTHONUNBUFFERED: 1
+2026-12-28T10:30:34.3341354Z   OUT: /home/runner/work/yuhai-vpn/yuhai-vpn/lab-out/lab-35
+2026-12-28T10:30:34.3341660Z   ONLY: 划掉 从通知栏断开 没有网 熄屏
+2026-12-28T10:30:34.3341884Z ##[endgroup]
+2026-12-28T10:30:34.4681987Z ##[warning]setup-java v4 is deprecated and will no longer receive updates. Please migrate to actions/setup-java@v5.
+2026-12-28T10:30:34.4688027Z ##[group]Installed distributions
+2026-12-28T10:30:34.5072687Z Resolved Java 17.0.21+2 from tool-cache
+2026-12-28T10:30:34.5073134Z Setting Java 17.0.21+2 as the default
+2026-12-28T10:30:34.5079388Z (node:2107) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-28T10:30:34.5079925Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-28T10:30:34.5082068Z Creating toolchains.xml for JDK version 17 from temurin
+2026-12-28T10:30:34.5153219Z Writing to /home/runner/.m2/toolchains.xml
+2026-12-28T10:30:34.5153561Z 
+2026-12-28T10:30:34.5153738Z Java configuration:
+2026-12-28T10:30:34.5154193Z   Distribution: temurin
+2026-12-28T10:30:34.5154477Z   Version: 17.0.21+2
+2026-12-28T10:30:34.5154841Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-28T10:30:34.5155317Z 
+2026-12-28T10:30:34.5155696Z ##[endgroup]
+2026-12-28T10:30:34.5172301Z Creating settings.xml with server-id: github
+2026-12-28T10:30:34.5184247Z Writing to /home/runner/.m2/settings.xml
+2026-12-28T10:30:34.5333681Z ##[group]Run actions/download-artifact@v4
+2026-12-28T10:30:34.5334124Z with:
+2026-12-28T10:30:34.5334390Z   path: in
+2026-12-28T10:30:34.5334669Z   pattern: {yuhai-demo-x86_64,lab-tools}
+2026-12-28T10:30:34.5335539Z   merge-multiple: true
+2026-12-28T10:30:34.5335871Z   run-id: 52270288407
+2026-12-28T10:30:34.5338352Z   github-token: ***
+2026-12-28T10:30:34.5338702Z   repository: xiaolajiao898-creator/yuhai-vpn
+2026-12-28T10:30:34.5339060Z env:
+2026-12-28T10:30:34.5339389Z   RUN: 52270288407
+2026-12-28T10:30:34.5339724Z   PYTHONUNBUFFERED: 1
+2026-12-28T10:30:34.5340106Z   OUT: /home/runner/work/yuhai-vpn/yuhai-vpn/lab-out/lab-35
+2026-12-28T10:30:34.5340553Z   ONLY: 划掉 从通知栏断开 没有网 熄屏
+2026-12-28T10:30:34.5340973Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-28T10:30:34.5341579Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-28T10:30:34.5342032Z ##[endgroup]
+2026-12-28T10:30:34.6547244Z Fetching artifact list for workflow run 52270288407 in repository xiaolajiao898-creator/yuhai-vpn
+2026-12-28T10:30:34.6613548Z (node:2119) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-28T10:30:34.6614275Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-28T10:30:34.6796467Z (node:2119) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-28T10:30:34.9186165Z Found 13 artifact(s)
+2026-12-28T10:30:34.9187189Z Filtering artifacts by pattern '{yuhai-demo-x86_64,lab-tools}'
+2026-12-28T10:30:34.9202868Z Preparing to download the following artifacts:
+2026-12-28T10:30:34.9203539Z - lab-tools (ID: 18039337137, Size: 17187262, Expected Digest: sha256:6cce4b3dffbc8d9fda72f4e0b3c559e1e603a698f316fd8824be6ad1f8b89069)
+2026-12-28T10:30:34.9204295Z - yuhai-demo-x86_64 (ID: 18038849288, Size: 62985232, Expected Digest: sha256:2f2f814e0ea6343019dfbdebf84e4672958475f8cc4251622439f8d676559316)
+2026-12-28T10:30:34.9226363Z Downloading artifact '18039337137' from 'xiaolajiao898-creator/yuhai-vpn'
+2026-12-28T10:30:34.9255822Z Downloading artifact '18038849288' from 'xiaolajiao898-creator/yuhai-vpn'
+2026-12-28T10:30:35.1691793Z Redirecting to blob download url: https://productionresultssa11.blob.core.windows.net/actions-results/9a1ac1d4-fc9f-8bdc-b203-48858bb35968/workflow-job-run-30a0f37f-46b5-5aa7-8fbb-e2826240178c/artifacts/6139738eb5bb20770b741581828a44ebf30b475ae383bd63dc137f3e9180daf8.zip
+2026-12-28T10:30:35.1692885Z Starting download of artifact to: /home/runner/work/yuhai-vpn/yuhai-vpn/in
+2026-12-28T10:30:35.2525827Z Redirecting to blob download url: https://productionresultssa11.blob.core.windows.net/actions-results/9a1ac1d4-fc9f-8bdc-b203-48858bb35968/workflow-job-run-df0e1dd1-7ca1-5af2-8661-c27a4c58718c/artifacts/3a9a304e5fdee809c6ac8c21dce2b42235302e82aa8856a261b6a0c4702ebe3d.zip
+2026-12-28T10:30:35.2527169Z Starting download of artifact to: /home/runner/work/yuhai-vpn/yuhai-vpn/in
+2026-12-28T10:30:35.5443658Z (node:2119) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-28T10:30:37.4047130Z SHA256 digest of downloaded artifact is 6cce4b3dffbc8d9fda72f4e0b3c559e1e603a698f316fd8824be6ad1f8b89069
+2026-12-28T10:30:37.4047802Z Artifact download completed successfully.
+2026-12-28T10:30:39.1561418Z SHA256 digest of downloaded artifact is 2f2f814e0ea6343019dfbdebf84e4672958475f8cc4251622439f8d676559316
+2026-12-28T10:30:39.1562526Z Artifact download completed successfully.
+2026-12-28T10:30:39.1562960Z Total of 2 artifact(s) downloaded
+2026-12-28T10:30:39.1568317Z Download artifact has finished successfully
+2026-12-28T10:30:39.1699833Z ##[group]Run echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+2026-12-28T10:30:39.1700575Z [36;1mecho 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules[0m
+2026-12-28T10:30:39.1701227Z [36;1msudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm[0m
+2026-12-28T10:30:39.4554568Z shell: /usr/bin/bash -e {0}
+2026-12-28T10:30:39.4554922Z env:
+2026-12-28T10:30:39.4555464Z   RUN: 52270288407
+2026-12-28T10:30:39.4555727Z   PYTHONUNBUFFERED: 1
+2026-12-28T10:30:39.4556028Z   OUT: /home/runner/work/yuhai-vpn/yuhai-vpn/lab-out/lab-35
+2026-12-28T10:30:39.4556389Z   ONLY: 划掉 从通知栏断开 没有网 熄屏
+2026-12-28T10:30:39.4556744Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-28T10:30:39.4557219Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-28T10:30:39.4557641Z ##[endgroup]
+2026-12-28T10:30:39.4687676Z KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"
+2026-12-28T10:30:39.4994001Z ##[group]Run reactivecircus/android-emulator-runner@v2.34.0
+2026-12-28T10:30:39.4994357Z with:
+2026-12-28T10:30:39.4994572Z   api-level: 35
+2026-12-28T10:30:39.4994804Z   target: google_apis
+2026-12-28T10:30:39.4995045Z   arch: x86_64
+2026-12-28T10:30:39.4995503Z   ram-size: 4096M
+2026-12-28T10:30:39.4995726Z   heap-size: 512M
+2026-12-28T10:30:39.4995924Z   cores: 3
+2026-12-28T10:30:39.4996173Z   emulator-boot-timeout: 900
+2026-12-28T10:30:39.4996437Z   disable-animations: false
+2026-12-28T10:30:39.4996941Z   emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none
+2026-12-28T10:30:39.4997534Z   script: bash android.sh tunnel "$OUT"
+2026-12-28T10:30:39.4997779Z   avd-name: test
+2026-12-28T10:30:39.4998025Z   force-avd-creation: true
+2026-12-28T10:30:39.4998286Z   emulator-port: 5554
+2026-12-28T10:30:39.4998569Z   disable-spellchecker: false
+2026-12-28T10:30:39.4998828Z   disable-linux-hw-accel: auto
+2026-12-28T10:30:39.4999171Z   enable-hw-keyboard: false
+2026-12-28T10:30:39.4999426Z   channel: stable
+2026-12-28T10:30:39.4999638Z env:
+2026-12-28T10:30:39.4999848Z   RUN: 52270288407
+2026-12-28T10:30:39.5000069Z   PYTHONUNBUFFERED: 1
+2026-12-28T10:30:39.5000369Z   OUT: /home/runner/work/yuhai-vpn/yuhai-vpn/lab-out/lab-35
+2026-12-28T10:30:39.5000806Z   ONLY: 划掉 从通知栏断开 没有网 熄屏
+2026-12-28T10:30:39.5001181Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-28T10:30:39.5001595Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-28T10:30:39.5001925Z ##[endgroup]
+2026-12-28T10:30:39.5459582Z ##[group]Configure emulator
+2026-12-28T10:30:39.5460849Z API level: 35
+2026-12-28T10:30:39.5461136Z System image API level: 35
+2026-12-28T10:30:39.5461411Z target: google_apis
+2026-12-28T10:30:39.5461764Z CPU architecture: x86_64
+2026-12-28T10:30:39.5462060Z Hardware profile: 
+2026-12-28T10:30:39.5465931Z Cores: 3
+2026-12-28T10:30:39.5469749Z RAM size: 4096M
+2026-12-28T10:30:39.5470055Z Heap size: 512M
+2026-12-28T10:30:39.5470348Z SD card path or size: 
+2026-12-28T10:30:39.5470582Z Disk size: 
+2026-12-28T10:30:39.5470796Z AVD name: test
+2026-12-28T10:30:39.5471044Z force avd creation: true
+2026-12-28T10:30:39.5471293Z Emulator boot timeout: 900
+2026-12-28T10:30:39.5471544Z emulator port: 5554
+2026-12-28T10:30:39.5471991Z emulator options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none
+2026-12-28T10:30:39.5472489Z disable animations: false
+2026-12-28T10:30:39.5472757Z disable spellchecker: false
+2026-12-28T10:30:39.5473013Z disable Linux hardware acceleration: false
+2026-12-28T10:30:39.5473349Z enable hardware keyboard: false
+2026-12-28T10:30:39.5473593Z Channel: 0 (stable)
+2026-12-28T10:30:39.5473790Z Script:
+2026-12-28T10:30:39.5474036Z bash android.sh tunnel "$OUT"
+2026-12-28T10:30:39.5474318Z Pre emulator launch script:
+2026-12-28T10:30:39.5474807Z ##[endgroup]
+2026-12-28T10:30:39.5475347Z ##[group]Install Android SDK
+2026-12-28T10:30:39.5858799Z [command]/usr/bin/sh -c \yes | sdkmanager --licenses > /dev/null
+2026-12-28T10:30:45.4953913Z Installing latest build tools, platform tools, and platform.
+2026-12-28T10:30:45.4963228Z [command]/usr/bin/sh -c \sdkmanager --install 'build-tools;35.0.0' platform-tools 'platforms;android-35'> /dev/null
+2026-12-28T10:30:46.6271541Z Installing latest emulator.
+2026-12-28T10:30:46.6280243Z [command]/usr/bin/sh -c \sdkmanager --install emulator --channel=0 > /dev/null
+2026-12-28T10:30:53.8604307Z Installing system images.
+2026-12-28T10:30:53.8615956Z [command]/usr/bin/sh -c \sdkmanager --install 'system-images;android-35;google_apis;x86_64' --channel=0 > /dev/null
+2026-12-28T10:31:27.1110751Z ##[endgroup]
+2026-12-28T10:31:27.1112837Z ##[group]Launch Emulator
+2026-12-28T10:31:27.1115461Z Creating AVD.
+2026-12-28T10:31:27.1126532Z [command]/usr/bin/sh -c \echo no | avdmanager create avd --force -n test --abi 'google_apis/x86_64' --package 'system-images;android-35;google_apis;x86_64'
+2026-12-28T10:31:27.6592376Z Loading local repository...                                                     
+2026-12-28T10:31:27.6593081Z [=========                              ] 25% Loading local repository...       
+2026-12-28T10:31:27.6594370Z [=========                              ] 25% Fetch remote repository...        
+2026-12-28T10:31:27.6596653Z [=======================================] 100% Fetch remote repository...       
+2026-12-28T10:31:28.1779340Z Do you wish to create a custom hardware profile? [no] [command]/usr/bin/sh -c \printf 'hw.cpu.ncore=3
+2026-12-28T10:31:28.1779996Z ' >> /home/runner/.android/avd/test.avd/config.ini
+2026-12-28T10:31:28.1808131Z [command]/usr/bin/sh -c \printf 'hw.ramSize=4096M
+2026-12-28T10:31:28.1808629Z ' >> /home/runner/.android/avd/test.avd/config.ini
+2026-12-28T10:31:28.1834713Z [command]/usr/bin/sh -c \printf 'hw.heapSize=512M
+2026-12-28T10:31:28.1835650Z ' >> /home/runner/.android/avd/test.avd/config.ini
+2026-12-28T10:31:28.1852350Z Starting emulator.
+2026-12-28T10:31:28.1862488Z [command]/usr/bin/sh -c \/usr/local/lib/android/sdk/emulator/emulator -port 5554 -avd test -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none &
+2026-12-28T10:31:28.1953369Z INFO         | Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
+2026-12-28T10:31:28.1953871Z INFO         | Graphics backend: gfxstream
+2026-12-28T10:31:28.1954517Z INFO         | Found systemPath /usr/local/lib/android/sdk/system-images/android-35/google_apis/x86_64/
+2026-12-28T10:31:28.5021965Z INFO         | Saving last run QEMU version for the AVD to 2
+2026-12-28T10:31:28.5022468Z ##############################################################################
+2026-12-28T10:31:28.5023143Z ##                        WARNING - ACTION REQUIRED                         ##
+2026-12-28T10:31:28.5023686Z ##  Consider using the '-metrics-collection' flag to help improve the       ##
+2026-12-28T10:31:28.5024326Z ##  emulator by sending anonymized usage data. Or use the '-no-metrics'     ##
+2026-12-28T10:31:28.5024972Z ##  flag to bypass this warning and turn off the metrics collection.        ##
+2026-12-28T10:31:28.5025822Z ##  In a future release this warning will turn into a one-time blocking     ##
+2026-12-28T10:31:28.5026454Z ##  prompt to ask for explicit user input regarding metrics collection.     ##
+2026-12-28T10:31:28.5026941Z ##                                                                          ##
+2026-12-28T10:31:28.5027448Z ##  Please see '-help-metrics-collection' for more details. You can use     ##
+2026-12-28T10:31:28.5028037Z ##  '-metrics-to-file' or '-metrics-to-console' flags to see what type of   ##
+2026-12-28T10:31:28.5028620Z ##  data is being collected by emulator as part of usage statistics.        ##
+2026-12-28T10:31:28.5029109Z ##############################################################################
+2026-12-28T10:31:28.5029565Z INFO         | Guest GLES Driver: Auto (ext controls)
+2026-12-28T10:31:28.5030219Z INFO         | emuglConfig_init: vulkan_mode_selected:swiftshader gles_mode_selected:swiftshader
+2026-12-28T10:31:28.5030794Z INFO         | Checking system compatibility:
+2026-12-28T10:31:28.5031170Z INFO         |   Checking: hasSufficientDiskSpace
+2026-12-28T10:31:28.5031611Z INFO         |      Ok: Disk space requirements to run avd: `test` are met
+2026-12-28T10:31:28.5032046Z INFO         |   Checking: hasSufficientHwGpu
+2026-12-28T10:31:28.5032467Z INFO         |      Ok: Hardware GPU compatibility checks are not required
+2026-12-28T10:31:28.5032903Z INFO         |   Checking: hasSufficientSystem
+2026-12-28T10:31:28.5033330Z INFO         |      Ok: System requirements to run avd: `test` are met
+2026-12-28T10:31:28.5034174Z WARNING      | Feature QuickbootFileBacked is disabled due to stability issues, if you really want that, the environment variable ANDROID_EMU_FORCE_QUICKBOOT_FILE_BACKED need to set to 1
+2026-12-28T10:31:28.5034990Z ERROR        | Unable to connect to adb daemon on port: 5037
+2026-12-28T10:31:28.5036159Z INFO         | Storing crashdata in: /tmp/android-runner/emu-crash-37.3.10.db, detection is enabled for process: 2452
+2026-12-28T10:31:28.5036769Z INFO         | Initializing gfxstream backend
+2026-12-28T10:31:28.5037182Z INFO         | startOpenglesRendererImpl: gpu info
+2026-12-28T10:31:28.5037605Z INFO         | 
+2026-12-28T10:31:28.5038041Z INFO         | initIcdPaths: ICD set to 'swiftshader', using Swiftshader ICD
+2026-12-28T10:31:28.5041169Z INFO         | Setting ICD filenames for the loader = /usr/local/lib/android/sdk/emulator/lib64/vulkan/vk_swiftshader_icd.json
+2026-12-28T10:31:28.5042219Z INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/lib64/vulkan/libvulkan.so]
+2026-12-28T10:31:28.5043234Z INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/lib64/vulkan/libvulkan.so.1]
+2026-12-28T10:31:28.5043964Z INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/lib64/vulkan/libvulkan.so]
+2026-12-28T10:31:28.5044676Z INFO         | Added library: /usr/local/lib/android/sdk/emulator/lib64/vulkan/libvulkan.so
+2026-12-28T10:31:28.5785699Z INFO         | Selecting Vulkan device: SwiftShader Device (Subzero), Version: 1.3.0
+2026-12-28T10:31:28.5786490Z INFO         | Using Vulkan externalMemoryMode: OpaqueFd for VkEmulation
+2026-12-28T10:31:28.6239476Z INFO         | Format VK_FORMAT_G10X6_B10X6R10X6_2PLANE_422_UNORM_3PACK16 does not support YCbCr sampler conversion
+2026-12-28T10:31:28.6261936Z INFO         | SharedLibrary::open for [libX11]
+2026-12-28T10:31:28.6262587Z WARNING      | Could not open libX11.so, try libX11.so.6
+2026-12-28T10:31:28.6264919Z INFO         | SharedLibrary::open for [libX11.so.6]
+2026-12-28T10:31:28.6265624Z INFO         | SharedLibrary::open for [libX11-xcb]
+2026-12-28T10:31:28.6265984Z WARNING      | Could not open libX11-xcb.so, try libX11-xcb.so.1
+2026-12-28T10:31:28.6266341Z INFO         | SharedLibrary::open for [libX11-xcb.so.1]
+2026-12-28T10:31:28.6646869Z INFO         | queryConfigs: Host EGL config 0x10 was not added
+2026-12-28T10:31:28.6647816Z INFO         | queryConfigs: Host EGL config 0x11 was not added
+2026-12-28T10:31:28.6648365Z INFO         | queryConfigs: Host EGL config 0x12 was not added
+2026-12-28T10:31:28.6651995Z INFO         | queryConfigs: Host EGL config 0x13 was not added
+2026-12-28T10:31:28.6652483Z INFO         | queryConfigs: Host EGL config 0x14 was not added
+2026-12-28T10:31:28.6652946Z INFO         | queryConfigs: Host EGL config 0x15 was not added
+2026-12-28T10:31:28.6653277Z INFO         | queryConfigs: Host EGL config 0x17 was not added
+2026-12-28T10:31:28.6653722Z INFO         | queryConfigs: Host EGL config 0x18 was not added
+2026-12-28T10:31:28.6654170Z INFO         | queryConfigs: Host EGL config 0x19 was not added
+2026-12-28T10:31:28.6654558Z INFO         | queryConfigs: Host EGL config 0x1a was not added
+2026-12-28T10:31:28.6654991Z INFO         | queryConfigs: Host EGL config 0x1b was not added
+2026-12-28T10:31:28.6655684Z INFO         | queryConfigs: Host EGL config 0x1c was not added
+2026-12-28T10:31:28.6656520Z INFO         | queryConfigs: Host EGL config 0x1d was not added
+2026-12-28T10:31:28.6656899Z INFO         | queryConfigs: Host EGL config 0x1e was not added
+2026-12-28T10:31:28.6657218Z INFO         | queryConfigs: Host EGL config 0x1f was not added
+2026-12-28T10:31:28.6657549Z INFO         | queryConfigs: Host EGL config 0x21 was not added
+2026-12-28T10:31:28.6657866Z INFO         | queryConfigs: Host EGL config 0x22 was not added
+2026-12-28T10:31:28.6658214Z INFO         | queryConfigs: Host EGL config 0x23 was not added
+2026-12-28T10:31:28.6658547Z INFO         | queryConfigs: Host EGL config 0x24 was not added
+2026-12-28T10:31:28.6658861Z INFO         | queryConfigs: Host EGL config 0x25 was not added
+2026-12-28T10:31:28.6659231Z INFO         | queryConfigs: Host EGL config 0x26 was not added
+2026-12-28T10:31:28.6659589Z INFO         | queryConfigs: Host EGL config 0x27 was not added
+2026-12-28T10:31:28.6660131Z INFO         | queryConfigs: Host EGL config 0x28 was not added
+2026-12-28T10:31:28.6660472Z INFO         | queryConfigs: Host EGL config 0x29 was not added
+2026-12-28T10:31:28.6660782Z INFO         | queryConfigs: Host EGL config 0x2a was not added
+2026-12-28T10:31:28.6661124Z INFO         | queryConfigs: Host EGL config 0x2b was not added
+2026-12-28T10:31:28.6661443Z INFO         | queryConfigs: Host EGL config 0x2c was not added
+2026-12-28T10:31:28.6661756Z INFO         | queryConfigs: Host EGL config 0x2d was not added
+2026-12-28T10:31:28.6662126Z INFO         | queryConfigs: Host EGL config 0x2e was not added
+2026-12-28T10:31:28.6662431Z INFO         | queryConfigs: Host EGL config 0x2f was not added
+2026-12-28T10:31:28.6662846Z INFO         | queryConfigs: Host EGL config 0x30 was not added
+2026-12-28T10:31:28.6663160Z INFO         | queryConfigs: Host EGL config 0x31 was not added
+2026-12-28T10:31:28.6663479Z INFO         | queryConfigs: Host EGL config 0x32 was not added
+2026-12-28T10:31:28.6663822Z INFO         | queryConfigs: Host EGL config 0x33 was not added
+2026-12-28T10:31:28.6664137Z INFO         | queryConfigs: Host EGL config 0x35 was not added
+2026-12-28T10:31:28.6664492Z INFO         | queryConfigs: Host EGL config 0x36 was not added
+2026-12-28T10:31:28.6664805Z INFO         | queryConfigs: Host EGL config 0x37 was not added
+2026-12-28T10:31:28.6665303Z INFO         | queryConfigs: Host EGL config 0x38 was not added
+2026-12-28T10:31:28.6665640Z INFO         | queryConfigs: Host EGL config 0x39 was not added
+2026-12-28T10:31:28.6665964Z INFO         | queryConfigs: Host EGL config 0x3a was not added
+2026-12-28T10:31:28.6666296Z INFO         | queryConfigs: Host EGL config 0x3b was not added
+2026-12-28T10:31:28.6666619Z INFO         | queryConfigs: Host EGL config 0x3c was not added
+2026-12-28T10:31:28.6666927Z INFO         | queryConfigs: Host EGL config 0x3d was not added
+2026-12-28T10:31:28.6667314Z INFO         | queryConfigs: Host EGL config 0x3f was not added
+2026-12-28T10:31:28.6667635Z INFO         | queryConfigs: Host EGL config 0x40 was not added
+2026-12-28T10:31:28.6667962Z INFO         | queryConfigs: Host EGL config 0x41 was not added
+2026-12-28T10:31:28.6668273Z INFO         | queryConfigs: Host EGL config 0x42 was not added
+2026-12-28T10:31:28.6668595Z INFO         | queryConfigs: Host EGL config 0x43 was not added
+2026-12-28T10:31:28.6668932Z INFO         | queryConfigs: Host EGL config 0x44 was not added
+2026-12-28T10:31:28.6669237Z INFO         | queryConfigs: Host EGL config 0x45 was not added
+2026-12-28T10:31:28.6669560Z INFO         | queryConfigs: Host EGL config 0x46 was not added
+2026-12-28T10:31:28.6669963Z INFO         | queryConfigs: Host EGL config 0x47 was not added
+2026-12-28T10:31:28.6670294Z INFO         | queryConfigs: Host EGL config 0x48 was not added
+2026-12-28T10:31:28.6670635Z INFO         | queryConfigs: Host EGL config 0x49 was not added
+2026-12-28T10:31:28.6670947Z INFO         | queryConfigs: Host EGL config 0x4a was not added
+2026-12-28T10:31:28.6671265Z INFO         | queryConfigs: Host EGL config 0x4b was not added
+2026-12-28T10:31:28.6671602Z INFO         | queryConfigs: Host EGL config 0x1 was not added
+2026-12-28T10:31:28.6671937Z INFO         | queryConfigs: Host EGL config 0x2 was not added
+2026-12-28T10:31:28.6672295Z INFO         | queryConfigs: Host EGL config 0x3 was not added
+2026-12-28T10:31:28.6672615Z INFO         | queryConfigs: Host EGL config 0x5 was not added
+2026-12-28T10:31:28.6672930Z INFO         | queryConfigs: Host EGL config 0x6 was not added
+2026-12-28T10:31:28.6673253Z INFO         | queryConfigs: Host EGL config 0x7 was not added
+2026-12-28T10:31:28.6673590Z INFO         | queryConfigs: Host EGL config 0x8 was not added
+2026-12-28T10:31:28.6673917Z INFO         | queryConfigs: Host EGL config 0xa was not added
+2026-12-28T10:31:28.6674233Z INFO         | queryConfigs: Host EGL config 0xb was not added
+2026-12-28T10:31:28.6674679Z INFO         | queryConfigs: Host EGL config 0xc was not added
+2026-12-28T10:31:28.6675280Z INFO         | queryConfigs: Host EGL config 0xd was not added
+2026-12-28T10:31:28.6675721Z INFO         | queryConfigs: Host EGL config 0xe was not added
+2026-12-28T10:31:28.6676097Z INFO         | queryConfigs: Host EGL config 0xf was not added
+2026-12-28T10:31:28.6707827Z INFO         | Initializing VkEmulation features:
+2026-12-28T10:31:28.6708174Z INFO         |     glInteropSupported: false
+2026-12-28T10:31:28.6708584Z INFO         |     useDeferredCommands: true
+2026-12-28T10:31:28.6708886Z INFO         |     createResourceWithRequirements: true
+2026-12-28T10:31:28.6709206Z INFO         |     useVulkanComposition: false
+2026-12-28T10:31:28.6709519Z INFO         |     useVulkanNativeSwapchain: false
+2026-12-28T10:31:28.6710006Z INFO         |     enable guestRenderDoc: false
+2026-12-28T10:31:28.6710319Z INFO         |     enable Ycbcr emulation: false
+2026-12-28T10:31:28.6710594Z INFO         |     guestVulkanOnly: false
+2026-12-28T10:31:28.6710872Z INFO         |     useDedicatedAllocations: false
+2026-12-28T10:31:28.6711203Z INFO         |     guestVulkanMaxApiVersion: 1.3.0
+2026-12-28T10:31:28.6711527Z INFO         |     enableProtectedMemoryEmulation: false
+2026-12-28T10:31:28.6712456Z INFO         |     VulkanDisableShaderFloatControls2: disabled ((vk_util::extensionSupported(mDeviceInfo.extensions, VK_KHR_SHADER_FLOAT_CONTROLS_2_EXTENSION_NAME) || mDeviceInfo.physdevProps.apiVersion >= VK_API_VERSION_1_4) && mDeviceInfo.physdevProps.vendorID == 0x1010)
+2026-12-28T10:31:28.6713627Z INFO         | Graphics Adapter Vendor Google (Google Inc.)
+2026-12-28T10:31:28.6714152Z INFO         | Graphics Adapter Android Emulator OpenGL ES Translator (Google SwiftShader)
+2026-12-28T10:31:28.6714776Z INFO         | Graphics API Version OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)
+2026-12-28T10:31:28.6716650Z INFO         | Graphics API Extensions GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 
+2026-12-28T10:31:28.6718104Z INFO         | Graphics Device Extensions N/A
+2026-12-28T10:31:28.6718529Z INFO         | Disabling sparse binding feature support
+2026-12-28T10:31:28.6780004Z INFO         | Sending adb public key [QAAAAB2hK3LL1k1dFpTM0h26nYE2LY82mmaEEItixts8oGmSXYsKM2NKxzUhXQ2Smbf6B7CEGgyGzCC6UWkj0Nu6bSD76voFVA+cezeC4vTL2HpPxSG8H00tQo9NXuwITxrrLVksayPTZwYO5eMRsMBFaSOYDhSp2qImz6J8MIJe/r3krqkFSK18UpQFiz0zTq8RUf8NSgELC4hMaeRgqR3xHNzlM4hsGZvyngaSfNn+uVmeTZgjSAychM6GVWZw6eTSdI/wkSs0gaBbkY+vIerYgdsK6k3V3IUQu89byqdGtSNHjocbqKrYZzMJn3dGYdR07TWXJawfVUkj9dJZoKo6wwuXvNTE70ufWaQlQWI8odYHml63WazsBL7XOOPDR+FmZciAuF0pxGstlGk6DoW5+ChJLr56kUmyVaZFql+JpKbz+en4jf+5QFt1hGCsG/YEtrlE17/6RTG8JUk6urAJ7tsqqNJcG7Zj/MnHGUNQRjNWKBAMX75VOyGmIypu4Q6ZjqcGWeC8wS4Mx6WY7PPjWfNxYaoD3mK48YwCGvjFggAskDOARM+mX+slBOpWH6hfAP2JDcqWENBZ5A2bx46FwSEVgG96Ysac3Tobyvjn5puzChtHK4uG3Vho2N6wFTAXVTjdHillzJpwGCELBwlOVclb2Uh7P5QpwKh67f5CporemMdvJwEAAQA= runner@unknown]
+2026-12-28T10:31:28.6784388Z INFO         | Userspace boot properties:
+2026-12-28T10:31:28.6785038Z INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+2026-12-28T10:31:28.6785990Z INFO         |   androidboot.dalvik.vm.heapsize=576m
+2026-12-28T10:31:28.6786545Z INFO         |   androidboot.debug.hwui.renderer=skiagl
+2026-12-28T10:31:28.6787134Z INFO         |   androidboot.debug.sf.nobootanimation=1
+2026-12-28T10:31:28.6787632Z INFO         |   androidboot.hardware=ranchu
+2026-12-28T10:31:28.6788105Z INFO         |   androidboot.hardware.gltransport=pipe
+2026-12-28T10:31:28.6788502Z INFO         |   androidboot.hardware.vulkan=ranchu
+2026-12-28T10:31:28.6789023Z INFO         |   androidboot.logcat=*:V
+2026-12-28T10:31:28.6789417Z INFO         |   androidboot.opengles.version=196608
+2026-12-28T10:31:28.6789773Z INFO         |   androidboot.qemu=1
+2026-12-28T10:31:28.6792450Z INFO         |   androidboot.qemu.adb.pubkey=QAAAAB2hK3LL1k1dFpTM0h26nYE2LY82mmaEEItixts8oGmSXYsKM2NKxzUhXQ2Smbf6B7CEGgyGzCC6UWkj0Nu6bSD76voFVA+cezeC4vTL2HpPxSG8H00tQo9NXuwITxrrLVksayPTZwYO5eMRsMBFaSOYDhSp2qImz6J8MIJe/r3krqkFSK18UpQFiz0zTq8RUf8NSgELC4hMaeRgqR3xHNzlM4hsGZvyngaSfNn+uVmeTZgjSAychM6GVWZw6eTSdI/wkSs0gaBbkY+vIerYgdsK6k3V3IUQu89byqdGtSNHjocbqKrYZzMJn3dGYdR07TWXJawfVUkj9dJZoKo6wwuXvNTE70ufWaQlQWI8odYHml63WazsBL7XOOPDR+FmZciAuF0pxGstlGk6DoW5+ChJLr56kUmyVaZFql+JpKbz+en4jf+5QFt1hGCsG/YEtrlE17/6RTG8JUk6urAJ7tsqqNJcG7Zj/MnHGUNQRjNWKBAMX75VOyGmIypu4Q6ZjqcGWeC8wS4Mx6WY7PPjWfNxYaoD3mK48YwCGvjFggAskDOARM+mX+slBOpWH6hfAP2JDcqWENBZ5A2bx46FwSEVgG96Ysac3Tobyvjn5puzChtHK4uG3Vho2N6wFTAXVTjdHillzJpwGCELBwlOVclb2Uh7P5QpwKh67f5CporemMdvJwEAAQA= runner@unknown
+2026-12-28T10:31:28.6795429Z INFO         |   androidboot.qemu.avd_name=test
+2026-12-28T10:31:28.6795959Z INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+2026-12-28T10:31:28.6796444Z INFO         |   androidboot.qemu.camera_protocol_ver=1
+2026-12-28T10:31:28.6797081Z INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+2026-12-28T10:31:28.6797564Z INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+2026-12-28T10:31:28.6797915Z INFO         |   androidboot.qemu.gltransport.name=pipe
+2026-12-28T10:31:28.6798215Z INFO         |   androidboot.qemu.hwcodec.avcdec=2
+2026-12-28T10:31:28.6798564Z INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+2026-12-28T10:31:28.6798870Z INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+2026-12-28T10:31:28.6799232Z INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+2026-12-28T10:31:28.6799629Z INFO         |   androidboot.qemu.skin=320x640
+2026-12-28T10:31:28.6799901Z INFO         |   androidboot.qemu.virtiowifi=1
+2026-12-28T10:31:28.6800225Z INFO         |   androidboot.qemu.vsync=60
+2026-12-28T10:31:28.6800569Z INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+2026-12-28T10:31:28.6800985Z INFO         |   androidboot.vbmeta.digest=b3271ba499104f4631ae3723913d5c12574e01715fce5b82d60beed097ead264
+2026-12-28T10:31:28.6801411Z INFO         |   androidboot.vbmeta.hash_alg=sha256
+2026-12-28T10:31:28.6801701Z INFO         |   androidboot.vbmeta.size=6720
+2026-12-28T10:31:28.6802046Z INFO         |   androidboot.veritymode=enforcing
+2026-12-28T10:31:28.6907709Z WARNING: cannnot unmap ptr 0x7f7a9b801000 as it is in the protected range from 0x7f799b800000 to 0x7f7a9ba00000
+2026-12-28T10:31:28.6939851Z pc_memory_init: above 4g size: 40000000
+2026-12-28T10:31:28.7136541Z INFO         | Monitoring duration of emulator setup.
+2026-12-28T10:31:29.7051287Z INFO         | Successfully initialized netsim WiFi
+2026-12-28T10:31:29.7052651Z INFO         | Activated packet streamer for bluetooth emulation
+2026-12-28T10:31:29.7093007Z INFO         | Setting display: 0 configuration to: 320x640, dpi: 160x160 
+2026-12-28T10:31:29.7093522Z INFO         | setDisplayActiveConfig: id:0, 320x640
+2026-12-28T10:31:29.7094011Z INFO         | emulatorSetupEnvironment: Environment scene is not required
+2026-12-28T10:31:29.7167098Z USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
+2026-12-28T10:31:29.7168299Z WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+2026-12-28T10:31:29.8066041Z WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+2026-12-28T10:31:38.1905452Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-12-28T10:31:38.1935720Z * daemon not running; starting now at tcp:5037
+2026-12-28T10:31:38.2062539Z * daemon started successfully
+2026-12-28T10:31:38.2066729Z adb: device offline
+2026-12-28T10:31:38.2078256Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-12-28T10:31:40.2121597Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-12-28T10:31:40.2157868Z adb: device offline
+2026-12-28T10:31:40.2168299Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-12-28T10:31:42.2206661Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-12-28T10:31:42.2420623Z 
+2026-12-28T10:31:44.2481083Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-12-28T10:31:44.2635365Z 
+2026-12-28T10:31:46.2706693Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-12-28T10:31:46.2947270Z 
+2026-12-28T10:31:48.3019507Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-12-28T10:31:48.3170518Z 
+2026-12-28T10:31:50.3327718Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-12-28T10:31:50.3666039Z 
+2026-12-28T10:31:52.3750353Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-12-28T10:31:52.4006133Z 
+2026-12-28T10:31:54.4067551Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-12-28T10:31:54.4266769Z 
+2026-12-28T10:31:56.4356117Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-12-28T10:31:56.4536368Z 
+2026-12-28T10:31:56.9346751Z INFO         | Boot completed in 28716 ms
+2026-12-28T10:31:56.9378044Z INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+2026-12-28T10:31:58.4574876Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-12-28T10:31:58.5012824Z 1
+2026-12-28T10:31:58.5067343Z Emulator booted.
+2026-12-28T10:31:58.5097803Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell input keyevent 82
+2026-12-28T10:32:03.5850402Z ##[endgroup]
+2026-12-28T10:32:03.5937570Z [command]/usr/bin/sh -c bash android.sh tunnel "$OUT"
+2026-12-28T10:32:25.5410030Z Performing Streamed Install
+2026-12-28T10:32:25.5429328Z Success
+2026-12-28T10:32:29.5013955Z INFO         | Created VkInstance:0x556bb8f48000 for application:'Impeller' engine:'Impeller'.
+2026-12-28T10:32:29.5267243Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:32:29.5273767Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:32:29.5275460Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:32:29.5277206Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:32:29.5281372Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:32:29.5283097Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:32:29.5284299Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:32:29.5285590Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:32:29.5294991Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:32:29.5297284Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:32:29.5299984Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:32:29.5301367Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:32:29.5303008Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:32:29.5304048Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:32:29.5307942Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:32:29.5310744Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:32:29.5333362Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:32:29.5335777Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:32:29.5343021Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:32:29.5344729Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:32:29.5348431Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:32:29.5349689Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:32:29.5351288Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:32:29.5352458Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:32:29.5354870Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:32:29.5356249Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:32:29.5357926Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:32:29.5359090Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:32:29.5366745Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:32:29.5390396Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:32:29.5391379Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:32:29.5392353Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:32:29.5393351Z INFO         | Created VkDevice:0x556bc4558010 for application:'Impeller' instance:0x556bb8f48000. ASTC emulation:on CPU decoding:off. Protected memory:off
+2026-12-28T10:32:29.5438869Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:32:29.5440628Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:32:29.5448562Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:32:29.5450396Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:32:29.5453155Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:32:29.5454556Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:32:29.5457406Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:32:29.5458654Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:32:34.2044727Z INFO         | Destroyed VkDevice:0x556bc4558010
+2026-12-28T10:32:34.2056590Z INFO         | Destroyed VkInstance:0x556bb8f48000 for application:'Impeller' engine:'Impeller'.
+2026-12-28T10:32:35.6263249Z INFO         | Created VkInstance:0x556bb44ff000 for application:'Impeller' engine:'Impeller'.
+2026-12-28T10:32:35.6307665Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:32:35.6312981Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:32:35.6318622Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:32:35.6323467Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:32:35.6329874Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:32:35.6334847Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:32:35.6347446Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:32:35.6348762Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:32:35.6353771Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:32:35.6358745Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:32:35.6363331Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:32:35.6367677Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:32:35.6371585Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:32:35.6382532Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:32:35.6388617Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:32:35.6393366Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:32:35.6398135Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:32:35.6402770Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:32:35.6407379Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:32:35.6411566Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:32:35.6427226Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:32:35.6428313Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:32:35.6429832Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:32:35.6433586Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:32:35.6434591Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:32:35.6480698Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:32:35.6516669Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:32:35.6522604Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:32:35.6556072Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:32:35.6568733Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:32:35.6590950Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:32:35.6616412Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:32:35.6646553Z INFO         | Created VkDevice:0x556bb70ae010 for application:'Impeller' instance:0x556bb44ff000. ASTC emulation:on CPU decoding:off. Protected memory:off
+2026-12-28T10:32:35.6647762Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:32:35.6672904Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:32:35.6696214Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:32:35.6710905Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:32:35.6756455Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:32:35.6757621Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:32:35.6786450Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:32:35.6806173Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:32:59.7979200Z INFO         | Destroyed VkDevice:0x556bb70ae010
+2026-12-28T10:32:59.7981399Z INFO         | Destroyed VkInstance:0x556bb44ff000 for application:'Impeller' engine:'Impeller'.
+2026-12-28T10:33:02.6298624Z INFO         | Created VkInstance:0x556bb44ff000 for application:'Impeller' engine:'Impeller'.
+2026-12-28T10:33:02.6491335Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:33:02.6509509Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:33:02.6516901Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:33:02.6518630Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:33:02.6522984Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:33:02.6524394Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:33:02.6526064Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:33:02.6527197Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:33:02.6530413Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:33:02.6531443Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:33:02.6532716Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:33:02.6534402Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:33:02.6535638Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:33:02.6540383Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:33:02.6543933Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:33:02.6546080Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:33:02.6579670Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:33:02.6580778Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:33:02.6582006Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:33:02.6583082Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:33:02.6584223Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:33:02.6606285Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:33:02.6607361Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:33:02.6608409Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:33:02.6609358Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:33:02.6610305Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:33:02.6611213Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:33:02.6612119Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:33:02.6613017Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:33:02.6613931Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:33:02.6614859Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:33:02.6616030Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:33:02.6617084Z INFO         | Created VkDevice:0x556bd6fce010 for application:'Impeller' instance:0x556bb44ff000. ASTC emulation:on CPU decoding:off. Protected memory:off
+2026-12-28T10:33:02.6656985Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:33:02.6658733Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:33:02.6660735Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:33:02.6661680Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:33:02.6664509Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:33:02.6666402Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:33:02.6668429Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:33:02.6669662Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:33:10.2356324Z   通过  划掉 App 再打开 划掉后隧道和通知都在；重新打开接上了原来的线路，时长 10 → 24 秒，流量接着算 （36.3 秒）
+2026-12-28T10:33:22.0788051Z   通过  从通知栏断开 从通知栏断开，界面跟着变，本地网络恢复 （11.8 秒）
+2026-12-28T10:33:22.3033492Z INFO         | Destroyed VkDevice:0x556bd6fce010
+2026-12-28T10:33:22.3034271Z INFO         | Destroyed VkInstance:0x556bb44ff000 for application:'Impeller' engine:'Impeller'.
+2026-12-28T10:33:23.3205736Z INFO         | Created VkInstance:0x556bb5680000 for application:'Impeller' engine:'Impeller'.
+2026-12-28T10:33:23.3273391Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:33:23.3279270Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:33:23.3284116Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:33:23.3295467Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:33:23.3296645Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:33:23.3297596Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:33:23.3298625Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:33:23.3299516Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:33:23.3320738Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:33:23.3322335Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:33:23.3326335Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:33:23.3328378Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:33:23.3364734Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:33:23.3365932Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:33:23.3370493Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:33:23.3386032Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:33:23.3395910Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:33:23.3397611Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:33:23.3406136Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:33:23.3410415Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:33:23.3413470Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:33:23.3414819Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:33:23.3419958Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:33:23.3433485Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:33:23.3438486Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:33:23.3439674Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:33:23.3440675Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:33:23.3441640Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:33:23.3442862Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:33:23.3443841Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:33:23.3444769Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:33:23.3445831Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:33:23.3460137Z INFO         | Created VkDevice:0x556bc5cf0010 for application:'Impeller' instance:0x556bb5680000. ASTC emulation:on CPU decoding:off. Protected memory:off
+2026-12-28T10:33:23.3494383Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:33:23.3506150Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:33:23.3507175Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:33:23.3508186Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:33:23.3509057Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:33:23.3509884Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:33:23.3510833Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:33:23.3511735Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:34:40.0998904Z   通过  一分钟没有网 没网时写着「重连中 · 已保护」；打开网络后 2 秒可以上网（手机自己连上网要占掉几秒） （78.0 秒）
+2026-12-28T10:35:30.7767433Z   没过  有信号没有网 AssertionError: 网络恢复后 0.6 秒可以上网，但隧道拆过重连了，正在下的东西断了：000 SocketException: Connection reset（域名 0，一共 4252 毫秒）
+2026-12-28T10:35:30.7801001Z 
+2026-12-28T10:35:30.7806277Z Traceback (most recent call last):
+2026-12-28T10:35:30.8310687Z   File "/home/runner/work/yuhai-vpn/yuhai-vpn/./android.py", line 99, in step
+2026-12-28T10:35:30.8359469Z     detail = fn(*args)
+2026-12-28T10:35:30.8360480Z              ^^^^^^^^^
+2026-12-28T10:35:30.8394280Z   File "/home/runner/work/yuhai-vpn/yuhai-vpn/./android.py", line 669, in lift
+2026-12-28T10:35:30.8396825Z     assert same and kept, f"网络恢复后 {took:.1f} 秒可以上网，但{'' if same else '隧道拆过重连了，'}{'' if kept else '正在下的东西断了：' + whole[-200:]}"
+2026-12-28T10:35:30.8417107Z            ^^^^^^^^^^^^^
+2026-12-28T10:35:30.8433948Z AssertionError: 网络恢复后 0.6 秒可以上网，但隧道拆过重连了，正在下的东西断了：000 SocketException: Connection reset（域名 0，一共 4252 毫秒）
+2026-12-28T10:35:30.8481724Z 
+2026-12-28T10:35:32.2014565Z INFO         | Destroyed VkDevice:0x556bc5cf0010
+2026-12-28T10:35:32.2016022Z INFO         | Destroyed VkInstance:0x556bb5680000 for application:'Impeller' engine:'Impeller'.
+2026-12-28T10:35:33.0287394Z INFO         | Created VkInstance:0x556bc4787000 for application:'Impeller' engine:'Impeller'.
+2026-12-28T10:35:33.0357816Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:35:33.0360202Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:35:33.0361319Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:35:33.0362249Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:35:33.0363900Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:35:33.0364822Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:35:33.0366108Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:35:33.0367097Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:35:33.0374556Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:35:33.0376667Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:35:33.0377725Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:35:33.0379088Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:35:33.0380175Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:35:33.0381139Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:35:33.0382566Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:35:33.0383564Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:35:33.0390352Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:35:33.0391877Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:35:33.0393234Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:35:33.0394301Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:35:33.0395828Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:35:33.0397573Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:35:33.0398601Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:35:33.0399559Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:35:33.0401353Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:35:33.0402289Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:35:33.0404427Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:35:33.0405615Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:35:33.0413706Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:35:33.0414765Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:35:33.0416130Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:35:33.0417172Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:35:33.0427905Z INFO         | Created VkDevice:0x556bc5cf0010 for application:'Impeller' instance:0x556bc4787000. ASTC emulation:on CPU decoding:off. Protected memory:off
+2026-12-28T10:35:33.0489951Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:35:33.0496078Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:35:33.0526264Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:35:33.0547338Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:35:33.0548369Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:35:33.0549287Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:35:33.0550137Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:35:33.0551005Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:35:37.0804264Z WARNING      | Process=null is exitting. Skip processing seqno=2695 on thread=0x6a3306c0.
+2026-12-28T10:35:37.0805982Z WARNING      | Process=null is exitting. Skip processing seqno=2691 on thread=0x75f4e6c0.
+2026-12-28T10:35:37.0807120Z WARNING      | Process=null is exitting. Skip processing seqno=2694 on thread=0x71f4a6c0.
+2026-12-28T10:35:37.0807841Z WARNING      | Process=null is exitting. Skip processing seqno=2693 on thread=0x69f2e6c0.
+2026-12-28T10:35:37.1154245Z INFO         | Destroyed VkDevice:0x556bc5cf0010
+2026-12-28T10:35:37.1159530Z INFO         | Destroyed VkInstance:0x556bc4787000 for application:'Impeller' engine:'Impeller'.
+2026-12-28T10:35:37.8717031Z INFO         | Created VkInstance:0x556bc3d45800 for application:'Impeller' engine:'Impeller'.
+2026-12-28T10:35:37.8751402Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:35:37.8753206Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:35:37.8757574Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:35:37.8758390Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:35:37.8764235Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:35:37.8770091Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:35:37.8773021Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:35:37.8774381Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:35:37.8783860Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:35:37.8784954Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:35:37.8794353Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:35:37.8795606Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:35:37.8797061Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:35:37.8798005Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:35:37.8800351Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:35:37.8801288Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:35:37.8808708Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:35:37.8809831Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:35:37.8811148Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:35:37.8812189Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:35:37.8814334Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:35:37.8815697Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:35:37.8817041Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:35:37.8818037Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:35:37.8821793Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:35:37.8822768Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:35:37.8823836Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:35:37.8824942Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:35:37.8826821Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:35:37.8827876Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:35:37.8829414Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:35:37.8830511Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:35:37.8850945Z INFO         | Created VkDevice:0x556bde142010 for application:'Impeller' instance:0x556bc3d45800. ASTC emulation:on CPU decoding:off. Protected memory:off
+2026-12-28T10:35:37.8864473Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:35:37.8865881Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:35:37.8867962Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:35:37.8868853Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:35:37.8871594Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:35:37.8874123Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:35:37.8877109Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:35:37.8878378Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:35:55.9629378Z INFO         | Destroyed VkDevice:0x556bde142010
+2026-12-28T10:35:55.9672554Z INFO         | Destroyed VkInstance:0x556bc3d45800 for application:'Impeller' engine:'Impeller'.
+2026-12-28T10:37:41.1744552Z   没过  App 划掉以后线路断了 AssertionError: 线路断了 100 秒，通知栏还写着 '已连接 · 新加坡'
+2026-12-28T10:37:41.1784757Z Traceback (most recent call last):
+2026-12-28T10:37:41.1785844Z   File "/home/runner/work/yuhai-vpn/yuhai-vpn/./android.py", line 99, in step
+2026-12-28T10:37:41.1786321Z     detail = fn(*args)
+2026-12-28T10:37:41.1786645Z              ^^^^^^^^^
+2026-12-28T10:37:41.1787067Z   File "/home/runner/work/yuhai-vpn/yuhai-vpn/./android.py", line 688, in alone
+2026-12-28T10:37:41.1787868Z     assert "没有回应" in (told or ""), f"线路断了 {found:.0f} 秒，通知栏还写着 {told!r}"
+2026-12-28T10:37:41.1788278Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-28T10:37:41.1789007Z AssertionError: 线路断了 100 秒，通知栏还写着 '已连接 · 新加坡'
+2026-12-28T10:37:42.4588110Z INFO         | Created VkInstance:0x556bc3d45800 for application:'Impeller' engine:'Impeller'.
+2026-12-28T10:37:42.4653486Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:37:42.4659737Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:37:42.4676667Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:37:42.4677717Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:37:42.4678897Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:37:42.4679813Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:37:42.4680768Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:37:42.4681778Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:37:42.4718076Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:37:42.4719354Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:37:42.4719993Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:37:42.4720566Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:37:42.4721179Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:37:42.4721795Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:37:42.4746337Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:37:42.4747188Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:37:42.4748087Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:37:42.4748924Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:37:42.4749742Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:37:42.4750628Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:37:42.4751622Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:37:42.4752612Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:37:42.4758551Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:37:42.4759508Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:37:42.4771614Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:37:42.4804172Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:37:42.4810806Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:37:42.4812066Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:37:42.4812967Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:37:42.4813941Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:37:42.4814991Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:37:42.4816331Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:37:42.4817481Z INFO         | Created VkDevice:0x556bc5cf0010 for application:'Impeller' instance:0x556bc3d45800. ASTC emulation:on CPU decoding:off. Protected memory:off
+2026-12-28T10:37:42.4829745Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:37:42.4830856Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:37:42.4832092Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:37:42.4833288Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:37:42.4834906Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:37:42.4835987Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:37:42.4841135Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:37:42.4847151Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:37:46.4587864Z INFO         | Destroyed VkDevice:0x556bc5cf0010
+2026-12-28T10:37:46.4596386Z INFO         | Destroyed VkInstance:0x556bc3d45800 for application:'Impeller' engine:'Impeller'.
+2026-12-28T10:37:47.1716857Z INFO         | Created VkInstance:0x556bb44ff000 for application:'Impeller' engine:'Impeller'.
+2026-12-28T10:37:47.1745804Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:37:47.1747030Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:37:47.1748761Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:37:47.1749746Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:37:47.1751529Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:37:47.1753023Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:37:47.1754233Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:37:47.1755456Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:37:47.1762674Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:37:47.1764333Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:37:47.1765489Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:37:47.1767852Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:37:47.1769785Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:37:47.1770898Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:37:47.1772280Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:37:47.1773249Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:37:47.1806000Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:37:47.1806808Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:37:47.1807981Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:37:47.1809216Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:37:47.1810739Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:37:47.1811430Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:37:47.1812356Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:37:47.1813126Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:37:47.1817294Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:37:47.1818325Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:37:47.1819215Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:37:47.1820008Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:37:47.1821031Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:37:47.1821878Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:37:47.1822686Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:37:47.1823511Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:37:47.1834813Z INFO         | Created VkDevice:0x556bde142010 for application:'Impeller' instance:0x556bb44ff000. ASTC emulation:on CPU decoding:off. Protected memory:off
+2026-12-28T10:37:47.1854658Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:37:47.1855918Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:37:47.1857196Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:37:47.1858257Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:37:47.1860239Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:37:47.1860972Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:37:47.1862039Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:37:47.1862892Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:38:43.3075593Z   通过  熄屏再亮 熄屏 40 秒后还能上网 （57.0 秒）
+2026-12-28T10:38:47.8521154Z INFO         | Destroyed VkDevice:0x556bde142010
+2026-12-28T10:38:47.8539951Z INFO         | Destroyed VkInstance:0x556bb44ff000 for application:'Impeller' engine:'Impeller'.
+2026-12-28T10:39:01.2608793Z INFO         | Created VkInstance:0x556bb44ff000 for application:'Impeller' engine:'Impeller'.
+2026-12-28T10:39:01.2678392Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:39:01.2679398Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:39:01.2680096Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:39:01.2680683Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:39:01.2686696Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:39:01.2687561Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:39:01.2688264Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:39:01.2689034Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:39:01.2696124Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:39:01.2696938Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:39:01.2697730Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:39:01.2698358Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:39:01.2720295Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:39:01.2721093Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:39:01.2721968Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:39:01.2722598Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:39:01.2723325Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:39:01.2724106Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:39:01.2724760Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:39:01.2725736Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:39:01.2726376Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:39:01.2726995Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:39:01.2737362Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:39:01.2738185Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:39:01.2739378Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:39:01.2741913Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:39:01.2746853Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:39:01.2747740Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:39:01.2749294Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:39:01.2750312Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:39:01.2751061Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:39:01.2751963Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:39:01.2763543Z INFO         | Created VkDevice:0x556bde142010 for application:'Impeller' instance:0x556bb44ff000. ASTC emulation:on CPU decoding:off. Protected memory:off
+2026-12-28T10:39:01.2820982Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:39:01.2846351Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:39:01.2877358Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:39:01.2878727Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:39:01.2880434Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:39:01.2881418Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:39:01.2887502Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+2026-12-28T10:39:01.2888505Z ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+2026-12-28T10:39:05.4807157Z   通过  App 划掉以后，从通知栏断开 没有界面也断干净了，通知收走，再打开是未连接 （22.2 秒）
+2026-12-28T10:39:06.0152095Z   通过  没有崩溃 
+2026-12-28T10:39:06.0157536Z 没过：有信号没有网、App 划掉以后线路断了
+2026-12-28T10:39:06.0348539Z ##[error]The process '/usr/bin/sh' failed with exit code 1
+2026-12-28T10:39:06.0355368Z ##[group]Terminate Emulator
+2026-12-28T10:39:06.0363965Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 emu kill
+2026-12-28T10:39:06.0416145Z OK: killing emulator, bye bye
+2026-12-28T10:39:06.0425593Z OK
+2026-12-28T10:39:06.0467108Z ##[endgroup]
+2026-12-28T10:39:06.0496654Z INFO         | Wait for emulator (pid 2452) 20 seconds to shutdown gracefully before kill;you can set environment variable ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL(in seconds) to change the default value (20 seconds)
+2026-12-28T10:39:06.0497421Z 
+2026-12-28T10:39:06.0733957Z USER_INFO    | Snapshots have been disabled by the user, save request is ignored.
+2026-12-28T10:39:06.0786017Z INFO         | Saving snapshot 'default_boot' took 0 ms
+2026-12-28T10:39:06.9602644Z WARNING      | Emulator client has not yet been configured.. Call configure me first!
+2026-12-28T10:39:06.9749439Z INFO         | removeAll
+2026-12-28T10:39:06.9950399Z INFO         | Destroyed VkDevice:0x556bde142010
+2026-12-28T10:39:06.9950896Z INFO         | Destroyed VkInstance:0x556bb44ff000 for application:'Impeller' engine:'Impeller'.
+2026-12-28T10:39:07.0325494Z WARNING      | Netsim Wifi dns:///localhost:42695 is gone due to Stream removed (CANCELLED)
+2026-12-28T10:39:08.0528652Z ##[group]Run python3 -m venv /tmp/v && /tmp/v/bin/pip install -q pillow
+2026-12-28T10:39:08.0529125Z [36;1mpython3 -m venv /tmp/v && /tmp/v/bin/pip install -q pillow[0m
+2026-12-28T10:39:08.0529564Z [36;1m/tmp/v/bin/python .github/scripts/publish-results.py lab-out "results/lab-35"[0m
+2026-12-28T10:39:08.0558707Z shell: /usr/bin/bash -e {0}
+2026-12-28T10:39:08.0559006Z env:
+2026-12-28T10:39:08.0559276Z   RUN: 52270288407
+2026-12-28T10:39:08.0559563Z   PYTHONUNBUFFERED: 1
+2026-12-28T10:39:08.0559847Z   OUT: /home/runner/work/yuhai-vpn/yuhai-vpn/lab-out/lab-35
+2026-12-28T10:39:08.0560166Z   ONLY: 划掉 从通知栏断开 没有网 熄屏
+2026-12-28T10:39:08.0560487Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-28T10:39:08.0560920Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-28T10:39:08.0561289Z   ANDROID_AVD_HOME: /home/runner/.android/avd
+2026-12-28T10:39:08.0563333Z   GH_TOKEN: ***
+2026-12-28T10:39:08.0563570Z ##[endgroup]
+2026-12-28T10:39:15.3668176Z remote: 
+2026-12-28T10:39:15.3668833Z remote: Create a pull request for 'results/lab-35' on GitHub by visiting:        
+2026-12-28T10:39:15.3669379Z remote:      https://github.com/xiaolajiao898-creator/yuhai-vpn/pull/new/results/lab-35        
+2026-12-28T10:39:15.3669754Z remote: 
+2026-12-28T10:39:15.3704410Z 放到了 results/lab-35
+2026-12-28T10:39:15.3909799Z Post job cleanup.
+2026-12-28T10:39:15.4929440Z (node:3725) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-28T10:39:15.4930425Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-28T10:39:15.5197346Z Post job cleanup.
+2026-12-28T10:39:15.5867129Z [command]/usr/bin/git version
+2026-12-28T10:39:15.5902512Z git version 2.56.1
+2026-12-28T10:39:15.5926972Z Temporarily overriding HOME='/home/runner/work/_temp/10f436cc-3ac0-412e-9a38-2f0ce66eff1a' before making global git config changes
+2026-12-28T10:39:15.5927892Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-28T10:39:15.5930281Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/yuhai-vpn/yuhai-vpn
+2026-12-28T10:39:15.5959627Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-28T10:39:15.5985296Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-28T10:39:15.6171633Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-28T10:39:15.6189762Z http.https://github.com/.extraheader
+2026-12-28T10:39:15.6199554Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-28T10:39:15.6223199Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-28T10:39:15.6394548Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-28T10:39:15.6419695Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-28T10:39:15.6709098Z Cleaning up orphan processes
+2026-12-28T10:39:15.6944814Z Terminate orphan process: pid (2555) (adb)
+2026-12-28T10:39:15.6996870Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/download-artifact@v4, actions/setup-java@v4, reactivecircus/android-emulator-runner@v2.34.0. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
