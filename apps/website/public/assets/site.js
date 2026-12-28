@@ -1,180 +1,85 @@
-// 宇海官网脚本：首屏连接动效示意、三幕图库、进入视区淡入、复制校验值、邀请码。无第三方依赖。
+// 宇海官网脚本：认系统、问最新版本、复制、邀请码。没有第三方依赖。
 (function () {
   'use strict';
-  // 首页主按钮按系统跳到对应安装包；其他系统仍进下载页，不猜一个不存在的客户端。
-  var ua = navigator.userAgent || '';
-  var android = /Android/i.test(ua);
-  var windows = /Windows NT/i.test(ua);
-  var platform = android ? 'android' : windows ? 'windows' : '';
-  var direct = platform ? '/download/latest/' + platform : '';
-  if (direct) {
-    var primary = document.getElementById('primary-download');
-    var navDl = document.getElementById('nav-download');
-    if (primary) {
-      primary.href = direct;
-      primary.textContent = android ? '下载安卓版' : '下载 Windows 版';
-    }
-    if (navDl) navDl.href = direct;
-    fetch('https://api.yhvpn.io/v1/app/latest?platform=' + platform)
+  var API = 'https://api.yhvpn.io';
+  var doc = document, ua = navigator.userAgent || '';
+  var apple = /iPhone|iPod|iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var os = /Android/i.test(ua) ? 'android' : /Windows NT/i.test(ua) ? 'windows' : apple ? 'ios' : '';
+  if (os) doc.documentElement.setAttribute('data-os', os);
+  if (os === 'ios') doc.querySelectorAll('[data-ios]').forEach(function (el) { el.hidden = false; });
+
+  // ---------- 最新版本：版本号、大小、日期、校验码和下载地址都现问，问不到就明说 ----------
+  function each(selector, fn) { Array.prototype.forEach.call(doc.querySelectorAll(selector), fn); }
+  function fill(platform, name, text) {
+    each('[data-release="' + platform + '"] [data-' + name + ']', function (el) { el.textContent = text; });
+  }
+  ['android', 'windows'].forEach(function (platform) {
+    if (!doc.querySelector('[data-dl="' + platform + '"]')) return;
+    fetch(API + '/v1/app/latest?platform=' + platform, { credentials: 'omit' })
       .then(function (res) { return res.ok ? res.json() : null; })
       .then(function (body) {
-        var data = body && (body.data || body);
-        if (!data || !data.version) return;
-        var mb = data.size ? Math.max(1, Math.round(data.size / 1048576)) + ' MB' : '';
-        var text = data.version + (mb ? ' · ' + mb : '');
-        var meta = document.getElementById('dl-' + platform + '-meta');
-        if (meta) meta.textContent = text;
-        var hash = document.getElementById('h-' + platform);
-        if (hash && data.sha256) hash.textContent = data.sha256;
+        var d = body && body.data;
+        if (!d || !d.version) throw new Error('none');
+        // 只认本站的地址，别的一律走固定入口。
+        var own = /^(?:https:\/\/yhvpn\.io)?\/download\/[\w./-]+$/.test(d.url || '');
+        if (own) each('[data-dl="' + platform + '"]', function (a) { a.href = d.url; });
+        // 156 和更早的安卓包装好后是另一个名字，要告诉人去哪儿找；新版出来以后这句自己消失。
+        if (platform === 'android') each('[data-old-android]', function (el) { el.hidden = !(d.build > 0 && d.build <= 156); });
+        fill(platform, 'version', d.version + (d.build ? '（' + d.build + '）' : ''));
+        fill(platform, 'size', d.size > 0 ? (d.size / 1048576).toFixed(1) + ' MB' : '—');
+        var day = new Date(d.released_at);
+        fill(platform, 'date', isNaN(day) ? '—' : day.getFullYear() + ' 年 ' + (day.getMonth() + 1) + ' 月 ' + day.getDate() + ' 日');
+        var known = /^[0-9a-f]{64}$/i.test(d.sha256 || '');
+        fill(platform, 'sha', known ? d.sha256.toLowerCase() : '这一版还没有公布');
+        each('[data-release="' + platform + '"] [data-copy]', function (b) { b.hidden = !known; });
       })
-      .catch(function () {});
-  }
-  var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
-  var reduce = !!(mq && mq.matches);
-
-  // ---------- 首屏：连接动效示意（未连接 → 连接中 → 已连接 循环；可暂停；减少动效时停在已连接静态帧） ----------
-  var phone = document.querySelector('[data-demo-phone]');
-  if (phone) {
-    var label = phone.querySelector('[data-demo-label]');
-    var timer = phone.querySelector('[data-demo-timer]');
-    var hint = phone.querySelector('[data-demo-hint]');
-    var rates = phone.querySelector('[data-demo-rates]');
-    var toggle = document.querySelector('[data-demo-toggle]');
-    var step = 0, handle = null, clock = null, started = 0, playing = !reduce;
-    var pad = function (n) { return n < 10 ? '0' + n : '' + n; };
-    function show(state) {
-      phone.setAttribute('data-state', state);
-      label.textContent = state === 'connected' ? '已连接' : state === 'connecting' ? '正在连接' : '未连接';
-      hint.textContent = state === 'connected' ? '轻触断开' : '轻触连接';
-      if (clock) { clearInterval(clock); clock = null; }
-      if (state === 'connected') {
-        started = Date.now() - 48000;
-        var tick = function () {
-          var s = Math.floor((Date.now() - started) / 1000);
-          timer.textContent = pad(Math.floor(s / 3600)) + ':' + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60);
-        };
-        tick();
-        if (playing) clock = setInterval(tick, 1000);
-        rates.innerHTML = '<span>↓ 2.4 MB/s</span><span>↑ 310 KB/s</span>';
-      } else { timer.textContent = ''; rates.innerHTML = ''; }
-    }
-    var seq = [['idle', 1600], ['connecting', 1700], ['connected', 6000]];
-    function next() {
-      var s = seq[step % seq.length]; step++;
-      show(s[0]);
-      handle = setTimeout(next, s[1]);
-    }
-    function play() { playing = true; toggle.textContent = '暂停动效'; toggle.setAttribute('aria-pressed', 'true'); next(); }
-    function pause() {
-      playing = false; clearTimeout(handle); handle = null;
-      toggle.textContent = '播放动效'; toggle.setAttribute('aria-pressed', 'false');
-      show('connected');
-    }
-    if (toggle) toggle.addEventListener('click', function () { if (playing) pause(); else play(); });
-    if (playing) {
-      // 只在首屏可见时播放，离开视区暂停计时器
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function (es) {
-          if (!playing) return;
-          if (es[0].isIntersecting && !handle) next();
-          if (!es[0].isIntersecting && handle) { clearTimeout(handle); handle = null; }
-        }).observe(phone);
-      } else { next(); }
-    } else { pause(); }
-  }
-
-  // ---------- 三幕图库：滑动 / 按钮 / 方向键 ----------
-  document.querySelectorAll('[data-gallery]').forEach(function (g) {
-    var track = g.querySelector('[data-gallery-track]');
-    var scenes = track.children;
-    var tabs = g.querySelectorAll('[data-gallery-go]');
-    var current = 0;
-    function go(i) {
-      current = Math.max(0, Math.min(scenes.length - 1, i));
-      track.scrollTo({ left: scenes[current].offsetLeft - track.offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
-      mark();
-    }
-    function mark() {
-      tabs.forEach(function (t, i) {
-        if (i === current) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
-        t.setAttribute('aria-selected', i === current ? 'true' : 'false');
+      .catch(function () {
+        ['version', 'size', 'date'].forEach(function (n) { fill(platform, n, '—'); });
+        fill(platform, 'sha', '现在读不到，刷新页面再看');
       });
-    }
-    tabs.forEach(function (t) { t.addEventListener('click', function () { go(+t.getAttribute('data-gallery-go')); }); });
-    var prev = g.querySelector('[data-gallery-prev]'), nxt = g.querySelector('[data-gallery-next]');
-    if (prev) prev.addEventListener('click', function () { go(current - 1); });
-    if (nxt) nxt.addEventListener('click', function () { go(current + 1); });
-    track.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') { e.preventDefault(); go(current + 1); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1); }
-    });
-    var t = null;
-    track.addEventListener('scroll', function () {
-      clearTimeout(t);
-      t = setTimeout(function () {
-        var best = 0, dist = Infinity;
-        for (var i = 0; i < scenes.length; i++) {
-          var d = Math.abs(scenes[i].offsetLeft - track.offsetLeft - track.scrollLeft);
-          if (d < dist) { dist = d; best = i; }
-        }
-        current = best; mark();
-      }, 80);
-    }, { passive: true });
-    mark();
   });
 
-  // ---------- 进入视区淡入（不支持或要求减少动效时直接显示） ----------
-  var reveals = document.querySelectorAll('.reveal');
-  if (!reduce && 'IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    reveals.forEach(function (el) { io.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add('in'); });
-  }
-
-  // ---------- 复制校验值 ----------
-  function copyText(btn, text, el, after) {
-    var done = function () {
-      btn.setAttribute('data-done', '');
-      var old = btn.textContent;
-      btn.textContent = '已复制';
+  // ---------- 复制 ----------
+  function copyText(button, text, source, after) {
+    var old = button.textContent;
+    function done() {
+      button.textContent = '已复制';
       if (after) after();
-      setTimeout(function () { btn.removeAttribute('data-done'); btn.textContent = old; }, 1600);
-    };
-    var fallback = function () {
-      if (!el) return;
-      var range = document.createRange(); range.selectNodeContents(el);
-      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, fallback);
-    } else { fallback(); }
+      setTimeout(function () { button.textContent = old; }, 1600);
+    }
+    function select() {
+      var range = doc.createRange(), sel = window.getSelection();
+      range.selectNodeContents(source);
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, select);
+    else select();
   }
-  document.querySelectorAll('[data-copy]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var el = document.getElementById(btn.getAttribute('data-copy'));
-      if (el) copyText(btn, el.textContent.trim(), el);
+  each('[data-copy]', function (button) {
+    button.addEventListener('click', function () {
+      var el = doc.getElementById(button.getAttribute('data-copy'));
+      if (el) copyText(button, el.textContent.trim(), el);
     });
   });
 
-  // ---------- 邀请页：从路径读取邀请码；只有用户点按钮才复制 ----------
-  var codeEl = document.getElementById('invite-code');
+  // ---------- 菜单：点了别处就收起来 ----------
+  var menu = doc.querySelector('.menu');
+  if (menu) {
+    doc.addEventListener('click', function (e) { if (menu.open && (!menu.contains(e.target) || e.target.closest('a'))) menu.open = false; });
+    doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
+  }
+
+  // ---------- 邀请页：从地址里读邀请码；用户点了按钮才复制 ----------
+  var codeEl = doc.getElementById('invite-code');
   if (codeEl) {
     var code = (location.pathname.split('/').filter(Boolean)[1] || '').toUpperCase();
-    if (/^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{6}$/.test(code)) {
+    if (/^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{4,12}$/.test(code)) {
       codeEl.textContent = code;
-      var btn = document.getElementById('invite-copy');
-      var note = document.getElementById('invite-note');
-      if (btn) {
-        btn.hidden = false;
-        btn.addEventListener('click', function () {
-          copyText(btn, code, codeEl, function () { if (note) note.hidden = false; });
-        });
-      }
-      var registerLink = document.getElementById('invite-register');
-      if (registerLink) registerLink.href = '/register/?code=' + encodeURIComponent(code);
+      each('[data-invite-ok]', function (el) { el.hidden = false; });
+      each('[data-invite-none]', function (el) { el.hidden = true; });
+      var link = doc.getElementById('invite-register');
+      if (link) link.href = '/register/?code=' + encodeURIComponent(code);
     }
   }
 })();

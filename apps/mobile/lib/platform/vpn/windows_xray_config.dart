@@ -1,4 +1,7 @@
 import 'dart:convert';
+import 'dart:io' show InternetAddress;
+
+import 'tunnel_host_pins.dart' show wireGuardEndpointHost;
 
 /// Windows 版 Xray TUN 入站要补的固定字段（Xray-core v26.9.9 `infra/conf/tun.go`）。
 ///
@@ -108,6 +111,101 @@ String windowsRuntimeConfig(String serverConfig) {
   checkXrayServerConfig(encoded);
   return encoded;
 }
+
+/// 局域网和保留网段不进隧道，和服务端下发的出口配置同一份（server/internal/egress/xray.go）。
+const _privateNetworks = [
+  '10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16', '127.0.0.0/8', //
+  '169.254.0.0/16', '100.64.0.0/10', '224.0.0.0/4', '255.255.255.255/32',
+  '::1/128', 'fc00::/7', 'fe80::/10', 'ff00::/8',
+];
+
+/// WireGuard 线路（批发和自建）用随包的 xray.exe 连时的完整配置。
+///
+/// 和出口线路同一张 TUN、同一套探测和断网保护，电脑上不用另外装 WireGuard。
+/// 钥匙只经标准输入交给 xray.exe，不写磁盘，也不留开机自启的隧道服务。
+/// [endpoint] 必须已经是 `IP:端口`：隧道起来之前，xray 自己查不了服务器的域名。
+String wireGuardRuntimeConfig({
+  required String privateKey,
+  required String serverPublicKey,
+  required String address,
+  required String endpoint,
+}) {
+  final host = wireGuardEndpointHost(endpoint);
+  if (host == null || InternetAddress.tryParse(host) == null) throw _invalid;
+  return jsonEncode({
+    'log': {'loglevel': 'warning'},
+    'dns': {
+      'servers': ['https://1.1.1.1/dns-query', 'https://8.8.8.8/dns-query'],
+      'queryStrategy': 'UseIPv4'
+    },
+    'inbounds': [
+      {
+        'tag': 'tun-in',
+        'port': 0,
+        'protocol': 'tun',
+        'settings': {
+          'name': windowsTunName,
+          // 和隧道里一样大，应用发的大 UDP 包（QUIC）不用再拆开。
+          'mtu': _wireGuardMtu,
+          'gateway': windowsTunGateway,
+          'dns': windowsTunDns,
+          'autoSystemRoutingTable': windowsTunRoutes,
+          'autoOutboundsInterface': windowsTunOutboundInterface,
+        }
+      }
+    ],
+    'outbounds': [
+      {
+        'tag': 'proxy',
+        'protocol': 'wireguard',
+        'settings': {
+          'secretKey': privateKey,
+          'address': [address],
+          'mtu': _wireGuardMtu,
+          'noKernelTun': true,
+          'peers': [
+            {
+              'publicKey': serverPublicKey,
+              'endpoint': endpoint,
+              'allowedIPs': ['0.0.0.0/0'],
+              'keepAlive': 25
+            }
+          ]
+        }
+      },
+      {'tag': 'direct', 'protocol': 'freedom'},
+      {'tag': 'block', 'protocol': 'blackhole'},
+      {'tag': 'dns-out', 'protocol': 'dns'},
+    ],
+    'routing': {
+      'domainStrategy': 'AsIs',
+      'rules': [
+        {
+          'type': 'field',
+          'inboundTag': ['tun-in'],
+          'network': 'udp',
+          'port': '53',
+          'outboundTag': 'dns-out'
+        },
+        {'type': 'field', 'ip': _privateNetworks, 'outboundTag': 'direct'},
+        // 这类线路只有 IPv4 地址。IPv6 直接回绝，应用马上改用 IPv4，也不会从旁边漏出去。
+        {
+          'type': 'field',
+          'ip': ['::/0'],
+          'outboundTag': 'block'
+        },
+        {'type': 'field', 'network': 'tcp,udp', 'outboundTag': 'proxy'},
+      ]
+    },
+    'stats': <String, Object>{},
+    'policy': {
+      'system': {'statsOutboundUplink': true, 'statsOutboundDownlink': true}
+    },
+  });
+}
+
+/// 1280 能过 PPPoE 和手机热点，和原来用官方组件时一样。
+const _wireGuardMtu = 1280;
 
 /// 补丁之后的网卡名，供读取 Wintun 计数。调用前必须已经通过 [windowsRuntimeConfig]。
 String windowsRuntimeInterfaceName(String runtimeConfig) {

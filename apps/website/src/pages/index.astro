@@ -1,65 +1,130 @@
 ---
 import Base from '../layouts/Base.astro';
-import LoginForm from '../components/LoginForm.astro';
+import Download from '../components/Download.astro';
+import Icon from '../components/Icon.astro';
+import { downloadQr } from '../data/icons';
+import { plans } from '../data/plans';
+import { support } from '../data/support';
+
+const kefu = `<a href="${support.url}" target="_blank" rel="noopener">${support.name}</a>`;
+const faq = [
+  ['注册要给什么信息？', '一个你自己钱包的 USDT（TRC20）地址，再设一个密码。注册时不用转账，也不要手机号和邮箱。'],
+  ['可以用交易所的地址注册吗？', '不要用。忘记密码时，要从注册的那个地址转一笔约 1 TRX 来证明是你本人，交易所的充值地址你转不出来。请用 TronLink、imToken 这类你自己钱包里的地址。'],
+  ['试用结束后会自动扣钱吗？', '不会。24 小时到了就停，要继续用再买套餐。套餐到期也一样，不会从你的钱包里再扣一笔。'],
+  ['连不上怎么办？', `先在 App 里点「连接体检」，它会告诉你卡在哪一步、该怎么办。还是不行，把体检结果发给客服 ${kefu}。`],
+  ['能几个人一起用？', '一个账户最多 3 台设备，手机和电脑都算。旧设备可以在 App 里随时移除。'],
+  ['会记录我上了什么网站吗？', '不会。服务器只按设备统计用了多少流量，不记录你打开了哪些网站、传了什么内容。'],
+  ['怎么知道安装包是官方的？', '只从 yhvpn.io 下载。下载页写着每个安装包的 SHA-256 校验码，下载后算一下，对得上才是官方的。'],
+  ['iPhone 能用吗？', '现在只有安卓版和 Windows 版。iPhone 版做好了会放在下载页。'],
+  ['怎么找客服？', `在 Telegram 里找 ${kefu}。付了款没开通、账户登不上，都可以问。客服不会问你要密码或账户密钥。`],
+];
+const shots = [
+  ['off', '宇海VPN 手机首页：未连接，艾丽站在星球上，下面是「连接」按钮'],
+  ['go', '宇海VPN 手机首页：正在连接，艾丽在星球上奔跑'],
+  ['on', '宇海VPN 手机首页：已连接，显示连接时长、下载和上传速度'],
+];
 ---
-<Base title="宇海VPN · 用地址注册，24 小时免费试用" description="用你的 USDT（TRC20）地址注册宇海VPN。新用户免费试用 24 小时，不自动续费，不需要手机号或邮箱。">
-  <meta slot="head" name="yuhai-api" content="https://api.yhvpn.io" />
+<Base home title="宇海VPN · 为宇海社区而生的VPN，您的安全宇海守护！" description="点一下就连上，全程加密，掉线自动重连。不要手机号和邮箱，注册先免费用 24 小时。安卓和 Windows 都能用。">
   <section class="hero">
-    <div class="wrap">
+    <div class="stage" data-stage>
+      <picture>
+        <source media="(min-width: 900px)" srcset="/assets/img/planet-1920.webp 1920w, /assets/img/planet-2880.webp 2880w" sizes="max(100vw, 1536px)" />
+        <img class="still planet" src="/assets/img/planet-m.webp" alt="" width="900" height="560" fetchpriority="high" decoding="async" />
+      </picture>
+      <picture>
+        <source media="(min-width: 900px)" srcset="/assets/img/aili-1920.webp" />
+        <img class="still aili" src="/assets/img/aili-m.webp" alt="艾丽站在星球上，朝你挥手" width="900" height="560" fetchpriority="high" decoding="async" />
+      </picture>
+    </div>
+    <div class="wrap hero-text">
+      <h1><span>为宇海社区而生的VPN，</span><span>您的安全宇海守护！</span></h1>
+      <p class="lead">点一下就连上，全程加密，掉线自动重连。不要手机号，也不要邮箱，注册先免费用 24 小时。</p>
+      <Download />
+    </div>
+    <div class="trip" data-trip hidden>
+      <img src="/assets/flags/sg.webp" alt="" width="30" height="30" />
+      <b data-trip-name aria-live="polite">新加坡</b>
+      <button type="button">看她跑一趟</button>
+    </div>
+  </section>
+
+  <section class="wrap how">
+    <div>
+      <h2>一个按钮，<br />剩下的交给它</h2>
+      <p>点「连接」，它会先量一遍各条线路到你这里的延迟，挑最快的那条。不通就自动换下一条，不用你自己试。</p>
+      <p>艾丽跑起来，就是正在连；她到了，就是连上了。</p>
+    </div>
+    <div class="phones">
+      {shots.map(([name, alt]) => (
+        <div class="phone"><img src={`/assets/img/app-${name}.webp`} alt={alt} width="472" height="1022" loading="lazy" decoding="async" /></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap block" id="features">
+    <h2>掉线那几秒，也不会漏</h2>
+    <div class="trio">
+      <article class="card deep">
+        <svg class="contour" viewBox="0 0 460 300" aria-hidden="true" fill="none" stroke="#5CB9E2" stroke-width="1.2"><path d="M250 -10c60 40 10 100 70 130s90-12 130 40 40 80 90 110" opacity=".75" /><path d="M296 -10c50 34 12 80 58 108s80-16 118 26 28 62 60 80" opacity=".5" /><path d="M344 -10c36 24 12 58 46 80s66-14 104 18" opacity=".32" /></svg>
+        <Icon name="shield" size={38} />
+        <h3>断网保护</h3>
+        <p>隧道断开重连的时候，先拦住本地网络，等新隧道通了再放行。默认就是开着的。</p>
+      </article>
+      <article class="card">
+        <Icon name="reconnect" size={38} />
+        <h3>自动重连</h3>
+        <p>掉线、卡住，或者从 Wi-Fi 换到手机流量，都会自己连回来；原线路不行就换同地区的另一条。</p>
+      </article>
+      <article class="card">
+        <Icon name="check" size={38} />
+        <h3>连接体检</h3>
+        <p>连不上时查一遍：是你的网络、服务器、线路，还是这个 Wi-Fi 挡住了，查到就告诉你怎么办。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap block" id="plans">
+    <div class="split-head">
+      <h2>三种时长，功能一样</h2>
+      <p>流量不限，3 台设备。用 USDT（TRC20）付款，到期就停，不自动扣款。</p>
+    </div>
+    <div class="plans">
+      {plans.map((p, i) => (
+        <article class:list={['card plan', i === plans.length - 1 && 'best']}>
+          <header><h3>{p.name}</h3>{p.save && <span class="tag">{p.save}</span>}</header>
+          <p class="price"><b>{p.price}</b><span>USDT</span></p>
+          <p class="per">{p.days} 天，合每月 <span class="num">{p.monthly}</span></p>
+          <a class="btn wide" href="/register/">先免费试用</a>
+        </article>
+      ))}
+    </div>
+    <p class="fine">实际金额以付款页显示的为准。付款页的金额带尾数，用来认出是你付的，请照抄。</p>
+  </section>
+
+  <section class="wrap">
+    <div class="get">
       <div>
-        <span class="kicker">宇海VPN</span>
-        <h1>用你的 USDT 地址注册，新用户免费试用 24 小时。</h1>
-        <p class="lead">不要手机号和邮箱。到期不自动续费。连接用 Reality、Hysteria2 或 WireGuard，付款只用 USDT（TRC20）。</p>
-        <div class="actions">
-          <a class="btn btn-primary" id="primary-download" href="/download/">下载客户端</a>
-        </div>
-        <div class="badges">
-          <div class="badge"><b>一步注册</b><span>不要手机号和邮箱</span></div>
-          <div class="badge"><b>免费试用 24 小时</b><span>不限流量 · 3 台设备</span></div>
-          <div class="badge"><b>不自动续费</b><span>预付 USDT，到期即停</span></div>
-        </div>
+        <h2>下载，然后点连接</h2>
+        <p>每个安装包都写着校验码，装之前可以<a href="/download/">核对一下</a>。</p>
+        <Download dark />
       </div>
-      <LoginForm prefix="home" secondary="新用户注册" />
+      <figure>
+        <svg viewBox={`-2 -2 ${downloadQr.size + 4} ${downloadQr.size + 4}`} role="img" aria-label="下载页二维码" shape-rendering="crispEdges"><path d={downloadQr.path} fill="#0B2233" /></svg>
+        <figcaption>手机扫码下载</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="section" id="why">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="kicker">为什么是宇海VPN</span>
-        <h2>少填一项资料，少一次自动扣款。</h2>
-      </div>
-      <div class="grid-3">
-        <article class="card">
-          <h3>注册只要地址</h3>
-          <p>账号是你自己钱包里的 TRC20 地址。网页和 App 都能注册，不经过邮箱验证。</p>
-        </article>
-        <article class="card">
-          <h3>先试用再决定</h3>
-          <p>新账户可以领 24 小时试用。每个账户、每台设备一次。试用结束不会自动变成付费。</p>
-        </article>
-        <article class="card">
-          <h3>链上找回</h3>
-          <p>忘记密码时，从注册地址转一笔很小的 TRX，证明是你本人。不需要邮箱。</p>
-        </article>
-      </div>
+  <section class="wrap block faq" id="faq">
+    <h2>常问的几件事</h2>
+    <div>
+      {faq.map(([q, a], i) => (
+        <details open={i === 0}>
+          <summary>{q}<Icon name="down" size={20} /></summary>
+          <p set:html={a} />
+        </details>
+      ))}
     </div>
   </section>
-
-  <section class="section alt">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="kicker">接下来</span>
-        <h2>价格在 App 里，以那里正在卖的套餐为准。</h2>
-        <p>网站不写还没公布的价格。套餐公布后，App 的套餐页会显示 USDT 金额。</p>
-      </div>
-      <div class="actions">
-        <a class="btn btn-outline" href="/pricing/">查看价格说明</a>
-        <a class="btn btn-outline" href="/help/">怎么付款和找回</a>
-        <a class="btn btn-outline" href="/register/">注册账户</a>
-        <a class="btn btn-outline" href="/login/">登录</a>
-      </div>
-    </div>
-  </section>
-  <script is:inline src="/assets/web-login.js"></script>
+  <script is:inline src="/assets/stage.js" defer></script>
 </Base>

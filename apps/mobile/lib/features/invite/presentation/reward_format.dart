@@ -13,7 +13,7 @@ String inviteRewardValue(InviteReward reward) => switch (reward.kind) {
         formatTrafficBytes(reward.bytes!),
       'BALANCE' when reward.amount != null =>
         '${accountBalanceLabel(reward.amount)} USDT',
-      _ => '奖励信息待确认',
+      _ => '奖励内容待确认',
     };
 
 String inviteRewardStatus(InviteReward reward, DateTime now) =>
@@ -27,10 +27,10 @@ String inviteRewardStatus(InviteReward reward, DateTime now) =>
 
 String inviteRewardHint(InviteReward reward) => switch (reward.status) {
       'PENDING' => reward.releaseAt == null
-          ? '冻结期结束后进行发放核验，暂未计入可用权益。'
-          : '冻结结束 · ${accountDateLabel(reward.releaseAt)}\n到期后仍需通过发放核验。',
-      'REVIEW' => '正在核验，暂未计入可用权益。',
-      'RELEASED' => '已计入账户权益，可在账户流水查看。',
-      'REJECTED' => '此笔奖励已取消，未计入账户权益。',
-      _ => '处理结果请以最终记录为准。',
+          ? '冻结期过后核对，没问题就发放。'
+          : '${accountDateLabel(reward.releaseAt)} 之后核对，没问题就发放。',
+      'REVIEW' => '正在核对，还没有到账。',
+      'RELEASED' => '已经到账，在「余额和账单」里能看到。',
+      'REJECTED' => '这一笔没有通过，没有到账。',
+      _ => '结果以最后的记录为准。',
     };

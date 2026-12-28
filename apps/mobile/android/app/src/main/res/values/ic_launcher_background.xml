@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="ic_launcher_background">#BBEF68</color>
-    <color name="launch_background">#0C1218</color>
+    <!-- 启动画面的底色：和首页天空最上面的颜色一样，进 App 时不闪一下。深色在 values-night。 -->
+    <color name="launch_background">#D3E4ED</color>
+    <!-- 键盘弹出、旋转屏幕时偶尔露出来的窗口底色：和页面底色一样。 -->
+    <color name="window_background">#EAF2F6</color>
 </resources>

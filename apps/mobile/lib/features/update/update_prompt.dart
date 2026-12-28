@@ -1,8 +1,6 @@
-import 'package:flutter/material.dart';
+import '../../ui/ui.dart';
 
-import '../../app/theme/tokens.dart';
-
-/// 「发现新版本」提示。强制升级时没有「稍后」。
+/// 「有新版本」面板。必须升级时没有「以后再说」。
 class UpdatePrompt extends StatelessWidget {
   const UpdatePrompt({
     super.key,
@@ -20,42 +18,56 @@ class UpdatePrompt extends StatelessWidget {
   final VoidCallback onUpgrade;
   final VoidCallback? onLater;
 
-  /// 0–1 时显示下载进度，代替两个按钮。
+  /// 0–1 时显示下载进度，代替按钮。
   final double? progress;
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: YhColors.paper,
-      elevation: 8,
-      borderRadius: BorderRadius.circular(YhRadius.surface),
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 360),
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(22, 22, 22, 16),
-          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Text('发现新版本 $version', style: YhType.display(26, height: 1.1)),
-            const SizedBox(height: 10),
-            Text(notes.isEmpty ? '有一个新的安装包可以升级。' : notes, style: const TextStyle(height: 1.45, color: YhColors.sub)),
-            if (forced) ...[
-              const SizedBox(height: 8),
-              const Text('这个版本已经不能继续使用，需要先升级。', style: TextStyle(color: YhColors.danger, fontWeight: FontWeight.w700)),
-            ],
-            const SizedBox(height: 16),
-            if (progress != null)
-              Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                LinearProgressIndicator(value: progress == 0 ? null : progress, color: YhColors.accentInk, backgroundColor: YhColors.soft),
-                const SizedBox(height: 8),
-                Text(progress == 0 ? '正在准备下载' : '正在下载 ${(progress! * 100).round()}%', textAlign: TextAlign.center),
-              ])
-            else ...[
-              FilledButton(onPressed: onUpgrade, child: const Text('一键升级')),
-              if (!forced && onLater != null)
-                TextButton(onPressed: onLater, child: const Text('稍后')),
-            ],
-          ]),
-        ),
-      ),
+    final skin = context.skin;
+    final p = progress;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SheetTitle('新版本 $version',
+            note: notes.isEmpty ? '有一个新的安装包可以升级。' : notes),
+        if (forced && p == null) ...[
+          YhCard(
+            color: skin.coralSoft,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            child: Text('现在这个版本已经不能用了，需要先升级。',
+                style: YhType.body.copyWith(fontSize: 14, color: skin.coral)),
+          ),
+          const SizedBox(height: 14),
+        ],
+        if (p != null) ...[
+          Semantics(
+            value: '${(p * 100).round()}%',
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(5),
+              child: Container(
+                height: 9,
+                color: skin.card2,
+                alignment: Alignment.centerLeft,
+                child: FractionallySizedBox(
+                    widthFactor: p.clamp(.02, 1),
+                    child: const ColoredBox(
+                        color: YhSkin.limeEdge, child: SizedBox.expand())),
+              ),
+            ),
+          ),
+          const SizedBox(height: 10),
+          Text(p == 0 ? '正在准备下载' : '正在下载 ${(p * 100).round()}%',
+              textAlign: TextAlign.center,
+              style: YhType.body.copyWith(color: skin.ink2)),
+        ] else ...[
+          YhButton('现在升级', onTap: onUpgrade),
+          if (!forced && onLater != null) ...[
+            const SizedBox(height: 4),
+            YhLink('以后再说', onTap: onLater),
+          ],
+        ],
+      ],
     );
   }
 }

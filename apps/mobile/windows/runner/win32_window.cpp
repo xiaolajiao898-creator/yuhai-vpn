@@ -3,6 +3,8 @@
 #include <dwmapi.h>
 #include <flutter_windows.h>
 
+#include <algorithm>
+
 #include "resource.h"
 
 namespace {
@@ -25,6 +27,17 @@ constexpr const wchar_t kWindowClassName[] = L"FLUTTER_RUNNER_WIN32_WINDOW";
 constexpr const wchar_t kGetPreferredBrightnessRegKey[] =
   L"Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize";
 constexpr const wchar_t kGetPreferredBrightnessRegValue[] = L"AppsUseLightTheme";
+
+/// 标题栏底色和文字颜色，Windows 11 才有；旧系统会忽略。
+#ifndef DWMWA_CAPTION_COLOR
+#define DWMWA_CAPTION_COLOR 35
+#endif
+#ifndef DWMWA_TEXT_COLOR
+#define DWMWA_TEXT_COLOR 36
+#endif
+
+constexpr int kMinWidth = 380;
+constexpr int kMinHeight = 600;
 
 // The number of Win32Window objects that currently exist.
 static int g_active_window_count = 0;
@@ -120,39 +133,35 @@ Win32Window::~Win32Window() {
   Destroy();
 }
 
-bool Win32Window::Create(const std::wstring& title,
-                         const Point& origin,
-                         const Size& size) {
+bool Win32Window::Create(const std::wstring& title, const Size& size) {
   Destroy();
 
   const wchar_t* window_class =
       WindowClassRegistrar::GetInstance()->GetWindowClass();
 
-  const POINT target_point = {static_cast<LONG>(origin.x),
-                              static_cast<LONG>(origin.y)};
-  HMONITOR monitor = MonitorFromPoint(target_point, MONITOR_DEFAULTTONEAREST);
+  const POINT target_point = {0, 0};
+  HMONITOR monitor = MonitorFromPoint(target_point, MONITOR_DEFAULTTOPRIMARY);
   UINT dpi = FlutterDesktopGetDpiForMonitor(monitor);
   double scale_factor = dpi / 96.0;
 
-  int x = Scale(origin.x, scale_factor);
-  int y = Scale(origin.y, scale_factor);
+  int x = CW_USEDEFAULT;
+  int y = CW_USEDEFAULT;
   int width = Scale(size.width, scale_factor);
   int height = Scale(size.height, scale_factor);
-  // 默认窗口 440×860 在 1366×768、或 1080p 开 125% 以上缩放的笔记本上比屏幕可用区域还高，
-  // 窗口底部会落到任务栏后面或屏幕外面，各页底部的按钮就看不见了。
-  // 这里把窗口放进所在屏幕的可用区域（不含任务栏）；屏幕够大时尺寸不变。
+  // 放在屏幕可用区域（不含任务栏）正中间；屏幕放不下就缩到放得下，
+  // 不然窗口底部会落到任务栏后面，按钮就看不见了。
   MONITORINFO monitor_info = {};
   monitor_info.cbSize = static_cast<DWORD>(sizeof(monitor_info));
   if (GetMonitorInfo(monitor, &monitor_info)) {
     const RECT& work = monitor_info.rcWork;
-    if (x < work.left) x = work.left;
-    if (y < work.top) y = work.top;
-    const int available_width = static_cast<int>(work.right - x);
-    const int available_height = static_cast<int>(work.bottom - y);
+    const int available_width = static_cast<int>(work.right - work.left);
+    const int available_height = static_cast<int>(work.bottom - work.top);
     if (available_width > 0 && width > available_width) width = available_width;
     if (available_height > 0 && height > available_height) {
       height = available_height;
     }
+    x = work.left + (available_width - width) / 2;
+    y = work.top + (available_height - height) / 2;
   }
 
   HWND window = CreateWindow(window_class, title.c_str(), WS_OVERLAPPEDWINDOW,
@@ -216,6 +225,24 @@ Win32Window::MessageHandler(HWND hwnd,
 
       return 0;
     }
+    // 窗口再小，字和按钮就放不下了。屏幕本身就矮的（小笔记本又放大了显示），以屏幕为准。
+    case WM_GETMINMAXINFO: {
+      auto info = reinterpret_cast<MINMAXINFO*>(lparam);
+      const double scale = FlutterDesktopGetDpiForHWND(hwnd) / 96.0;
+      LONG min_width = Scale(kMinWidth, scale);
+      LONG min_height = Scale(kMinHeight, scale);
+      MONITORINFO monitor_info = {};
+      monitor_info.cbSize = static_cast<DWORD>(sizeof(monitor_info));
+      if (GetMonitorInfo(MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST),
+                         &monitor_info)) {
+        const RECT& work = monitor_info.rcWork;
+        min_width = std::min<LONG>(min_width, work.right - work.left);
+        min_height = std::min<LONG>(min_height, work.bottom - work.top);
+      }
+      info->ptMinTrackSize.x = min_width;
+      info->ptMinTrackSize.y = min_height;
+      return 0;
+    }
     case WM_SIZE: {
       RECT rect = GetClientArea();
       if (child_content_ != nullptr) {
@@ -233,7 +260,10 @@ Win32Window::MessageHandler(HWND hwnd,
       return 0;
 
     case WM_DWMCOLORIZATIONCOLORCHANGED:
-      UpdateTheme(hwnd);
+      // 界面自己定过深浅之后，就不再跟着系统改标题栏。
+      if (!chrome_set_) {
+        UpdateTheme(hwnd);
+      }
       return 0;
   }
 
@@ -289,6 +319,19 @@ bool Win32Window::OnCreate() {
 
 void Win32Window::OnDestroy() {
   // No-op; provided for subclasses.
+}
+
+void Win32Window::SetChrome(bool dark, COLORREF caption, COLORREF text) {
+  if (window_handle_ == nullptr) {
+    return;
+  }
+  chrome_set_ = true;
+  const BOOL enable_dark_mode = dark ? TRUE : FALSE;
+  DwmSetWindowAttribute(window_handle_, DWMWA_USE_IMMERSIVE_DARK_MODE,
+                        &enable_dark_mode, sizeof(enable_dark_mode));
+  DwmSetWindowAttribute(window_handle_, DWMWA_CAPTION_COLOR, &caption,
+                        sizeof(caption));
+  DwmSetWindowAttribute(window_handle_, DWMWA_TEXT_COLOR, &text, sizeof(text));
 }
 
 void Win32Window::UpdateTheme(HWND const window) {

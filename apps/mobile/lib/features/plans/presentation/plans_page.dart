@@ -1,413 +1,341 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../app/router.dart';
-import '../../../app/theme/tokens.dart';
-import '../../../core/widgets/brand.dart';
-import '../../../core/network/api_client.dart';
+import '../../../app/routes.dart';
+import '../../../core/format.dart';
+import '../../../core/reload.dart';
 import '../../../core/support_config.dart';
+import '../../../ui/ui.dart';
 import '../../account/data/trial_api.dart';
 import '../../account/presentation/support_sheet.dart';
-import '../../home/data/me_api.dart';
+import '../../home/data/account_view.dart';
+import '../../home/presentation/access_sheet.dart';
+import '../data/plan_math.dart';
 import '../data/plans_api.dart';
+import 'checkout_sheet.dart';
 
-/// 套餐页：时长卡来自后台，价格不在客户端写死。
-class PlansPage extends ConsumerWidget {
+/// 选套餐：先选时长，底部一个按钮去付款。价格全部来自后台。
+class PlansPage extends ConsumerStatefulWidget {
   const PlansPage({super.key});
+  @override
+  ConsumerState<PlansPage> createState() => _PlansPageState();
+}
+
+class _PlansPageState extends ConsumerState<PlansPage> {
+  String? _picked;
+
+  /// 默认选推荐的；没有推荐就选最长的。
+  PlanItem? _current(List<PlanItem> list, List<PlanOffer> offers) =>
+      list.where((p) => p.code == _picked).firstOrNull ??
+      offers.map((o) => o.plan).where((p) => p.badge == '推荐').firstOrNull ??
+      offers.firstOrNull?.plan ??
+      list.firstOrNull;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final plans = ref.watch(plansProvider);
-    final text = Theme.of(context).textTheme;
-    return Scaffold(
-      appBar: AppBar(title: const Text('套餐'), backgroundColor: Colors.transparent),
-      body: TideBackdrop(
-        linesTop: 0.9,
-        glow: 0.7,
-        child: plans.when(
-        loading: () => const _PlansSkeleton(),
-        error: (_, __) => _PlansMessage(
-          icon: Icons.cloud_off_outlined,
-          title: '套餐没有加载出来',
-          body: '网络不太好。过一会儿再试，也可以联系客服。',
-          primary: '重试',
-          onPrimary: () => ref.invalidate(plansProvider),
-          secondary: '联系客服',
-          onSecondary: kSupportAvailable ? () => showSupportSheet(context) : null,
+    final list = plans.valueOrNull ?? const <PlanItem>[];
+    final offers = planOffers(list);
+    final current = _current(list, offers);
+    return YhPage(
+      title: '',
+      onRefresh: () => ref.reload(plansProvider),
+      footer: current == null
+          ? null
+          : Column(mainAxisSize: MainAxisSize.min, children: [
+              YhButton('付款 ${priceText(current.listPrice)} USDT',
+                  onTap: () => showCheckout(context, current)),
+              const SizedBox(height: 2),
+              YhLink('我有兑换码', onTap: () => context.push(Routes.redeem)),
+            ]),
+      children: [
+        YhHeadline(
+            offers.map((o) => o.plan.tier).toSet().length > 1 ? '选个套餐' : '选个时长',
+            // 只有一种等级时才能说「功能一样」。
+            note: offers.map((o) => o.plan.tier).toSet().length > 1
+                ? '到期就停，不自动扣款。'
+                : '功能一样，久一点更划算。到期就停，不自动扣款。',
+            gap: 18),
+        const _TrialOffer(),
+        YhAsync<List<PlanItem>>(
+          value: plans,
+          onRetry: () => ref.invalidate(plansProvider),
+          loading: const _PlanSkeleton(),
+          errorTitle: '套餐没有加载出来',
+          builder: (list) => list.isEmpty
+              ? YhEmpty(
+                  icon: YhIcons.package,
+                  title: '现在没有套餐在卖',
+                  body: '上架之后会显示在这里。手上有兑换码的话，也能直接开通。',
+                  action: '用兑换码',
+                  onAction: () => context.push(Routes.redeem))
+              : _list(list, offers, current),
         ),
-        data: (list) {
-          final time = list.where((p) => p.type == 'TIME').toList()
-            ..sort((a, b) => (a.durationDays ?? 0).compareTo(b.durationDays ?? 0));
-          final others = list.where((p) => p.type != 'TIME').toList();
-          if (list.isEmpty) {
-            return Column(children: [
-              const Padding(
-                padding: EdgeInsets.fromLTRB(YhSpace.page, 8, YhSpace.page, 0),
-                child: _TrialOffer(),
-              ),
-              Expanded(
-                child: _PlansMessage(
-                  icon: Icons.inventory_2_outlined,
-                  title: '还没有可购买的套餐',
-                  body: '价格公布后会出现在这里。也可以使用兑换码。',
-                  primary: '重试',
-                  onPrimary: () => ref.invalidate(plansProvider),
-                  secondary: '联系客服',
-                  onSecondary: kSupportAvailable ? () => showSupportSheet(context) : null,
+        if (kSupportAvailable)
+          Padding(
+            padding: const EdgeInsets.only(top: 10),
+            child: Center(
+                child: YhLink('有问题，问客服',
+                    size: 14, onTap: () => showSupportSheet(context))),
+          ),
+      ],
+    );
+  }
+
+  Widget _list(
+      List<PlanItem> list, List<PlanOffer> offers, PlanItem? current) {
+    final skin = context.skin;
+    final extra = list.where((p) => p.type != 'TIME').toList();
+    final topTier = list.fold(0, (t, p) => p.type == 'TIME' && p.tier > t ? p.tier : t);
+    void pick(PlanItem p) => setState(() => _picked = p.code);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final o in offers)
+          _PlanTile(
+              offer: o,
+              selected: o.plan.code == current?.code,
+              onTap: () => pick(o.plan)),
+        if (extra.isNotEmpty) ...[
+          const YhSection('加一点'),
+          for (final p in extra)
+            _PlanTile(
+                offer: PlanOffer(p),
+                selected: p.code == current?.code,
+                onTap: () => pick(p)),
+        ],
+        if (current != null) ...[
+          const SizedBox(height: 9),
+          YhCard(
+            padding: const EdgeInsets.symmetric(vertical: 6),
+            child: Column(children: [
+              for (final (icon, text) in _perks(current, topTier))
+                Padding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 11),
+                  child: Row(children: [
+                    Icon(icon, size: 21, color: skin.limeText),
+                    const SizedBox(width: 13),
+                    Expanded(
+                        child: Text(text,
+                            style: YhType.body.copyWith(color: skin.ink))),
+                  ]),
                 ),
-              ),
-            ]);
-          }
-          final recommended = time.cast<PlanItem?>().firstWhere(
-                (p) => p!.badge == '推荐',
-                orElse: () => null,
-              );
-          return ListView(
-            padding: const EdgeInsets.fromLTRB(YhSpace.page, 8, YhSpace.page, 32),
-            children: [
-              const _TrialOffer(),
-              const Eyebrow('PLANS · 选择时长'),
-              const SizedBox(height: 10),
-              Text('选择时长', style: YhType.display(38)),
-              const SizedBox(height: 8),
-              Text('用 USDT 付款。不自动续费，到期即停。到账后自动开通。',
-                  style: text.bodyMedium?.copyWith(color: YhColors.sub)),
-              const SizedBox(height: 20),
-              if (time.isEmpty)
-                Text('现在没有按时长卖的套餐。', style: text.bodyMedium)
-              else
-                for (final plan in time)
-                  _PlanCard(
-                    plan: plan,
-                    recommended: identical(plan, recommended) || plan.badge == '推荐',
-                    onTap: () => context.push(Routes.orderConfirm, extra: plan.code),
-                  ),
-              if (others.isNotEmpty) ...[
-                const SizedBox(height: 8),
-                Text('其他', style: text.labelSmall),
-                const SizedBox(height: 8),
-                for (final plan in others)
-                  _PlanCard(
-                    plan: plan,
-                    recommended: plan.badge == '推荐',
-                    onTap: () => context.push(Routes.orderConfirm, extra: plan.code),
-                  ),
-              ],
-              const SizedBox(height: 8),
-              Text('链上转账不能撤回。也可以先充进余额再购买。',
-                  style: text.labelSmall),
-              const SizedBox(height: 12),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: TextButton(
-                  onPressed: () => context.push(Routes.redeem),
-                  child: const Text('有兑换码'),
-                ),
-              ),
-            ],
-          );
-        },
+            ]),
+          ),
+        ],
+      ],
+    );
+  }
+
+  static List<(IconData, String)> _perks(PlanItem p, int topTier) {
+    final quota = p.quotaBytes;
+    if (p.type == 'TRAFFIC') {
+      return [
+        (
+          YhIcons.arrowsClockwise,
+          quota == null ? '补充流量' : '补充 ${bytesText(quota)} 流量'
+        ),
+        (YhIcons.clock, '单独计算，先用完套餐里的'),
+      ];
+    }
+    if (p.type == 'DEVICE_ADDON') {
+      return [
+        (YhIcons.devices, '多加 ${p.deviceLimit ?? 1} 台设备'),
+        (YhIcons.clock, '跟着现在的套餐一起到期'),
+      ];
+    }
+    return [
+      (
+        YhIcons.arrowsClockwise,
+        quota == null || quota <= 0 ? '流量不限量' : '每期 ${bytesText(quota)} 流量'
       ),
+      if ((p.deviceLimit ?? 0) > 0)
+        (YhIcons.devices, '${p.deviceLimit} 台设备一起用'),
+      (
+        YhIcons.globeHemisphereEast,
+        p.tier >= topTier ? '全部线路都能连' : '标准线路都能连，不含更高等级的'
+      ),
+    ];
+  }
+}
+
+class _PlanTile extends StatelessWidget {
+  const _PlanTile(
+      {required this.offer, required this.selected, required this.onTap});
+  final PlanOffer offer;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final skin = context.skin;
+    final p = offer.plan;
+    final tag = offer.saves != null ? '省 ${offer.saves}' : p.badge;
+    final days = p.durationDays;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 11),
+      child: Pressable(
+        onTap: onTap,
+        selected: selected,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 160),
+          padding: const EdgeInsets.fromLTRB(16, 15, 18, 15),
+          decoration: BoxDecoration(
+            color: selected ? skin.limeSoft : skin.card,
+            borderRadius: BorderRadius.circular(YhRadius.card),
+            border: Border.all(
+                width: 2,
+                color: selected
+                    ? YhSkin.limeEdge
+                    : skin.card.withValues(alpha: 0)),
+          ),
+          child: Row(children: [
+            YhRadio(selected: selected),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 3,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text(p.name,
+                          style: YhType.title
+                              .copyWith(fontSize: 18, color: skin.ink)),
+                      if (tag != null && tag.isNotEmpty)
+                        YhTag(tag,
+                            color: selected ? YhSkin.onLime : null,
+                            background: selected ? YhSkin.lime : null),
+                    ],
+                  ),
+                  if (days != null)
+                    Text.rich(TextSpan(
+                      style: YhType.note.copyWith(color: skin.ink2),
+                      children: [
+                        TextSpan(text: '$days 天'),
+                        if (offer.perMonth != null) ...[
+                          const TextSpan(text: '，合每月 '),
+                          TextSpan(
+                              text: offer.perMonth,
+                              style: YhType.number(13, color: skin.ink2)),
+                        ],
+                      ],
+                    )),
+                ],
+              ),
+            ),
+            const SizedBox(width: 10),
+            Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+              Text(priceText(p.listPrice),
+                  style: YhType.number(27,
+                      weight: FontWeight.w700, color: skin.ink, height: 1.05)),
+              const SizedBox(height: 3),
+              Text('USDT',
+                  style: YhType.number(11.5, color: skin.ink2, height: 1)),
+            ]),
+          ]),
+        ),
       ),
     );
   }
 }
 
+/// 还没开通、又有资格时，在最上面放免费试用。
 class _TrialOffer extends ConsumerStatefulWidget {
   const _TrialOffer();
-
   @override
   ConsumerState<_TrialOffer> createState() => _TrialOfferState();
 }
 
 class _TrialOfferState extends ConsumerState<_TrialOffer> {
-  TrialGrant? _grant;
-  var _claiming = false;
-  String? _error;
-
-  bool _noPlan(AsyncValue<Map<String, dynamic>> me) {
-    final ent = me.valueOrNull?['entitlement'];
-    if (ent is! Map) return false;
-    return ent['blocked_reason'] == 'NO_PLAN';
-  }
-
-  Future<void> _claim() async {
-    if (_claiming) return;
-    setState(() {
-      _claiming = true;
-      _error = null;
-    });
-    try {
-      final grant = await ref.read(trialApiProvider).claim();
-      ref.invalidate(meProvider);
-      ref.invalidate(trialStatusProvider);
-      if (!mounted) return;
-      setState(() => _grant = grant);
-    } on ApiException catch (e) {
-      if (mounted) setState(() => _error = e.message);
-    } catch (_) {
-      if (mounted) setState(() => _error = '没能开通试用，请重试');
-    } finally {
-      if (mounted) setState(() => _claiming = false);
-    }
-  }
+  var _busy = false;
 
   @override
   Widget build(BuildContext context) {
-    final me = ref.watch(meProvider);
-    if (!_noPlan(me)) return const SizedBox.shrink();
-    if (_grant != null) {
-      final when = _expiry(_grant!.expireAt);
-      final active = _grant!.active;
-      return _TrialCard(
-        title: active ? '试用已开通' : '试用已经结束',
-        body: active
-            ? '到 $when 结束。不限流量，${_grant!.deviceLimit} 台设备。'
-            : '到期时间是 $when，不会再延长。',
-      );
-    }
-    final status = ref.watch(trialStatusProvider);
-    if (status.isLoading) {
-      return const Padding(
-        padding: EdgeInsets.only(bottom: 16),
-        child: _Bone(height: 112),
-      );
-    }
-    final known = status.asData?.value;
-    if (known != null && !known.eligible) {
-      if (known.reason == 'DISABLED') {
-        return Padding(
-          padding: const EdgeInsets.only(bottom: 16),
-          child: Text('免费试用暂时关闭。',
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: YhColors.sub)),
-        );
-      }
-      return const SizedBox.shrink();
-    }
-    return _TrialCard(
-      title: '新用户免费试用 24 小时',
-      body: '不限流量，最多 3 台设备。每个账户和每台设备只能领一次。',
-      error: _error,
-      action: FilledButton(
-        onPressed: _claiming ? null : _claim,
-        child: Text(_claiming ? '正在开通…' : '免费试用 24 小时'),
-      ),
-    );
-  }
-}
-
-class _TrialCard extends StatelessWidget {
-  const _TrialCard({required this.title, required this.body, this.action, this.error});
-  final String title, body;
-  final Widget? action;
-  final String? error;
-
-  @override
-  Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
+    final view = ref.watch(accountViewProvider).valueOrNull;
+    if (view?.block != AccessBlock.noPlan) return const SizedBox.shrink();
+    final trial = ref.watch(trialStatusProvider).valueOrNull;
+    if (trial != null && !trial.eligible) return const SizedBox.shrink();
+    final ink = YhSkin.onLime;
     return Padding(
-      padding: const EdgeInsets.only(bottom: 22),
+      padding: const EdgeInsets.only(bottom: 16),
       child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.fromLTRB(22, 20, 22, 20),
+        padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
         decoration: BoxDecoration(
-          color: YhColors.accent,
-          borderRadius: BorderRadius.circular(YhRadius.surface),
-        ),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Expanded(child: Text(title, style: YhType.display(26, color: YhColors.buttonInk))),
-            const SizedBox(width: 10),
-            Text('24H', style: YhType.latin(22, color: YhColors.buttonInk)),
-          ]),
-          const SizedBox(height: 6),
-          Text(body, style: text.bodyMedium?.copyWith(color: YhColors.buttonInk.withValues(alpha: 0.82))),
-          if (error != null) ...[
-            const SizedBox(height: 8),
-            Text(error!, style: text.bodyMedium?.copyWith(color: const Color(0xFF8A1F0E), fontWeight: FontWeight.w600)),
-          ],
-          if (action != null) ...[
+            color: YhSkin.lime,
+            borderRadius: BorderRadius.circular(YhRadius.card)),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text('先免费用 ${trial?.durationHours ?? 24} 小时',
+                style: YhType.h1.copyWith(fontSize: 22, color: ink)),
+            const SizedBox(height: 3),
+            Text('流量不限，最多 ${trial?.deviceLimit ?? 3} 台设备。每个账户、每台设备只能领一次。',
+                style: YhType.body.copyWith(
+                    fontSize: 14, color: ink.withValues(alpha: .84))),
             const SizedBox(height: 14),
-            Theme(
-              data: Theme.of(context).copyWith(
-                filledButtonTheme: FilledButtonThemeData(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: YhColors.buttonInk,
-                    foregroundColor: YhColors.accent,
-                    minimumSize: const Size.fromHeight(52),
-                    shape: const StadiumBorder(),
-                  ),
-                ),
+            Pressable(
+              onTap: _busy
+                  ? null
+                  : () async {
+                      setState(() => _busy = true);
+                      final ok = await claimTrial(context, ref);
+                      ref.invalidate(trialStatusProvider);
+                      if (!context.mounted) return;
+                      setState(() => _busy = false);
+                      if (ok) context.go(Routes.home);
+                    },
+              dimWhenDisabled: false,
+              radius: 16,
+              child: Container(
+                constraints: const BoxConstraints(minHeight: 50),
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                    color: ink, borderRadius: BorderRadius.circular(16)),
+                child: _busy
+                    ? const YhSpinner(size: 20, color: YhSkin.lime)
+                    : Text('免费试用',
+                        style: YhType.title.copyWith(
+                            fontSize: 16, color: YhSkin.lime)),
               ),
-              child: SizedBox(width: double.infinity, child: action!),
             ),
           ],
-        ]),
+        ),
       ),
     );
   }
 }
 
-String _expiry(DateTime value) {
-  final local = value.toLocal();
-  String two(int n) => n.toString().padLeft(2, '0');
-  return '${local.month}月${local.day}日 ${two(local.hour)}:${two(local.minute)}';
-}
-
-class _PlanCard extends StatelessWidget {
-  const _PlanCard({required this.plan, required this.recommended, required this.onTap});
-  final PlanItem plan;
-  final bool recommended;
-  final VoidCallback onTap;
-
-  String _span(PlanItem plan) {
-    final days = plan.durationDays;
-    if (days == 90 && !plan.name.contains('季卡')) return '季卡 · 90 天';
-    return '$days 天';
-  }
-
-  String get _meta {
-    if (plan.type == 'TIME') {
-      return [
-        if (plan.durationDays != null) _span(plan),
-        plan.quotaBytes == null ? '不限流量' : '含流量额度',
-        if (plan.deviceLimit != null) '${plan.deviceLimit} 台设备',
-      ].join(' · ');
-    }
-    if (plan.type == 'TRAFFIC') {
-      return plan.durationDays == null ? '流量包' : '${plan.durationDays} 天内有效';
-    }
-    return '和当前套餐一起到期';
-  }
-
+class _PlanSkeleton extends StatelessWidget {
+  const _PlanSkeleton();
   @override
-  Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
-    final ink = recommended ? YhColors.buttonInk : YhColors.ink;
-    final soft = recommended ? YhColors.buttonInk.withValues(alpha: 0.72) : YhColors.sub;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: Material(
-        color: recommended ? YhColors.accent : YhColors.paper,
-        shape: RoundedRectangleBorder(
-          side: BorderSide(color: recommended ? YhColors.accent : YhColors.hair),
-          borderRadius: BorderRadius.circular(YhRadius.surface),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(22, 20, 20, 20),
-            child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-              Expanded(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Row(children: [
-                    Flexible(child: Text(plan.name, style: YhType.display(30, color: ink))),
-                    if (recommended) ...[
-                      const SizedBox(width: 8),
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-                        decoration: BoxDecoration(
-                          color: YhColors.buttonInk,
-                          borderRadius: BorderRadius.circular(YhRadius.tag),
-                        ),
-                        child: Text(plan.badge ?? '推荐',
-                            style: text.labelSmall?.copyWith(color: YhColors.accentInk, fontWeight: FontWeight.w700)),
-                      ),
-                    ] else if (plan.badge != null) ...[
-                      const SizedBox(width: 8),
-                      Text(plan.badge!, style: text.labelSmall?.copyWith(color: YhColors.accentInk)),
-                    ],
-                  ]),
-                  const SizedBox(height: 8),
-                  Text(_meta, style: text.bodySmall?.copyWith(color: soft, height: 1.5)),
+  Widget build(BuildContext context) => Semantics(
+        label: '正在加载',
+        child: Column(children: [
+          for (var i = 0; i < 3; i++)
+            const Padding(
+              padding: EdgeInsets.only(bottom: 11),
+              child: YhCard(
+                padding: EdgeInsets.all(20),
+                child: Row(children: [
+                  Skeleton(width: 24, height: 24, radius: 12),
+                  SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Skeleton(width: 70, height: 17),
+                          SizedBox(height: 8),
+                          Skeleton(width: 120, height: 11),
+                        ]),
+                  ),
+                  Skeleton(width: 44, height: 26),
                 ]),
               ),
-              const SizedBox(width: 12),
-              Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                Text(plan.listPrice, style: YhType.latin(40, color: ink, height: 1)),
-                const SizedBox(height: 4),
-                Text('USDT', style: YhType.latin(11, color: soft, weight: FontWeight.w500, spacing: 2)),
-              ]),
-            ]),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _PlansSkeleton extends StatelessWidget {
-  const _PlansSkeleton();
-
-  @override
-  Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(YhSpace.page),
-      children: [
-        const _Bone(height: 92),
-        const SizedBox(height: 16),
-        for (var i = 0; i < 3; i++) ...[
-          const _Bone(height: 88),
-          const SizedBox(height: 12),
-        ],
-      ],
-    );
-  }
-}
-
-class _Bone extends StatelessWidget {
-  const _Bone({required this.height});
-  final double height;
-  @override
-  Widget build(BuildContext context) => Container(
-        height: height,
-        decoration: BoxDecoration(
-          color: YhColors.soft,
-          borderRadius: BorderRadius.circular(YhRadius.surface),
-        ),
-      );
-}
-
-class _PlansMessage extends StatelessWidget {
-  const _PlansMessage({
-    required this.icon,
-    required this.title,
-    required this.body,
-    required this.primary,
-    required this.onPrimary,
-    required this.secondary,
-    required this.onSecondary,
-  });
-  final IconData icon;
-  final String title, body, primary, secondary;
-  final VoidCallback onPrimary;
-  /// 为 null 时不显示次要按钮（例如未配置客服链接）。
-  final VoidCallback? onSecondary;
-
-  @override
-  Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
-    return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.all(YhSpace.page),
-        child: Column(children: [
-          const Spacer(),
-          Icon(icon, size: 48, color: YhColors.accentInk),
-          const SizedBox(height: 16),
-          Text(title, style: text.headlineMedium, textAlign: TextAlign.center),
-          const SizedBox(height: 8),
-          Text(body, style: text.bodyMedium?.copyWith(color: YhColors.sub), textAlign: TextAlign.center),
-          const SizedBox(height: 24),
-          SizedBox(width: double.infinity, child: FilledButton(onPressed: onPrimary, child: Text(primary))),
-          if (onSecondary != null) ...[
-            const SizedBox(height: 8),
-            SizedBox(width: double.infinity, child: OutlinedButton(onPressed: onSecondary, child: Text(secondary))),
-          ],
-          const Spacer(),
+            ),
         ]),
-      ),
-    );
-  }
+      );
 }

@@ -1,7 +1,11 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/format.dart';
+import '../../../ui/ui.dart';
+import '../../home/data/account_view.dart';
 import '../data/ledger_api.dart';
 
+/// 余额和账单：钱的进出、套餐时长的增减，分两栏看。
 class LedgerPage extends ConsumerStatefulWidget {
   const LedgerPage({super.key});
   @override
@@ -9,90 +13,119 @@ class LedgerPage extends ConsumerStatefulWidget {
 }
 
 class _LedgerPageState extends ConsumerState<LedgerPage> {
-  bool _entitlements = false, _loading = false;
-  String? _cursor, _error;
-  List<LedgerEntry> _items = [];
-  int _generation = 0;
+  var _plan = false;
 
   @override
-  void initState() {
-    super.initState();
-    _load(reset: true);
-  }
-
-  Future<void> _load({bool reset = false}) async {
-    if (_loading && !reset) return;
-    final generation = reset ? ++_generation : _generation;
-    setState(() {
-      _loading = true;
-      _error = null;
-      if (reset) { _items = []; _cursor = null; }
-    });
-    try {
-      final batch = await ref.read(ledgerApiProvider).list(_entitlements, cursor: reset ? null : _cursor);
-      if (!mounted || generation != _generation) return;
-      setState(() {
-        final known = _items.map((e) => e.id).toSet();
-        _items = [..._items, ...batch.items.where((e) => known.add(e.id))];
-        _cursor = batch.nextCursor;
-        _loading = false;
-      });
-    } catch (_) {
-      if (!mounted || generation != _generation) return;
-      setState(() { _loading = false; _error = '暂时无法加载，请重试'; });
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('账户账单')),
-    body: Column(children: [
-      Padding(padding: const EdgeInsets.all(16), child: SegmentedButton<bool>(
-        segments: const [ButtonSegment(value: false, label: Text('余额流水')), ButtonSegment(value: true, label: Text('权益记录'))],
-        selected: {_entitlements},
-        onSelectionChanged: (selection) { setState(() => _entitlements = selection.single); _load(reset: true); },
-      )),
-      Expanded(child: RefreshIndicator(
-        onRefresh: () => _load(reset: true),
-        child: ListView.builder(
-          physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
-          itemCount: _items.length + 1,
-          itemBuilder: (context, i) {
-            if (i == _items.length) {
-              if (_loading) return const Padding(padding: EdgeInsets.all(24), child: Center(child: CircularProgressIndicator()));
-              if (_error != null) return TextButton(onPressed: () => _load(reset: _items.isEmpty), child: Text(_error!));
-              if (_items.isEmpty) return const Padding(padding: EdgeInsets.all(32), child: Center(child: Text('暂无记录')));
-              if (_cursor != null) return TextButton(onPressed: _load, child: const Text('加载更多'));
-              return const Padding(padding: EdgeInsets.all(24), child: Center(child: Text('已显示全部记录')));
-            }
-            final e = _items[i];
-            final date = e.createdAt.toLocal().toString().split('.').first;
-            return Card(child: Padding(padding: const EdgeInsets.all(16), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(_labels[e.kind] ?? '账户变动', style: Theme.of(context).textTheme.titleMedium),
-              const SizedBox(height: 8),
-              Text(_value(e), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 22)),
-              const SizedBox(height: 8),
-              Text(date, style: Theme.of(context).textTheme.bodySmall),
-              if (e.note?.isNotEmpty ?? false) Text(e.note!),
-            ])));
-          },
+  Widget build(BuildContext context) {
+    final skin = context.skin;
+    final view = ref.watch(accountViewProvider).valueOrNull;
+    return YhPagedPage<LedgerEntry>(
+      title: '余额和账单',
+      token: _plan,
+      load: (cursor) async {
+        final batch =
+            await ref.read(ledgerApiProvider).list(_plan, cursor: cursor);
+        return (batch.items, batch.nextCursor);
+      },
+      idOf: (e) => e.id,
+      header: [
+        YhCard(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('余额', style: YhType.note.copyWith(color: skin.ink2)),
+            const SizedBox(height: 2),
+            view == null
+                ? const Skeleton(width: 120, height: 34)
+                : Measure(moneyText(view.balance), 'USDT',
+                    size: 34, unitSize: 15, weight: FontWeight.w700),
+            const SizedBox(height: 6),
+            Text('付款多转的、退回的和邀请奖励都会进余额，买套餐时可以用。',
+                style: YhType.note.copyWith(color: skin.ink2)),
+          ]),
         ),
-      )),
-    ]),
-  );
+        const SizedBox(height: 16),
+        Row(children: [
+          YhPill('余额变动',
+              selected: !_plan, onTap: () => setState(() => _plan = false)),
+          const SizedBox(width: 8),
+          YhPill('套餐变动',
+              selected: _plan, onTap: () => setState(() => _plan = true)),
+        ]),
+        const SizedBox(height: 14),
+      ],
+      empty: YhEmpty(
+          icon: YhIcons.receipt,
+          title: '还没有记录',
+          body: _plan ? '开通、续费之后，这里会记下时长的变化。' : '余额有进出时，这里会一笔一笔记下来。'),
+      row: (context, e) {
+        final up = _isUp(e);
+        return YhRow(
+          title: ledgerTitle(e.kind),
+          subtitle: [
+            dateTimeText(e.createdAt),
+            if (e.note?.isNotEmpty ?? false) e.note!,
+          ].join('\n'),
+          trailing: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 150),
+            child: Text(ledgerValue(e),
+                textAlign: TextAlign.end,
+                style: YhType.number(15,
+                    color: up ? skin.limeText : skin.ink, height: 1.35)),
+          ),
+        );
+      },
+    );
+  }
+
+  bool _isUp(LedgerEntry e) =>
+      (e.amount != null && !e.amount!.startsWith('-')) ||
+      (e.seconds ?? 0) > 0 ||
+      (e.bytes ?? 0) > 0 ||
+      (e.devices ?? 0) > 0;
 }
 
-const _labels = {'DEPOSIT': '充值到账', 'PURCHASE': '购买套餐', 'RENEW': '套餐续费', 'TIER_CHANGE': '套餐变更', 'TRAFFIC_PACK': '流量包', 'DEVICE_ADDON': '设备加购', 'INVITE_REWARD': '邀请奖励', 'EXCEPTION_CREDIT': '异常付款入账', 'FULFILL_FALLBACK': '转入余额', 'ADMIN_CREDIT': '人工入账', 'ADMIN_DEBIT': '人工扣款', 'ADMIN_ADJUST': '人工调整', 'EXPIRE': '权益到期', 'REVOKE': '权益撤销', 'PERIOD_RESET': '周期重置', 'TRAFFIC_CONSUME_OVERFLOW': '流量扣减'};
-String _value(LedgerEntry e) {
+const _titles = {
+  'DEPOSIT': '充值到账',
+  'PURCHASE': '买套餐',
+  'RENEW': '续费',
+  'TIER_CHANGE': '换套餐',
+  'TRAFFIC_PACK': '流量包',
+  'DEVICE_ADDON': '加设备',
+  'INVITE_REWARD': '邀请奖励',
+  'EXCEPTION_CREDIT': '付款差额退到余额',
+  'FULFILL_FALLBACK': '转入余额',
+  'ADMIN_CREDIT': '客服加款',
+  'ADMIN_DEBIT': '客服扣款',
+  'ADMIN_ADJUST': '客服调整',
+  'EXPIRE': '套餐到期',
+  'REVOKE': '套餐收回',
+  'PERIOD_RESET': '流量重新计',
+  'TRAFFIC_CONSUME_OVERFLOW': '流量扣减',
+};
+
+String ledgerTitle(String kind) => _titles[kind] ?? '账户变动';
+
+/// 变动的数字：钱用 USDT，时长用天或小时，流量用 GB。
+String ledgerValue(LedgerEntry e) {
+  String sign(num n) => n > 0 ? '+' : '−';
   if (e.amount != null) {
-    var amount = e.amount!;
-    if (amount.contains('.')) amount = amount.replaceFirst(RegExp(r'0+$'), '').replaceFirst(RegExp(r'\.$'), '');
-    return '${amount.startsWith('-') ? '' : '+'}$amount USDT';
+    final a = moneyText(e.amount!);
+    return a.startsWith('-') ? '−${a.substring(1)} USDT' : '+$a USDT';
   }
   final parts = <String>[];
-  if ((e.seconds ?? 0) != 0) parts.add('${e.seconds! > 0 ? '+' : ''}${e.seconds} 秒');
-  if ((e.bytes ?? 0) != 0) parts.add('${e.bytes! > 0 ? '+' : ''}${e.bytes} 字节');
-  if ((e.devices ?? 0) != 0) parts.add('${e.devices! > 0 ? '+' : ''}${e.devices} 台设备');
-  return parts.isEmpty ? '权益状态更新' : parts.join(' · ');
+  final s = e.seconds ?? 0;
+  if (s != 0) {
+    final d = Duration(seconds: s.abs());
+    parts.add(d.inHours >= 24 && d.inHours % 24 == 0
+        ? '${sign(s)}${d.inDays} 天'
+        : d.inHours >= 48
+            ? '${sign(s)}${(d.inHours / 24).toStringAsFixed(1)} 天'
+            : d.inMinutes >= 60
+                ? '${sign(s)}${d.inHours} 小时'
+                : '${sign(s)}${d.inMinutes} 分钟');
+  }
+  final b = e.bytes ?? 0;
+  if (b != 0) parts.add('${sign(b)}${bytesText(b.abs())}');
+  final n = e.devices ?? 0;
+  if (n != 0) parts.add('${sign(n)}${n.abs()} 台设备');
+  return parts.isEmpty ? '已更新' : parts.join('\n');
 }

@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
-/// Android FLAG_SECURE：显示敏感信息（账户密钥）的页面打开期间禁止截屏、录屏，
-/// 并在最近任务里不显示页面内容。其它平台无此能力，调用为空操作。
+/// 显示敏感信息（账户密钥）的页面打开期间禁止截屏、录屏。
+/// 安卓用 FLAG_SECURE，最近任务里也不显示内容；Windows 10 2004 起截屏里看不到窗口。
 ///
 /// 采用引用计数：多个敏感页面叠加时，只有最后一个关闭后才解除。
 class SecureWindow {
@@ -10,7 +10,10 @@ class SecureWindow {
   static const _ch = MethodChannel('yuhai/window');
   static int _holders = 0;
 
-  static bool get _supported => !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+  static bool get _supported =>
+      !kIsWeb &&
+      (defaultTargetPlatform == TargetPlatform.android ||
+          defaultTargetPlatform == TargetPlatform.windows);
 
   static Future<void> acquire() async {
     _holders++;

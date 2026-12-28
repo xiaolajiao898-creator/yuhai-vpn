@@ -60,6 +60,9 @@ final connectionFailureProvider = StateProvider<VpnFailure?>((_) => null);
 /// 本次连接的如实提示（例如所选出口不支持 UDP，或「重连中 / 已切换线路 / 已保护」）。
 final connectionNoticeProvider = StateProvider<String?>((_) => null);
 
+/// 正在连或已经连上的那条线路。自动选择时，界面靠它说清楚连到了哪里；断开后清空。
+final activeLineProvider = StateProvider<NodeItem?>((_) => null);
+
 /// 本地网络是否真的被拦住。只有引擎回执成功才为 true，界面才能说「已保护」。
 final trafficHeldProvider = StateProvider<bool>((_) => false);
 
@@ -142,6 +145,7 @@ class ConnectionController extends Notifier<VpnStatus> {
   void _beginAttempt(NodeItem line) {
     _attemptLine = line;
     _attemptStart = DateTime.now();
+    ref.read(activeLineProvider.notifier).state = line;
   }
 
   void _noteHandshakeTimeout(Object error, String? lineId) {
@@ -256,7 +260,16 @@ class ConnectionController extends Notifier<VpnStatus> {
   /// 安卓：从最近任务划掉界面不会断开 VPN（隧道由系统 VpnService 承载），断网保护的黑洞接口
   /// 也可能还在。新界面打开时读一次原生状态，免得显示「未连接」却拦着网络，或已连着却没法断开。
   /// 旧界面的原生事件属于旧代次，新界面收不到；接手的隧道靠周期探测发现掉线。
+  ///
+  /// Windows：上次没有正常断开时，WireGuard 隧道服务可能还留着，先收掉，界面上的「未连接」才是真的。
   Future<void> _adoptNativeSession(VpnEngine engine) async {
+    if (engine is WindowsXrayEngine) {
+      // 那条线路在服务端多半也还占着，下次断开时一并还掉。
+      if (await engine.dropLeftover() && !_disposed && _wholesaleLine == null) {
+        _wholesaleUnknown = true;
+      }
+      return;
+    }
     if (engine is! NativeVpnEngine) return;
     final generation = _generation;
     final native = await engine.activeState();
@@ -823,6 +836,7 @@ class ConnectionController extends Notifier<VpnStatus> {
     _attemptStart = null;
     if (current()) {
       state = VpnStatus.disconnected;
+      ref.read(activeLineProvider.notifier).state = null;
       ref.read(connectionNoticeProvider.notifier).state = null;
       // 本地网络恢复了：把之前没发出去的诊断补发掉。
       unawaited(_flushDiagnostics());
@@ -1173,6 +1187,10 @@ class ConnectionController extends Notifier<VpnStatus> {
               probeable, (host, port) => engine.probe(host, port),
               isCurrent: validAttempt);
           if (!current()) return;
+          // 顺手记下测到的延迟，首页和线路页都能显示。
+          ref
+              .read(latencyProvider.notifier)
+              .update((known) => {...known, ...latencies});
           node = fastestProbed(probeable, latencies);
           if (!validAttempt()) {
             throw const FormatException('连接选择或账户已变化');
@@ -1333,6 +1351,8 @@ class ConnectionController extends Notifier<VpnStatus> {
                     40305 => const VpnFailure('ACCOUNT_DISABLED', '账户暂不可用，请联系客服'),
                     40902 => VpnFailure('DEVICE_LIMIT',
                         e.message.isEmpty ? '同时在线的设备已达上限，请先在其他设备断开后再试' : e.message),
+                    50302 => const VpnFailure(
+                        'NODE_UNAVAILABLE', '这条线路暂时用不了，换一条试试'),
                     50304 =>
                       const VpnFailure('ADDRESS_POOL_EXHAUSTED', '线路资源暂时不足，请稍后重试'),
                     _ => VpnFailure(

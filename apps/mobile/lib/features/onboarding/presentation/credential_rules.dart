@@ -32,13 +32,17 @@ String? addressProblem(String input) {
 }
 
 /// 与服务端规则一致：至少 8 位，同时包含字母和数字。
-String? passwordProblem(String password, String again) {
+String? passwordRuleProblem(String password) {
   if (password.length < 8) return '密码至少 8 位';
   if (password.length > 128) return '密码太长了';
   if (!RegExp(r'[A-Za-z]').hasMatch(password) ||
       !RegExp(r'[0-9]').hasMatch(password)) {
     return '密码需要同时包含字母和数字';
   }
-  if (password != again) return '两次输入的密码不一样';
   return null;
 }
+
+/// 密码本身没问题之后，再看两次是不是一样。
+String? passwordProblem(String password, String again) =>
+    passwordRuleProblem(password) ??
+    (password == again ? null : '两次输入的密码不一样');

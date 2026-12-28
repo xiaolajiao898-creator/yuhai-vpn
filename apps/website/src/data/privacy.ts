@@ -45,4 +45,10 @@ export const privacyData: PrivacyRow[] = [
     retention: '自动清理规则尚未设定，设定后在此公布',
     basis: 'traffic_daily；目前无清理任务',
   },
+  {
+    item: '连接失败的记录（卡在哪一步、错误原因、线路、App 版本、去掉私钥的日志摘要）',
+    purpose: '排查线路和连接问题',
+    retention: '自动清理规则尚未设定，设定后在此公布',
+    basis: 'migrations/00049、00050 client_connect_diagnostics；App 上报前用 redactTunnelText 去掉密钥',
+  },
 ];

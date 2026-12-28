@@ -46,8 +46,8 @@ enum _TunnelMode { idle, xray, wireGuard }
 /// 发出的 HTTPS 探测成功才报告已连接，之后大约每 20 秒复核一次。流量读 Wintun 网卡计数，
 /// 不在本机开 API 端口。断网保护用动态 WFP 会话，进程退出后规则消失。
 ///
-/// WireGuard 引擎仍可在确实存在 WireGuard 节点时被调用；没有这类节点时连接控制器
-/// 不会走到它，界面也不会提示去安装 WireGuard。
+/// WireGuard 线路（批发和自建）：电脑上装了 WireGuard 官方组件就用它（[WindowsWireGuardEngine]），
+/// 没装就由随包的 xray.exe 自己连，和出口线路同一张 TUN、同一套探测和断网保护，不用用户另外装东西。
 class WindowsXrayEngine implements WireGuardVpnEngine, HandshakeReporter {
   WindowsXrayEngine({
     XrayLauncher? launch,
@@ -65,8 +65,14 @@ class WindowsXrayEngine implements WireGuardVpnEngine, HandshakeReporter {
     Duration handshakeTimeout = const Duration(seconds: 25),
     int recheckEvery = 20,
     WindowsTrafficGuard? trafficGuard,
+    WindowsDnsGuard? dnsGuard,
     TunnelHostMemory? tunnelHosts,
-  })  : _launch = launch ?? launchXrayProcess,
+    Future<bool> Function()? wireGuardInstalled,
+    TunnelHostLookup? resolveHost,
+  })  : _wireGuardInstalled = wireGuardInstalled ??
+            (() async => await wireGuard?.installed() ?? false),
+        _resolveHost = resolveHost ?? InternetAddress.lookup,
+        _launch = launch ?? launchXrayProcess,
         _probe = probe ?? probeTunnelHttps,
         _readStats = readStats ?? readWindowsAdapterStats,
         _supervisor = supervisor ?? defaultProcessSupervisor(),
@@ -83,6 +89,7 @@ class WindowsXrayEngine implements WireGuardVpnEngine, HandshakeReporter {
         _handshakeTimeout = handshakeTimeout,
         _recheckEvery = recheckEvery,
         _guard = trafficGuard ?? WindowsTrafficGuard(),
+        _dnsGuard = dnsGuard ?? WindowsDnsGuard(),
         _tunnelHosts = tunnelHosts {
     final wireGuardEngine = _wireGuard;
     if (wireGuardEngine != null) {
@@ -117,12 +124,17 @@ class WindowsXrayEngine implements WireGuardVpnEngine, HandshakeReporter {
   final String _binaryDirectory;
   final SampleTicker _ticker;
   final WindowsWireGuardEngine? _wireGuard;
+  final Future<bool> Function() _wireGuardInstalled;
+  final TunnelHostLookup _resolveHost;
   final bool _allowWireGuard;
   final DateTime Function() _now;
   final Duration _pollInterval;
   final Duration _handshakeTimeout;
   final int _recheckEvery;
   final WindowsTrafficGuard _guard;
+
+  /// Xray 的隧道连着时，域名查询不许从别的网卡出去。官方 WireGuard 组件自己有这条规则。
+  final WindowsDnsGuard _dnsGuard;
 
   /// 记下隧道服务器域名的地址，断网保护拦着、系统查不到域名时用（见 tunnel_host_pins.dart）。
   /// 为 null 时不做这件事，连接资料原样使用。
@@ -149,6 +161,9 @@ class WindowsXrayEngine implements WireGuardVpnEngine, HandshakeReporter {
   StreamSubscription<VpnFailure>? _wireGuardFailures;
 
   int _generation = 0;
+
+  /// 每次要求连接或断开加一。查域名这类等待期间用户改了主意，就不再往下连。
+  int _asks = 0;
   bool _disposed = false;
   bool _expectExit = false;
   bool _sampling = false;
@@ -397,11 +412,17 @@ class WindowsXrayEngine implements WireGuardVpnEngine, HandshakeReporter {
   @override
   Future<void> connect(ConnectProfile profile) async {
     _ownDiagnostic = null;
+    final ask = ++_asks;
     if (profile is WireGuardProfile && profile.protocol == 'WIREGUARD') {
       if (!_allowWireGuard) {
         throw const FormatException('当前版本的 Windows 客户端请选择出口线路');
       }
       final endpoint = await _pinnedWireGuardEndpoint(profile);
+      if (!await _wireGuardInstalled()) {
+        await _connectBundledWireGuard(profile, endpoint, ask);
+        return;
+      }
+      if (ask != _asks || _disposed) return;
       await _stopXray();
       _mode = _TunnelMode.wireGuard;
       final wireGuard = _wireGuard!..nextEndpointOverride = endpoint;
@@ -420,7 +441,54 @@ class WindowsXrayEngine implements WireGuardVpnEngine, HandshakeReporter {
     } on FormatException {
       throw const VpnFailure('PROFILE_INVALID', '线路连接资料无效，请换一条线路或联系客服');
     }
-    runtime = await _pinXrayHosts(runtime);
+    await _run(await _pinXrayHosts(runtime), ask);
+  }
+
+  /// 没装 WireGuard 官方组件：用随包的 xray.exe 连这条 WireGuard 线路。
+  Future<void> _connectBundledWireGuard(
+      WireGuardProfile profile, String? pinned, int ask) async {
+    if (!profile.expiresAt.isAfter(_now())) {
+      throw const VpnFailure('PROFILE_EXPIRED', '连接资料已过期，请重新连接');
+    }
+    final String runtime;
+    try {
+      runtime = wireGuardRuntimeConfig(
+          privateKey: profile.issuedPrivateKey ??
+              await _wireGuard!.privateKey(profile.identity),
+          serverPublicKey: profile.serverPublicKey,
+          address: profile.address,
+          endpoint: pinned ?? await _wireGuardAddress(profile.endpoint));
+    } on FormatException {
+      throw const VpnFailure('PROFILE_INVALID', '线路连接资料无效，请换一条线路或联系客服');
+    }
+    await _run(runtime, ask);
+  }
+
+  /// 把 `域名:端口` 换成 `IP:端口`，IPv4 优先。xray 的 DNS 要走隧道，隧道起来之前查不了自己的服务器。
+  Future<String> _wireGuardAddress(String endpoint) async {
+    final host = wireGuardEndpointHost(endpoint);
+    if (host == null || InternetAddress.tryParse(host) != null) return endpoint;
+    var found = const <InternetAddress>[];
+    try {
+      found = await _resolveHost(host).timeout(const Duration(seconds: 5));
+    } catch (_) {}
+    if (found.isEmpty) found = _tunnelHosts?.remembered(host) ?? found;
+    if (found.isEmpty) {
+      throw const VpnFailure('NETWORK_UNAVAILABLE', '网络暂不可用，请检查网络后重试');
+    }
+    return pinWireGuardEndpoint(
+        endpoint,
+        found.firstWhere((a) => a.type == InternetAddressType.IPv4,
+            orElse: () => found.first));
+  }
+
+  /// 打开 App 时收掉上次没断干净的 WireGuard 隧道服务，见 [WindowsWireGuardEngine.dropLeftover]。
+  Future<bool> dropLeftover() async =>
+      !_disposed && (await _wireGuard?.dropLeftover() ?? false);
+
+  /// 启动 xray.exe，配置从标准输入交给它，然后开始探测。
+  Future<void> _run(String runtime, int ask) async {
+    if (ask != _asks || _disposed) return;
     final interfaceName = windowsRuntimeInterfaceName(runtime);
     final generation = ++_generation;
     await _stopXray();
@@ -478,6 +546,7 @@ class WindowsXrayEngine implements WireGuardVpnEngine, HandshakeReporter {
       _expectExit = true;
       _ticker.stop();
       _process = null;
+      _dnsGuard.release();
       if (_leakProtect) await holdTraffic();
       _emitFailure(const VpnFailure('NETWORK_UNAVAILABLE', '网络暂不可用，请检查网络后重试'));
     }));
@@ -500,6 +569,8 @@ class WindowsXrayEngine implements WireGuardVpnEngine, HandshakeReporter {
           _connectedAt = _now();
           _samples = 0;
           _lastSample = null;
+          _dnsGuard.keepInside(
+              _interfaceName ?? windowsTunName, '$_binaryDirectory\\xray.exe');
           // 新的 TUN 已经接管默认路由并通过探测，这时再撤掉重连期间的拦截规则。
           _releaseRecoveryGuard();
           _set(VpnStatus.connected);
@@ -564,6 +635,7 @@ class WindowsXrayEngine implements WireGuardVpnEngine, HandshakeReporter {
     _ticker.stop();
     _process?.kill();
     _process = null;
+    _dnsGuard.release();
     _ownDiagnostic = const TunnelDiagnostic(
       stage: 'handshake',
       errorCode: 'HANDSHAKE_TIMEOUT',
@@ -585,6 +657,7 @@ class WindowsXrayEngine implements WireGuardVpnEngine, HandshakeReporter {
     final process = _process;
     _process = null;
     process?.kill();
+    _dnsGuard.release();
   }
 
   @override
@@ -592,6 +665,7 @@ class WindowsXrayEngine implements WireGuardVpnEngine, HandshakeReporter {
     // 用户断开：先拆隧道（包括重连途中可能还装着的 WireGuard 隧道服务），最后才撤拦截规则。
     // 重连不走这里：重连只停 xray / 卸隧道服务，规则一直留着。
     final wasWireGuard = _mode == _TunnelMode.wireGuard;
+    ++_asks;
     ++_generation;
     if (!wasWireGuard) _set(VpnStatus.disconnecting);
     await _stopXray();
@@ -630,6 +704,7 @@ class WindowsXrayEngine implements WireGuardVpnEngine, HandshakeReporter {
     _ticker.stop();
     _process?.kill();
     _process = null;
+    _dnsGuard.release();
     _guard.release();
     unawaited(_supervisor.release());
     unawaited(_wireGuardStatus?.cancel() ?? Future<void>.value());

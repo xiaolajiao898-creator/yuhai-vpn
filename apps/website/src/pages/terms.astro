@@ -1,24 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
+import { support } from '../data/support';
 ---
-<Base title="条款 · 宇海VPN" description="使用宇海VPN 的基本约定：预付、不自动续费、账户属于你的 USDT 地址。">
-  <section class="page-head">
-    <div class="wrap">
-      <span class="kicker">条款</span>
-      <h1>使用约定</h1>
-      <p>先看清怎么收费、怎么停。正式文本以上线前审定的版本为准。</p>
+<Base title="服务条款 · 宇海VPN" description="使用宇海VPN 的约定：先付费后使用，到期就停，不自动扣款，账户属于你的 USDT 地址。">
+  <div class="wrap page">
+    <div class="page-head">
+      <h1>服务条款</h1>
+      <p>怎么算你的账户、怎么收费、什么时候会停。</p>
     </div>
-  </section>
-  <section class="section">
-    <div class="wrap legal">
-      <h2>账户</h2>
-      <p>账户是你自己的 USDT（TRC20）地址加密码。请使用你能转出资金的钱包地址。交易所充值地址不能用来找回密码。</p>
-      <h2>试用</h2>
-      <p>新用户可以领 24 小时免费试用：不限流量，最多 3 台设备。每个账户一次，每台设备一次。到期即停，不会变成付费套餐。试用可能暂时关闭，关闭时 App 会说明原因。</p>
+    <div class="legal">
+      <h2 style="margin-top: 0">账户</h2>
+      <p>账户是你自己的 USDT（TRC20）地址加密码。请用你能自己转出钱的钱包地址；交易所的充值地址不能用来找回密码。</p>
+      <h2>免费试用</h2>
+      <p>新用户可以领 24 小时免费试用：流量不限，最多 3 台设备。每个账户一次，每台设备一次。到时间就停，不会变成付费套餐。试用可能暂时关闭，关闭时 App 会说明。</p>
       <h2>付费</h2>
-      <p>套餐是预付 USDT。价格以你下单时 App 显示的金额为准。不自动续费。链上转账不可撤销，转错网络或转错金额可能无法开通。</p>
-      <h2>停止服务</h2>
-      <p>套餐到期、流量用完、账户被停用，或试用结束后，连接会停。这时换线路没有用，需要续费、补充流量，或联系客服。</p>
+      <p>套餐用 USDT 预付，价格以你下单时付款页显示的为准，不自动续费。链上转账不能撤销，转错网络或转错金额可能无法开通。付了款没有开通时，把交易哈希发给<a href={support.url} target="_blank" rel="noopener">客服</a>核对。</p>
+      <h2>什么时候会停</h2>
+      <p>套餐到期、流量用完、试用结束或账户被停用时，连接会停。这时换线路没有用，需要续费、补充流量，或者<a href={support.url} target="_blank" rel="noopener">联系客服</a>。</p>
     </div>
-  </section>
+  </div>
 </Base>

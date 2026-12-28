@@ -1,17 +1,16 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:yuhai_vpn/ui/stage/stage.dart';
 
-import 'screenshot_fonts.dart';
+import 'support/fonts.dart';
 
-/// Loads real faces before any golden. Without this, flutter_test draws Ahem.
+/// 所有测试都用 App 自己的字体。flutter_test 自带的字体每个字都是方块，
+/// 量出来的宽度不对，测不出真正的溢出。
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   TestWidgetsFlutterBinding.ensureInitialized();
-  setUpAll(() async {
-    if (Platform.environment['YH_SCREENSHOTS'] == '1') {
-      await loadScreenshotFonts();
-    }
-  });
+  // 画面固定在一帧，免得定时器一直跑。
+  PlanetStage.debugStill = true;
+  setUpAll(loadAppFonts);
   await testMain();
 }

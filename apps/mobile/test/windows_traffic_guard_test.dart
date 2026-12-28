@@ -8,4 +8,10 @@ void main() {
     expect(plan.permitPaths, hasLength(2));
     expect(plan.blockAllOthers, isTrue);
   });
+
+  test('找不到隧道网卡时不装域名规则，也不假装装上了', () {
+    final guard = WindowsDnsGuard(luidOf: (_) => null);
+    expect(guard.keepInside('xray0', r'C:\xray.exe'), isFalse);
+    expect(guard.held, isFalse);
+  });
 }

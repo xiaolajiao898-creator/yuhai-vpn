@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/providers.dart';
 import '../../../core/network/api_client.dart';
 import '../../../platform/vpn/egress_profile.dart';
+import '../../home/data/me_api.dart';
 
 class NodeItem {
   const NodeItem(
@@ -52,15 +53,15 @@ class NodeItem {
   String get unavailableLabel => switch (lockedReason) {
         'TIER' => '需要更高等级套餐',
         'MAINTENANCE' => '维护中',
-        'OFFLINE' => '节点暂时离线',
-        'NOT_READY' => '节点准备中',
+        'OFFLINE' => '线路暂时离线',
+        'NOT_READY' => '线路准备中',
         'PROTOCOL_UNSUPPORTED' => '当前版本不支持该线路协议',
         'PLATFORM' => '当前设备暂不支持该线路类型',
         'EXPIRED' => '套餐已到期，续费后可用',
         'NO_PLAN' => '开通套餐后可用',
         'PROVISIONING' => '正在开通，请稍候',
         'ACCOUNT' => '账户暂不可用',
-        _ => '节点暂不可用',
+        _ => '线路暂时用不了',
       };
 
   /// `GET /v1/egress` 的一条。出口不公开主机与端口，因此没有探测地址，也不参与自动选择。
@@ -224,7 +225,7 @@ class NodeItem {
         j['protocols'] is! List ||
         (j['city'] != null &&
             (j['city'] is! String || (j['city'] as String).length > 64))) {
-      throw const FormatException('节点资料无效');
+      throw const FormatException('线路资料无效');
     }
     final available = j['available'] as bool;
     final protocols = j['protocols'] as List;
@@ -240,7 +241,7 @@ class NodeItem {
         protocols.any((p) =>
             p is! String ||
             (!real.contains(p) && !(allowMock && p == 'MOCK')))) {
-      throw const FormatException('节点协议无效');
+      throw const FormatException('线路协议无效');
     }
     final reason = j['locked_reason'];
     final load = j['load'];
@@ -248,7 +249,7 @@ class NodeItem {
     int? count(dynamic value) {
       if (value == null) return null;
       if (value is! int || value < 0 || value > 1000000) {
-        throw const FormatException('节点负载资料无效');
+        throw const FormatException('线路负载资料无效');
       }
       return value;
     }
@@ -257,7 +258,7 @@ class NodeItem {
     final capacity = count(j['capacity_users']);
     final saturatedFlag = j['saturated'];
     if (saturatedFlag != null && saturatedFlag is! bool) {
-      throw const FormatException('节点负载资料无效');
+      throw const FormatException('线路负载资料无效');
     }
     if ((reason != null && !text(reason, 32)) ||
         (load != null && (load is! int || load < 0 || load > 100)) ||
@@ -273,7 +274,7 @@ class NodeItem {
                 probe['port'] > 65535)) ||
         (!available &&
             (probe != null || load != null || protocols.isNotEmpty))) {
-      throw const FormatException('节点可用状态不一致');
+      throw const FormatException('线路可用状态不一致');
     }
     return NodeItem(
         id: id,
@@ -299,13 +300,13 @@ final nodeDemoModeProvider = Provider<bool>((_) => false);
 
 List<NodeItem> parseNodes(Map<String, dynamic> data, {bool allowMock = false}) {
   final raw = data['nodes'];
-  if (raw is! List || raw.length > 1000) throw const FormatException('节点列表不完整');
+  if (raw is! List || raw.length > 1000) throw const FormatException('线路列表不完整');
   final ids = <String>{};
   final result = <NodeItem>[];
   for (final value in raw) {
-    if (value is! Map<String, dynamic>) throw const FormatException('节点资料无效');
+    if (value is! Map<String, dynamic>) throw const FormatException('线路资料无效');
     final node = NodeItem.fromJson(value, allowMock: allowMock);
-    if (!ids.add(node.id)) throw const FormatException('节点编号重复');
+    if (!ids.add(node.id)) throw const FormatException('线路编号重复');
     result.add(node);
   }
   return List<NodeItem>.unmodifiable(result);
@@ -359,12 +360,24 @@ bool get worldvpnPlatformSupported =>
     (defaultTargetPlatform == TargetPlatform.android ||
         defaultTargetPlatform == TargetPlatform.windows);
 
+/// 能不能连、套餐是几级。线路开不开放由它决定。
+final _accessProvider = Provider.autoDispose<(bool, int)?>((ref) {
+  final ent = ref.watch(meProvider).valueOrNull?['entitlement'];
+  if (ent is! Map) return null;
+  final tier = ent['tier'];
+  return (ent['can_connect'] == true, tier is int ? tier : 0);
+});
+
 /// Each refresh reads a complete server snapshot; failures never become empty success.
 /// 出口列表是后加的接口：只有「服务端尚未提供该接口」（40401）时视为没有出口，
 /// 其余错误照常抛出，不把失败伪装成空列表。
 final nodesProvider = FutureProvider.autoDispose<List<NodeItem>>((ref) async {
   final api = ref.watch(apiClientProvider);
   final demo = ref.watch(nodeDemoModeProvider);
+  // 领了试用、付了款、兑了码，或者套餐到期：线路马上重新取，不等下一次定时刷新。
+  ref.listen(_accessProvider, (old, now) {
+    if (old != null && now != null && old != now) ref.invalidateSelf();
+  });
   final d = await api.call('GET', '/v1/nodes');
   final nodes = parseNodes(d, allowMock: demo);
   if (demo) return nodes;

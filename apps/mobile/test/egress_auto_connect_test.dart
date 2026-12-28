@@ -54,7 +54,10 @@ void main() {
             'egress_id': 'e12',
             'protocol': 'VLESS',
             'supports_udp': true,
-            'expires_at': '2026-11-18T03:56:00Z',
+            'expires_at': DateTime.now()
+                .toUtc()
+                .add(const Duration(minutes: 10))
+                .toIso8601String(),
           })
         });
       } else {

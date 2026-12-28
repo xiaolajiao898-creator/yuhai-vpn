@@ -17,7 +17,7 @@ yuhai-vpn/
 │   └── scripts/        本地开发用的数据库角色与种子数据
 ├── apps/mobile/        Flutter 客户端（Android / iOS / macOS / Windows 工程）
 ├── apps/admin-web/     管理后台（React + TypeScript + Vite）
-├── apps/website/       官网与下载页（Astro）
+├── apps/website/       官网（Astro）；成品在 deploy/site-patch，npm run publish:local 更新
 ├── deploy/             部署与打包脚本（不含任何密钥，运行时从环境变量 / 本地文件读取）
 └── docs/               设计文档与开发说明
 ```

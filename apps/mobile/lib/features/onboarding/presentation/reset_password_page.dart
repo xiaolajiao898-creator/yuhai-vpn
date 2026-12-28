@@ -1,22 +1,21 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/widgets/brand.dart';
-import '../../../app/router.dart';
-import '../../../app/theme/tokens.dart';
+import '../../../app/routes.dart';
+import '../../../core/format.dart';
 import '../../../core/network/api_client.dart';
+import '../../../ui/ui.dart';
 import '../data/auth_api.dart';
-import 'auth_layout.dart';
-import 'brand_scenes.dart';
+import 'address_field.dart';
+import 'auth_frame.dart';
 import 'credential_rules.dart';
 import 'onboarding_controller.dart';
 
-/// 忘记密码：从注册地址向官方地址转一笔精确金额的 TRX，链上确认后设置新密码。
-/// 金额每次不同（1 TRX + 随机零头），这样别人即使同时为你的地址发起找回，也认领不了你的转账。
+/// 忘记密码：从注册地址转一笔数量特定的 TRX，链上查到之后设新密码。
+/// 数量每次不一样，别人就算同时拿你的地址找回，也认领不了你的转账。
 class ResetPasswordPage extends ConsumerStatefulWidget {
   const ResetPasswordPage({super.key, this.initialAddress});
   final String? initialAddress;
@@ -25,115 +24,18 @@ class ResetPasswordPage extends ConsumerStatefulWidget {
 }
 
 class _ResetPasswordPageState extends ConsumerState<ResetPasswordPage> {
-  late final _address = TextEditingController(text: widget.initialAddress ?? '');
-  final _password = TextEditingController();
-  final _again = TextEditingController();
-  ResetChallenge? _challenge;
-  bool _busy = false;
-  bool _waiting = false;
-  String? _error;
-  String? _status;
-  Timer? _poll;
-  DateTime? _waitStarted;
-
   static const _pollEvery = Duration(seconds: 6);
   static const _giveUpAfter = Duration(minutes: 10);
 
-  Future<void> _start() async {
-    final a = addressProblem(_address.text);
-    if (a != null) {
-      setState(() => _error = a);
-      return;
-    }
-    setState(() {
-      _busy = true;
-      _error = null;
-    });
-    try {
-      final c = await ref.read(authApiProvider).startPasswordReset(_address.text.trim());
-      if (mounted) setState(() => _challenge = c);
-    } on ApiException catch (e) {
-      if (!mounted) return;
-      setState(() => _error = switch (e.code) {
-            40401 => '这个地址还没有注册',
-            42901 => '找回请求太多，请稍后再试',
-            50303 => '找回密码暂未开放，请联系客服',
-            _ => e.message,
-          });
-    } catch (_) {
-      if (mounted) setState(() => _error = '网络不可用，请稍后再试');
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
-  }
-
-  void _beginWaiting() {
-    final p = passwordProblem(_password.text, _again.text);
-    if (p != null) {
-      setState(() => _error = p);
-      return;
-    }
-    setState(() {
-      _error = null;
-      _waiting = true;
-      _status = '正在查询链上转账…';
-      _waitStarted = DateTime.now();
-    });
-    unawaited(_tryComplete());
-  }
-
-  void _stopWaiting([String? message]) {
-    _poll?.cancel();
-    _poll = null;
-    if (mounted) {
-      setState(() {
-        _waiting = false;
-        _status = null;
-        _error = message;
-      });
-    }
-  }
-
-  Future<void> _tryComplete() async {
-    final c = _challenge;
-    if (c == null || !_waiting) return;
-    try {
-      await ref.read(sessionProvider.notifier).completePasswordReset(c.id, _password.text);
-      _poll?.cancel();
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('密码已重设，已登录')));
-      context.go(Routes.home);
-      return;
-    } on ApiException catch (e) {
-      if (e.code == 40910) {
-        final waited = DateTime.now().difference(_waitStarted ?? DateTime.now());
-        if (waited > _giveUpAfter) {
-          _stopWaiting('等了很久还没查到转账。请确认是从注册地址转出、金额完全一致，然后再点一次。');
-          return;
-        }
-        if (mounted) setState(() => _status = '还没查到转账，链上确认一般需要 1 分钟左右，正在自动重试…');
-        _poll = Timer(_pollEvery, () => unawaited(_tryComplete()));
-        return;
-      }
-      _stopWaiting(switch (e.code) {
-        40401 => '这次找回已过期，请返回重新发起',
-        40901 => e.message,
-        50303 => '链上查询暂时不可用，请稍后再点一次',
-        _ => e.message,
-      });
-    } catch (_) {
-      _stopWaiting('网络不可用，请稍后再点一次');
-    }
-  }
-
-  Future<void> _copy(String value, String label) async {
-    try {
-      await Clipboard.setData(ClipboardData(text: value));
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$label已复制')));
-      }
-    } catch (_) {}
-  }
+  late final _address =
+      TextEditingController(text: widget.initialAddress ?? '');
+  final _password = TextEditingController(), _again = TextEditingController();
+  final _againNode = FocusNode();
+  ResetChallenge? _challenge;
+  var _busy = false, _waiting = false;
+  String? _addressError, _passwordError, _againError, _error, _status;
+  Timer? _poll;
+  DateTime? _since;
 
   @override
   void dispose() {
@@ -141,151 +43,259 @@ class _ResetPasswordPageState extends ConsumerState<ResetPasswordPage> {
     _address.dispose();
     _password.dispose();
     _again.dispose();
+    _againNode.dispose();
     super.dispose();
+  }
+
+  Future<void> _start() async {
+    if (_busy) return;
+    final a = addressProblem(_address.text);
+    setState(() {
+      _addressError = a;
+      _error = null;
+    });
+    if (a != null) return;
+    FocusManager.instance.primaryFocus?.unfocus();
+    setState(() => _busy = true);
+    try {
+      final c = await ref
+          .read(authApiProvider)
+          .startPasswordReset(_address.text.trim());
+      if (mounted) setState(() => _challenge = c);
+    } on ApiException catch (e) {
+      if (!mounted) return;
+      setState(() => _error = switch (e.code) {
+            40401 => '这个地址还没有注册过。',
+            42901 => '找回的次数太多了，请过一会儿再来。',
+            50303 => '找回密码暂时没有开放，请联系客服。',
+            _ => e.message,
+          });
+    } catch (_) {
+      if (mounted) setState(() => _error = '网络不通，请稍后再试。');
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  void _begin() {
+    final p = passwordRuleProblem(_password.text);
+    final both = passwordProblem(_password.text, _again.text);
+    setState(() {
+      _passwordError = p;
+      _againError = p == null ? both : null;
+      _error = null;
+    });
+    if (both != null) return;
+    FocusManager.instance.primaryFocus?.unfocus();
+    setState(() {
+      _waiting = true;
+      _status = '正在链上查你的转账';
+      _since = DateTime.now();
+    });
+    unawaited(_complete());
+  }
+
+  void _stop([String? message]) {
+    _poll?.cancel();
+    _poll = null;
+    if (!mounted) return;
+    setState(() {
+      _waiting = false;
+      _status = null;
+      _error = message;
+    });
+  }
+
+  Future<void> _complete() async {
+    final c = _challenge;
+    if (c == null || !_waiting) return;
+    try {
+      await ref
+          .read(sessionProvider.notifier)
+          .completePasswordReset(c.id, _password.text);
+      _poll?.cancel();
+      if (!mounted) return;
+      showToast(context, '密码改好了，已经登录', tone: ToastTone.good);
+      context.go(Routes.home);
+    } on ApiException catch (e) {
+      if (e.code == 40910) {
+        final waited = DateTime.now().difference(_since ?? DateTime.now());
+        if (waited > _giveUpAfter) {
+          return _stop('等了很久还没查到。请看看是不是从注册地址转出的、数量是不是完全一样，再点一次。');
+        }
+        // 用户可能已经点了「先不等了」。
+        if (!mounted || !_waiting) return;
+        setState(() => _status = '还没查到，一般要 1 分钟左右，会自动再查');
+        _poll = Timer(_pollEvery, () => unawaited(_complete()));
+        return;
+      }
+      _stop(switch (e.code) {
+        40401 => '这次找回已经过期，请重新发起。',
+        50303 => '链上查询暂时用不了，请过一会儿再点一次。',
+        _ => e.message,
+      });
+    } catch (_) {
+      _stop('网络不通，请过一会儿再点一次。');
+    }
+  }
+
+  Future<void> _copy(String value, String done) async {
+    try {
+      await Clipboard.setData(ClipboardData(text: value));
+      if (mounted) showToast(context, done, tone: ToastTone.good);
+    } catch (_) {
+      if (mounted) {
+        showToast(context, '没有复制成功，请手动抄一下', tone: ToastTone.bad);
+      }
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final c = _challenge;
-    return Scaffold(
-      appBar: AppBar(title: const Text('找回密码'), backgroundColor: Colors.transparent),
-      // 转账这一步内容长，电脑默认窗口里放不下。按钮固定在底部，上面的内容滚动。
-      body: AuthLayout(
-        footer: c == null ? null : _transferActions(context),
-        child: c == null ? _stepAddress(context) : _stepTransfer(context, c),
-      ),
-    );
+    return c == null ? _step1(context) : _step2(context, c);
   }
 
-  Widget _stepAddress(BuildContext context) {
-    final text = Theme.of(context).textTheme;
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      const Eyebrow('RECOVER · 找回密码'),
-      const SizedBox(height: 12),
-      Text('输入注册地址', style: text.headlineMedium?.copyWith(fontSize: 38)),
-      const SizedBox(height: YhSpace.unit),
-      Text('下一步会告诉你要转多少 TRX、转到哪里。从注册地址转出，用来证明是你本人。',
-          style: text.bodyMedium?.copyWith(color: YhColors.haze)),
-      const SizedBox(height: YhSpace.page),
-      const BrandSceneArt(scene: BrandScene.recover, compact: true),
-      const SizedBox(height: YhSpace.page),
-      TextField(
-        controller: _address,
-        autocorrect: false,
-        enableSuggestions: false,
-        style: const TextStyle(fontFamily: YhFont.numeric, letterSpacing: 0.4),
-        decoration: InputDecoration(labelText: 'USDT 地址（TRC20）', errorText: _error),
-        onSubmitted: (_) => _start(),
-      ),
-      const SizedBox(height: YhSpace.page),
-      FilledButton(
-        onPressed: _busy ? null : _start,
-        child: _busy
-            ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
-            : const Text('下一步'),
-      ),
-    ]);
-  }
-
-  Widget _stepTransfer(BuildContext context, ResetChallenge c) {
-    final text = Theme.of(context).textTheme;
-    final expires = c.expiresAt;
-    String two(int n) => n.toString().padLeft(2, '0');
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      const Eyebrow('VERIFY · 链上验证'),
-      const SizedBox(height: 12),
-      Text('转账验证', style: text.headlineMedium?.copyWith(fontSize: 38)),
-      const SizedBox(height: YhSpace.unit),
-      Text('请用注册地址所在的钱包，转出下面这个金额。金额要完全一样，多一位少一位都查不到。',
-          style: text.bodyMedium?.copyWith(color: YhColors.haze, height: 1.6)),
-      const SizedBox(height: YhSpace.page),
-      _CopyRow(label: '转账金额（TRX）', value: c.amount, big: true, onCopy: () => _copy(c.amount, '金额')),
-      const SizedBox(height: YhSpace.unit * 2),
-      _CopyRow(label: '收款地址（TRON）', value: c.payTo, onCopy: () => _copy(c.payTo, '收款地址')),
-      const SizedBox(height: YhSpace.unit),
-      Text('请在 ${two(expires.hour)}:${two(expires.minute)} 前转账。只转 TRX，不要转 USDT。',
-          style: text.labelSmall?.copyWith(color: YhColors.starlight)),
-      const SizedBox(height: YhSpace.page),
-      TextField(
-        controller: _password,
-        obscureText: true,
-        enabled: !_waiting,
-        decoration: const InputDecoration(labelText: '新密码', helperText: '至少 8 位，包含字母和数字'),
-      ),
-      const SizedBox(height: YhSpace.unit * 2),
-      TextField(
-        controller: _again,
-        obscureText: true,
-        enabled: !_waiting,
-        decoration: const InputDecoration(labelText: '再输一次新密码'),
-      ),
-    ]);
-  }
-
-  /// 转账这一步的底部操作区：等待状态、错误、主按钮、重新发起。
-  Widget _transferActions(BuildContext context) {
-    final text = Theme.of(context).textTheme;
-    return Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      if (_status != null) ...[
-        Row(children: [
-          const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)),
-          const SizedBox(width: YhSpace.unit),
-          Expanded(child: Text(_status!, style: text.bodyMedium)),
+  Widget _step1(BuildContext context) => AuthFrame(
+        footer: Column(mainAxisSize: MainAxisSize.min, children: [
+          AuthError(_error),
+          YhButton('下一步', busy: _busy, onTap: _start),
         ]),
-        const SizedBox(height: YhSpace.unit),
-      ],
-      if (_error != null) ...[
-        Text(_error!, style: const TextStyle(color: YhColors.coral)),
-        const SizedBox(height: YhSpace.unit),
-      ],
-      if (!_waiting)
-        FilledButton(onPressed: _beginWaiting, child: const Text('我已转账，重设密码'))
-      else
-        OutlinedButton(onPressed: () => _stopWaiting(), child: const Text('停止等待')),
-      const SizedBox(height: YhSpace.unit),
-      TextButton(
-        onPressed: _waiting ? null : () => setState(() {
-          _challenge = null;
-          _error = null;
-        }),
-        child: const Text('重新发起'),
-      ),
-    ]);
-  }
-}
+        children: [
+          const YhHeadline('找回密码',
+              note: '我们没有你的手机号和邮箱，所以用转账来证明是你：从注册地址转一笔很小的 TRX。'),
+          AddressField(
+            controller: _address,
+            enabled: !_busy,
+            error: _addressError,
+            helper: '填注册时用的那个地址。',
+            action: TextInputAction.done,
+            onChanged: () => setState(() => _addressError = null),
+            onSubmitted: _start,
+          ),
+        ],
+      );
 
-class _CopyRow extends StatelessWidget {
-  const _CopyRow({required this.label, required this.value, required this.onCopy, this.big = false});
-  final String label;
-  final String value;
-  final VoidCallback onCopy;
-  final bool big;
-
-  @override
-  Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
-    return Container(
-      padding: const EdgeInsets.all(YhSpace.unit * 1.5),
-      decoration: BoxDecoration(
-        color: YhColors.reef.withValues(alpha: 0.6),
-        borderRadius: BorderRadius.circular(YhRadius.listSelected),
-      ),
-      child: Row(children: [
-        Expanded(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(label, style: text.labelSmall?.copyWith(color: YhColors.haze)),
-            const SizedBox(height: 4),
-            SelectableText(value,
-                style: TextStyle(
-                    fontFamily: YhFont.numeric,
-                    fontSize: big ? 26 : 14,
-                    fontWeight: big ? FontWeight.w800 : FontWeight.w600,
-                    color: big ? YhColors.starlight : YhColors.moonlight,
-                    letterSpacing: big ? 0.5 : 0.2)),
+  Widget _step2(BuildContext context, ResetChallenge c) {
+    final skin = context.skin;
+    String two(int n) => n.toString().padLeft(2, '0');
+    final end = '${two(c.expiresAt.hour)}:${two(c.expiresAt.minute)}';
+    Widget copyRow(String label, String value, String done,
+            {bool big = false}) =>
+        Pressable(
+          onTap: () => _copy(value, done),
+          label: '$label $value，点一下复制',
+          radius: YhRadius.card,
+          scale: 1,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(18, 14, 16, 14),
+            child: Row(children: [
+              Expanded(
+                child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(label,
+                          style: YhType.note.copyWith(color: skin.ink2)),
+                      const SizedBox(height: 2),
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerLeft,
+                        child: Text(big ? value : twoLineAddress(value),
+                            style: YhType.number(big ? 28 : 14,
+                                weight:
+                                    big ? FontWeight.w700 : FontWeight.w500,
+                                color: skin.ink,
+                                height: big ? 1.2 : 1.5,
+                                spacing: big ? -.01 : 0)),
+                      ),
+                    ]),
+              ),
+              const SizedBox(width: 12),
+              Icon(YhIcons.copy, size: 20, color: skin.ink),
+            ]),
+          ),
+        );
+    return AuthFrame(
+      footer: Column(mainAxisSize: MainAxisSize.min, children: [
+        if (_status != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 14),
+            child: Row(children: [
+              const YhSpinner(size: 19),
+              const SizedBox(width: 11),
+              Expanded(
+                child: Semantics(
+                    liveRegion: true,
+                    child: Text(_status!,
+                        style: YhType.body
+                            .copyWith(fontSize: 14, color: skin.ink))),
+              ),
+            ]),
+          ),
+        AuthError(_error),
+        if (_waiting)
+          YhButton('先不等了', kind: YhButtonKind.quiet, onTap: _stop)
+        else
+          YhButton('转好了，换新密码', onTap: _begin),
+        const SizedBox(height: 4),
+        YhLink('重新发起',
+            onTap: _waiting
+                ? null
+                : () => setState(() {
+                      _challenge = null;
+                      _error = null;
+                    })),
+      ]),
+      children: [
+        YhHeadline('转一笔 TRX',
+            note: '用注册地址所在的钱包转，$end 之前有效。数量要完全一样，多一位少一位都查不到。', gap: 18),
+        YhList(children: [
+          copyRow('要转的数量（TRX）', c.amount, '数量复制好了', big: true),
+          copyRow('转到这个地址', c.payTo, '地址复制好了'),
+        ]),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(4, 10, 4, 20),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Icon(YhIcons.warningFill, size: 18, color: skin.amber),
+            const SizedBox(width: 8),
+            Expanded(
+                child: Text('只转 TRX，不要转 USDT。',
+                    style: YhType.body
+                        .copyWith(fontSize: 14, color: skin.amber))),
           ]),
         ),
-        IconButton(tooltip: '复制', onPressed: onCopy, icon: const Icon(Icons.copy_outlined)),
-      ]),
+        YhField(
+          label: '新密码',
+          controller: _password,
+          hint: '至少 8 位，包含字母和数字',
+          error: _passwordError,
+          enabled: !_waiting,
+          password: true,
+          ok: passwordRuleProblem(_password.text) == null,
+          maxLength: 128,
+          action: TextInputAction.next,
+          autofill: const [AutofillHints.newPassword],
+          onChanged: (_) => setState(() => _passwordError = null),
+          onSubmitted: (_) => _againNode.requestFocus(),
+        ),
+        const SizedBox(height: 20),
+        YhField(
+          label: '再输一次',
+          controller: _again,
+          focusNode: _againNode,
+          hint: '和上面一样',
+          error: _againError,
+          enabled: !_waiting,
+          password: true,
+          ok: _again.text.isNotEmpty &&
+              passwordProblem(_password.text, _again.text) == null,
+          maxLength: 128,
+          action: TextInputAction.done,
+          autofill: const [AutofillHints.newPassword],
+          onChanged: (_) => setState(() => _againError = null),
+          onSubmitted: (_) => _begin(),
+        ),
+      ],
     );
   }
 }

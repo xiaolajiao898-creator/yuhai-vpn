@@ -1,6 +1,7 @@
 package com.yuhai.yuhai_vpn
 
 import android.content.Intent
+import android.os.Build
 import android.view.WindowManager
 import io.flutter.plugin.common.EventChannel
 import io.flutter.embedding.android.FlutterFragmentActivity
@@ -34,6 +35,12 @@ class MainActivity : FlutterFragmentActivity() {
                         else window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
                         result.success(null)
                     }
+                }
+                // 「设备」里显示的型号，例如 Redmi K70。不读序列号之类能认出人的东西。
+                "deviceModel" -> {
+                    val brand = Build.MANUFACTURER.trim().replaceFirstChar { it.uppercase() }
+                    val model = Build.MODEL.trim()
+                    result.success(if (model.startsWith(brand, ignoreCase = true)) model else "$brand $model".trim())
                 }
                 else -> result.notImplemented()
             }

@@ -107,13 +107,19 @@
     }
 
     function planTitle(plan) {
-      var name = plan.name || '套餐';
-      var days = plan.duration_days;
-      if (days === 30 && name.indexOf('月') < 0) return name + ' · 月卡';
-      if (days === 90 && name.indexOf('季') < 0) return name + ' · 季卡';
-      if (days === 365 && name.indexOf('年') < 0) return name + ' · 年卡';
-      if (days) return name + ' · ' + days + ' 天';
-      return name;
+      return plan.name || '套餐';
+    }
+
+    // 买了能得到什么，和 App 的套餐页说法一致。
+    function planNote(plan) {
+      var gb = plan.quota_bytes > 0 ? Math.round(plan.quota_bytes / 1073741824 * 10) / 10 + ' GB' : '';
+      if (plan.type === 'TRAFFIC') return '先用完套餐里的，再用这一份';
+      if (plan.type === 'DEVICE_ADDON') return '跟着现在的套餐一起到期';
+      var parts = [];
+      if (plan.duration_days) parts.push(plan.duration_days + ' 天');
+      if (plan.device_limit > 0) parts.push(plan.device_limit + ' 台设备');
+      parts.push(gb ? '每期 ' + gb : '流量不限');
+      return parts.join('，');
     }
 
     function drawQR(rows) {
@@ -211,7 +217,14 @@
     function loadPlans() {
       if (!planList || paying) return;
       api('/v1/auth/web/plans', 'GET').then(function (res) {
-        if (res.status === 401 || !res.body || !res.body.data) return;
+        if (res.status === 401) return;
+        // 服务器还没有网页购买接口：整块收起来，不留一个空架子。App 里照样能买。
+        if (res.status === 404) {
+          var card404 = doc.getElementById('buy-card');
+          if (card404) card404.hidden = true;
+          return;
+        }
+        if (!res.body || !res.body.data) throw new Error('plans');
         var items = res.body.data.items || [];
         while (planList.firstChild) planList.removeChild(planList.firstChild);
         if (!items.length) {
@@ -220,11 +233,20 @@
           planList.appendChild(empty);
           return;
         }
-        items.forEach(function (plan) {
+        // 先列套餐，再列流量包、加设备这类「加一点」的。
+        var extra = items.filter(function (p) { return p.type !== 'TIME'; });
+        items.filter(function (p) { return p.type === 'TIME'; }).concat(extra).forEach(function (plan) {
+          if (plan === extra[0]) {
+            var head = doc.createElement('h3');
+            head.textContent = '加一点';
+            planList.appendChild(head);
+          }
           var card = doc.createElement('article');
           card.className = 'buy-plan';
           var title = doc.createElement('strong');
           title.textContent = planTitle(plan);
+          var note = doc.createElement('span');
+          note.textContent = planNote(plan);
           var price = doc.createElement('b');
           price.textContent = moneyText(plan.list_price) + ' USDT';
           var button = doc.createElement('button');
@@ -233,6 +255,7 @@
           button.textContent = '购买';
           button.addEventListener('click', function () { buy(plan, button); });
           card.appendChild(title);
+          card.appendChild(note);
           card.appendChild(price);
           card.appendChild(button);
           planList.appendChild(card);
@@ -388,7 +411,8 @@
           if (redeemCode) redeemCode.value = '';
           return load();
         }).catch(function (err) {
-          show(redeemError, (err && err.message) || '网络暂时连不上，请稍后再试');
+          var text = (err && err.message) || '网络暂时连不上，请稍后再试';
+          show(redeemError, text === '码不存在' ? '没有这个兑换码，看看有没有输错' : text);
         }).then(function () {
           if (redeemSubmit) redeemSubmit.disabled = false;
         });

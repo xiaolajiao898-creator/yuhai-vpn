@@ -1,92 +1,74 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { support } from '../../data/support';
 ---
-  <Base title="我的账户 · 宇海VPN" description="查看宇海VPN 账户、当前套餐和到期时间。可以领取试用、输入兑换码，或用 USDT 购买月卡、季卡和年卡。">
+<Base title="我的账户 · 宇海VPN" description="查看宇海VPN 的套餐、到期时间和设备数，领取免费试用、买套餐或使用兑换码。">
   <meta slot="head" name="robots" content="noindex" />
   <meta slot="head" name="yuhai-api" content="https://api.yhvpn.io" />
-  <section class="page-head">
-    <div class="wrap">
-      <span class="kicker">用户中心</span>
-      <h1>我的账户</h1>
-      <p>查看套餐和设备。可以领取试用、输入兑换码，或用 USDT 购买在售套餐。</p>
+  <div class="wrap page">
+    <div class="page-head"><h1>我的账户</h1></div>
+    <p id="account-loading">正在读取账户…</p>
+    <div class="card stack" id="account-gate" hidden>
+      <h2>先登录</h2>
+      <p>登录后就能看到套餐、到期时间和设备数。</p>
+      <div class="actions"><a class="btn lime" href="/login/">去登录</a><a class="btn" href="/register/">注册</a></div>
     </div>
-  </section>
-  <section class="section">
-    <div class="wrap account-wrap">
-      <p class="account-loading" id="account-loading">正在读取账户…</p>
-      <div class="account-gate" id="account-gate" hidden>
-        <h2>请先登录</h2>
-        <p>登录后可以查看套餐、到期时间和设备数。</p>
-        <a class="btn btn-primary" href="/login/">去登录</a>
+    <div class="stack" id="account-panel" hidden>
+      <div class="stats">
+        <div class="card account"><span>账号（USDT 地址）</span><b id="acc-address">—</b></div>
+        <div class="card"><span>当前套餐</span><b id="acc-plan">—</b></div>
+        <div class="card"><span>到期时间</span><b id="acc-expire">—</b></div>
+        <div class="card"><span>设备</span><b id="acc-devices">—</b></div>
       </div>
-      <div id="account-panel" hidden>
-        <div class="account-grid">
-          <article class="account-stat">
-            <span>账号</span>
-            <b class="mono" id="acc-address">—</b>
-          </article>
-          <article class="account-stat">
-            <span>当前套餐</span>
-            <b id="acc-plan">—</b>
-          </article>
-          <article class="account-stat">
-            <span>到期时间</span>
-            <b id="acc-expire">—</b>
-          </article>
-          <article class="account-stat">
-            <span>设备数</span>
-            <b id="acc-devices">—</b>
-          </article>
-        </div>
-        <div class="account-actions">
-          <article class="box-card">
-            <h3>24 小时免费试用</h3>
-            <p id="trial-copy">新账户可以领取一次。不限流量，最多 3 台设备，到期即停，不会自动变成付费。</p>
-            <p class="form-error" id="trial-error" hidden></p>
-            <p class="form-ok" id="trial-ok" hidden></p>
-            <button class="btn btn-primary" id="trial-claim" type="button">领取 24 小时免费试用</button>
-          </article>
-          <article class="box-card">
-            <h3>兑换码开通</h3>
-            <p>输入兑换码后按卡面天数开通。</p>
-            <form id="redeem-form" method="post" action="/account/" novalidate>
-              <div class="field">
-                <label for="redeem-code">兑换码</label>
-                <input class="mono" id="redeem-code" name="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="64" placeholder="例如 ABCD-EFGH-JKLM-NPQR" />
-              </div>
-              <p class="form-error" id="redeem-error" hidden></p>
-              <p class="form-ok" id="redeem-ok" hidden></p>
-              <button class="btn btn-outline" id="redeem-submit" type="submit">开通</button>
-            </form>
-          </article>
-        </div>
-        <article class="box-card buy-card" id="buy-card">
-          <h3>购买套餐</h3>
-          <p>使用 TRON 网络的 USDT（TRC20）。到账数量必须和下面的金额完全一致，两位尾数用来认出是你的付款。</p>
-          <div id="plan-list" class="plan-list"></div>
-          <p class="form-error" id="buy-error" hidden></p>
-          <div id="pay-panel" hidden>
-            <p class="pay-kicker">到账数量必须等于</p>
-            <p class="pay-amount" id="pay-amount"></p>
-            <p class="pay-note">请勿四舍五入。从交易所提币时，到账数量要等于这个数，手续费另计。转错网络无法找回。</p>
-            <div id="pay-qr"></div>
-            <p class="mono pay-address" id="pay-address"></p>
-            <p id="pay-countdown"></p>
-            <p id="pay-status"></p>
-            <p class="form-ok" id="pay-ok" hidden></p>
-            <div class="pay-actions">
-              <button class="btn btn-primary" id="pay-copy-amount" type="button">复制金额</button>
-              <button class="btn btn-outline" id="pay-copy-address" type="button">复制地址</button>
-              <button class="btn btn-outline" id="pay-cancel" type="button">取消订单</button>
+      <div class="two">
+        <section class="card stack">
+          <h2>24 小时免费试用</h2>
+          <p id="trial-copy">新账户可以领一次。流量不限，最多 3 台设备，到时间就停，不会自动扣款。</p>
+          <p class="form-error" id="trial-error" role="alert" hidden></p>
+          <p class="form-ok" id="trial-ok" role="status" hidden></p>
+          <button class="btn lime" id="trial-claim" type="button">领取免费试用</button>
+        </section>
+        <section class="card stack">
+          <h2>用兑换码开通</h2>
+          <form class="stack" id="redeem-form" method="post" action="/account/" novalidate>
+            <div class="field">
+              <label for="redeem-code">兑换码</label>
+              <input class="mono" id="redeem-code" name="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="64" placeholder="例如 ABCD-EFGH-JKLM-NPQR" />
             </div>
+            <p class="form-error" id="redeem-error" role="alert" hidden></p>
+            <p class="form-ok" id="redeem-ok" role="status" hidden></p>
+            <button class="btn" id="redeem-submit" type="submit">用这个码开通</button>
+          </form>
+        </section>
+      </div>
+      <section class="card stack" id="buy-card">
+        <h2>买套餐</h2>
+        <p>用 TRON 网络的 USDT（TRC20）付款。到账的数量要和付款页写的完全一样，尾数用来认出是你付的。</p>
+        <div id="plan-list" class="plan-list"></div>
+        <p class="form-error" id="buy-error" role="alert" hidden></p>
+        <div id="pay-panel" class="pay" hidden>
+          <div id="pay-qr"></div>
+          <div class="stack">
+            <div><p>到账数量必须正好是</p><p class="pay-amount" id="pay-amount"></p></div>
+            <div><p>转到这个地址（TRC20）</p><p class="pay-address" id="pay-address"></p></div>
+            <div class="actions">
+              <button class="btn lime" id="pay-copy-amount" type="button">复制金额</button>
+              <button class="btn" id="pay-copy-address" type="button">复制地址</button>
+              <button class="btn" id="pay-cancel" type="button">取消订单</button>
+            </div>
+            <p id="pay-countdown"></p>
+            <p id="pay-status" role="status"></p>
+            <p class="note">不要四舍五入。从交易所提币时，到账的数量要等于这个数，手续费另算。转错网络的钱找不回来。</p>
+            <p class="note">付了款一直没开通？把交易哈希发给 Telegram 客服 <a href={support.url} target="_blank" rel="noopener">{support.name}</a>。</p>
           </div>
-        </article>
-        <div class="account-foot">
-          <span>连接请使用<a href="/download/">安卓或 Windows 客户端</a>，用同样的地址和密码登录。</span>
-          <button class="btn btn-outline btn-sm" id="logout" type="button">退出登录</button>
         </div>
+        <p class="form-ok" id="pay-ok" role="status" hidden></p>
+      </section>
+      <div class="account-foot">
+        <span>要连接，请用<a href="/download/">安卓或 Windows 客户端</a>，账号和密码是同一个。</span>
+        <button class="btn small auto" id="logout" type="button">退出登录</button>
       </div>
     </div>
-  </section>
-  <script is:inline src="/assets/web-account.js"></script>
+  </div>
+  <script is:inline src="/assets/web-account.js" defer></script>
 </Base>

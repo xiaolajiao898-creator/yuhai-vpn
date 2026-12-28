@@ -1,139 +1,62 @@
-import 'dart:math' as math;
-import 'package:flutter/material.dart';
-import 'package:flutter/semantics.dart';
+import 'dart:io';
+
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'app/providers.dart';
-import 'app/router.dart';
-import 'app/theme/theme.dart';
-import 'app/theme/tokens.dart';
-import 'preview/preview_api.dart';
-import 'features/settings/data/device_removal_auth.dart';
-import 'features/nodes/data/node_shortcuts.dart';
-import 'features/nodes/data/nodes_api.dart';
-import 'features/connection/presentation/connection_controller.dart';
-import 'platform/vpn/mock_vpn_engine.dart';
-import 'features/settings/data/connection_preferences.dart';
 
-/// Separate entry point: production main.dart never imports demo fixtures.
-void main() => runApp(const PreviewHost());
+import 'app/app.dart';
+import 'features/settings/presentation/about_page.dart'
+    show registerBundledLicenses;
+import 'preview/control.dart';
+import 'preview/demo.dart';
+import 'preview/scenario.dart';
 
-class PreviewHost extends StatefulWidget {
-  const PreviewHost({super.key});
-  @override
-  State<PreviewHost> createState() => _PreviewHostState();
+/// 演示入口。正式入口 main.dart 不引用 preview 目录。
+///
+/// 看哪种情况由参数决定：网页写在地址里，Windows 写在程序后面，
+/// 例如 `yuhai_vpn.exe "account=trialEnded&theme=dark"`。
+Future<void> main([List<String> args = const []]) async {
+  WidgetsFlutterBinding.ensureInitialized();
+  if (!kIsWeb) HttpOverrides.global = _NoNetwork();
+  registerBundledLicenses();
+  final scenario = DemoScenario.fromQuery(kIsWeb
+      ? Uri.base.queryParameters
+      : Uri.splitQueryString(args.firstOrNull ?? ''));
+  if (!kIsWeb && Platform.isAndroid) {
+    await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+  }
+  final app = ProviderContainer(overrides: await demoOverrides(scenario));
+  if (scenario.control > 0) {
+    await PreviewControl(app, scenario).open(scenario.control);
+  }
+  runApp(UncontrolledProviderScope(
+      container: app,
+      child: _PhoneEdges(
+          top: scenario.top, bottom: scenario.bottom, child: const YuhaiApp())));
 }
 
-class _PreviewHostState extends State<PreviewHost> {
-  int _generation = 0;
-  late PreviewSessionStore _store;
-  late PreviewApi _api;
-  late PreviewPreferencesStorage _preferences;
-  late MemoryNodeShortcutsStorage _shortcuts;
-  late SemanticsHandle _semantics;
+/// 演示时不碰真的服务器：检查更新这类请求一律当作断网。
+/// 隧道引擎不走这里，实测台照样能连。
+class _NoNetwork extends HttpOverrides {
   @override
-  void initState() {
-    super.initState();
-    _semantics = SemanticsBinding.instance.ensureSemantics();
-    _resetData();
-  }
-
-  @override
-  void dispose() {
-    _semantics.dispose();
-    super.dispose();
-  }
-
-  void _resetData() {
-    _store = PreviewSessionStore();
-    _api = PreviewApi(_store);
-    _preferences = PreviewPreferencesStorage();
-    _shortcuts = MemoryNodeShortcutsStorage();
-  }
-
-  @override
-  Widget build(BuildContext context) => ProviderScope(
-        key: ValueKey(_generation),
-        overrides: [
-          nodeDemoModeProvider.overrideWithValue(true),
-          vpnDemoModeProvider.overrideWithValue(true),
-          vpnEngineProvider.overrideWith((ref) {
-            final engine = MockVpnEngine();
-            ref.onDispose(engine.dispose);
-            return engine;
-          }),
-          sessionStoreProvider.overrideWithValue(_store),
-          apiClientProvider.overrideWithValue(_api),
-          deviceKeyProvider.overrideWithValue(PreviewDeviceKey()),
-          connectionPreferencesStoreProvider.overrideWithValue(_preferences),
-          nodeShortcutsStoreProvider.overrideWithValue(_shortcuts),
-          deviceRemovalAuthProvider.overrideWithValue(_PreviewDeviceAuth())
-        ],
-        child: _PreviewApp(
-            onReset: () => setState(() {
-                  _generation++;
-                  _resetData();
-                })),
-      );
+  HttpClient createHttpClient(SecurityContext? context) =>
+      throw const SocketException('演示版不联网');
 }
 
-// Only the in-memory demo may simulate this check. Native builds use local_auth.
-class _PreviewDeviceAuth extends DeviceRemovalAuthenticator {
-  @override
-  Future<bool> confirmIdentity() async => true;
-}
+/// 网页里没有状态栏和手势条，演示时按真手机的尺寸留出来。
+class _PhoneEdges extends StatelessWidget {
+  const _PhoneEdges(
+      {required this.top, required this.bottom, required this.child});
+  final double top, bottom;
+  final Widget child;
 
-class _PreviewApp extends ConsumerWidget {
-  const _PreviewApp({required this.onReset});
-  final VoidCallback onReset;
   @override
-  Widget build(BuildContext context, WidgetRef ref) => MaterialApp.router(
-        title: '宇海VPN',
-        theme: buildDeepSeaTheme(),
-        debugShowCheckedModeBanner: false,
-        routerConfig: ref.watch(routerProvider),
-        builder: (context, child) => DecoratedBox(
-          decoration: const BoxDecoration(
-              gradient: RadialGradient(
-                  center: Alignment.topLeft,
-                  radius: 1.5,
-                  colors: [
-                Color(0xFF153E48),
-                YhColors.abyss,
-                Color(0xFF122236)
-              ])),
-          child: SafeArea(
-              child: Column(children: [
-            Material(
-                color: Colors.transparent,
-                child: Padding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                  child: Row(children: [
-                    const Icon(Icons.auto_awesome,
-                        color: YhColors.starlight, size: 18),
-                    const SizedBox(width: 8),
-                    const Expanded(
-                        child: Text('前端演示 · 示例数据',
-                            style:
-                                TextStyle(fontSize: 12, color: YhColors.haze))),
-                    TextButton(onPressed: onReset, child: const Text('重置演示')),
-                  ]),
-                )),
-            Expanded(child: LayoutBuilder(builder: (context, constraints) {
-              final width = math.min(constraints.maxWidth, 480.0);
-              return Center(
-                  child: SizedBox(
-                      width: width,
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(
-                            constraints.maxWidth > 500 ? 28 : 0),
-                        child: MediaQuery(
-                            data: MediaQuery.of(context).copyWith(
-                                size: Size(width, constraints.maxHeight)),
-                            child: child ?? const SizedBox()),
-                      )));
-            })),
-          ])),
-        ),
-      );
+  Widget build(BuildContext context) {
+    if (top == 0 && bottom == 0) return child;
+    final edge = EdgeInsets.only(top: top, bottom: bottom);
+    return MediaQuery(
+        data: MediaQuery.of(context).copyWith(padding: edge, viewPadding: edge),
+        child: child);
+  }
 }

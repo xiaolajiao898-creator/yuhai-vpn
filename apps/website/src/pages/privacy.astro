@@ -2,40 +2,22 @@
 import Base from '../layouts/Base.astro';
 import { privacyData } from '../data/privacy';
 ---
-<Base title="隐私 · 宇海VPN" description="宇海VPN 收集哪些账户和设备信息，以及它们用来做什么。">
-  <section class="page-head">
-    <div class="wrap">
-      <span class="kicker">隐私</span>
+<Base title="隐私政策 · 宇海VPN" description="宇海VPN 保存哪些账户和设备信息、用来做什么、保存多久。">
+  <div class="wrap page">
+    <div class="page-head">
       <h1>我们保存什么</h1>
-      <p>下面是目前会保存的信息。正式文本以上线前审定的版本为准。</p>
+      <p>不要手机号，不要邮箱，也不记录你打开了哪些网站。下面是现在会保存的信息。</p>
     </div>
-  </section>
-  <section class="section">
-    <div class="wrap legal">
-      <div style="overflow-x: auto;">
-        <table class="data">
-          <thead>
-            <tr><th>信息</th><th>用途</th><th>保留</th></tr>
-          </thead>
-          <tbody>
-            {privacyData.map((row) => (
-              <tr>
-                <td>{row.item}</td>
-                <td>{row.purpose}</td>
-                <td>{row.retention}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+    <div class="rows">
+      {privacyData.map((row) => (
+        <div><b>{row.item}</b><span>{row.purpose}</span><span>{row.retention}</span></div>
+      ))}
+    </div>
+    <div class="legal">
       <h2>免费试用</h2>
-      <p>领取 24 小时试用时，服务器记下账户、当前设备，以及 App 保存在本机的安装标识。用来保证每个账户和每台设备只领一次。试用记录不保存 IP 地址。</p>
-      <h2>我们不拿来当账号的东西</h2>
-      <ul>
-        <li>不要求手机号。</li>
-        <li>不要求邮箱。</li>
-        <li>流量统计是按设备和线路汇总的字节数，不含你访问了哪些网站。</li>
-      </ul>
+      <p>领 24 小时试用时，服务器记下账户、当前设备和 App 存在本机的安装标识，用来保证每个账户、每台设备只领一次。试用记录里不保存 IP 地址。</p>
+      <h2>流量统计</h2>
+      <p>只按设备和线路加总用了多少字节，不含你访问了哪些网站、传了什么内容。</p>
     </div>
-  </section>
+  </div>
 </Base>

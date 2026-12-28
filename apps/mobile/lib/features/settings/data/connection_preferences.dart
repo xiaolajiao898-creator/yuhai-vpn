@@ -17,6 +17,17 @@ enum ProtocolPreference {
   final String label;
 }
 
+/// 浅色、深色，或者跟着系统走。
+enum AppearancePreference {
+  system('SYSTEM', '跟随系统'),
+  light('LIGHT', '浅色'),
+  dark('DARK', '深色');
+
+  const AppearancePreference(this.wireValue, this.label);
+  final String wireValue;
+  final String label;
+}
+
 class ConnectionPreferences {
   const ConnectionPreferences({
     this.protocol = ProtocolPreference.auto,
@@ -24,6 +35,7 @@ class ConnectionPreferences {
     this.autoConnect = false,
     this.autoRecover = true,
     this.leakProtect = true,
+    this.appearance = AppearancePreference.system,
   });
 
   final ProtocolPreference protocol;
@@ -38,18 +50,22 @@ class ConnectionPreferences {
   /// 断开和重连期间拦住本地网络。只有用户点「断开」才放开。默认开启。
   final bool leakProtect;
 
+  final AppearancePreference appearance;
+
   ConnectionPreferences copyWith(
           {ProtocolPreference? protocol,
           bool? reduceMotion,
           bool? autoConnect,
           bool? autoRecover,
-          bool? leakProtect}) =>
+          bool? leakProtect,
+          AppearancePreference? appearance}) =>
       ConnectionPreferences(
           protocol: protocol ?? this.protocol,
           reduceMotion: reduceMotion ?? this.reduceMotion,
           autoConnect: autoConnect ?? this.autoConnect,
           autoRecover: autoRecover ?? this.autoRecover,
-          leakProtect: leakProtect ?? this.leakProtect);
+          leakProtect: leakProtect ?? this.leakProtect,
+          appearance: appearance ?? this.appearance);
 
   Map<String, Object> toJson() => {
         'version': 1,
@@ -58,6 +74,7 @@ class ConnectionPreferences {
         'auto_connect': autoConnect,
         'auto_recover': autoRecover,
         'leak_protect': leakProtect,
+        'appearance': appearance.wireValue,
       };
 
   /// Corrupted, unsupported or partially written records use safe defaults.
@@ -80,12 +97,17 @@ class ConnectionPreferences {
           final auto = value['auto_connect'];
           final recover = value['auto_recover'];
           final protect = value['leak_protect'];
+          final look = value['appearance'];
           return ConnectionPreferences(
               protocol: protocol,
               reduceMotion: value['reduce_motion'] as bool,
               autoConnect: auto is bool && auto,
               autoRecover: recover is bool ? recover : true,
-              leakProtect: protect is bool ? protect : true);
+              leakProtect: protect is bool ? protect : true,
+              appearance: AppearancePreference.values
+                      .where((a) => a.wireValue == look)
+                      .firstOrNull ??
+                  AppearancePreference.system);
         }
       }
     } on FormatException {
@@ -101,10 +123,11 @@ class ConnectionPreferences {
       other.reduceMotion == reduceMotion &&
       other.autoConnect == autoConnect &&
       other.autoRecover == autoRecover &&
-      other.leakProtect == leakProtect;
+      other.leakProtect == leakProtect &&
+      other.appearance == appearance;
   @override
-  int get hashCode =>
-      Object.hash(protocol, reduceMotion, autoConnect, autoRecover, leakProtect);
+  int get hashCode => Object.hash(protocol, reduceMotion, autoConnect,
+      autoRecover, leakProtect, appearance);
 }
 
 abstract interface class ConnectionPreferencesStorage {
@@ -142,6 +165,10 @@ final reduceConnectionMotionProvider = Provider<bool>((ref) =>
     ref.watch(connectionPreferencesProvider).valueOrNull?.reduceMotion ??
     false);
 
+final appearanceProvider = Provider<AppearancePreference>((ref) =>
+    ref.watch(connectionPreferencesProvider).valueOrNull?.appearance ??
+    AppearancePreference.system);
+
 class ConnectionPreferencesController
     extends AsyncNotifier<ConnectionPreferences> {
   Future<void> _writes = Future<void>.value();
@@ -173,6 +200,9 @@ class ConnectionPreferencesController
 
   Future<void> setLeakProtect(bool enabled) =>
       _update((current) => current.copyWith(leakProtect: enabled));
+
+  Future<void> setAppearance(AppearancePreference look) =>
+      _update((current) => current.copyWith(appearance: look));
 
   Future<void> _update(
       ConnectionPreferences Function(ConnectionPreferences) change) {

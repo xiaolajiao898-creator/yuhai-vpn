@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../app/providers.dart';
+import '../../../core/platform/device_label.dart';
 
 class AccountDevice {
   AccountDevice.fromJson(Map<String, dynamic> json)
@@ -17,15 +18,8 @@ class AccountDevice {
   final bool isCurrent;
   final DateTime? lastSeen, createdAt;
 
-  String get displayName => name.isNotEmpty
-      ? name
-      : model.isNotEmpty
-          ? model
-          : switch (platform) {
-              'IOS' => 'iPhone / iPad',
-              'ANDROID' => 'Android 设备',
-              _ => '我的设备',
-            };
+  String get displayName =>
+      deviceLabel(name: name, model: model, platform: platform);
 }
 
 class DeviceList {

@@ -108,6 +108,16 @@ class _Keys implements WireGuardKeyStore {
   Future<void> write(String key, String value) async {}
 }
 
+class _KeptKeys implements WireGuardKeyStore {
+  final map = <String, String>{};
+
+  @override
+  Future<String?> read(String key) async => map[key];
+
+  @override
+  Future<void> write(String key, String value) async => map[key] = value;
+}
+
 class _RecordingWireGuard extends WindowsWireGuardEngine {
   _RecordingWireGuard()
       : super(
@@ -147,6 +157,19 @@ class _HeldGuard extends WindowsTrafficGuard {
   void release() {
     holding = false;
   }
+}
+
+class _DnsGuard extends WindowsDnsGuard {
+  final log = <String>[];
+
+  @override
+  bool keepInside(String interfaceName, String xrayPath) {
+    log.add('$interfaceName $xrayPath');
+    return true;
+  }
+
+  @override
+  void release() => log.add('撤掉');
 }
 
 void main() {
@@ -220,12 +243,15 @@ void main() {
     WindowsXrayEngine build({
       Duration handshakeTimeout = const Duration(seconds: 25),
       int recheckEvery = 60,
-      _RecordingWireGuard? wireGuard,
+      WindowsWireGuardEngine? wireGuard,
       bool allowWireGuard = false,
       Future<bool> Function()? binariesReady,
       Future<bool> Function()? isAdmin,
       TunnelHostMemory? tunnelHosts,
       WindowsTrafficGuard? trafficGuard,
+      WindowsDnsGuard? dnsGuard,
+      bool wireGuardInstalled = true,
+      TunnelHostLookup? resolveHost,
     }) {
       final engine = WindowsXrayEngine(
         launch: fake.launch,
@@ -246,6 +272,9 @@ void main() {
         recheckEvery: recheckEvery,
         tunnelHosts: tunnelHosts,
         trafficGuard: trafficGuard,
+        dnsGuard: dnsGuard,
+        wireGuardInstalled: () async => wireGuardInstalled,
+        resolveHost: resolveHost,
       );
       statuses = [];
       failures = [];
@@ -297,6 +326,31 @@ void main() {
       engine.dispose();
       expect(supervisor.released, isTrue);
       expect(fake.killed, isTrue);
+    });
+
+    test('确认连上以后域名查询只走隧道，断开和内核退出时撤掉', () async {
+      probeResult = false;
+      final dns = _DnsGuard();
+      final engine = build(dnsGuard: dns);
+      await engine.connect(profile());
+      const on = r'xray0 C:\YuhaiVPN\xray.exe';
+      expect(dns.log, isNot(contains(on)));
+      probeResult = true;
+      await ticker.fire();
+      expect(statuses.last, VpnStatus.connected);
+      expect(dns.log.last, on);
+      await engine.disconnect();
+      expect(dns.log.last, '撤掉');
+      engine.dispose();
+
+      fake = _FakeXray();
+      final other = build(dnsGuard: dns);
+      await other.connect(profile());
+      expect(dns.log.last, on);
+      fake.exit.complete(1);
+      await pumpEventQueue();
+      expect(dns.log.last, '撤掉');
+      other.dispose();
     });
 
     test('探测一直失败则超时并结束进程，不报告已连接', () async {
@@ -387,6 +441,131 @@ void main() {
       await delegated.disconnect();
       expect(wireGuard.disconnects, 1);
       delegated.dispose();
+    });
+
+    group('电脑上没装 WireGuard 官方组件', () {
+      WireGuardProfile issued({String endpoint = '198.51.100.9:51820'}) =>
+          WireGuardProfile.parseIssued({
+            'line_id': 'w43',
+            'server_id': '43',
+            'expires_at':
+                profileNow.add(const Duration(minutes: 4)).toIso8601String(),
+            'endpoint': endpoint,
+            'server_public_key': serverPublic,
+            'address': '10.0.0.2/32',
+            'dns': ['1.1.1.1'],
+            'mtu': 1420,
+            'interface_private_key': clientPublic,
+          }, lineId: 'w43', identity: '8302571644:28', now: profileNow);
+
+      Map<String, dynamic> sent() =>
+          jsonDecode(fake.stdin!.text) as Map<String, dynamic>;
+      Map<String, dynamic> peer() => (((((sent()['outbounds'] as List).first
+          as Map)['settings'] as Map)['peers'] as List)
+          .single as Map).cast<String, dynamic>();
+
+      setUp(() => now = profileNow);
+
+      test('批发线路交给随包的 xray 连，钥匙只进标准输入，探测成功才算连上', () async {
+        final wireGuard = _RecordingWireGuard();
+        final engine = build(
+            wireGuard: wireGuard,
+            allowWireGuard: true,
+            wireGuardInstalled: false);
+        await engine.connect(issued());
+        expect(wireGuard.connects, 0);
+        expect(fake.launches, 1);
+        expect(statuses, [VpnStatus.connecting, VpnStatus.connected]);
+        expect(fake.arguments!.join(' '), isNot(contains(clientPublic)));
+        final proxy = (sent()['outbounds'] as List).first as Map;
+        expect(proxy['protocol'], 'wireguard');
+        expect((proxy['settings'] as Map)['secretKey'], clientPublic);
+        expect((proxy['settings'] as Map)['address'], ['10.0.0.2/32']);
+        expect(peer()['endpoint'], '198.51.100.9:51820');
+        expect(peer()['publicKey'], serverPublic);
+        final tun = ((sent()['inbounds'] as List).single as Map)['settings']
+            as Map;
+        expect(tun['autoSystemRoutingTable'], windowsTunRoutes);
+        expect(tun['autoOutboundsInterface'], windowsTunOutboundInterface);
+        await engine.disconnect();
+        expect(fake.killed, isTrue);
+        expect(statuses.last, VpnStatus.disconnected);
+        engine.dispose();
+      });
+
+      test('自建线路用本机自己的钥匙', () async {
+        final keys = _KeptKeys();
+        final wireGuard = WindowsWireGuardEngine(
+            keys: keys, run: (exe, args) async => ProcessResult(0, 1, '', ''));
+        final engine = build(
+            wireGuard: wireGuard,
+            allowWireGuard: true,
+            wireGuardInstalled: false,
+            resolveHost: (_) async => [InternetAddress('198.51.100.7')]);
+        await engine.connect(parseProfile(profileResponse()));
+        final proxy = (sent()['outbounds'] as List).first as Map;
+        expect((proxy['settings'] as Map)['secretKey'],
+            keys.map.values.single);
+        engine.dispose();
+      });
+
+      test('服务器是域名时先查成 IP，IPv4 优先', () async {
+        final engine = build(
+            wireGuard: _RecordingWireGuard(),
+            allowWireGuard: true,
+            wireGuardInstalled: false,
+            resolveHost: (host) async {
+              expect(host, 'node.example.test');
+              return [
+                InternetAddress('2001:db8::9'),
+                InternetAddress('198.51.100.7')
+              ];
+            });
+        await engine.connect(issued(endpoint: 'node.example.test:51820'));
+        expect(peer()['endpoint'], '198.51.100.7:51820');
+        engine.dispose();
+      });
+
+      test('域名查不到时用记下的地址，也没记过就说网络有问题', () async {
+        var up = true;
+        Future<List<InternetAddress>> down(String host) async => up
+            ? [InternetAddress('198.51.100.8')]
+            : throw const SocketException('Failed host lookup');
+        final memory = TunnelHostMemory(lookup: down);
+        await memory.remember(['node.example.test']);
+        up = false;
+        final engine = build(
+            wireGuard: _RecordingWireGuard(),
+            allowWireGuard: true,
+            wireGuardInstalled: false,
+            tunnelHosts: memory,
+            resolveHost: down);
+        await engine.connect(issued(endpoint: 'node.example.test:51820'));
+        expect(peer()['endpoint'], '198.51.100.8:51820');
+        await expectLater(
+            engine.connect(issued(endpoint: 'other.example.test:51820')),
+            throwsA(isA<VpnFailure>()
+                .having((f) => f.code, 'code', 'NETWORK_UNAVAILABLE')));
+        engine.dispose();
+      });
+
+      test('还在查域名时点了断开，就不再往下连', () async {
+        final slow = Completer<List<InternetAddress>>();
+        final engine = build(
+            wireGuard: _RecordingWireGuard(),
+            allowWireGuard: true,
+            wireGuardInstalled: false,
+            resolveHost: (_) => slow.future);
+        final connecting =
+            engine.connect(issued(endpoint: 'node.example.test:51820'));
+        await pumpEventQueue();
+        await engine.disconnect();
+        slow.complete([InternetAddress('198.51.100.7')]);
+        await connecting;
+        expect(fake.launches, 0);
+        expect(statuses.last, VpnStatus.disconnected);
+        engine.dispose();
+      });
     });
 
     test('缺少组件或没有管理员权限时准备失败', () async {

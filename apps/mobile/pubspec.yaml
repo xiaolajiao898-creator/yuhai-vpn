@@ -17,9 +17,7 @@ dependencies:
   freezed_annotation: ^2.4.4
   json_annotation: ^4.9.0
   qr_flutter: ^4.1.0
-  mobile_scanner: ^6.0.2
   local_auth: ^2.3.0
-  share_plus: ^10.1.2
   package_info_plus: ^8.1.0
   crypto: ^3.0.6
   cryptography: ^2.7.0
@@ -40,31 +38,38 @@ dev_dependencies:
   riverpod_generator: ^2.6.1
 
 flutter:
-  uses-material-design: true
-  # 吉祥物艾丽（全身像，透明底 WebP）：首页大圆按钮旁边、电脑版最大化时的右侧。
+  uses-material-design: false
   assets:
-    - assets/images/aili.webp
-  # Noto Sans SC（SIL OFL，见 assets/fonts/OFL.txt）。
-  # 子集含 GB2312 与界面里出现的字符，真机和截图用同一套字，不依赖系统里是否装了中文。
+    # 艾丽的动作（tool/design/pack_sprites.py 生成）、各国国旗、星球的海岸线距离图
+    - assets/aili/
+    - assets/flags/
+    - assets/images/earth.webp
+    # 字体和图标的许可，在「关于」里能看到
+    - assets/fonts/GlowSans-OFL.txt
+    - assets/fonts/YHNumerals-OFL.txt
+    - assets/fonts/Phosphor-LICENSE.txt
+  shaders:
+    - shaders/planet.frag
   fonts:
-    - family: NotoSansSC
+    # 未来荧黑（SIL OFL）：中文。子集含 GB2312，界面和账户名常见的字都在里面。
+    - family: GlowSC
       fonts:
-        - asset: assets/fonts/NotoSansSC-Regular.otf
-        - asset: assets/fonts/NotoSansSC-Medium.otf
+        - asset: assets/fonts/GlowSansSC-Medium.otf
           weight: 500
-        - asset: assets/fonts/NotoSansSC-Bold.otf
+        - asset: assets/fonts/GlowSansSC-Bold.otf
+          weight: 700
+        - asset: assets/fonts/GlowSansSC-ExtraBold.otf
+          weight: 800
+    # YH Numerals：由 Mona Sans（SIL OFL）导出并改名，数字、金额、地址用。
+    - family: YHNumerals
+      fonts:
+        - asset: assets/fonts/YHNumerals-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/YHNumerals-SemiBold.ttf
           weight: 600
-        - asset: assets/fonts/NotoSansSC-Bold.otf
+        - asset: assets/fonts/YHNumerals-Bold.ttf
           weight: 700
-    # 改版的展示字体，都是 SIL OFL（许可见 assets/fonts/SmileySans-OFL.txt、Unbounded-OFL.txt）。
-    # 得意黑：大标题；按 OFL 保留字体名条款，这里用的是官方发布的原文件，没有改动。
-    - family: YhDisplay
+    # Phosphor 图标（MIT）子集，见 lib/ui/icons.dart
+    - family: YhIcons
       fonts:
-        - asset: assets/fonts/SmileySans-Oblique.otf
-    # Unbounded：价格、计时等大号数字和英文小标签。从官方可变字体导出 500、700 两个字重，只留拉丁字符。
-    - family: YhLatin
-      fonts:
-        - asset: assets/fonts/Unbounded-Medium.ttf
-          weight: 500
-        - asset: assets/fonts/Unbounded-Bold.ttf
-          weight: 700
+        - asset: assets/fonts/YhIcons.ttf

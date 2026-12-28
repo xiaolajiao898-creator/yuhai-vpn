@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+# scripts/assets.mjs 从 App 生成
+public/assets/aili/
+public/assets/earth.webp
+public/assets/flags/
+public/assets/planet.glsl
+public/register/register.js

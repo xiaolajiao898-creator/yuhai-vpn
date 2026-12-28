@@ -1,150 +1,104 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart' show LicenseEntryWithLineBreaks, LicenseRegistry;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../app/providers.dart';
-import '../../connection/presentation/connection_controller.dart';
-import '../../../app/theme/tokens.dart';
-import '../../../core/network/api_client.dart';
-import '../../../core/widgets/brand.dart';
-import '../data/app_info_api.dart';
-import 'settings_widgets.dart';
 
-class AboutPage extends ConsumerStatefulWidget {
-  const AboutPage({super.key});
-  @override
-  ConsumerState<AboutPage> createState() => _AboutPageState();
+import '../../../app/providers.dart';
+import '../../../core/safe_link.dart';
+import '../../../ui/material.dart' show showLicensePage;
+import '../../../ui/ui.dart';
+import '../../connection/presentation/connection_controller.dart';
+import '../../update/update_flow.dart';
+
+/// 随包的字体和图标许可，启动时登记，在「开源许可」里能看到。
+void registerBundledLicenses() {
+  LicenseRegistry.addLicense(() async* {
+    for (final (name, path) in const [
+      ('Glow Sans SC', 'assets/fonts/GlowSans-OFL.txt'),
+      ('YH Numerals (Mona Sans)', 'assets/fonts/YHNumerals-OFL.txt'),
+      ('Phosphor Icons', 'assets/fonts/Phosphor-LICENSE.txt'),
+      ('circle-flags', 'assets/flags/LICENSE.txt'),
+      ('艾丽的 3D 模型和动作数据', 'assets/aili/NOTICE.txt'),
+    ]) {
+      yield LicenseEntryWithLineBreaks(
+          [name], await rootBundle.loadString(path));
+    }
+  });
 }
 
-class _AboutPageState extends ConsumerState<AboutPage> {
-  bool _checking = false;
-  String? _message;
-  AppRelease? _release;
-  Future<void> _check() async {
-    if (_checking) return;
-    setState(() {
-      _checking = true;
-      _message = null;
-      _release = null;
-    });
-    try {
-      final release = await ref.read(appInfoApiProvider).latest();
-      if (!mounted) return;
-      final current = buildNumberOf(ref.read(appVersionProvider));
-      setState(() {
-        _release = release;
-        _message = release.code > current
-            ? '发现新版本 ${release.name}${release.forceUpdate ? ' · 请升级后使用' : ''}'
-            : '当前已是最新版本';
-      });
-    } on ApiException catch (error) {
-      if (mounted) {
-        setState(() => _message =
-            error.code == 40401 ? '尚未发布正式版本，暂时没有可用的安装包。' : '暂时无法检查更新，请稍后重试。');
-      }
-    } on FormatException catch (error) {
-      if (mounted) {
-        setState(() => _message =
-            error.message.isEmpty ? '暂时无法检查更新，请稍后重试。' : error.message);
-      }
-    } catch (_) {
-      if (mounted) setState(() => _message = '暂时无法检查更新，请稍后重试。');
-    } finally {
-      if (mounted) setState(() => _checking = false);
-    }
-  }
+class AboutPage extends ConsumerWidget {
+  const AboutPage({super.key});
 
-  Future<void> _copy(String value) async {
+  Future<void> _copy(BuildContext context, String url) async {
     try {
-      await Clipboard.setData(ClipboardData(text: value));
-      if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(const SnackBar(content: Text('链接已复制')));
+      await Clipboard.setData(ClipboardData(text: url));
+      if (context.mounted) {
+        showToast(context, '链接复制好了，用浏览器打开', tone: ToastTone.good);
       }
     } catch (_) {
-      if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(const SnackBar(content: Text('复制失败，请长按链接复制')));
+      if (context.mounted) {
+        showToast(context, '没有复制成功', tone: ToastTone.bad);
       }
     }
   }
 
   @override
-  Widget build(BuildContext context) {
-    const official = String.fromEnvironment('YH_OFFICIAL_URL');
-    const privacy = String.fromEnvironment('YH_PRIVACY_URL');
-    const terms = String.fromEnvironment('YH_TERMS_URL');
+  Widget build(BuildContext context, WidgetRef ref) {
+    final skin = context.skin;
+    final version = ref.watch(appVersionProvider);
     final links = [
-      ('官方网站', safeReleaseLink(official)),
-      ('隐私政策', safeReleaseLink(privacy)),
-      ('服务条款', safeReleaseLink(terms))
+      (YhIcons.globe, '官方网站',
+          safeLink(const String.fromEnvironment('YH_OFFICIAL_URL'))),
+      (YhIcons.shield, '隐私政策',
+          safeLink(const String.fromEnvironment('YH_PRIVACY_URL'))),
+      (YhIcons.fileText, '服务条款',
+          safeLink(const String.fromEnvironment('YH_TERMS_URL'))),
     ];
-    return Scaffold(
-      appBar: AppBar(title: const Text('关于宇海VPN')),
-      body: ListView(padding: const EdgeInsets.all(YhSpace.page), children: [
-        const SizedBox(height: 16),
-        const Center(child: BrandMark(size: 88)),
+    return YhPage(
+      title: '关于',
+      children: [
         const SizedBox(height: 18),
-        Text('宇海VPN', textAlign: TextAlign.center, style: YhType.display(40)),
-        const SizedBox(height: 8),
-        const Text('为宇海社区而生的VPN，您的安全宇海守护！',
+        const Center(child: BrandMark(size: 84)),
+        const SizedBox(height: 16),
+        Text('宇海VPN',
             textAlign: TextAlign.center,
-            style: TextStyle(color: YhColors.haze)),
-        const SizedBox(height: 28),
-        SettingsPanel(
-            child: Padding(
-                padding: const EdgeInsets.all(20),
-                child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text('当前版本',
-                          style: TextStyle(color: YhColors.haze)),
-                      const SizedBox(height: 6),
-                      Text(ref.watch(appVersionProvider),
-                          style: YhType.latin(24, weight: FontWeight.w700)),
-                      // 只有演示模式才说明是模拟连接；正式安装包不再显示「尚未发布正式安装包」。
-                      if (ref.watch(vpnDemoModeProvider)) ...[
-                        const SizedBox(height: 12),
-                        const Text('演示模式 · 连接为模拟，不会建立真实 VPN 连接。',
-                            style: TextStyle(color: YhColors.starlight)),
-                      ],
-                      const SizedBox(height: 16),
-                      OutlinedButton.icon(
-                          onPressed: _checking ? null : _check,
-                          icon: const Icon(Icons.refresh),
-                          label: Text(_checking ? '正在检查…' : '检查更新')),
-                      if (_message != null)
-                        Padding(
-                            padding: const EdgeInsets.only(top: 12),
-                            child: Text(_message!)),
-                      if (_release?.notes.isNotEmpty ?? false)
-                        Padding(
-                            padding: const EdgeInsets.only(top: 8),
-                            child: Text(_release!.notes)),
-                      if (_release?.downloadUrl != null) ...[
-                        const SizedBox(height: 12),
-                        SelectableText(_release!.downloadUrl!),
-                        TextButton.icon(
-                            onPressed: () => _copy(_release!.downloadUrl!),
-                            icon: const Icon(Icons.copy),
-                            label: const Text('复制官方安装链接')),
-                      ],
-                    ]))),
-        const SizedBox(height: 20),
-        SettingsPanel(
-            child: Column(children: [
-          for (final link in links)
-            SettingsRow(
-                icon: link.$1 == '官方网站'
-                    ? Icons.language
-                    : Icons.description_outlined,
-                title: link.$1,
-                subtitle: link.$2 == null ? '正式发布前提供' : '点按复制 · ${link.$2}',
-                onTap: link.$2 == null ? null : () => _copy(link.$2!)),
-        ])),
-        const SizedBox(height: 20),
-        const Text('请保管好账户密钥。当前页面不会要求你提交账户密钥或钱包私钥。',
-            style: TextStyle(color: YhColors.haze)),
-      ]),
+            style: YhType.h1.copyWith(fontSize: 28, color: skin.ink)),
+        const SizedBox(height: 6),
+        Text('为宇海社区而生的VPN，\n您的安全宇海守护！',
+            textAlign: TextAlign.center,
+            style: YhType.body.copyWith(height: 1.6, color: skin.ink2)),
+        const SizedBox(height: 26),
+        YhList(children: [
+          YhRow(
+              icon: YhIcons.downloadSimple,
+              title: '检查更新',
+              strong: false,
+              value: version,
+              onTap: () => checkForUpdate(context,
+                  engine: ref.read(vpnEngineProvider), manual: true)),
+          for (final (icon, title, url) in links)
+            if (url != null)
+              YhRow(
+                  icon: icon,
+                  title: title,
+                  strong: false,
+                  onTap: () => _copy(context, url),
+                  trailing: Icon(YhIcons.copy, size: 18, color: skin.ink3)),
+          YhRow(
+              icon: YhIcons.info,
+              title: '开源许可',
+              strong: false,
+              onTap: () => showLicensePage(
+                  context: context,
+                  applicationName: '宇海VPN',
+                  applicationVersion: version)),
+        ]),
+        if (ref.watch(vpnDemoModeProvider))
+          Padding(
+            padding: const EdgeInsets.fromLTRB(4, 14, 4, 0),
+            child: Text('这是演示版本，连接是模拟的。',
+                style: YhType.note.copyWith(color: skin.amber)),
+          ),
+      ],
     );
   }
 }

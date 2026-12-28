@@ -3,7 +3,7 @@ name: windows-client
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, 'test/**']
   workflow_dispatch:
 
 permissions:
@@ -35,7 +35,7 @@ jobs:
 
       - uses: actions/setup-go@v5
         with:
-          go-version: '1.27.2'
+          go-version: '1.27.5'
           cache: false
 
       - name: Build pinned Xray-core v26.9.9
@@ -161,8 +161,12 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $PSNativeCommandUseErrorActionPreference = $true
           choco install innosetup --no-progress -y
-          $iscc = 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe'
-          if (-not (Test-Path $iscc)) { throw "ISCC not found at $iscc" }
+          # 新版 Inno Setup 会换安装目录（6 装在 x86 下，7 是 64 位），挨个找。
+          $iscc = foreach ($root in @(${env:ProgramFiles(x86)}, $env:ProgramFiles)) {
+            foreach ($major in @(6, 7)) { Join-Path $root "Inno Setup $major\ISCC.exe" }
+          }
+          $iscc = $iscc | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $iscc) { throw 'ISCC.exe not found after installing Inno Setup' }
           # yuhai.iss 逐个收录这三个运行库；脚本从构建机的 VS Redist 复制并校验微软签名。
           & 'apps/mobile/windows/packaging/bundle-vcruntime.ps1'
           $build = $env:YH_CLIENT_BUILD
@@ -181,3 +185,78 @@ jobs:
           name: yuhai-icon-preview
           path: apps/mobile/windows/packaging/icon-preview.png
           if-no-files-found: error
+
+      # 自动测试用的演示版：同一套界面和隧道引擎，账户是示例数据，不连线上。只有这一个文件和正式版不同。
+      - name: Build the demo snapshot and the lab config tool
+        working-directory: apps/mobile
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          flutter build windows --release -t lib/preview_main.dart --build-name=1.1.0 --build-number=$env:YH_CLIENT_BUILD
+          New-Item -ItemType Directory -Force -Path ../../lab-tools | Out-Null
+          Copy-Item build/windows/x64/runner/Release/data/app.so ../../lab-tools/app.so
+          Push-Location ../../server
+          $env:CGO_ENABLED = '0'
+          go build -trimpath -o ../lab-tools/egresscheck.exe ./cmd/egresscheck
+          Pop-Location
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lab-windows-tools
+          path: lab-tools
+          if-no-files-found: error
+          retention-days: 7
+
+  lab:
+    name: Install, connect, upgrade, uninstall
+    needs: package
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      PYTHONUTF8: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: in
+          pattern: "{YuhaiVPN-Windows-candidate-x64,lab-windows-tools}"
+          merge-multiple: true
+
+      - name: Run the installer and the app
+        run: |
+          python -m pip install --quiet --disable-pip-version-check pillow
+          python apps/mobile/ci/windows.py --setup in/YuhaiVPN-Windows-candidate-x64.exe --lab in/app.so --egresscheck in/egresscheck.exe --out lab-out/windows
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lab-windows-result
+          path: lab-out
+          retention-days: 14
+
+  results:
+    if: ${{ always() && startsWith(github.ref, 'refs/heads/test/') }}
+    needs: [package, lab]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          path: results
+          pattern: "lab-windows-result"
+          merge-multiple: true
+      - name: Publish screenshots and logs to the results branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -m venv /tmp/v && /tmp/v/bin/pip install -q pillow
+          /tmp/v/bin/python .github/scripts/publish-results.py results "results/${GITHUB_REF_NAME#test/}-windows"

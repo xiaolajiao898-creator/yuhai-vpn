@@ -4,6 +4,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../core/network/api_client.dart';
+import '../../../core/platform/device_label.dart';
 import '../../../core/platform/platform_name.dart';
 import '../../../core/security/device_key.dart';
 import '../../../core/storage/session_store.dart';
@@ -33,8 +34,8 @@ class AuthApi {
       'device_uid': uid,
       'device_pubkey': await deviceKey.publicKeySpkiBase64(),
       'platform': devicePlatformName(),
-      'model': Platform.operatingSystem, // 阶段一先用系统名；接入 device_info_plus 后替换为机型
-      'os_version': Platform.operatingSystemVersion.split(' ').first,
+      'model': await readDeviceModel(),
+      'os_version': systemVersion(Platform.operatingSystemVersion),
       'app_version': '${info.version}+${info.buildNumber}',
     };
   }

@@ -1,98 +1,146 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart' show ChangeNotifier, kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../core/platform/platform_name.dart';
+import '../features/account/presentation/account_page.dart';
+import '../features/account/presentation/devices_page.dart';
+import '../features/account/presentation/ledger_page.dart';
+import '../features/account/presentation/me_page.dart';
+import '../features/account/presentation/redeem_page.dart';
+import '../features/check/presentation/check_page.dart';
 import '../features/home/presentation/home_page.dart';
+import '../features/home/presentation/side_plan.dart';
 import '../features/invite/presentation/invite_page.dart';
 import '../features/invite/presentation/rewards_page.dart';
-import '../features/account/presentation/ledger_page.dart';
-import '../features/account/presentation/account_page.dart';
-import '../features/account/presentation/redeem_page.dart';
-import '../features/account/presentation/devices_page.dart';
-import '../features/settings/presentation/settings_page.dart';
-import '../features/settings/presentation/connection_settings_page.dart';
-import '../features/settings/presentation/about_page.dart';
-import '../features/traffic/presentation/traffic_page.dart';
+import '../features/nodes/presentation/lines_page.dart';
 import '../features/onboarding/presentation/backup_page.dart';
-import '../features/onboarding/presentation/onboarding_controller.dart';
-import '../features/onboarding/presentation/onboarding_page.dart';
-import '../features/onboarding/presentation/restore_page.dart';
-import '../features/onboarding/presentation/register_page.dart';
 import '../features/onboarding/presentation/login_page.dart';
+import '../features/onboarding/presentation/onboarding_controller.dart';
+import '../features/onboarding/presentation/register_page.dart';
 import '../features/onboarding/presentation/reset_password_page.dart';
-import '../features/nodes/presentation/nodes_page.dart';
-import '../features/plans/presentation/order_confirm_page.dart';
-import '../features/plans/presentation/plans_page.dart';
+import '../features/onboarding/presentation/restore_page.dart';
+import '../features/onboarding/presentation/welcome_page.dart';
 import '../features/payment/data/orders_api.dart';
 import '../features/payment/presentation/orders_page.dart';
 import '../features/payment/presentation/pay_page.dart';
 import '../features/payment/presentation/pay_result_page.dart';
-import '../core/widgets/brand.dart';
-import 'theme/tokens.dart';
+import '../features/plans/presentation/plans_page.dart';
+import '../features/settings/presentation/about_page.dart';
+import '../features/settings/presentation/connection_settings_page.dart';
+import '../features/traffic/presentation/usage_page.dart';
+import '../ui/ui.dart';
+import 'routes.dart';
+import 'shell.dart';
+import 'start_pages.dart';
 
-/// 路由表与方案 9.4 页面编号一一对应；页面文件在各 feature/presentation 下逐周补齐。
-abstract final class Routes {
-  static const splash = '/'; // P01
-  static const onboarding = '/onboarding'; // P02
-  static const backup = '/onboarding/backup'; // P03
-  static const restore = '/onboarding/restore'; // P04
-  static const register = '/onboarding/register'; // P02a 地址+密码注册
-  static const login = '/onboarding/login'; // P02b 地址+密码登录
-  static const resetPassword = '/onboarding/reset'; // P02c 转 TRX 找回密码
-  static const home = '/home'; // P05
-  static const nodes = '/nodes'; // P06
-  static const plans = '/plans'; // P07
-  static const orderConfirm = '/plans/confirm'; // P08
-  static const pay = '/orders/:orderNo/pay'; // P09
-  static const payResult = '/orders/:orderNo/result'; // P10
-  static const orders = '/orders'; // P11
-  static const invite = '/invite'; // P12
-  static const rewards = '/invite/rewards'; // P13
-  static const settings = '/settings'; // P14
-  static const account = '/settings/account'; // P15
-  static const redeem = '/settings/redeem';
-  static const devices = '/settings/devices'; // P16
-  static const connection = '/settings/connection'; // P17
-  static const balance = '/settings/balance'; // P18
-  static const traffic = '/settings/traffic'; // P19
-  static const about = '/settings/about'; // P20
-  static const sessionUnavailable = '/session-unavailable';
-}
+export 'routes.dart';
 
-/// Where to send the user given the current session read.
-/// A storage error is not a logout: the welcome flow would mint a new device.
-String? sessionRedirect({
-  required bool loading,
-  required bool hasError,
-  required bool loggedIn,
-  required String location,
-}) {
-  if (loading) {
-    return location == Routes.splash ? null : Routes.splash;
-  }
-  if (hasError) {
-    return location == Routes.sessionUnavailable
-        ? null
-        : Routes.sessionUnavailable;
-  }
-  final inOnboarding = location.startsWith(Routes.onboarding);
-  if (location == Routes.splash) {
-    return loggedIn ? Routes.home : Routes.onboarding;
-  }
-  if (!loggedIn && !inOnboarding) return Routes.onboarding;
-  if (loggedIn && inOnboarding && location != Routes.backup) {
-    return Routes.home;
-  }
-  return null;
-}
+/// 用电脑版界面还是手机版。预览和测试可以换。
+final desktopUiProvider = Provider<bool>((_) => !kIsWeb && isDesktop);
+
+/// 最外层的导航器。更新提示这类不属于某一页的弹窗挂在它上面。
+final rootNavigatorKeyProvider = Provider<GlobalKey<NavigatorState>>(
+    (_) => GlobalKey<NavigatorState>(debugLabel: 'root'));
+
+typedef _Build = Widget Function(GoRouterState state);
+
+String? _text(GoRouterState s) => s.extra is String ? s.extra! as String : null;
+
+/// 没登录时的页面。
+final _outside = <String, _Build>{
+  Routes.splash: (_) => const SplashPage(),
+  Routes.sessionUnavailable: (_) => const SessionUnavailablePage(),
+  Routes.welcome: (_) => const WelcomePage(),
+  Routes.register: (_) => const RegisterPage(),
+  Routes.login: (s) => LoginPage(initialAddress: _text(s)),
+  Routes.resetPassword: (s) => ResetPasswordPage(initialAddress: _text(s)),
+  Routes.restore: (_) => const RestorePage(),
+  Routes.backup: (s) => s.extra is BackupArgs
+      ? BackupPage(args: s.extra! as BackupArgs)
+      : const SplashPage(),
+};
+
+/// 三个主入口。
+final _tabs = <String, _Build>{
+  Routes.home: (_) => const HomePage(),
+  Routes.lines: (_) => const LinesPage(),
+  Routes.me: (_) => const MePage(),
+};
+
+/// 登录后的二级页面。
+final _inside = <String, _Build>{
+  Routes.check: (_) => const CheckPage(),
+  Routes.plans: (_) => const PlansPage(),
+  Routes.redeem: (_) => const RedeemPage(),
+  Routes.orders: (_) => const OrdersPage(),
+  Routes.pay: (s) => PayPage(
+      key: ValueKey(s.pathParameters['orderNo']),
+      orderNo: s.pathParameters['orderNo']!,
+      initial: s.extra is Map<String, dynamic>
+          ? s.extra! as Map<String, dynamic>
+          : null),
+  Routes.payResult: (s) => PayResultPage(
+      orderNo: s.pathParameters['orderNo']!,
+      order: s.extra is OrderView ? s.extra! as OrderView : null),
+  Routes.devices: (_) => const DevicesPage(),
+  Routes.usage: (_) => const UsagePage(),
+  Routes.ledger: (_) => const LedgerPage(),
+  Routes.invite: (_) => const InvitePage(),
+  Routes.rewards: (_) => const RewardsPage(),
+  Routes.connection: (_) => const ConnectionSettingsPage(),
+  Routes.account: (_) => const AccountPage(),
+  Routes.about: (_) => const AboutPage(),
+};
+
+/// 手机：三个入口各自保留状态，二级页面盖在上面。
+List<RouteBase> _phoneRoutes() => [
+      StatefulShellRoute.indexedStack(
+        builder: (_, __, shell) => PhoneShell(shell: shell),
+        branches: [
+          for (final e in _tabs.entries)
+            StatefulShellBranch(routes: [
+              GoRoute(path: e.key, builder: (_, s) => e.value(s)),
+            ]),
+        ],
+      ),
+      for (final e in _inside.entries)
+        GoRoute(path: e.key, builder: (_, s) => e.value(s)),
+    ];
+
+/// 电脑：左侧导航一直在，右边换页面，淡入淡出。
+List<RouteBase> _desktopRoutes() => [
+      ShellRoute(
+        builder: (_, state, child) => DesktopShell(
+            location: state.uri.path,
+            footer: const SidePlanCard(),
+            child: child),
+        routes: [
+          for (final e in {..._tabs, ..._inside}.entries)
+            GoRoute(path: e.key, pageBuilder: (_, s) => _fade(s, e.value(s))),
+        ],
+      ),
+    ];
+
+Page<void> _fade(GoRouterState state, Widget child) => CustomTransitionPage(
+      key: state.pageKey,
+      transitionDuration: const Duration(milliseconds: 160),
+      reverseTransitionDuration: const Duration(milliseconds: 120),
+      transitionsBuilder: (_, animation, __, child) => FadeTransition(
+          opacity: CurvedAnimation(parent: animation, curve: Curves.easeOut),
+          child: child),
+      child: child,
+    );
 
 final routerProvider = Provider<GoRouter>((ref) {
-  final notifier = _Notifier(ref);
-  ref.onDispose(notifier.dispose);
+  final changed = _SessionChanges(ref);
+  ref.onDispose(changed.dispose);
+  final desktop = ref.watch(desktopUiProvider);
   final router = GoRouter(
+    navigatorKey: ref.watch(rootNavigatorKeyProvider),
     initialLocation: Routes.splash,
-    // 会话变化（登录 / 退出 / 40103 清会话）时重新计算 redirect
-    refreshListenable: notifier,
+    // 登录、退出、会话失效时重新决定去哪一页。
+    refreshListenable: changed,
     redirect: (_, state) {
       final session = ref.read(sessionProvider);
       return sessionRedirect(
@@ -103,125 +151,26 @@ final routerProvider = Provider<GoRouter>((ref) {
       );
     },
     routes: [
-      GoRoute(path: Routes.splash, builder: (_, __) => const YuhaiSplash()),
-      GoRoute(
-          path: Routes.sessionUnavailable,
-          builder: (_, __) => const SessionUnavailablePage()),
-      GoRoute(
-          path: Routes.onboarding, builder: (_, __) => const OnboardingPage()),
-      GoRoute(
-          path: Routes.backup,
-          builder: (_, s) => BackupPage(args: s.extra as BackupArgs)),
-      GoRoute(path: Routes.restore, builder: (_, __) => const RestorePage()),
-      GoRoute(path: Routes.register, builder: (_, __) => const RegisterPage()),
-      GoRoute(
-          path: Routes.login,
-          builder: (_, s) => LoginPage(initialAddress: s.extra as String?)),
-      GoRoute(
-          path: Routes.resetPassword,
-          builder: (_, s) =>
-              ResetPasswordPage(initialAddress: s.extra as String?)),
-      GoRoute(path: Routes.home, builder: (_, __) => const HomePage()),
-      GoRoute(path: Routes.nodes, builder: (_, __) => const NodesPage()),
-      GoRoute(path: Routes.plans, builder: (_, __) => const PlansPage()),
-      GoRoute(
-          path: Routes.orderConfirm,
-          builder: (_, s) => OrderConfirmPage(planCode: s.extra as String)),
-      GoRoute(path: Routes.invite, builder: (_, __) => const InvitePage()),
-      GoRoute(path: Routes.rewards, builder: (_, __) => const RewardsPage()),
-      GoRoute(path: Routes.balance, builder: (_, __) => const LedgerPage()),
-      GoRoute(path: Routes.settings, builder: (_, __) => const SettingsPage()),
-      GoRoute(
-          path: Routes.connection,
-          builder: (_, __) => const ConnectionSettingsPage()),
-      GoRoute(path: Routes.traffic, builder: (_, __) => const TrafficPage()),
-      GoRoute(path: Routes.about, builder: (_, __) => const AboutPage()),
-      GoRoute(path: Routes.account, builder: (_, __) => const AccountPage()),
-      GoRoute(path: Routes.redeem, builder: (_, __) => const RedeemPage()),
-      GoRoute(path: Routes.devices, builder: (_, __) => const DevicesPage()),
-      GoRoute(path: Routes.orders, builder: (_, __) => const OrdersPage()),
-      GoRoute(
-          path: Routes.pay,
-          builder: (_, s) => PayPage(
-              orderNo: s.pathParameters['orderNo']!,
-              initial: s.extra as Map<String, dynamic>?)),
-      GoRoute(
-          path: Routes.payResult,
-          builder: (_, s) => PayResultPage(
-              orderNo: s.pathParameters['orderNo']!,
-              order: s.extra is OrderView ? s.extra as OrderView : null)),
+      for (final e in _outside.entries)
+        desktop
+            ? GoRoute(path: e.key, pageBuilder: (_, s) => _fade(s, e.value(s)))
+            : GoRoute(path: e.key, builder: (_, s) => e.value(s)),
+      ...desktop ? _desktopRoutes() : _phoneRoutes(),
     ],
-    errorBuilder: (_, state) =>
-        Scaffold(body: Center(child: Text('页面不存在：${state.uri}'))),
+    errorBuilder: (context, _) => YhPage(children: [
+      YhEmpty(
+          title: '没有这个页面',
+          body: '可能是链接过期了。',
+          action: '回首页',
+          onAction: () => context.go(Routes.home)),
+    ]),
   );
   ref.onDispose(router.dispose);
   return router;
 });
 
-/// P01 启动页：读取本地会话期间显示品牌字标，目标 1.5 秒内离开。
-class YuhaiSplash extends StatelessWidget {
-  const YuhaiSplash({super.key});
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: TideBackdrop(
-        linesTop: 0.64,
-        child: Center(
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            const BrandMark(size: 84),
-            const SizedBox(height: 22),
-            Text('宇海VPN', style: YhType.display(44)),
-            const SizedBox(height: 10),
-            Text('YUHAI VPN · 为宇海社区而生', style: YhType.eyebrow(color: YhColors.sub)),
-          ]),
-        ),
-      ),
-    );
-  }
-}
-
-class _Notifier extends ChangeNotifier {
-  _Notifier(Ref ref) {
+class _SessionChanges extends ChangeNotifier {
+  _SessionChanges(Ref ref) {
     ref.listen(sessionProvider, (_, __) => notifyListeners());
-  }
-}
-
-/// Shown when secure storage fails. Retry keeps the account; signing in again
-/// is an explicit choice and does not happen by itself.
-class SessionUnavailablePage extends ConsumerWidget {
-  const SessionUnavailablePage({super.key});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final text = Theme.of(context).textTheme;
-    return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const Spacer(),
-              Text('暂时无法读取登录状态', style: text.headlineMedium),
-              const SizedBox(height: 12),
-              Text('本机安全存储暂时出错，账户并没有在服务器上退出。请先重试。',
-                  style: text.bodyMedium),
-              const SizedBox(height: 24),
-              FilledButton(
-                onPressed: () => ref.invalidate(sessionProvider),
-                child: const Text('重试'),
-              ),
-              const SizedBox(height: 8),
-              TextButton(
-                onPressed: () =>
-                    ref.read(sessionProvider.notifier).signOut(),
-                child: const Text('仍然无法读取，重新登录'),
-              ),
-              const Spacer(),
-            ],
-          ),
-        ),
-      ),
-    );
   }
 }

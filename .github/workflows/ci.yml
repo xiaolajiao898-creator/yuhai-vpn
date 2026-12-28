@@ -71,8 +71,10 @@ jobs:
       - run: npm ci
       - run: npm audit --audit-level=moderate
       - run: npm run build
-      - name: 内联脚本和跨域接口检查
+      - name: 内联脚本、跨域接口、字体缺字检查
         run: npm run check:csp
+      - name: deploy/site-patch 必须就是这次构建出来的
+        run: node scripts/publish.mjs && test -z "$(git status --porcelain -- ../../deploy/site-patch)"
   contracts:
     runs-on: ubuntu-latest
     steps:
@@ -246,10 +248,32 @@ jobs:
           grep -q 'CN=Android Debug' /tmp/certs.txt
           bytes="$(stat -c%s "$apk")"
           echo "yuhai-candidate-x86_64-release-debugsigned bytes=$bytes"
+          # 安卓 15 起有的手机内存页是 16 KB，原生库要按 16 KB 对齐才装得进去。只列出来看，不拦。
+          mkdir -p /tmp/so && unzip -qo "$apk" 'lib/*' -d /tmp/so
+          find /tmp/so -name '*.so' | while read -r so; do
+            echo "$(basename "$so") 对齐 $(readelf -lW "$so" | awk '/LOAD/{print $NF}' | sort -u | tr '\n' ' ')"
+          done | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: yuhai-candidate-x86_64-release-debugsigned
           path: apps/mobile/build/app/outputs/flutter-apk/app-x86_64-release.apk
+      # 自动测试用的演示版：界面和隧道引擎同一套，账户是示例数据，不连线上。只给下面的模拟器用。
+      - name: 构建演示版（x86_64，自动测试用）
+        working-directory: apps/mobile
+        env:
+          YH_CANDIDATE: multiproto
+          YH_ABI: x86_64
+        run: |
+          set -euo pipefail
+          flutter build apk --profile -t lib/preview_main.dart --target-platform android-x64 \
+            --build-name=2.0.0 --build-number="$YH_CLIENT_BUILD"
+          mv build/app/outputs/flutter-apk/app-profile.apk build/app/outputs/flutter-apk/demo-x86_64.apk
+          ls -la build/app/outputs/flutter-apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yuhai-demo-x86_64
+          path: apps/mobile/build/app/outputs/flutter-apk/demo-x86_64.apk
+          retention-days: 7
       # 真机（arm64）测试包：调试证书、候选包名 com.yuhai.yuhai_vpn.candidate，和正式版并存安装、
       # 互不覆盖。正式版仍用 Mac 上的正式钥匙签名，CI 里没有也不放正式钥匙。
       - name: 构建 arm64 真机测试包（调试证书）
@@ -300,6 +324,11 @@ jobs:
           path: emulator-apk
       - name: 准备日志目录
         run: mkdir -p emulator-probe/tombstones && echo pending > emulator-probe/logcat.txt && echo pending > emulator-probe/exit-info.txt
+      - name: 打开硬件加速（不开的话模拟器慢十倍）
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
       - name: x86_64 模拟器上探测隧道和会话
         uses: reactivecircus/android-emulator-runner@v2.34.0
         env:
@@ -325,3 +354,77 @@ jobs:
         with:
           name: yuhai-emulator-x86_64-tombstones
           path: emulator-probe/tombstones/
+  # 实测台用的工具：隧道服务器（和 App 里同一个版本的 Xray）、服务端生成线路配置的那段代码。
+  lab-tools:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: "1.27.5", cache: false }
+      - name: 编译
+        run: |
+          set -euo pipefail
+          git clone -q --depth 1 --branch v26.9.9 https://github.com/XTLS/Xray-core.git "$RUNNER_TEMP/xray"
+          test "$(git -C "$RUNNER_TEMP/xray" rev-parse HEAD)" = 52a412d9e2f5c2a5142b1b4e2ab3771dacb8b120
+          mkdir lab-tools
+          export CGO_ENABLED=0
+          (cd "$RUNNER_TEMP/xray" && go build -trimpath -buildvcs=false -ldflags "-s -w" -o "$GITHUB_WORKSPACE/lab-tools/xray" ./main)
+          (cd server && go build -trimpath -o ../lab-tools/egresscheck ./cmd/egresscheck)
+          lab-tools/xray version
+      - uses: actions/upload-artifact@v4
+        with: { name: lab-tools, path: lab-tools, retention-days: 7 }
+  # 在安卓 9、13、15 上把每一页打开、把动画跑一遍、连三条真的隧道、断线再自己连回来。
+  android-lab:
+    needs: [android-x64, lab-tools]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [28, 33, 35]
+        what: [pages, tunnel]
+    env:
+      OUT: ${{ github.workspace }}/lab-out/android-${{ matrix.api }}-${{ matrix.what }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: actions/download-artifact@v4
+        with: { path: in, pattern: "{yuhai-demo-x86_64,yuhai-candidate-x86_64-release-debugsigned,lab-tools}", merge-multiple: true }
+      - name: 打开硬件加速（不开的话模拟器慢十倍）
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: 安卓模拟器
+        uses: reactivecircus/android-emulator-runner@v2.34.0
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          ram-size: 4096M
+          heap-size: 512M
+          cores: "3"
+          emulator-boot-timeout: 900
+          # 关掉系统动画会让 App 以为用户要「减少动画」，艾丽就不动了。
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none
+          script: bash apps/mobile/ci/android.sh "${{ matrix.what }}" "$OUT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "lab-android-${{ matrix.api }}-${{ matrix.what }}", path: lab-out, retention-days: 14 }
+  results:
+    if: ${{ always() && startsWith(github.ref, 'refs/heads/test/') }}
+    needs: [server, admin-web, website, contracts, mobile, android-x64, android-x64-emulator, lab-tools, android-lab]
+    runs-on: ubuntu-24.04
+    permissions: { contents: write, actions: read }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { path: results, pattern: "lab-android-*", merge-multiple: true }
+      - name: 截图和日志放到结果分支
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          python3 -m venv /tmp/v && /tmp/v/bin/pip install -q pillow
+          /tmp/v/bin/python .github/scripts/publish-results.py results "results/${GITHUB_REF_NAME#test/}-android"

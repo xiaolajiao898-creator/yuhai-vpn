@@ -1,22 +1,20 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/widgets/brand.dart';
-import '../../../app/router.dart';
-import '../../../app/theme/tokens.dart';
+import '../../../app/routes.dart';
 import '../../../core/log/client_log.dart';
 import '../../../core/network/api_client.dart';
+import '../../../ui/ui.dart';
+import 'address_field.dart';
 import 'auth_failure.dart';
-import 'auth_layout.dart';
-import 'brand_scenes.dart';
+import 'auth_frame.dart';
 import 'credential_rules.dart';
 import 'onboarding_controller.dart';
 
-/// 注册：账号 = 自己钱包的 USDT（TRC20）地址，密码自己设置。
+/// 注册：账号是自己钱包的 USDT（TRC20）地址，密码自己设。
 class RegisterPage extends ConsumerStatefulWidget {
   const RegisterPage({super.key});
   @override
@@ -27,40 +25,51 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
   final _address = TextEditingController();
   final _password = TextEditingController();
   final _again = TextEditingController();
-  bool _busy = false;
-  bool _taken = false;
-  String? _addressError;
-  String? _passwordError;
-  String? _error;
+  final _passwordNode = FocusNode(), _againNode = FocusNode();
+  var _busy = false, _taken = false;
+  String? _addressError, _passwordError, _againError, _error;
+
+  @override
+  void dispose() {
+    _address.dispose();
+    _password.dispose();
+    _again.dispose();
+    _passwordNode.dispose();
+    _againNode.dispose();
+    super.dispose();
+  }
 
   Future<void> _submit() async {
+    if (_busy) return;
     final a = addressProblem(_address.text);
-    final p = passwordProblem(_password.text, _again.text);
+    final p = passwordRuleProblem(_password.text);
+    final both = passwordProblem(_password.text, _again.text);
     setState(() {
       _addressError = a;
       _passwordError = p;
+      _againError = p == null ? both : null;
       _error = null;
       _taken = false;
     });
-    if (a != null || p != null) return;
+    if (a != null || both != null) return;
+    FocusManager.instance.primaryFocus?.unfocus();
     setState(() => _busy = true);
     try {
       final invite = await ref.read(inviteHintProvider.future);
       await ref.read(sessionProvider.notifier).registerWithAddress(
           _address.text.trim(), _password.text,
           invite: invite);
+      TextInput.finishAutofillContext();
       if (mounted) context.go(Routes.home);
     } on ApiException catch (e) {
       if (!mounted) return;
       setState(() {
-        if (e.code == 40909) {
-          _taken = true;
-          _error = '这个地址已经注册过了，请直接登录。';
-        } else if (e.code == 42901) {
-          _error = '操作太频繁，请稍后再试';
-        } else {
-          _error = e.message;
-        }
+        _taken = e.code == 40909;
+        _error = switch (e.code) {
+          40909 => '这个地址已经注册过了，直接登录就行。',
+          42901 => '试得太快了，请过一会儿再来。',
+          _ => e.message,
+        };
       });
     } catch (error, stack) {
       unawaited(ClientLog.exception('register', error, stack));
@@ -70,124 +79,70 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
     }
   }
 
-  Future<void> _paste() async {
-    final data = await Clipboard.getData(Clipboard.kTextPlain);
-    final t = data?.text?.trim();
-    if (t != null && t.isNotEmpty) _address.text = t;
-  }
+  void _login() => context.pushReplacement(Routes.login,
+      extra: _taken ? _address.text.trim() : null);
 
   @override
-  void dispose() {
-    _address.dispose();
-    _password.dispose();
-    _again.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
-    return Scaffold(
-      appBar:
-          AppBar(title: const Text('注册'), backgroundColor: Colors.transparent),
-      body: AuthLayout(
-        // 电脑默认窗口里放不下整页表单。按钮固定在底部，表单在上面滚动，按钮一直看得见。
-        footer: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (_error != null) ...[
-              Text(_error!, style: const TextStyle(color: YhColors.coral)),
-              const SizedBox(height: YhSpace.unit),
-            ],
-            FilledButton(
-              onPressed: _busy ? null : _submit,
-              child: _busy
-                  ? const SizedBox(
-                      width: 20,
-                      height: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2))
-                  : const Text('注册并登录'),
+  Widget build(BuildContext context) => AuthFrame(
+        footer: Column(mainAxisSize: MainAxisSize.min, children: [
+          AuthError(_error),
+          YhButton(_taken ? '去登录' : '注册并登录',
+              busy: _busy, onTap: _taken ? _login : _submit),
+          AuthSwitch('已经有账户？', '去登录', onTap: _busy ? null : _login),
+        ]),
+        children: [
+          const YhHeadline('创建账户', note: '你的 USDT 地址就是账号，注册时不用转账。'),
+          AutofillGroup(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                AddressField(
+                  controller: _address,
+                  enabled: !_busy,
+                  error: _addressError,
+                  helper: '在 TronLink 或 imToken 里复制。不要填交易所的充值地址，忘记密码时要用它证明是你。',
+                  onChanged: () => setState(() {
+                    _addressError = null;
+                    _taken = false;
+                  }),
+                  onSubmitted: _passwordNode.requestFocus,
+                ),
+                const SizedBox(height: 20),
+                YhField(
+                  label: '设置密码',
+                  controller: _password,
+                  focusNode: _passwordNode,
+                  hint: '至少 8 位，包含字母和数字',
+                  error: _passwordError,
+                  enabled: !_busy,
+                  password: true,
+                  ok: passwordRuleProblem(_password.text) == null,
+                  maxLength: 128,
+                  action: TextInputAction.next,
+                  autofill: const [AutofillHints.newPassword],
+                  onChanged: (_) => setState(() => _passwordError = null),
+                  onSubmitted: (_) => _againNode.requestFocus(),
+                ),
+                const SizedBox(height: 20),
+                YhField(
+                  label: '再输一次',
+                  controller: _again,
+                  focusNode: _againNode,
+                  hint: '和上面一样',
+                  error: _againError,
+                  enabled: !_busy,
+                  password: true,
+                  ok: _again.text.isNotEmpty &&
+                      passwordProblem(_password.text, _again.text) == null,
+                  maxLength: 128,
+                  action: TextInputAction.done,
+                  autofill: const [AutofillHints.newPassword],
+                  onChanged: (_) => setState(() => _againError = null),
+                  onSubmitted: (_) => _submit(),
+                ),
+              ],
             ),
-            const SizedBox(height: YhSpace.unit),
-            TextButton(
-              onPressed: _busy
-                  ? null
-                  : () => context.pushReplacement(Routes.login,
-                      extra: _taken ? _address.text.trim() : null),
-              child: const Text('已有账户？去登录'),
-            ),
-          ],
-        ),
-        child: AutofillGroup(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const Eyebrow('SIGN UP · 注册'),
-              const SizedBox(height: 12),
-              Text('创建账户', style: text.headlineMedium?.copyWith(fontSize: 38)),
-              const SizedBox(height: YhSpace.unit),
-              Text('账号就是你的 USDT 地址，密码自己设置。注册后可领 24 小时免费试用。',
-                  style: text.bodyMedium?.copyWith(color: YhColors.haze)),
-              const SizedBox(height: YhSpace.page),
-              const BrandSceneArt(scene: BrandScene.wallet, compact: true),
-              const SizedBox(height: 8),
-              Text(
-                  '打开 TronLink 或 imToken，在资产页找到 USDT（TRC20），点复制，再回到这里粘贴。不要用交易所的充值地址。',
-                  style: text.labelSmall),
-              const SizedBox(height: YhSpace.page),
-              TextField(
-                controller: _address,
-                autocorrect: false,
-                enableSuggestions: false,
-                style: const TextStyle(
-                    fontFamily: YhFont.numeric, letterSpacing: 0.4),
-                autofillHints: const [AutofillHints.username],
-                decoration: InputDecoration(
-                  labelText: 'USDT 地址（TRC20）',
-                  hintText: 'T 开头，共 34 位',
-                  errorText: _addressError,
-                  suffixIcon: IconButton(
-                      tooltip: '粘贴',
-                      onPressed: _paste,
-                      icon: const Icon(Icons.content_paste)),
-                ),
-              ),
-              const SizedBox(height: YhSpace.unit * 2),
-              TextField(
-                controller: _password,
-                obscureText: true,
-                autofillHints: const [AutofillHints.newPassword],
-                decoration: const InputDecoration(
-                    labelText: '设置密码', helperText: '至少 8 位，包含字母和数字'),
-              ),
-              const SizedBox(height: YhSpace.unit * 2),
-              TextField(
-                controller: _again,
-                obscureText: true,
-                autofillHints: const [AutofillHints.newPassword],
-                decoration: InputDecoration(
-                    labelText: '再输一次密码', errorText: _passwordError),
-                onSubmitted: (_) => _submit(),
-              ),
-              const SizedBox(height: YhSpace.page),
-              Container(
-                padding: const EdgeInsets.all(YhSpace.unit * 1.5),
-                decoration: BoxDecoration(
-                  color: YhColors.reef.withValues(alpha: 0.6),
-                  borderRadius: BorderRadius.circular(YhRadius.listSelected),
-                ),
-                child: Text(
-                  '请填写你自己钱包（如 TronLink、imToken）的地址，不要填交易所的充值地址。'
-                  '忘记密码时，需要从这个地址转一笔很小的 TRX 来证明是你本人。',
-                  style: text.labelSmall
-                      ?.copyWith(color: YhColors.starlight, height: 1.6),
-                ),
-              ),
-            ],
           ),
-        ),
-      ),
-    );
-  }
+        ],
+      );
 }

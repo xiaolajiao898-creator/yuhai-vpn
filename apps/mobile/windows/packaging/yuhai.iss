@@ -72,6 +72,17 @@ Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: de
 ; shellexec 走 ShellExecute，由系统处理提权。postinstall 保证装完、用户在完成页勾选后才启动，
 ; 不会在许可证页或复制文件时启动。没有 [Code] 里的 Exec/ExecAsOriginalUser。
 Filename: "{app}\{#MyAppExeName}"; Description: "启动{#MyAppName}"; Flags: shellexec nowait postinstall skipifsilent
+; 在 App 里点「升级」走的是静默安装（/SILENT），没有完成页。装完要自己把新版本打开，
+; 不然用户看到的是 App 突然没了。这时沿用安装程序的管理员权限，不会再弹一次确认。
+Filename: "{app}\{#MyAppExeName}"; Flags: shellexec nowait skipifnotsilent
+
+[UninstallRun]
+; App 可能正开着，也可能收在右下角。先请它断开、恢复网络、退出，不然正在用的文件删不掉。
+Filename: "{app}\{#MyAppExeName}"; Parameters: "--quit"; Flags: runhidden; RunOnceId: "AskToQuit"
+; 没有回应就直接结束。xray.exe 和断网保护的规则会跟着它一起消失。
+Filename: "{sys}\taskkill.exe"; Parameters: "/F /T /IM {#MyAppExeName}"; Flags: runhidden; RunOnceId: "StopApp"
+; 电脑上装了 WireGuard 官方组件时，隧道是一个单独的系统服务，不会跟着 App 走，要单独收掉。
+Filename: "{commonpf64}\WireGuard\wireguard.exe"; Parameters: "/uninstalltunnelservice yuhai"; Flags: runhidden skipifdoesntexist; RunOnceId: "DropTunnel"
 
 [UninstallDelete]
 Type: filesandordirs; Name: "{commonappdata}\YuhaiVPN"

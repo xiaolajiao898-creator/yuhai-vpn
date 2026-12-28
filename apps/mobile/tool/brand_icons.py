@@ -9,19 +9,16 @@
 只覆盖下面列出的图片文件，不改代码和配置。
 """
 import io
-import math
 import os
 import shutil
 import subprocess
 import sys
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 
 LIME = '#bbef68'
 INK = '#14201c'
-CREAM = '#f5f0e6'
-LIME_DEEP = '#8dbf3f'
-# 64×64 坐标系里的三道波浪，和 lib/core/widgets/brand.dart 的 paintBrandWaves 一致。
+# 64×64 坐标系里的三道波浪，和 lib/ui/kit/bits.dart 的 BrandMark 一致。
 WAVES = 'M13 22q9-8 19 0t19 0M13 32q9-8 19 0t19 0M13 42q9-8 19 0t19 0'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = os.path.dirname(os.path.dirname(ROOT))
@@ -37,8 +34,8 @@ def waves(stroke=4.0, color=INK, transform=''):
             f'stroke-linejoin="round"><path d="{WAVES}"/></g>')
 
 
-def tile(stroke=4.0):
-    return svg(f'<rect width="64" height="64" rx="16" fill="{LIME}"/>' + waves(stroke))
+def tile(stroke=4.0, fill=LIME, color=INK):
+    return svg(f'<rect width="64" height="64" rx="16" fill="{fill}"/>' + waves(stroke, color))
 
 
 def round_tile():
@@ -85,6 +82,12 @@ def windows():
     path = os.path.join(ROOT, 'windows/runner/resources/app_icon.ico')
     frames[-1].save(path, format='ICO', sizes=[(s, s) for s in sizes], append_images=frames[:-1])
     print('wrote windows/runner/resources/app_icon.ico', sizes)
+    # 右下角图标没连着时用灰的。
+    off = [16, 20, 24, 32, 40, 48]
+    grey = [render(tile(small_stroke(s), '#8da2af', '#ffffff'), s) for s in off]
+    grey[-1].save(os.path.join(ROOT, 'windows/runner/resources/tray_off.ico'), format='ICO',
+                  sizes=[(s, s) for s in off], append_images=grey[:-1])
+    print('wrote windows/runner/resources/tray_off.ico', off)
     preview = Image.new('RGBA', (1100, 520), INK)
     x = 40
     draw = ImageDraw.Draw(preview)
@@ -115,9 +118,9 @@ def web():
         rel = f'{site}/apple-touch-icon.png'
         render(touch_tile(), 180).convert('RGB').save(os.path.join(REPO, rel), optimize=True)
         print('wrote', rel, (180, 180))
-    rel = 'deploy/site-patch/favicon-32x32.png'
-    render(tile(small_stroke(32)), 32).save(os.path.join(REPO, rel), optimize=True)
-    print('wrote', rel, (32, 32))
+        rel = f'{site}/favicon-32x32.png'
+        render(tile(small_stroke(32)), 32).save(os.path.join(REPO, rel), optimize=True)
+        print('wrote', rel, (32, 32))
     # favicon.svg 用 apps/website 里那份（和 yhcc.io/favicon.svg 一字不差），原样复制。
     shutil.copyfile(os.path.join(REPO, 'apps/website/public/favicon.svg'),
                     os.path.join(REPO, 'deploy/site-patch/favicon.svg'))
@@ -128,41 +131,14 @@ def admin():
     favicon_ico('apps/admin-web/public/favicon.ico')
 
 
-def font(size):
-    for candidate in [os.path.join(ROOT, 'assets/fonts/SmileySans-Oblique.otf'),
-                      os.path.join(ROOT, 'assets/fonts/NotoSansSC-Bold.otf')]:
-        if os.path.exists(candidate):
-            return ImageFont.truetype(candidate, size)
-    return ImageFont.load_default()
-
-
 def wizard():
-    """Inno Setup 向导左侧大图（164×314 及 2 倍）和右上角小图（55×55 及 2 倍），24 位 BMP。"""
+    """Inno Setup 向导左侧大图（164×314 及 2 倍）和右上角小图（55×55 及 2 倍），24 位 BMP。
+    大图是 App 里同一片天空和星球，用 tool/design/wizard_art.dart 截出来的。"""
+    art = Image.open(os.path.join(ROOT, 'tool/design/wizard_art.png')).convert('RGB')
     for scale in (1, 2):
-        w, h = 164 * scale, 314 * scale
-        img = Image.new('RGBA', (w, h), CREAM)
-        layer = Image.new('RGBA', (w, h), (0, 0, 0, 0))
-        d = ImageDraw.Draw(layer)
-        # 底部三条潮汐线（和 App 里 TideBackdrop 一样的青柠暗面色）。
-        for i, y in enumerate((0.80, 0.86, 0.92)):
-            pts = []
-            for px in range(-10 * scale, w + 10 * scale, 2):
-                pts.append((px, y * h + math.sin((px / w) * 2 * math.pi + i * 0.9) * 6 * scale))
-            d.line(pts, fill=LIME_DEEP + 'aa', width=max(1, scale + 1))
-        img.alpha_composite(layer)
-        mark = render(tile(), 72 * scale)
-        img.alpha_composite(mark, ((w - mark.width) // 2, 70 * scale))
-        draw = ImageDraw.Draw(img)
-        title = '宇海VPN'
-        f = font(30 * scale)
-        tw = draw.textlength(title, font=f)
-        draw.text(((w - tw) / 2, 160 * scale), title, font=f, fill=INK)
-        sub = font(11 * scale) if scale == 1 else font(22)
-        line = '您的安全 宇海守护'
-        sw = draw.textlength(line, font=sub)
-        draw.text(((w - sw) / 2, 204 * scale), line, font=sub, fill='#3f6b10')
         rel = f'windows/packaging/wizard-image{"" if scale == 1 else "@2x"}.bmp'
-        img.convert('RGB').save(os.path.join(ROOT, rel), format='BMP')
+        img = art.resize((164 * scale, 314 * scale), Image.LANCZOS)
+        img.save(os.path.join(ROOT, rel), format='BMP')
         print('wrote', rel, img.size)
         small = Image.new('RGBA', (55 * scale, 55 * scale), '#ffffff')
         small_mark = render(tile(small_stroke(55 * scale)), 47 * scale)

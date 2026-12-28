@@ -7,6 +7,7 @@ import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
 import android.net.NetworkRequest
+import android.net.Uri
 import android.net.VpnService
 import android.provider.Settings
 import android.os.Build
@@ -52,6 +53,7 @@ import javax.crypto.spec.GCMParameterSpec
 class WireGuardChannel private constructor(private val appContext: Context) : MethodChannel.MethodCallHandler, EventChannel.StreamHandler {
     companion object {
         const val PERMISSION_REQUEST = 23071
+        private val TELEGRAM_USER = Regex("^[A-Za-z][A-Za-z0-9_]{4,31}$")
         @Volatile private var shared: WireGuardChannel? = null
 
         /** 取得进程内唯一的通道并绑定到当前 Activity（主线程调用）。 */
@@ -268,8 +270,25 @@ class WireGuardChannel private constructor(private val appContext: Context) : Me
                     result.success(false)
                 }
             }
+            // 客服入口。只收用户名、自己拼地址，不接受任意链接，免得被拿来打开别的东西。
+            "openTelegram" -> {
+                val user = call.argument<String>("user") ?: ""
+                result.success(TELEGRAM_USER.matches(user) &&
+                    (view("tg://resolve?domain=$user") || view("https://t.me/$user")))
+            }
             else -> result.notImplemented()
         }
+    }
+    /** 交给能打开这个地址的 App；一个都没有时返回 false。 */
+    private fun view(address: String): Boolean = try {
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(address))
+        val host = activity
+        if (host != null) host.startActivity(intent)
+        else appContext.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        true
+    } catch (t: Throwable) {
+        NativeFailures.rethrowIfFatal(t)
+        false
     }
     fun onActivityResult(requestCode: Int, resultCode: Int): Boolean {
         if (requestCode != PERMISSION_REQUEST) return false

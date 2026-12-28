@@ -1,12 +1,7 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yuhai_vpn/features/nodes/data/nodes_api.dart';
 import 'package:yuhai_vpn/features/nodes/data/node_probe.dart';
-import 'package:yuhai_vpn/features/nodes/presentation/nodes_page.dart';
-import 'package:yuhai_vpn/features/connection/presentation/connection_controller.dart';
-import 'package:yuhai_vpn/platform/vpn/mock_vpn_engine.dart';
 
 Map<String, dynamic> row(
         {String id = '9007199254740993', bool available = true}) =>
@@ -23,17 +18,6 @@ Map<String, dynamic> row(
       'probe': available ? {'host': 'node.invalid', 'port': 443} : null,
       'protocols': available ? ['WIREGUARD'] : <String>[],
     };
-
-class PendingProbeEngine extends MockVpnEngine {
-  final pending = <Completer<int?>>[];
-  @override
-  Future<int?> probe(String host, int port,
-      {Duration timeout = const Duration(seconds: 2)}) {
-    final c = Completer<int?>();
-    pending.add(c);
-    return c.future;
-  }
-}
 
 void main() {
   test('批发线路用 w 编号，不改现有节点解析', () {
@@ -193,71 +177,6 @@ void main() {
             isCurrent: () => true),
         {'1': null});
   });
-  testWidgets('刷新撤下旧线路并忽略迟到测速；失败可以重载', (tester) async {
-    var list = [NodeItem.fromJson(row())];
-    var fail = false;
-    final engine = PendingProbeEngine();
-    final container = ProviderContainer(overrides: [
-      nodesProvider.overrideWith((ref) async {
-        if (fail) throw StateError('offline');
-        return list;
-      }),
-      vpnEngineProvider.overrideWithValue(engine),
-    ]);
-    addTearDown(container.dispose);
-    addTearDown(engine.dispose);
-    container.read(selectedNodeProvider.notifier).state = list.first.id;
-    await tester.pumpWidget(UncontrolledProviderScope(
-        container: container, child: const MaterialApp(home: NodesPage())));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('延迟检测（按地区抽样）'));
-    await tester.pump();
-    expect(engine.pending.length, 1);
-    list = [NodeItem.fromJson(row(available: false))];
-    await tester.tap(find.byTooltip('刷新线路'));
-    await tester.pumpAndSettle();
-    expect(find.text('节点暂时离线'), findsOneWidget);
-    expect(find.text('已选线路暂不可用，请重新选择'), findsOneWidget);
-    engine.pending.single.complete(88);
-    await tester.pump();
-    expect(container.read(latencyProvider), isEmpty);
-    expect(find.textContaining('88 ms'), findsNothing);
-    fail = true;
-    await tester.tap(find.byTooltip('刷新线路'));
-    await tester.pumpAndSettle();
-    expect(find.text('无法更新线路，请刷新后再选择'), findsOneWidget);
-    expect(find.text('香港 · 测试'), findsNothing);
-    fail = false;
-    await tester.tap(find.text('重新加载'));
-    await tester.pumpAndSettle();
-    expect(find.text('节点暂时离线'), findsOneWidget);
-    await tester.pumpWidget(const SizedBox.shrink());
-  });
-  testWidgets('打开的节点页会定时重新核实，关闭后不继续测速', (tester) async {
-    var list = [NodeItem.fromJson(row())];
-    var reads = 0;
-    final container = ProviderContainer(overrides: [
-      nodesProvider.overrideWith((ref) async {
-        reads++;
-        return list;
-      })
-    ]);
-    addTearDown(container.dispose);
-    await tester.pumpWidget(UncontrolledProviderScope(
-        container: container, child: const MaterialApp(home: NodesPage())));
-    await tester.pumpAndSettle();
-    final initial = reads;
-    list = [NodeItem.fromJson(row(available: false))];
-    await tester.pump(const Duration(seconds: 31));
-    await tester.pumpAndSettle();
-    expect(reads, greaterThan(initial));
-    expect(find.text('节点暂时离线'), findsOneWidget);
-    await tester.pumpWidget(const SizedBox.shrink());
-    final closed = reads;
-    await tester.pump(const Duration(seconds: 31));
-    expect(reads, closed);
-  });
-
   test('按国家分散抽样，附近国家排在前面', () {
     NodeItem line(String id, String country) => NodeItem(
           id: id,

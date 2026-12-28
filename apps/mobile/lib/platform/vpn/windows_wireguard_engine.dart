@@ -91,6 +91,32 @@ class WindowsWireGuardEngine
   /// 隧道服务的程序路径（断网保护的放行名单要用它：握手包由这个进程发出）。
   String get wireguardExePath => _wireguardExe;
 
+  /// 这台电脑装没装 WireGuard 官方组件。没装时由随包的 xray.exe 连（见 WindowsXrayEngine）。
+  Future<bool> installed() async =>
+      await File(_wireguardExe).exists() && await File(_wgExe).exists();
+
+  /// 上次收尾用的清理，还没做完时先等它，免得它把刚写好的配置抹掉。
+  Future<bool>? _leftover;
+
+  /// 打开 App 时调用。上次没有正常断开（崩溃、被强行结束、连着的时候关机）时，隧道服务还留着：
+  /// 界面显示「未连接」，电脑却还在走旧隧道，服务端删掉这台设备以后就上不了网。先把它收掉。
+  /// 返回 true 表示真的收掉了一个。
+  Future<bool> dropLeftover() => _leftover ??= _dropLeftover();
+
+  Future<bool> _dropLeftover() async {
+    if (_disposed || _generation != 0) return false; // 已经在连了，连接时自己会先清
+    var found = false;
+    try {
+      found = await _serviceInstalled();
+      if (found) {
+        await _run(_wireguardExe, ['/uninstalltunnelservice', tunnelName]);
+        await _waitUntilGone();
+      }
+      await _wipeConfig();
+    } catch (_) {}
+    return found;
+  }
+
   @override
   bool get reportsHandshake => !_disposed;
 
@@ -138,6 +164,13 @@ class WindowsWireGuardEngine
       throw const FormatException('VPN 设备公钥无效');
     }
     return encoded;
+  }
+
+  /// 本机这把钥匙的私钥，只在交给 xray.exe 的那一刻取出来。
+  Future<String> privateKey(String identity) async {
+    if (!validVpnIdentity(identity)) throw const FormatException('VPN 身份无效');
+    final pair = await _keyPair(identity);
+    return base64Encode(await pair.extractPrivateKeyBytes());
   }
 
   Future<SimpleKeyPair> _keyPair(String identity) async {
@@ -337,22 +370,15 @@ class WindowsWireGuardEngine
     tunnelDiagnostic = null;
     _set(VpnStatus.connecting);
     try {
-      final String privateKey;
-      final issued = profile.issuedPrivateKey;
-      if (issued != null) {
-        privateKey = issued;
-      } else {
-        final pair = await _keyPair(profile.identity);
-        final seed = await pair.extractPrivateKeyBytes();
-        privateKey = base64Encode(seed);
-      }
+      final key = profile.issuedPrivateKey ?? await privateKey(profile.identity);
+      await _leftover;
       await _quietUninstall();
       await _waitUntilGone();
       await _allowWireGuardFirewall();
       final ipv6 = await (_ipv6Enabled ?? _defaultIPv6)();
       final endpoint = await _preferIPv4Endpoint(endpointOverride ?? profile.endpoint);
       await _writeConfig(buildConfig(
-          privateKey: privateKey, profile: profile, endpoint: endpoint, ipv6: ipv6));
+          privateKey: key, profile: profile, endpoint: endpoint, ipv6: ipv6));
       var r = await _run(_wireguardExe, ['/installtunnelservice', _configPath]);
       if (generation != _generation) return;
       if (r.exitCode != 0 && _installAlreadyExists(r)) {
@@ -392,6 +418,7 @@ class WindowsWireGuardEngine
         _fail('TUNNEL_SERVICE_STOPPED', tunnelDiagnostic!.errorText);
         return;
       }
+      await _onlyOnDemand();
     } on VpnFailure catch (e) {
       // 目录不可信时不碰里面的任何文件（可能是指向别处的链接）。
       if (generation == _generation) {
@@ -458,6 +485,15 @@ class WindowsWireGuardEngine
         'profile=any',
         'protocol=UDP',
       ]);
+    } catch (_) {}
+  }
+
+  /// 系统把隧道服务装成开机自启。连着的时候关机，下次开机 App 没开，隧道却自己起来了；
+  /// 要是服务端已经删掉这台设备，电脑一开机就上不了网。改成只有 App 叫它才起。
+  Future<void> _onlyOnDemand() async {
+    try {
+      await _run(windowsSystem32Tool('sc.exe'),
+          ['config', 'WireGuardTunnel\$$tunnelName', 'start=', 'demand']);
     } catch (_) {}
   }
 

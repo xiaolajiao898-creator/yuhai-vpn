@@ -1,38 +1,44 @@
-import 'package:flutter/foundation.dart' show kIsWeb;
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../core/platform/platform_name.dart';
-import '../features/nodes/data/node_selection.dart';
 import '../features/connection/presentation/connection_controller.dart';
+import '../features/nodes/data/node_selection.dart';
+import '../features/settings/data/connection_preferences.dart';
 import '../features/update/update_flow.dart';
-import 'desktop_frame.dart';
+import '../platform/window_chrome.dart';
+import '../ui/material.dart';
+import '../ui/theme.dart';
+import '../ui/ui.dart';
+import '../ui/zh.dart';
+import 'app_tray.dart';
 import 'router.dart';
-import 'theme/theme.dart';
 
 class YuhaiApp extends ConsumerWidget {
   const YuhaiApp({super.key});
 
+  static final _light = buildYhTheme(YhSkin.light);
+  static final _dark = buildYhTheme(YhSkin.darkSkin);
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // 把上次选的线路读回来。
     ref.watch(selectedNodeHydrationProvider);
     return MaterialApp.router(
       title: '宇海VPN',
-      theme: buildDeepSeaTheme(),
+      theme: _light,
+      darkTheme: _dark,
+      themeMode: switch (ref.watch(appearanceProvider)) {
+        AppearancePreference.system => ThemeMode.system,
+        AppearancePreference.light => ThemeMode.light,
+        AppearancePreference.dark => ThemeMode.dark,
+      },
+      localizationsDelegates: const [ZhLocalizations()],
       routerConfig: ref.watch(routerProvider),
       debugShowCheckedModeBanner: false,
-      // 电脑上窗口拉宽、最大化时，界面排在居中的一栏里，不再贴左、拉满。
-      // 米白底：状态栏用深色图标（有标题栏的页面由标题栏主题设置，同样是深色）。
-      builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
-        value: SystemUiOverlayStyle.dark,
-        child: DesktopFrame(
-          enabled: !kIsWeb && isDesktop,
-          child: UpdateScheduler(
-            engine: ref.watch(vpnEngineProvider),
-            child: child ?? const SizedBox.shrink(),
-          ),
-        ),
+      builder: (context, child) => UpdateScheduler(
+        navigator: ref.watch(rootNavigatorKeyProvider),
+        engine: ref.watch(vpnEngineProvider),
+        child: WindowChrome(
+            child: AppTray(child: child ?? const SizedBox.shrink())),
       ),
     );
   }

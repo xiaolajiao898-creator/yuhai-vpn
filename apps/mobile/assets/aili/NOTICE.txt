@@ -1,0 +1,13 @@
+艾丽（Aveline）的画面由宇海制作，用到下面两份公开素材。
+
+3D base model
+VRM1_Constraint_Twist_Sample, (c) 2022 pixiv Inc.
+Licensed under the VRM Public License 1.0 (https://vrm.dev/licenses/1.0/):
+commercial use by corporations, modification and redistribution of modified
+versions are allowed; credit is not required. Shoes derived from the model
+"Sendagaya Shino", released under CC0.
+
+Motion data
+The running, starting and stopping motions use data obtained from
+mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
+The data is free to use in commercial products.

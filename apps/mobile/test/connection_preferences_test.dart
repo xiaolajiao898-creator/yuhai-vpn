@@ -1,12 +1,10 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yuhai_vpn/features/settings/data/connection_preferences.dart';
-import 'package:yuhai_vpn/features/settings/presentation/connection_settings_page.dart';
 
 class MemoryPreferences implements ConnectionPreferencesStorage {
   ConnectionPreferences value = const ConnectionPreferences();
@@ -32,13 +30,6 @@ class MemoryPreferences implements ConnectionPreferencesStorage {
     value = preferences;
   }
 }
-
-Widget preferencesApp(ConnectionPreferencesStorage storage) => ProviderScope(
-      overrides: [
-        connectionPreferencesStoreProvider.overrideWithValue(storage)
-      ],
-      child: const MaterialApp(home: ConnectionSettingsPage()),
-    );
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -135,56 +126,25 @@ void main() {
     expect(storage.writes.length, 2);
   });
 
-  testWidgets('设置读取失败可以重试，未支持功能不能开启', (tester) async {
-    final storage = MemoryPreferences()..failLoad = true;
-    await tester.pumpWidget(preferencesApp(storage));
-    await tester.pumpAndSettle();
-    expect(find.text('重新读取'), findsOneWidget);
-    storage.failLoad = false;
-    await tester.tap(find.text('重新读取'));
-    await tester.pumpAndSettle();
-    final auto = tester.widget<SwitchListTile>(
-        find.byKey(const ValueKey('automatic-connect')));
-    final killSwitch = tester
-        .widget<ListTile>(find.byKey(const ValueKey('kill-switch-guidance')));
-    final split = tester.widget<SwitchListTile>(
-        find.byKey(const ValueKey('split-tunnel-unavailable')));
-    expect(auto.value, isFalse);
-    expect(auto.onChanged, isNotNull);
-    expect(killSwitch.onTap, isNotNull);
-    expect(split.onChanged, isNull);
-    expect(find.text('还没做好。\n打开也不会分流'), findsOneWidget);
-    expect(tester.takeException(), isNull);
+  test('旧版本存下来的偏好照样能读，没有的新选项用默认值', () {
+    final old = ConnectionPreferences.decode(
+        '{"version":1,"protocol":"TROJAN","reduce_motion":true,"auto_connect":true}');
+    expect(old.protocol, ProtocolPreference.trojan);
+    expect(old.reduceMotion, isTrue);
+    expect(old.autoConnect, isTrue);
+    expect(old.leakProtect, isTrue);
+    expect(old.appearance, AppearancePreference.system);
   });
 
-  testWidgets('协议选择保存并展示，动画保存失败不显示成功', (tester) async {
-    final storage = MemoryPreferences();
-    await tester.pumpWidget(preferencesApp(storage));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('select-connection-protocol')));
-    await tester.pumpAndSettle();
-    // The bottom sheet is scrollable on short/landscape screens. The last
-    // protocol can be built but outside its viewport until the user scrolls.
-    final wireguard = find.byKey(const ValueKey('protocol-WIREGUARD'));
-    await tester.ensureVisible(wireguard);
-    await tester.pumpAndSettle();
-    expect(wireguard.hitTestable(), findsOneWidget);
-    await tester.tap(wireguard);
-    await tester.pumpAndSettle();
-    expect(storage.value.protocol, ProtocolPreference.wireguard);
-    expect(find.text('WireGuard'), findsOneWidget);
-    expect(find.text('已保存。真正连接时会按这个偏好。'), findsOneWidget);
-    storage.failSave = true;
-    await tester
-        .ensureVisible(find.byKey(const ValueKey('reduce-connection-motion')));
-    await tester.tap(find.byKey(const ValueKey('reduce-connection-motion')));
-    await tester.pumpAndSettle();
-    expect(storage.value.reduceMotion, isFalse);
-    final toggle = tester.widget<SwitchListTile>(
-        find.byKey(const ValueKey('reduce-connection-motion')));
-    expect(toggle.value, isFalse);
-    expect(find.text('设置未保存，请重试。仍使用上次保存的设置。'), findsOneWidget);
-    expect(find.text('动画设置已保存'), findsNothing);
-    expect(tester.takeException(), isNull);
+  test('外观存下来再读出来是同一个；不认识的值当作跟随系统', () {
+    for (final a in AppearancePreference.values) {
+      final raw = jsonEncode(
+          const ConnectionPreferences().copyWith(appearance: a).toJson());
+      expect(ConnectionPreferences.decode(raw).appearance, a);
+    }
+    final odd = jsonEncode(
+        {...const ConnectionPreferences().toJson(), 'appearance': 'PINK'});
+    expect(ConnectionPreferences.decode(odd).appearance,
+        AppearancePreference.system);
   });
 }

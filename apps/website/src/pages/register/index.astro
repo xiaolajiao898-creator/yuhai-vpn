@@ -1,96 +1,68 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Download from '../../components/Download.astro';
 ---
-<Base title="注册宇海VPN" description="用你自己的 USDT（TRC20）地址注册宇海VPN。不需要手机号或邮箱。注册后在安卓或 Windows 客户端用地址和密码登录。">
+<Base title="注册 · 宇海VPN" description="用你自己的 USDT（TRC20）地址注册宇海VPN，不要手机号和邮箱，注册后先免费用 24 小时。" here="/register/">
   <meta slot="head" name="yuhai-api" content="https://api.yhvpn.io" />
-  <section class="page-head">
-    <div class="wrap">
-      <span class="kicker">注册</span>
-      <h1>注册宇海VPN</h1>
-      <p>账号就是你自己的 USDT（TRC20）地址，密码自己设置。不需要手机号或邮箱。注册完成后，到安卓或 Windows 客户端登录，新账户可以领取 24 小时免费试用。</p>
+  <div class="wrap page" id="reg-panel">
+    <div class="page-head">
+      <h1>注册，先免费用一天</h1>
+      <p>账号就是你自己的 USDT（TRC20）地址，密码自己设。不要手机号和邮箱，注册时也不用转账。</p>
     </div>
-  </section>
-  <section class="section" id="reg-panel">
-    <div class="wrap reg-layout">
-      <form class="reg-card" id="reg-form" method="post" action="/register/" novalidate>
+    <div class="auth">
+      <form class="card stack" id="reg-form" method="post" action="/register/" novalidate>
         <div class="field">
           <label for="address">USDT 地址（TRC20）</label>
           <input class="mono" id="address" name="address" type="text" inputmode="text" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="64" placeholder="T 开头，共 34 位" required />
-          <p class="hint">请使用 TronLink、imToken 等你自己钱包里的地址。</p>
+          <p class="hint">用 TronLink、imToken 等你自己钱包里的地址，不要填交易所的充值地址。</p>
         </div>
         <div class="field">
           <label for="password">密码</label>
-          <input id="password" name="password" type="password" autocomplete="new-password" maxlength="128" required />
-          <p class="hint">至少 8 位，同时包含字母和数字。</p>
+          <input id="password" name="password" type="password" autocomplete="new-password" maxlength="128" placeholder="至少 8 位，字母和数字都要有" required />
         </div>
         <div class="field">
           <label for="password2">再输一次密码</label>
           <input id="password2" name="password2" type="password" autocomplete="new-password" maxlength="128" required />
         </div>
         <div class="field">
-          <label for="invite">邀请码（选填）</label>
+          <label for="invite">邀请码（没有就不填）</label>
           <input class="mono" id="invite" name="invite" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="6 位字母或数字" />
-          <p class="hint">从邀请链接打开时会自动填上。</p>
         </div>
         <div class="hp" aria-hidden="true">
           <label for="yh_hp">传真</label>
           <input id="yh_hp" name="yh_hp" type="text" tabindex="-1" autocomplete="off" value="" />
         </div>
-        <div class="field">
-          <label for="pow">人机验证</label>
-          <p class="pow" id="pow">提交时自动完成，大约需要一两秒，不使用第三方验证码。</p>
-        </div>
-        <p class="notice-card"><b>请填写你自己钱包（如 TronLink、imToken）的地址，不要填交易所的充值地址。</b>交易所地址不能由你自己转出。忘记密码时，需要从这个地址转一笔很小的 TRX（约 1 TRX，精确金额以 App 显示为准）来证明是你本人。</p>
-        <p class="form-error" id="form-error" hidden></p>
-        <button class="btn btn-primary" id="submit" type="submit">注册</button>
-        <a class="btn btn-outline" href="/login/">已有账户？登录</a>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <button class="btn lime wide" id="submit" type="submit">注册</button>
+        <p class="pow" id="pow">提交时自动完成人机验证，大约一两秒，不使用第三方验证码。</p>
       </form>
-      <aside class="box-card">
-        <h3>注册之后</h3>
-        <p>这个页面只负责开户。注册成功后到登录页，用刚才的地址和密码登录。也可以在安卓或 Windows 客户端登录。新账户可以领取 24 小时免费试用，每个账户一次，到期即停。</p>
-        <p>忘记密码不能在网页上重设。在 App 里点「忘记密码」，从注册地址向 App 显示的官方地址转一笔约 1 TRX（金额带小数，请照抄）。链上确认后即可重设密码。</p>
-        <p class="note">请只从 yhvpn.io 下载安装包。</p>
+      <aside class="aside stack">
+        <h2>为什么不能用交易所的地址</h2>
+        <p>忘记密码时，要从注册的这个地址转一笔很小的 TRX（约 1 TRX，金额以 App 显示的为准），证明是你本人。交易所的充值地址你自己转不出来，就找不回密码。</p>
+        <h2>注册之后</h2>
+        <p>在网页或 App 里登录，领 24 小时免费试用。每个账户、每台设备一次，到时间就停，不会自动变成付费。</p>
+        <p>已经有账户？<a href="/login/">去登录</a></p>
       </aside>
     </div>
-  </section>
-  <section class="section alt" id="reg-done" hidden>
-    <div class="wrap">
-      <div class="section-head">
-        <span class="kicker">注册成功</span>
-        <h2>接下来去登录</h2>
-        <p>账户已经开好。请用下面的地址和刚才设置的密码登录网页，也可以在安卓或 Windows 客户端登录。</p>
-      </div>
-      <dl class="kv">
-        <dt>登录账号（你的 USDT 地址）</dt>
-        <dd><span class="done-address hash" id="done-address"></span><button class="copy" id="copy-address" type="button">复制</button></dd>
-      </dl>
-      <div class="actions">
-        <a class="btn btn-primary" href="/login/">去登录</a>
-        <a class="btn btn-outline" href="/download/">下载客户端</a>
-      </div>
-      <ol class="howto" style="margin-top:28px">
-        <li><b>下载并安装。</b>只从 yhvpn.io 下载。</li>
-        <li><b>打开 App 登录。</b>账号填上面的 USDT（TRC20）地址，密码填刚才设置的密码。</li>
-        <li><b>领取试用或选套餐。</b>新账户在首页或套餐页点「免费试用 24 小时」。之后用 USDT（TRC20）付款，到期即停。转错网络的资金无法找回。</li>
-        <li><b>有兑换码的话。</b>登录后在用户中心输入，也可以在 App 的「设置 → 兑换码」里输入。</li>
-      </ol>
+  </div>
+  <div class="wrap page" id="reg-done" hidden>
+    <div class="page-head">
+      <h1>注册好了</h1>
+      <p>用下面的地址和刚才设的密码登录。网页和 App 是同一个账户。</p>
     </div>
-  </section>
-  <script is:inline src="/assets/web-register.js"></script>
+    <div class="card stack">
+      <div class="sum">
+        <header><span>登录账号（你的 USDT 地址）</span><button class="copy" id="copy-address" type="button">复制</button></header>
+        <span class="hash" id="done-address"></span>
+      </div>
+      <Download />
+      <div class="actions"><a class="btn" href="/login/">在网页上登录</a><a class="btn" href="/download/">安装说明和校验码</a></div>
+    </div>
+    <ol class="steps" style="margin-top: 40px">
+      <li><b>下载并安装</b>安卓手机用安卓版，Windows 电脑用 Windows 版，只从 yhvpn.io 下载。</li>
+      <li><b>打开 App 登录</b>账号填上面的地址，密码填刚才设的密码。</li>
+      <li><b>领免费试用，点「连接」</b>想继续用再买套餐，用 USDT（TRC20）付款。转错网络的钱找不回来。</li>
+    </ol>
+  </div>
+  <script is:inline src="/register/register.js" defer></script>
 </Base>
-
-<style>
-  .reg-layout { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 24px; align-items: start; }
-  @media (max-width: 860px) { .reg-layout { grid-template-columns: 1fr; } }
-  .reg-card { background: var(--yh-paper); border: 1px solid var(--yh-line); border-radius: var(--r-md); padding: clamp(22px, 3vw, 32px); display: grid; gap: 16px; }
-  .reg-card .field { display: grid; gap: 6px; }
-  .reg-card label { font-size: 14px; font-weight: 600; }
-  .reg-card .field input { width: 100%; height: 48px; border: 1px solid var(--yh-line); border-radius: 10px; padding: 0 14px; font: 16px/1.4 var(--sans); color: var(--yh-ink); background: var(--yh-paper); }
-  .reg-card .field input.mono, .done-address { font-family: var(--mono); letter-spacing: .02em; }
-  .reg-card .hint, .pow { margin: 0; color: var(--yh-sub); font-size: 13px; }
-  .reg-card .btn { width: 100%; }
-  .reg-card .btn:disabled { opacity: .6; cursor: default; }
-  .form-error { margin: 0; color: var(--yh-danger); font-size: 14px; }
-  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
-  .done-address { font-size: 15px; word-break: break-all; color: var(--yh-ink); }
-</style>

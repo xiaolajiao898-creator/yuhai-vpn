@@ -1,0 +1,11 @@
+---
+// 两个下载按钮。地址先写线上一直在用的文件名；site.js 问到最新版本后换成那一版的地址。
+import Icon from './Icon.astro';
+import { downloads } from '../data/downloads';
+const { dark = false } = Astro.props as { dark?: boolean };
+---
+<div class:list={['dl-row', dark && 'on-dark']}>
+  <a class="dl-btn" data-dl="android" href={downloads.android.href} download><Icon name="android" size={28} /><span><b>下载安卓版</b><small>{downloads.android.system}</small></span></a>
+  <a class="dl-btn" data-dl="windows" href={downloads.windows.href} download><Icon name="windows" size={28} /><span><b>下载 Windows 版</b><small>{downloads.windows.system}</small></span></a>
+</div>
+<p class="ios-note" data-ios hidden>你用的是苹果手机：现在只有安卓版和 Windows 版，iPhone 版还没有。</p>

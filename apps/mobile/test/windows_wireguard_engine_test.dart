@@ -102,4 +102,79 @@ void main() {
     expect(redactTunnelText('PrivateKey = $issued'), isNot(contains(issued)));
     engine.dispose();
   });
+
+  group('上次没断干净', () {
+    late Directory dir;
+    late List<String> calls;
+    late bool service;
+
+    WindowsWireGuardEngine build() => WindowsWireGuardEngine(
+          keys: _MemKeys(),
+          programDataDir: dir.path,
+          ipv6Enabled: () async => false,
+          run: (exe, args) async {
+            final base = exe.split(r'\').last.toLowerCase();
+            calls.add('$base ${args.join(' ')}');
+            if (base == 'powershell.exe') {
+              return ProcessResult(0, 0, 'S-1-5-18\r\nS-1-5-18\r\n', '');
+            }
+            if (args.contains('/uninstalltunnelservice')) service = false;
+            if (args.contains('/installtunnelservice')) service = true;
+            if (args.contains('query')) {
+              return service
+                  ? ProcessResult(0, 0, '        STATE              : 4  RUNNING', '')
+                  : ProcessResult(0, 1060, '', '');
+            }
+            return ProcessResult(0, 0, '', '');
+          },
+        );
+
+    setUp(() async {
+      dir = await Directory.systemTemp.createTemp('yuhai-wg');
+      calls = [];
+      service = false;
+      addTearDown(() => dir.delete(recursive: true));
+    });
+
+    test('打开 App 时收掉留下的隧道服务和带钥匙的配置，只收一次', () async {
+      service = true;
+      final conf = File('${dir.path}\\yuhai.conf')..writeAsStringSync('PrivateKey = x');
+      final engine = build();
+      expect(await engine.dropLeftover(), isTrue);
+      expect(service, isFalse);
+      expect(conf.existsSync(), isFalse);
+      final count = calls.length;
+      expect(await engine.dropLeftover(), isTrue);
+      expect(calls.length, count);
+      engine.dispose();
+    });
+
+    test('没有留下什么就不动', () async {
+      final engine = build();
+      expect(await engine.dropLeftover(), isFalse);
+      expect(calls.where((c) => c.contains('/uninstalltunnelservice')), isEmpty);
+      engine.dispose();
+    });
+
+    test('隧道服务装好后改成不随开机启动', () async {
+      final now = DateTime.now().toUtc();
+      final engine = build();
+      await engine.connect(WireGuardProfile.parseIssued({
+        'line_id': 'w43',
+        'server_id': '43',
+        'expires_at': now.add(const Duration(minutes: 4)).toIso8601String(),
+        'endpoint': '203.0.113.10:51820',
+        'server_public_key': base64Encode(List<int>.filled(32, 4)),
+        'address': '10.0.0.2/32',
+        'dns': ['1.1.1.1'],
+        'mtu': 1420,
+        'interface_private_key': base64Encode(List<int>.filled(32, 3)),
+      }, lineId: 'w43', identity: '8302571644:28', now: now));
+      final installed = calls.indexWhere((c) => c.contains('/installtunnelservice'));
+      final demand = calls.indexOf(r'sc.exe config WireGuardTunnel$yuhai start= demand');
+      expect(installed, greaterThanOrEqualTo(0));
+      expect(demand, greaterThan(installed));
+      engine.dispose();
+    });
+  });
 }

@@ -6,9 +6,9 @@ void main() {
     for (final entry in {
       'TIER': '需要更高等级套餐',
       'MAINTENANCE': '维护中',
-      'OFFLINE': '节点暂时离线',
-      'NOT_READY': '节点准备中',
-      'UNKNOWN': '节点暂不可用',
+      'OFFLINE': '线路暂时离线',
+      'NOT_READY': '线路准备中',
+      'UNKNOWN': '线路暂时用不了',
     }.entries) {
       final item = NodeItem.fromJson({
         'id': '9007199254740993',
