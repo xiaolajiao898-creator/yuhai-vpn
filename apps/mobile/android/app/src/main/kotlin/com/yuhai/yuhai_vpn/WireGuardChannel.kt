@@ -17,24 +17,19 @@ import android.os.SystemClock
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.Base64
-import com.wireguard.android.backend.GoBackend
-import com.wireguard.android.backend.Tunnel
-import com.wireguard.config.Config
-import com.wireguard.config.Interface
-import com.wireguard.config.Peer
 import com.wireguard.crypto.Key
 import com.wireguard.crypto.KeyPair
 import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
-import java.net.HttpURLConnection
 import java.net.InetSocketAddress
 import java.net.Socket
-import java.net.URL
 import java.security.KeyStore
 import java.security.MessageDigest
 import java.time.Instant
+import java.util.concurrent.Callable
 import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicLong
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
@@ -42,9 +37,10 @@ import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
 /**
- * Native WireGuard private keys never leave this class or appear in events.
- * 同一通道也承载出口（Xray 内核）连接：两种隧道共用同一个代次计数与单线程执行器，
- * 任何一次连接/断开都会先把另一种停掉，因此不会同时存在两条隧道。
+ * 连接、断开、断网保护的总入口。WireGuard 线路（connect）和出口线路（connectXray）只是来的资料不同，
+ * 校验完都变成一份内核配置，后面走同一条路：同一个接口、同一种「真的上得了网才算连上」的检查。
+ * 共用一个代次计数与单线程执行器，不会同时存在两条隧道。
+ * WireGuard 的私钥只交给内核，不出现在事件和日志里。
  *
  * 生命周期：通道按进程只有一个（[attach]），隧道状态不随 Activity 销毁而丢失。
  * Activity 销毁（例如从最近任务划掉）只调用 [detach] 解除界面绑定，不断开隧道；
@@ -72,22 +68,19 @@ class WireGuardChannel private constructor(private val appContext: Context) : Me
     private val executor = Executors.newSingleThreadExecutor()
     private val probes = Executors.newFixedThreadPool(4)
     private val generation = AtomicLong(0)
-    private val backend by lazy { GoBackend(appContext) }
     @Volatile private var sink: EventChannel.EventSink? = null
     private var permission: MethodChannel.Result? = null
     private var permissionInFlight = false
     @Volatile private var identity: String? = null
-    private var tunnel: Tunnel? = null
-    private var peerKey: Key? = null
     private var startedAt = 0L
-    private var startedMono = 0L
     private var lastMono = 0L
     private var lastRx = 0L
     private var lastTx = 0L
     @Volatile private var connected = false
     @Volatile private var disposed = false
-    private var xrayUp = false
-    private var xraySamples = 0
+    /** 应该有一条隧道（内核在跑，或刚刚没了）。 */
+    private var up = false
+    private var samples = 0
     private val networkEpoch = AtomicLong(0)
     private var networkCallback: ConnectivityManager.NetworkCallback? = null
 
@@ -99,7 +92,7 @@ class WireGuardChannel private constructor(private val appContext: Context) : Me
                     val gen = generation.get(); val id = identity
                     // 黑洞接口（断网保护）也由 XrayVpnService 承载：它被系统收回时同样要如实报告，
                     // 否则界面还会说「已保护」。
-                    if ((xrayUp || XrayTunnel.holding) && id != null) { try { stop() } catch (t: Throwable) { NativeFailures.rethrowIfFatal(t) }; event(gen, id, mapOf("type" to "error", "code" to "VPN_REVOKED")) }
+                    if ((up || XrayTunnel.holding) && id != null) { try { stop() } catch (t: Throwable) { NativeFailures.rethrowIfFatal(t) }; event(gen, id, mapOf("type" to "error", "code" to "VPN_REVOKED")) }
                 }
             } catch (t: Throwable) { NativeFailures.rethrowIfFatal(t) } // 执行器已关闭（页面已销毁）：隧道已随之停止
         }
@@ -108,12 +101,11 @@ class WireGuardChannel private constructor(private val appContext: Context) : Me
 
     /**
      * 只在「当前使用的物理网络」换了一个（Wi-Fi ↔ 移动数据、换了 Wi-Fi）时加一。
-     * - 不数 VPN 网络：WireGuard 连着时本应用的默认网络就是这条 VPN，黑洞接口接管时又变回
-     *   物理网络；拿它计数会把自己的重连当成「网络变了」，重连完又触发重连。
+     * - 不数 VPN 网络：拿它计数会把自己的重连当成「网络变了」，重连完又触发重连。
      * - 不数后台网络：很多手机在 Wi-Fi 下仍保持移动数据在线，它的抖动不代表用户换了网络。
      * Android 12 起用 registerBestMatchingNetworkCallback（请求默认带 NOT_VPN，跟的是系统选中的
-     * 物理网络）；更早的版本用本应用的默认网络回调并跳过 VPN（这时 WireGuard 连着期间的网络切换
-     * 看不到，由 WireGuard 自己漫游、断线自检兜底）。回调都在主线程，lastPhysical 不需要加锁。
+     * 物理网络）；更早的版本用本应用的默认网络回调并跳过 VPN（本应用不进自己的隧道，看到的就是
+     * 物理网络）。回调都在主线程，lastPhysical 不需要加锁。
      */
     private fun watchNetwork() {
         try {
@@ -219,14 +211,7 @@ class WireGuardChannel private constructor(private val appContext: Context) : Me
                 XrayTunnel.leakProtect = call.argument<Boolean>("enabled") == true
                 result.success(null)
             }
-            "probeTunnel" -> probes.execute {
-                val ms = when {
-                    XrayTunnel.running -> XrayTunnel.probe()
-                    tunnel != null && connected -> httpsThroughTunnel()
-                    else -> null
-                }
-                success(result, ms)
-            }
+            "probeTunnel" -> probes.execute { success(result, if (XrayTunnel.running) XrayTunnel.probe() else null) }
             "holdTraffic" -> executor.execute {
                 try { success(result, holdNow()) }
                 catch (t: Throwable) { NativeFailures.rethrowIfFatal(t); success(result, false) }
@@ -234,12 +219,11 @@ class WireGuardChannel private constructor(private val appContext: Context) : Me
             // 界面重新打开（新的 Dart 引擎）时读一次：隧道或黑洞可能在界面关闭期间仍在。
             "activeState" -> executor.execute {
                 try {
-                    val wg = tunnel != null
-                    val xray = xrayUp && XrayTunnel.running
+                    val running = up && XrayTunnel.running
                     success(result, mapOf(
-                        "tunnel" to (wg || xray),
-                        "connected" to ((wg || xray) && connected),
-                        "held" to (!wg && !xray && XrayTunnel.holding)))
+                        "tunnel" to running,
+                        "connected" to (running && connected),
+                        "held" to (!running && XrayTunnel.holding)))
                 } catch (t: Throwable) { NativeFailures.rethrowIfFatal(t); success(result, null) }
             }
             "releaseTraffic" -> executor.execute {
@@ -295,215 +279,135 @@ class WireGuardChannel private constructor(private val appContext: Context) : Me
         permission?.success(resultCode == Activity.RESULT_OK); permission = null; permissionInFlight = false; return true
     }
     private fun stop() {
-        try { tunnel?.let { backend.setState(it,Tunnel.State.DOWN,null) } }
-        finally {
-            tunnel=null;peerKey=null;connected=false
-            xrayUp=false
-            // 黑洞接口也由 XrayTunnel 持有，即使这次没有跑 Xray 也要一并拆掉。
-            XrayTunnel.stop(appContext)
-        }
-    }
-    /**
-     * 拦住其他应用的流量：黑洞接口先接管系统 VPN，再拆当前隧道（WireGuard 或 Xray 内核）。
-     * 黑洞没建起来时不拆 WireGuard：一条死掉的 WireGuard 接口照样不放流量出去。
-     */
-    private fun holdNow(): Boolean {
-        val held = XrayTunnel.hold(appContext)
-        if (held) {
-            try { tunnel?.let { backend.setState(it, Tunnel.State.DOWN, null) } } catch (t: Throwable) { NativeFailures.rethrowIfFatal(t) }
-            tunnel = null
-            peerKey = null
-        }
         connected = false
-        xrayUp = false
-        return held
+        up = false
+        XrayTunnel.stop(appContext)
     }
-    /** 重连：保护开启时先架黑洞再拆当前隧道。用户点断开才走 stop。 */
-    private fun pauseForReconnect() {
-        if (!XrayTunnel.leakProtect) { stop(); return }
-        if (!holdNow()) {
-            // 黑洞没建起来（多半是 VPN 权限已被拿走）：只能直接拆，紧接着建新隧道。
-            try { tunnel?.let { backend.setState(it, Tunnel.State.DOWN, null) } } catch (t: Throwable) { NativeFailures.rethrowIfFatal(t) }
-            tunnel = null
-            peerKey = null
+    /** 拦住其他应用的流量：停内核，留下没人读的接口。 */
+    private fun holdNow(): Boolean {
+        connected = false
+        up = false
+        return XrayTunnel.hold(appContext)
+    }
+    /** 出了问题：保护开着就拦住，没开就放回手机自己的网络。用户点断开才一定走 stop。 */
+    private fun giveUp() {
+        try { if (XrayTunnel.leakProtect) holdNow() else stop() }
+        catch (t: Throwable) { NativeFailures.rethrowIfFatal(t) }
+    }
+
+    /** 一份校验过的连接资料。[config] 等旧隧道停下以后才算，里面要查服务器的域名。 */
+    private class Ready(val identity: String, val expires: Long, val config: () -> String)
+
+    private fun connect(call: MethodCall, result: MethodChannel.Result, gen: Long) = open(result, gen, "CONNECT_FAILED") {
+        val profile = WireGuardPolicy.parse(call.arguments as? Map<*, *> ?: emptyMap<Any, Any>(), System.currentTimeMillis())
+        val server = Key.fromBase64(profile.publicKey)
+        val pair = profile.issuedPrivateKey?.let { KeyPair(Key.fromBase64(it)) } ?: keyPair(profile.identity)
+        require(server != pair.publicKey)
+        Ready(profile.identity, profile.expires) {
+            // 没有网的时候查域名会卡很久，最多等 8 秒，别让「断开」也跟着卡住。
+            val address = probes.submit(Callable { WireGuardPolicy.resolve(profile.endpoint) }).get(8, TimeUnit.SECONDS)
+            WireGuardPolicy.coreConfig(profile, pair.privateKey.toBase64(), address)
         }
     }
-    /** 只在 WireGuard 隧道已经起来时调用。本应用流量会进隧道，不会走物理网卡。 */
-    private fun httpsThroughTunnel(): Long? {
-        val start = SystemClock.elapsedRealtime()
-        return try {
-            val conn = URL("https://www.gstatic.com/generate_204").openConnection() as HttpURLConnection
-            conn.instanceFollowRedirects = false
-            conn.connectTimeout = 8000
-            conn.readTimeout = 8000
-            conn.requestMethod = "GET"
-            val code = conn.responseCode
-            conn.disconnect()
-            if (code == 204 || code == 200) SystemClock.elapsedRealtime() - start else null
-        } catch (t: Throwable) {
-            NativeFailures.rethrowIfFatal(t)
-            null
-        }
+
+    private fun connectXray(call: MethodCall, result: MethodChannel.Result, gen: Long) = open(result, gen, "PROFILE_INVALID") {
+        val profile = XrayPolicy.parse(call.arguments as? Map<*, *> ?: emptyMap<Any, Any>(), System.currentTimeMillis())
+        Ready(profile.identity, profile.expires) { profile.config }
     }
-    private fun connectXray(call: MethodCall, result: MethodChannel.Result, gen: Long) {
+
+    private fun open(result: MethodChannel.Result, gen: Long, invalid: String, read: () -> Ready) {
         try {
-            if (gen != generation.get()) { failure(result,"CONNECT_FAILED"); return }
-            val profile = try { XrayPolicy.parse(call.arguments as? Map<*, *> ?: emptyMap<Any,Any>(), System.currentTimeMillis()) }
-                catch (t: Throwable) { NativeFailures.rethrowIfFatal(t); failure(result,"PROFILE_INVALID"); return }
-            if (VpnService.prepare(appContext) != null) { failure(result,"PERMISSION_DENIED"); return }
-            pauseForReconnect()
-            if (gen != generation.get()) { failure(result,"CONNECT_FAILED"); return }
-            val id = profile.identity
-            identity=id;startedAt=System.currentTimeMillis();startedMono=SystemClock.elapsedRealtime();lastMono=startedMono;lastRx=0;lastTx=0;xraySamples=0
-            event(gen,id,mapOf("type" to "status","status" to "connecting"))
-            xrayUp = true
-            XrayTunnel.start(appContext, profile.config)
-            if (gen != generation.get()) { stop();failure(result,"CONNECT_FAILED");return }
-            success(result,null)
-            confirmXray(gen,id)
-            main.postDelayed({ sampleXray(gen,id) },1000)
+            if (gen != generation.get()) { failure(result, "CONNECT_FAILED"); return }
+            val ready = try { read() }
+                catch (t: Throwable) { NativeFailures.rethrowIfFatal(t); failure(result, invalid); return }
+            if (VpnService.prepare(appContext) != null) { failure(result, "PERMISSION_DENIED"); return }
+            // 保护开着时先拦住流量再换：接口一直不关，中间没有空档。
+            if (XrayTunnel.leakProtect) holdNow() else stop()
+            if (gen != generation.get()) { failure(result, "CONNECT_FAILED"); return }
+            if (ready.expires <= System.currentTimeMillis()) { failure(result, "PROFILE_EXPIRED"); return }
+            val id = ready.identity
+            identity = id; startedAt = System.currentTimeMillis(); lastMono = SystemClock.elapsedRealtime()
+            lastRx = 0; lastTx = 0; samples = 0
+            event(gen, id, mapOf("type" to "status", "status" to "connecting"))
+            up = true
+            XrayTunnel.start(appContext, ready.config())
+            if (gen != generation.get()) { stop(); failure(result, "CONNECT_FAILED"); return }
+            success(result, null)
+            confirm(gen, id)
+            main.postDelayed({ sample(gen, id) }, 1000)
         } catch (t: Throwable) {
             NativeFailures.rethrowIfFatal(t)
-            try { if (XrayTunnel.leakProtect) holdNow() else stop() }
-            catch (stopError: Throwable) { NativeFailures.rethrowIfFatal(stopError) }
+            giveUp()
             failure(result, NativeFailures.code(t))
         }
     }
-    /** 「已连通」只在经出口的真实 HTTPS 请求成功后才上报；25 秒内不成功即断开并报超时。 */
-    private fun confirmXray(gen: Long, id: String) = try { probes.execute {
+
+    /** 「已连通」只在经线路的真实 HTTPS 请求成功后才上报；25 秒内不成功即断开并报超时。 */
+    private fun confirm(gen: Long, id: String) = try { probes.execute {
             val deadline = SystemClock.elapsedRealtime() + 25000
             var ok = false
             while (!disposed && gen == generation.get() && SystemClock.elapsedRealtime() < deadline) {
-                if (XrayTunnel.probe() != null) { ok = true; break }
+                if (XrayTunnel.probe() != null) {
+                    // 内核通了，再等系统把别的应用切进来，这时说「已连接」才是真的。认不出来也不一直等。
+                    SystemVpn.await(appContext, XrayTunnel.ADDRESS, 3000)
+                    ok = true
+                    break
+                }
                 SystemClock.sleep(1500)
             }
             later {
-                if (disposed || gen != generation.get() || !xrayUp) return@later
+                if (disposed || gen != generation.get() || !up) return@later
                 if (ok) {
-                    val now = System.currentTimeMillis()
-                    connected = true; startedMono = SystemClock.elapsedRealtime()
-                    event(gen,id,mapOf("type" to "status","status" to "connected","handshakeConfirmed" to true,"handshakeAt" to Instant.ofEpochMilli(now).toString()))
+                    connected = true
+                    event(gen, id, mapOf("type" to "status", "status" to "connected", "handshakeConfirmed" to true,
+                        "handshakeAt" to Instant.ofEpochMilli(System.currentTimeMillis()).toString()))
                 } else {
-                    try {
-                        if (XrayTunnel.leakProtect) holdNow() else stop()
-                    } catch (t: Throwable) { NativeFailures.rethrowIfFatal(t) }
-                    event(gen,id,mapOf("type" to "error","code" to "HANDSHAKE_TIMEOUT"))
+                    giveUp()
+                    event(gen, id, mapOf("type" to "error", "code" to "HANDSHAKE_TIMEOUT"))
                 }
             }
         }
     } catch (t: Throwable) { NativeFailures.rethrowIfFatal(t) }
+
     /** 从探测线程回到执行器；页面已销毁、执行器已关闭时静默放弃（隧道已随销毁停止）。 */
     private fun later(block: () -> Unit) { try { executor.execute(block) } catch (t: Throwable) { NativeFailures.rethrowIfFatal(t) } }
-    private fun sampleXray(gen: Long, id: String) {
+
+    /** 每秒看一眼：内核还在不在，走了多少流量。 */
+    private fun sample(gen: Long, id: String) {
         if (disposed || gen != generation.get()) return
         executor.execute {
             try {
-                if (gen != generation.get() || !xrayUp) return@execute
+                if (gen != generation.get() || !up) return@execute
                 if (!XrayTunnel.running) {
-                    try {
-                        if (XrayTunnel.leakProtect) holdNow() else stop()
-                    } catch (t: Throwable) { NativeFailures.rethrowIfFatal(t) }
-                    event(gen,id,mapOf("type" to "error","code" to "NETWORK_UNAVAILABLE")); return@execute
+                    giveUp()
+                    event(gen, id, mapOf("type" to "error", "code" to "NETWORK_UNAVAILABLE")); return@execute
                 }
-                val (up, down) = XrayTunnel.traffic()
-                lastTx += up; lastRx += down
+                val (sent, received) = XrayTunnel.traffic()
+                lastTx += sent; lastRx += received
+                val mono = SystemClock.elapsedRealtime()
                 if (connected) {
-                    val mono = SystemClock.elapsedRealtime(); val delta = (mono - lastMono).coerceAtLeast(1)
-                    event(gen,id,mapOf("type" to "stats","upBytes" to lastTx,"downBytes" to lastRx,"upSpeed" to up*1000/delta,"downSpeed" to down*1000/delta,"since" to startedAt))
-                    lastMono = mono
-                    // 大约每 20 秒经出口复核。保护开启时不拆接口，交给 Dart 决定重连。
-                    if (++xraySamples % 20 == 0) try { probes.execute {
+                    val delta = (mono - lastMono).coerceAtLeast(1)
+                    event(gen, id, mapOf("type" to "stats", "upBytes" to lastTx, "downBytes" to lastRx,
+                        "upSpeed" to sent * 1000 / delta, "downSpeed" to received * 1000 / delta, "since" to startedAt))
+                    // 大约每 20 秒经线路复核。保护开启时不拆接口，交给 Dart 决定重连。
+                    if (++samples % 20 == 0) try { probes.execute {
                         if (XrayTunnel.probe() == null) later {
-                            if (gen == generation.get() && xrayUp && connected && !XrayTunnel.leakProtect) {
+                            if (gen == generation.get() && up && connected && !XrayTunnel.leakProtect) {
                                 connected = false; startedAt = System.currentTimeMillis()
-                                event(gen,id,mapOf("type" to "status","status" to "reconnecting"))
-                                confirmXray(gen,id)
+                                event(gen, id, mapOf("type" to "status", "status" to "reconnecting"))
+                                confirm(gen, id)
                             }
                         }
                     } } catch (t: Throwable) { NativeFailures.rethrowIfFatal(t) }
-                } else lastMono = SystemClock.elapsedRealtime()
-                main.postDelayed({ sampleXray(gen,id) },1000)
+                }
+                lastMono = mono
+                main.postDelayed({ sample(gen, id) }, 1000)
             } catch (t: Throwable) {
                 NativeFailures.rethrowIfFatal(t)
-                try { if (XrayTunnel.leakProtect) holdNow() else stop() }
-                catch (stopError: Throwable) { NativeFailures.rethrowIfFatal(stopError) }
+                giveUp()
                 val code = if (NativeFailures.code(t) == "ENGINE_NATIVE") "ENGINE_NATIVE" else "NETWORK_UNAVAILABLE"
-                event(gen,id,mapOf("type" to "error","code" to code))
+                event(gen, id, mapOf("type" to "error", "code" to code))
             }
-        }
-    }
-    private fun connect(call: MethodCall, result: MethodChannel.Result, gen: Long) {
-        var owned: Tunnel? = null
-        try {
-            if (gen != generation.get()) { failure(result,"CONNECT_FAILED"); return }
-            val profile = WireGuardPolicy.parse(call.arguments as? Map<*, *> ?: emptyMap<Any,Any>(), System.currentTimeMillis())
-            val id = profile.identity
-            val expires = profile.expires
-            if(VpnService.prepare(appContext)!=null) { failure(result,"PERMISSION_DENIED"); return }
-            val key = Key.fromBase64(profile.publicKey)
-            val pair = profile.issuedPrivateKey?.let { KeyPair(Key.fromBase64(it)) } ?: keyPair(id)
-            require(key != pair.publicKey)
-            val address = profile.address; val endpoint = profile.endpoint
-            val dns = profile.dns; val mtu = profile.mtu
-            val iface=Interface.Builder().setKeyPair(pair).parseAddresses(address).parseDnsServers(dns.joinToString(",")).setMtu(mtu).build()
-            // Route both families into the tunnel: IPv6 cannot silently bypass it.
-            val peer=Peer.Builder().setPublicKey(key).parseEndpoint(endpoint).parseAllowedIPs("0.0.0.0/0, ::/0").setPersistentKeepalive(25).build()
-            val config=Config.Builder().setInterface(iface).addPeer(peer).build()
-            pauseForReconnect()
-            if(gen != generation.get() || expires<=System.currentTimeMillis()) { failure(result,"PROFILE_EXPIRED"); return }
-            identity=id;startedAt=System.currentTimeMillis();startedMono=SystemClock.elapsedRealtime();lastMono=startedMono;lastRx=0;lastTx=0
-            val current=object: Tunnel {
-                override fun getName()="yuhai"
-                // Teardown is acknowledged by disconnect only after setState returns.
-                // Asynchronous old callbacks must not masquerade as current events.
-                override fun onStateChange(state: Tunnel.State) {}
-            }
-            owned=current;tunnel=current;peerKey=key
-            event(gen,id,mapOf("type" to "status","status" to "connecting"))
-            backend.setState(current,Tunnel.State.UP,config)
-            // WireGuard 的接口已经接管系统 VPN，之前的黑洞 TUN 只剩失效的 fd。
-            XrayTunnel.superseded()
-            if(gen != generation.get()) { stop();failure(result,"CONNECT_FAILED");return }
-            success(result,null)
-            main.postDelayed({ sample(gen,id,current) },1000)
-        } catch (t: Throwable) {
-            NativeFailures.rethrowIfFatal(t)
-            if(owned!=null && tunnel===owned) {
-                try { if (XrayTunnel.leakProtect) holdNow() else stop() }
-                catch (stopError: Throwable) { NativeFailures.rethrowIfFatal(stopError) }
-            }
-            failure(result, NativeFailures.code(t))
-        }
-    }
-    private fun sample(gen: Long,id: String,current: Tunnel) {
-        if(disposed || gen!=generation.get())return
-        executor.execute {
-            try {
-                if(gen!=generation.get() || tunnel!==current)return@execute
-                check(backend.getState(current) == Tunnel.State.UP)
-                val stats=backend.getStatistics(current)
-                val handshake=peerKey?.let { stats.peer(it)?.latestHandshakeEpochMillis() } ?: 0L
-                val now=System.currentTimeMillis();val mono=SystemClock.elapsedRealtime()
-                if(handshake>=startedAt && handshake<=now+5000) {
-                    if(!connected) { connected=true;event(gen,id,mapOf("type" to "status","status" to "connected","handshakeConfirmed" to true,"handshakeAt" to Instant.ofEpochMilli(handshake).toString())) }
-                    val rx=stats.totalRx();val tx=stats.totalTx();val delta=(mono-lastMono).coerceAtLeast(1)
-                    event(gen,id,mapOf("type" to "stats","upBytes" to tx,"downBytes" to rx,"upSpeed" to ((tx-lastTx).coerceAtLeast(0)*1000/delta),"downSpeed" to ((rx-lastRx).coerceAtLeast(0)*1000/delta),"since" to startedAt))
-                    lastRx=rx;lastTx=tx;lastMono=mono
-                }
-                if(!connected && mono-startedMono>30000) {
-                    try { if (XrayTunnel.leakProtect) holdNow() else stop() }
-                    catch (t: Throwable) { NativeFailures.rethrowIfFatal(t) }
-                    event(gen,id,mapOf("type" to "error","code" to "HANDSHAKE_TIMEOUT"));return@execute
-                }
-                if(connected && handshake>0 && now-handshake>180000 && !XrayTunnel.leakProtect) { connected=false;startedMono=mono;startedAt=now;event(gen,id,mapOf("type" to "status","status" to "reconnecting")) }
-            } catch (t: Throwable) {
-                NativeFailures.rethrowIfFatal(t)
-                try { if (XrayTunnel.leakProtect) holdNow() else stop() }
-                catch (stopError: Throwable) { NativeFailures.rethrowIfFatal(stopError) }
-                val code = if (NativeFailures.code(t) == "ENGINE_NATIVE") "ENGINE_NATIVE" else "NETWORK_UNAVAILABLE"
-                event(gen,id,mapOf("type" to "error","code" to code));return@execute
-            }
-            main.postDelayed({ sample(gen,id,current) },1000)
         }
     }
     private fun keyPair(id: String): KeyPair {

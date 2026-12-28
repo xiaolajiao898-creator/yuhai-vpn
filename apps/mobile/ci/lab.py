@@ -22,6 +22,7 @@ import urllib.request
 import uuid
 
 MARK = "198.18.0.10"  # RFC 2544 测试网段，公网上没有
+FAR = "1.0.0.1"  # 正好反过来：外面打得开，服务器这头不给转。隧道连着的时候谁收到了它的回答，就是从外面溜出去的
 SS, VLESS, WG, SITE, WEB, OPEN = 24001, 24002, 24003, 24443, 24080, 24081
 SNI = "lab.yhvpn.test"
 P = 2**255 - 19
@@ -97,9 +98,11 @@ class Lab:
                 {"tag": "mark", "protocol": "freedom",
                  "settings": {"redirect": f"127.0.0.1:{WEB}", "finalRules": [{"action": "allow"}]}},
                 {"tag": "dns-out", "protocol": "dns"},
+                {"tag": "block", "protocol": "blackhole"},
             ],
             "routing": {"domainStrategy": "AsIs", "rules": [
                 {"type": "field", "ip": [MARK], "outboundTag": "mark"},
+                {"type": "field", "ip": [FAR], "outboundTag": "block"},
                 {"type": "field", "inboundTag": ["wg"], "network": "udp", "port": "53", "outboundTag": "dns-out"},
                 {"type": "field", "network": "tcp,udp", "outboundTag": "out"}]},
         }

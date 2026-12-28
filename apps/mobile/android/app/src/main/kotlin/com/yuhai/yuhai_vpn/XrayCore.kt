@@ -19,13 +19,12 @@ import java.util.concurrent.TimeUnit
 /*
  * Xray 内核单独放在 ":core" 进程里跑，这个文件是两头的全部代码。
  *
- * 安卓 10 起，一个进程里只放得下一份 Go 运行时：每份都把「当前协程」记在线程的同一个位置
- * （TLS_SLOT_APP，见 golang.org/issue/15956）。Xray（libgojni.so）和 WireGuard（libwg-go.so）各带一份，
- * 放在同一个进程里，连过 Xray 线路再换到 WireGuard 线路，整个 App 会崩溃。分开以后，
- * 主进程只加载 WireGuard，:core 只加载 Xray。主进程里不许再碰 libv2ray 的任何类。
- *
- * VPN 接口和断网保护都还在主进程，内核只拿到接口的一份副本：:core 崩溃或被系统结束时接口还在，
+ * VPN 接口和断网保护都在主进程，内核只拿到接口的一份副本：:core 崩溃或被系统结束时接口还在，
  * 流量掉进黑洞，不会从本地网络漏出去；主进程发现内核没了，按断线处理。
+ *
+ * 主进程里不许碰 libv2ray 的任何类，也不要再加别的用 Go 写的库：安卓 10 起，一个进程里只放得下
+ * 一份 Go 运行时（见 golang.org/issue/15956）。以前 Xray 和 WireGuard 的库放在一起，
+ * 换一次线路整个 App 就崩溃。
  */
 private const val NAME = "com.yuhai.yuhai_vpn.XrayCore"
 private const val START = IBinder.FIRST_CALL_TRANSACTION

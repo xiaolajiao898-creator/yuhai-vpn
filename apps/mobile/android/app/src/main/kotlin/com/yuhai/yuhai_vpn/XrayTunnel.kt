@@ -2,55 +2,89 @@ package com.yuhai.yuhai_vpn
 
 import android.content.Context
 import android.content.Intent
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.net.VpnService
 import android.os.Build
 import android.os.ParcelFileDescriptor
 import android.os.SystemClock
+import kotlin.concurrent.thread
 
 /**
- * 新接口已经建立之后，才允许关掉旧接口。保护开启时，失败要留下黑洞接口，不能先拆掉再申请。
+ * 系统现在用的 VPN 是不是我们这条。establish 返回时系统还没有真的切过去：路由由系统服务稍后再换，
+ * 实测要 0.1～0.4 秒，手机忙的时候更久。
  */
-internal enum class InterfaceStep { ReplaceOld, KeepOld, FailClosed, Release }
+internal object SystemVpn {
+    /** 系统登记的 VPN 里，有没有接口地址是这个、而且已经连上的。读不到时当作没有。 */
+    fun uses(context: Context, address: String): Boolean = try {
+        val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        @Suppress("DEPRECATION") // 新的回调接口不会把自己的 VPN 告诉被排除在外的本应用，只能这样问
+        cm.allNetworks.any { net ->
+            cm.getNetworkCapabilities(net)?.hasTransport(NetworkCapabilities.TRANSPORT_VPN) == true &&
+                cm.getNetworkInfo(net)?.isConnected == true &&
+                cm.getLinkProperties(net)?.linkAddresses?.any { it.address.hostAddress == address } == true
+        }
+    } catch (t: Throwable) {
+        NativeFailures.rethrowIfFatal(t)
+        false
+    }
 
-internal fun interfaceStep(protect: Boolean, newReady: Boolean, oldOpen: Boolean): InterfaceStep = when {
-    newReady -> InterfaceStep.ReplaceOld
-    protect && oldOpen -> InterfaceStep.KeepOld
-    protect -> InterfaceStep.FailClosed
-    else -> InterfaceStep.Release
+    /** 等到系统用上这条，最多等这么久。返回等到了没有。 */
+    fun await(context: Context, address: String, timeoutMs: Long): Boolean {
+        val end = SystemClock.elapsedRealtime() + timeoutMs
+        while (!uses(context, address)) {
+            if (SystemClock.elapsedRealtime() >= end) return false
+            SystemClock.sleep(40)
+        }
+        return true
+    }
 }
 
 /**
- * Xray 内核 + 系统 VPN 接口的生命周期。所有方法都只在 WireGuardChannel 的单线程执行器上调用，
- * 与 WireGuard 隧道的增删串行，天然不会同时存在两条隧道。内核本身在 :core 进程里，见 XrayCore.kt。
+ * 系统 VPN 接口（TUN）+ Xray 内核的生命周期。所有线路都走这里：出口线路和 WireGuard 线路（自建节点、
+ * WorldVPN 批发）只是给内核的配置不同。所有方法都只在 WireGuardChannel 的单线程执行器上调用。
+ * 内核本身在 :core 进程里，见 XrayCore.kt。
  *
- * 路由：IPv4 与 IPv6 全部进入 TUN（与 WireGuard 路径一致，IPv6 不能绕过）；本应用自身排除在外，
- * 内核连出口服务器的流量因此走物理网络而不会回环。DNS 指向 1.1.1.1 / 8.8.8.8，
- * 进入 TUN 后被内核规则截获，经出口以 DoH 解析，不在本地网络明文泄露。
+ * 路由：IPv4 与 IPv6 全部进入 TUN，IPv6 不能绕过；本应用自身排除在外，内核连服务器的流量因此走
+ * 物理网络而不会回环。DNS 指向 [DNS]，进入 TUN 后被内核规则截获，经线路以 DoH 解析，不在本地网络明文泄露。
  *
- * 断网保护：重连时停内核但留下不读取的 TUN，系统继续把流量送进这个黑洞。新的 establish
- * 成功之后才关闭旧 fd。只有用户断开才 stopService。进程被杀死后这个接口会消失，
- * 所以还要引导用户打开系统的「始终开启 VPN」和「无 VPN 时阻止连接」。
+ * 断网保护：从连上到用户断开，一直是同一个接口。重连、换线路只停内核、再启动内核；没人读的接口就是黑洞，
+ * 系统继续把流量送进来，全程没有空档。
  *
- * WireGuard（自建节点和 WorldVPN 批发线路）由 GoBackend 自己的 VpnService 建接口。它 establish
- * 之后，系统已把 VPN 切到 WireGuard 的接口，这里手上的旧 TUN 只是一个失效的 fd，不再拦任何流量。
- * 所以 [hold] 每次都重新 establish 一个黑洞接口去接管系统 VPN，不能因为 tun 不为空就当作已经拦住；
- * WireGuard 起来后由 [superseded] 关掉那个失效的 fd。
+ * 这一点是量过才这样写的。以前每次重连都换一个新接口、马上关掉旧的，WireGuard 线路又另用一套引擎
+ * （GoBackend）和它自己的接口。系统换接口要零点几秒，两套接口的设置不一样时，安卓 13、15 上中间有
+ * 0.6 秒根本没有 VPN，流量全从本地网络出去。
+ *
+ * 只有用户断开才 stopService。进程被杀死后这个接口会消失，所以还要引导用户打开系统的
+ * 「始终开启 VPN」和「无 VPN 时阻止连接」。
  */
 internal object XrayTunnel {
+    /** 接口在隧道里的地址。系统现在用的是不是这条，也靠它认。 */
+    const val ADDRESS = "172.19.0.1"
+
+    /**
+     * 同一个小网段里的另一个地址，不是公网上的解析服务器。用 8.8.8.8 这类地址时，安卓 11 起系统会自己
+     * 改用 HTTP/3 去问它（UDP 443）；VLESS Vision 线路不转发 UDP 443，每查一个域名都要先等它超时，
+     * 显示已连接，网页却打不开。Windows 用的也是这个地址（windows_xray_config.dart）。
+     */
+    private const val DNS = "172.19.0.2"
+
+    /** 接口只有一个，要照顾到最小的：WireGuard 线路里面只有 1280，应用发的大 UDP 包（QUIC）才不用再拆开。 */
+    private const val MTU = 1280
+
     private val lock = Object()
     private var service: XrayVpnService? = null
     /** 内核正在跑的时候才不为空。 */
     @Volatile private var controller: XrayCore? = null
-    /** :core 进程。重连时留着接着用，真的断开或换成 WireGuard 时放掉。 */
+    /** :core 进程。重连时留着接着用，真的断开才放掉。 */
     private var process: XrayCore? = null
-    private var tun: ParcelFileDescriptor? = null
+    @Volatile private var tun: ParcelFileDescriptor? = null
     @Volatile var onRevoked: (() -> Unit)? = null
     @Volatile var leakProtect: Boolean = true
-    /** tun 是否仍是系统当前的 VPN 接口（没有被 WireGuard 的接口接管）。 */
-    @Volatile private var ownsInterface = false
 
     val running: Boolean get() = controller?.isRunning == true
-    val interfaceOpen: Boolean get() = tun != null
+    /** 只剩没人读的接口，由它拦着流量。 */
+    val holding: Boolean get() = tun != null && controller == null
 
     fun attach(s: XrayVpnService) = synchronized(lock) { service = s; lock.notifyAll() }
     fun detach(s: XrayVpnService) = synchronized(lock) { if (service === s) service = null }
@@ -66,14 +100,12 @@ internal object XrayTunnel {
         service
     }
 
+    /** 用这份配置启动内核。手上有接口就接着用，没有才建。 */
     fun start(context: Context, config: String) {
-        // 先停内核，旧接口先留着。openInterface 只有在新 fd 建立成功后才关掉旧的。
         stopCoreOnly()
-        val fd = openInterface(context)
+        val fd = tun ?: openInterface(context)
         if (fd == null) {
-            if (interfaceStep(leakProtect, newReady = false, oldOpen = tun != null && ownsInterface) == InterfaceStep.Release) {
-                stop(context)
-            }
+            if (!leakProtect) stop(context)
             error("vpn permission missing")
         }
         try {
@@ -86,43 +118,22 @@ internal object XrayTunnel {
             NativeFailures.rethrowIfFatal(e)
             controller = null
             releaseProcess()
-            if (leakProtect) {
-                // 不读这个 fd，流量继续掉进黑洞。不要先关掉再重建。
-                if (tun !== fd) tun = fd
-            } else {
-                try { fd.close() } catch (closeError: Throwable) { NativeFailures.rethrowIfFatal(closeError) }
-                if (tun === fd) { tun = null; ownsInterface = false }
-                stopService(context)
-            }
+            // 保护开着就留下接口：没人读，流量继续掉进黑洞。
+            if (!leakProtect) stop(context)
             throw e
         }
     }
 
     /**
-     * 停内核，并重新 establish 一个不读取的 TUN 接管系统 VPN（无论当前是 Xray 还是 WireGuard 的接口），
-     * 让其他应用的流量掉进黑洞。新接口建好之后才关旧 fd，中间不会出现没有 VPN 接口的空档。
-     * 本应用自身被排除在接口之外，所以重连时仍能向服务端取新的连接材料。
+     * 停内核，让其他应用的流量掉进没人读的接口。本应用自身被排除在接口之外，重连时仍能向服务端取新的连接材料。
      * 返回 false 表示没有拦住（例如 VPN 权限已被别的应用拿走）。
      */
     fun hold(context: Context): Boolean {
         stopCoreOnly()
-        if (openInterface(context) != null) return true
-        // 新接口没建起来。旧 TUN 若仍是系统当前的 VPN 接口，内核已停，流量照样进黑洞；
-        // 已被 WireGuard 接管过的旧 fd 不算数。
-        return tun != null && ownsInterface
+        // 界面会照这个结果说「已拦住流量」，所以要确认系统真的还在用它；认不出来就重新建一个。
+        if (tun != null && SystemVpn.await(context, ADDRESS, 1000)) return true
+        return openInterface(context) != null || tun != null
     }
-
-    /** WireGuard 接口 establish 成功之后调用：系统已切到 WireGuard，旧 TUN 只剩失效的 fd，关掉它。 */
-    fun superseded() {
-        stopCoreOnly()
-        releaseProcess()
-        ownsInterface = false
-        try { tun?.close() } catch (t: Throwable) { NativeFailures.rethrowIfFatal(t) }
-        tun = null
-    }
-
-    /** 当前是否由黑洞接口（内核已停的 TUN）拦着流量。 */
-    val holding: Boolean get() = tun != null && ownsInterface && controller == null
 
     /** 经出口发一个真实 HTTPS 请求；成功才算「已连通」。返回毫秒，失败返回 null。 */
     fun probe(): Long? {
@@ -143,22 +154,19 @@ internal object XrayTunnel {
         val svc = awaitService(5000) ?: return null
         val builder = svc.Builder()
             .setSession("宇海")
-            .setMtu(1500)
-            .addAddress("172.19.0.1", 30)
+            .setMtu(MTU)
+            .addAddress(ADDRESS, 30)
             .addAddress("fdfe:dcba:9876::1", 126)
             .addRoute("0.0.0.0", 0)
             .addRoute("::", 0)
-            .addDnsServer("1.1.1.1")
-            .addDnsServer("8.8.8.8")
+            .addDnsServer(DNS)
             .addDisallowedApplication(context.packageName)
         if (Build.VERSION.SDK_INT >= 29) builder.setMetered(false)
         val fd = builder.establish() ?: return null
-        val previous = tun
+        val old = tun
         tun = fd
-        ownsInterface = true
-        if (previous != null && previous !== fd) {
-            try { previous.close() } catch (t: Throwable) { NativeFailures.rethrowIfFatal(t) }
-        }
+        // 平时走到这里手上没有接口。只有 hold 认不出系统在用哪个时才有旧的：系统切过去要一会儿，晚一点再关。
+        if (old != null) thread(isDaemon = true, name = "yuhai-tun-old") { SystemClock.sleep(2000); close(old) }
         return fd
     }
 
@@ -177,9 +185,12 @@ internal object XrayTunnel {
         stopCoreOnly()
         releaseProcess()
         // 内核那边只有接口的一份副本，已经自己关掉；这一份关了，系统才会收回 VPN。
-        try { tun?.close() } catch (t: Throwable) { NativeFailures.rethrowIfFatal(t) }
+        close(tun)
         tun = null
-        ownsInterface = false
+    }
+
+    private fun close(fd: ParcelFileDescriptor?) {
+        try { fd?.close() } catch (t: Throwable) { NativeFailures.rethrowIfFatal(t) }
     }
 
     /** 完整断开：内核、VPN 接口、服务。没有在运行的也可安全调用。只有用户断开才走这里。 */

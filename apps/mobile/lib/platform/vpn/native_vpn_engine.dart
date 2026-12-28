@@ -13,9 +13,9 @@ import 'wireguard_profile.dart';
 /// connect(WireGuardProfile.nativeArguments(generation)) -> null;
 /// disconnect({generation}) -> null, only after the tunnel is down;
 /// probe({host, port, timeoutMs}) -> milliseconds or null.
-/// connectXray(EgressProfile.nativeArguments(generation)) -> null（Android：Xray 内核出口；
-/// 与 WireGuard 共用代次，原生侧先停掉另一种隧道再建立；「connected」只在经出口的真实
-/// HTTPS 请求成功后上报，handshakeAt 为该请求成功时间）。
+/// connectXray(EgressProfile.nativeArguments(generation)) -> null（出口线路）。
+/// 两种线路在原生侧走同一个内核、同一个系统 VPN 接口，共用代次；「connected」都只在
+/// 经线路的真实 HTTPS 请求成功后上报，handshakeAt 为该请求成功时间。见 docs/安卓客户端.md。
 ///
 /// Every tunnel event includes identity and generation. Status events use
 /// {type: 'status', status: 'connecting'|'connected'|'reconnecting'|
@@ -290,7 +290,7 @@ class NativeVpnEngine implements WireGuardVpnEngine {
   }
 
   /// 原生侧现在的状态。界面被划掉后隧道或黑洞接口仍可能在，新界面打开时读一次。
-  /// tunnel：WireGuard 隧道或 Xray 内核在跑；held：只剩黑洞接口拦着流量。拿不到时返回 null。
+  /// tunnel：内核在跑；held：只剩没人读的接口拦着流量。拿不到时返回 null。
   Future<({bool tunnel, bool connected, bool held})?> activeState() async {
     if (!canRecover) return null;
     try {

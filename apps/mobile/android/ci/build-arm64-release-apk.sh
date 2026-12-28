@@ -91,7 +91,7 @@ if [ ! -f "$apk" ]; then
 fi
 unzip -l "$apk" > /tmp/apk-arm64.txt
 grep -q 'lib/arm64-v8a/libgojni.so' /tmp/apk-arm64.txt
-grep -q 'lib/arm64-v8a/libwg-go.so' /tmp/apk-arm64.txt
+if grep -q libwg /tmp/apk-arm64.txt; then echo "安装包里不该再有第二份 Go 库"; exit 1; fi
 if grep -E 'lib/(x86_64|armeabi-v7a|x86)/' /tmp/apk-arm64.txt; then
   echo "安装包带了不该有的架构"
   exit 1

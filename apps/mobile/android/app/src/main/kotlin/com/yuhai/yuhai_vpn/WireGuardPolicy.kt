@@ -1,5 +1,7 @@
 package com.yuhai.yuhai_vpn
 
+import org.json.JSONArray
+import org.json.JSONObject
 import java.net.Inet6Address
 import java.net.InetAddress
 import java.time.Instant
@@ -75,5 +77,62 @@ internal object WireGuardPolicy {
             raw
         } else null
         return Profile(id, expiry, address, endpoint, publicKey, dns, mtu.toInt(), issued)
+    }
+
+    /** 局域网和保留网段不进隧道，和服务端下发的出口配置同一份（server/internal/egress/xray.go）。 */
+    private val privateNetworks = listOf(
+        "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "127.0.0.0/8", "169.254.0.0/16",
+        "100.64.0.0/10", "224.0.0.0/4", "255.255.255.255/32", "::1/128", "fc00::/7", "fe80::/10", "ff00::/8")
+
+    /**
+     * WireGuard 线路给内核的完整配置，和 Windows 那份一样（windows_xray_config.dart 的 wireGuardRuntimeConfig）。
+     * [server] 必须已经是「IP:端口」：隧道起来之前，内核自己查不了服务器的域名。钥匙只在内存里传给内核，不写磁盘。
+     */
+    fun coreConfig(profile: Profile, privateKey: String, server: String): String {
+        fun rule(vararg pairs: Pair<String, Any>) = JSONObject().put("type", "field")
+            .apply { pairs.forEach { (k, v) -> put(k, v) } }
+        fun out(tag: String, protocol: String) = JSONObject().put("tag", tag).put("protocol", protocol)
+        return JSONObject()
+            .put("log", JSONObject().put("loglevel", "warning"))
+            .put("dns", JSONObject().put("queryStrategy", "UseIPv4")
+                .put("servers", JSONArray(listOf("https://1.1.1.1/dns-query", "https://8.8.8.8/dns-query"))))
+            .put("inbounds", JSONArray().put(out("tun-in", "tun").put("port", 0)
+                .put("settings", JSONObject().put("name", "xray0").put("mtu", profile.mtu))))
+            .put("outbounds", JSONArray()
+                .put(out("proxy", "wireguard").put("settings", JSONObject()
+                    .put("secretKey", privateKey)
+                    .put("address", JSONArray(listOf(profile.address)))
+                    .put("mtu", profile.mtu)
+                    .put("noKernelTun", true)
+                    .put("peers", JSONArray().put(JSONObject()
+                        .put("publicKey", profile.publicKey)
+                        .put("endpoint", server)
+                        .put("allowedIPs", JSONArray(listOf("0.0.0.0/0")))
+                        .put("keepAlive", 25)))))
+                .put(out("direct", "freedom"))
+                .put(out("block", "blackhole"))
+                .put(out("dns-out", "dns")))
+            .put("routing", JSONObject().put("domainStrategy", "AsIs").put("rules", JSONArray()
+                .put(rule("inboundTag" to JSONArray(listOf("tun-in")), "network" to "udp", "port" to "53",
+                    "outboundTag" to "dns-out"))
+                .put(rule("ip" to JSONArray(privateNetworks), "outboundTag" to "direct"))
+                // 这类线路只有 IPv4 地址。IPv6 直接回绝，应用马上改用 IPv4，也不会从旁边漏出去。
+                .put(rule("ip" to JSONArray(listOf("::/0")), "outboundTag" to "block"))
+                .put(rule("network" to "tcp,udp", "outboundTag" to "proxy"))))
+            .put("stats", JSONObject())
+            .put("policy", JSONObject().put("system", JSONObject()
+                .put("statsOutboundUplink", true).put("statsOutboundDownlink", true)))
+            .toString()
+    }
+
+    /** 把服务器地址变成「IP:端口」。域名在这里查：本应用不进隧道，用的是手机自己的网络。优先 IPv4。 */
+    fun resolve(endpoint: String, lookup: (String) -> Array<InetAddress> = InetAddress::getAllByName): String {
+        val colon = endpoint.lastIndexOf(':')
+        val host = endpoint.substring(0, colon).removePrefix("[").removeSuffix("]")
+        val port = endpoint.substring(colon + 1)
+        val all = lookup(host)
+        val ip = all.firstOrNull { it !is Inet6Address } ?: all.first()
+        val text = ip.hostAddress!!.substringBefore('%')
+        return if (ip is Inet6Address) "[$text]:$port" else "$text:$port"
     }
 }

@@ -1,7 +1,9 @@
 package com.yuhai.yuhai_vpn
 
+import org.json.JSONObject
 import org.junit.Assert.*
 import org.junit.Test
+import java.net.InetAddress
 import java.time.Instant
 import java.util.Base64
 
@@ -37,5 +39,41 @@ class WireGuardPolicyTest {
             try { WireGuardPolicy.parse(p, now); fail("accepted $field=$value") }
             catch (_: Exception) {}
         }
+    }
+
+    // 和 Windows 的 wireGuardRuntimeConfig 同一个形状：只有一个 tun 入站，什么端口都不监听。
+    @Test fun buildsCoreConfigForWireGuardLine() {
+        val p = WireGuardPolicy.parse(profile(), now)
+        val root = JSONObject(WireGuardPolicy.coreConfig(p, "PRIVATE", "203.0.113.7:51820"))
+        val tun = root.getJSONArray("inbounds")
+        assertEquals(1, tun.length())
+        assertEquals("tun", tun.getJSONObject(0).getString("protocol"))
+        assertFalse(root.toString().contains("listen"))
+        val proxy = root.getJSONArray("outbounds").getJSONObject(0)
+        assertEquals("wireguard", proxy.getString("protocol"))
+        val set = proxy.getJSONObject("settings")
+        assertEquals("PRIVATE", set.getString("secretKey"))
+        assertEquals("10.20.0.16/32", set.getJSONArray("address").getString(0))
+        assertEquals(1280, set.getInt("mtu"))
+        assertTrue(set.getBoolean("noKernelTun"))
+        val peer = set.getJSONArray("peers").getJSONObject(0)
+        assertEquals("203.0.113.7:51820", peer.getString("endpoint"))
+        assertEquals(p.publicKey, peer.getString("publicKey"))
+        // 查域名走加密解析，IPv6 直接回绝，剩下的全部进隧道。
+        val rules = root.getJSONObject("routing").getJSONArray("rules")
+        val targets = (0 until rules.length()).map { rules.getJSONObject(it).getString("outboundTag") }
+        assertEquals(listOf("dns-out", "direct", "block", "proxy"), targets)
+        assertEquals("53", rules.getJSONObject(0).getString("port"))
+        assertEquals("::/0", rules.getJSONObject(2).getJSONArray("ip").getString(0))
+    }
+
+    @Test fun resolvesServerBeforeTheTunnelIsUp() {
+        fun ip(text: String) = InetAddress.getByName(text)
+        assertEquals("203.0.113.7:51820", WireGuardPolicy.resolve("203.0.113.7:51820"))
+        assertEquals("203.0.113.9:443",
+            WireGuardPolicy.resolve("vpn.example.com:443") { arrayOf(ip("2001:db8::1"), ip("203.0.113.9")) })
+        assertEquals("[2001:db8:0:0:0:0:0:1]:443",
+            WireGuardPolicy.resolve("vpn.example.com:443") { arrayOf(ip("2001:db8::1")) })
+        assertEquals("[2001:db8:0:0:0:0:0:1]:51820", WireGuardPolicy.resolve("[2001:db8::1]:51820"))
     }
 }

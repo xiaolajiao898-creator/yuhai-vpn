@@ -1,12 +1,14 @@
 """在真的 Windows 上把安装包走一遍：装、开、连真隧道、更新、卸载。
 
-    python windows.py --setup 安装包.exe --lab 演示版app.so --egresscheck egresscheck.exe --out 结果目录
+    python windows.py --part main     --setup 安装包.exe --lab 演示版app.so --egresscheck egresscheck.exe --out 结果目录
+    python windows.py --part official 同上（装 WireGuard 官方组件以后再连。它会把整台机器的网络收紧，单独跑）
 
 先装正式的安装包看能不能用；连隧道那几步把 data\\app.so 换成演示版（界面和引擎同一套，
 只是账户是示例数据），连的是这台机器上临时起的服务器，不碰线上。
 """
 import argparse
 import ctypes
+import faulthandler
 import json
 import os
 import re
@@ -15,6 +17,7 @@ import shutil
 import socket
 import subprocess
 import sys
+import threading
 import time
 import traceback
 import urllib.request
@@ -339,7 +342,21 @@ def demo(r):
     r.step("开着一分钟，再最小化半分钟", idle)
 
 
-def tunnel(r, a):
+def watchdog(r, minutes):
+    """卡住的时候隧道可能还占着整台机器的网络，测试机会和 GitHub 失联，什么结果都拿不到。
+    到点就写下卡在哪里，关掉 App 和隧道，交出已经有的结果。"""
+    def run():
+        time.sleep(minutes * 60)
+        faulthandler.dump_traceback(all_threads=True)
+        r.note("测试没跑完", False, f"{minutes} 分钟还没跑完，卡在哪里见日志")
+        stop()
+        r.finish()
+        os._exit(1)
+
+    threading.Thread(target=run, daemon=True).start()
+
+
+def tunnel(r, a, steps):
     nic = ps("(Get-NetRoute -DestinationPrefix 0.0.0.0/0 | Sort-Object { $_.RouteMetric + $_.InterfaceMetric } | "
              "Select-Object -First 1).InterfaceAlias")
     host = ps(f"(Get-NetIPAddress -InterfaceAlias '{nic}' -AddressFamily IPv4 | Select-Object -First 1).IPAddress")
@@ -349,7 +366,7 @@ def tunnel(r, a):
     lab.start()
     query = lab.query(theme="dark")
     try:
-        _tunnel(r, lab, query)
+        steps(Tunnel(r, lab, query))
     finally:
         try:
             json.dump(r.app.get("/state"), open(os.path.join(r.out, "state.json"), "w", encoding="utf-8"),
@@ -360,27 +377,23 @@ def tunnel(r, a):
         lab.close()
 
 
-def _tunnel(r, lab, query):
-    mark = f"http://{L.MARK}/token"
-    web = "http://www.gstatic.com/generate_204"
-    before = network()
+class Tunnel:
+    """两部分都要用的几步。"""
 
-    def launch():
+    def __init__(self, r, lab, query):
+        self.r, self.lab, self.query = r, lab, query
+        self.mark, self.web = f"http://{L.MARK}/token", "http://www.gstatic.com/generate_204"
+        self.before = network()
+
+    def launch(self):
         """上面 stop() 会把测试服务器也关掉（同一个程序名），开完 App 再起一次。"""
-        start(r, query)
-        if lab.proc.poll() is not None:
-            lab.down()
-            lab.up()
+        start(self.r, self.query)
+        if self.lab.proc.poll() is not None:
+            self.lab.down()
+            self.lab.up()
 
-    def outside():
-        launch()
-        assert fetch(web), "这台机器本来就上不了网"
-        assert fetch(mark, 4) is None, "没连 VPN 就打开了标记地址，测试本身不成立"
-        return "标记地址打不开，上网正常"
-
-    r.step("没连接时", outside)
-
-    def connect(country, line, internet=True):
+    def connect(self, country, line, internet=True):
+        r = self.r
         r.app.get("/go", path="/home")
         Window.front()
         time.sleep(1)
@@ -391,11 +404,11 @@ def _tunnel(r, lab, query):
         if s["status"] != "connected":
             raise AssertionError(f"{s['failure']} {s['diagnostics']}")
         assert s["line"] == line, f"连到了 {s['line']}"
-        got = fetch(mark)
-        assert got == "200 " + lab.token, f"隧道里的标记不对：{got!r}"
+        got = fetch(self.mark)
+        assert got == "200 " + self.lab.token, f"隧道里的标记不对：{got!r}"
         extra = ""
         if internet:
-            got = fetch(web, 12)
+            got = fetch(self.web, 12)
             assert got and got.startswith("204"), f"经隧道解析域名、上网不行：{got!r}"
             t = time.time()
             with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(f"http://{L.MARK}/big?mb=60", timeout=60) as f:
@@ -405,20 +418,31 @@ def _tunnel(r, lab, query):
         r.shot(f"真连接-{country}")
         return f"{took:.1f} 秒连上，标记对{extra}"
 
-    def off():
+    def off(self):
         Window.front()
-        r.click("断开")
-        r.app.wait("disconnected", seconds=20)
+        self.r.click("断开")
+        self.r.app.wait("disconnected", seconds=20)
         time.sleep(2)
-        assert fetch(mark, 4) is None, "断开了还能走隧道"
-        assert fetch(web, 12), "断开后上不了网"
+        assert fetch(self.mark, 4) is None, "断开了还能走隧道"
+        assert fetch(self.web, 12), "断开后上不了网"
         now = network()
-        assert now == before, f"网络设置没恢复：\n{before}\n->\n{now}"
+        assert now == self.before, f"网络设置没恢复：\n{self.before}\n->\n{now}"
         left = ps("Get-NetAdapter -IncludeHidden | Where-Object Name -match 'xray|yuhai' | ForEach-Object Name")
         assert not left, f"留下了网卡 {left}"
         return "上网恢复，路由和 DNS 和连之前一样，没留下网卡"
 
-    if not r.step("连 Shadowsocks（新加坡）", connect, "新加坡", "e1"):
+
+def main_lines(t):
+    r, lab = t.r, t.lab
+
+    def outside():
+        t.launch()
+        assert fetch(t.web), "这台机器本来就上不了网"
+        assert fetch(t.mark, 4) is None, "没连 VPN 就打开了标记地址，测试本身不成立"
+        return "标记地址打不开，上网正常"
+
+    r.step("没连接时", outside)
+    if not r.step("连 Shadowsocks（新加坡）", t.connect, "新加坡", "e1"):
         return
     r.note("隧道网卡", None, ps("Get-NetAdapter -IncludeHidden | Where-Object Name -match xray | "
                             "ForEach-Object { $_.Name + ' ' + $_.InterfaceDescription + ' ' + $_.Status }"))
@@ -430,16 +454,16 @@ def _tunnel(r, lab, query):
         time.sleep(3)
         assert pids(), "App 退出了"
         r.shot("连着时关窗口", whole=True)
-        got = fetch(mark)
-        assert got == "200 " + lab.token, f"关了窗口隧道就断了：{got!r}"
+        got = fetch(t.mark)
+        assert got == "200 " + t.lab.token, f"关了窗口隧道就断了：{got!r}"
         subprocess.Popen([EXE])
         until(Window.visible, 15, "窗口回来")
         time.sleep(1)
         return "收到右下角，隧道不断，再点图标回来"
 
     r.step("连着时关窗口", tray)
-    r.step("断开", off)
-    r.step("连 VLESS Reality（香港）", connect, "香港", "e2")
+    r.step("断开", t.off)
+    r.step("连 VLESS Reality（香港）", t.connect, "香港", "e2")
 
     def dns():
         """隧道开着时抓包：查域名有没有同时从原来的网卡发给原来的 DNS。"""
@@ -467,24 +491,26 @@ def _tunnel(r, lab, query):
 
     def cut():
         lab.down()
-        t = time.time()
-        while time.time() - t < 120:
-            s = r.app.get("/state")
-            if s["held"]:
-                break
-            time.sleep(.5)
-        assert s["held"], f"120 秒没有拦住流量：{s}"
-        found = time.time() - t
-        time.sleep(1)
-        r.shot("线路断了-拦住流量")
-        leak = [h for h in ("1.1.1.1", "8.8.8.8") if reach(h, 443)]
-        assert not leak, f"拦着的时候还能出去：{leak}"
-        lab.up()
-        t = time.time()
+        try:
+            began = time.time()
+            while time.time() - began < 120:
+                s = r.app.get("/state")
+                if s["held"]:
+                    break
+                time.sleep(.5)
+            assert s["held"], f"120 秒没有拦住流量：{s}"
+            found = time.time() - began
+            time.sleep(1)
+            r.shot("线路断了-拦住流量")
+            leak = [h for h in ("1.1.1.1", "8.8.8.8") if reach(h, 443)]
+            assert not leak, f"拦着的时候还能出去：{leak}"
+        finally:
+            lab.up()
+        began = time.time()
         r.app.wait("connected", seconds=150)
-        back = time.time() - t
-        got = fetch(mark)
-        assert got == "200 " + lab.token, f"重连后标记不对：{got!r}"
+        back = time.time() - began
+        got = fetch(t.mark)
+        assert got == "200 " + t.lab.token, f"重连后标记不对：{got!r}"
         r.shot("自动连回来")
         return f"{found:.0f} 秒发现并拦住，拦着时没有流量出去，线路恢复后 {back:.0f} 秒自己连回来"
 
@@ -494,35 +520,39 @@ def _tunnel(r, lab, query):
         """App 被强行结束：隧道程序要跟着结束，网络要恢复。"""
         for pid in pids():
             subprocess.run(["taskkill", "/F", "/PID", str(pid)], capture_output=True)
-        t = time.time()
-        until(lambda: fetch(web, 5), 40, "网络恢复")
-        took = time.time() - t
-        assert fetch(mark, 4) is None, "App 没了，隧道还在"
-        assert network() == before, "网络设置没恢复"
+        began = time.time()
+        until(lambda: fetch(t.web, 5), 40, "网络恢复")
+        took = time.time() - began
+        assert fetch(t.mark, 4) is None, "App 没了，隧道还在"
+        assert network() == t.before, "网络设置没恢复"
         return f"{took:.0f} 秒恢复上网，隧道程序跟着结束"
 
     r.step("App 被强行结束", crash)
 
     def bundled():
         """没装 WireGuard 官方组件的电脑（绝大多数用户）：批发线路由随包的 xray.exe 自己连。"""
-        launch()
-        return connect("日本", "w3")
+        t.launch()
+        return t.connect("日本", "w3")
 
     assert not os.path.exists(WIREGUARD), "这台机器本来就有 WireGuard，下面这项不算数"
     if r.step("没装 WireGuard 组件，连 WireGuard 线路（日本）", bundled):
-        r.step("断开", off)
+        r.step("断开", t.off)
+
+
+def official_lines(t):
+    r = t.r
 
     def official():
         """装了官方组件的电脑：走官方的隧道服务。它自带的防火墙会拦住同一台机器上的测试服务器，所以不测上网。"""
         subprocess.run(["choco", "install", "wireguard", "--no-progress", "-y"], capture_output=True, timeout=300)
         assert os.path.exists(WIREGUARD), "官方组件没装上"
-        launch()
-        detail = connect("日本", "w3", internet=False)
+        t.launch()
+        detail = t.connect("日本", "w3", internet=False)
         mode = ps("(Get-Service 'WireGuardTunnel$yuhai').StartType")
         assert mode == "Manual", f"隧道服务会随开机启动：{mode}"
         return detail + "，隧道服务不随开机启动"
 
-    if not r.step("装了 WireGuard 组件，再连一次", official):
+    if not r.step("装了 WireGuard 组件，再连", official):
         return
 
     def leftover():
@@ -532,10 +562,10 @@ def _tunnel(r, lab, query):
         time.sleep(2)
         name = "(Get-Service 'WireGuardTunnel$yuhai' -ErrorAction SilentlyContinue).Name"
         assert ps(name), "隧道服务已经没了，这一项没测到东西"
-        subprocess.Popen([EXE, query])
+        subprocess.Popen([EXE, t.query])
         r.app.ready()
         until(lambda: not ps(name), 30, "隧道服务收掉")
-        until(lambda: fetch(web, 5), 30, "网络恢复")
+        until(lambda: fetch(t.web, 5), 30, "网络恢复")
         assert not os.path.exists(r"C:\ProgramData\YuhaiVPN\yuhai.conf"), "带钥匙的配置还在"
         assert r.app.get("/state")["status"] == "disconnected"
         return "再打开时收掉了留下的隧道，网络恢复，带钥匙的配置删了"
@@ -567,6 +597,7 @@ def removed(r):
 def main():
     global OUT
     p = argparse.ArgumentParser()
+    p.add_argument("--part", choices=["main", "official"], required=True)
     p.add_argument("--setup", required=True)
     p.add_argument("--lab", required=True)
     p.add_argument("--egresscheck", required=True)
@@ -585,14 +616,20 @@ def main():
     r = Run(a.out)
     r.note("系统", None, ps("(Get-CimInstance Win32_OperatingSystem | ForEach-Object { $_.Caption + ' ' + $_.Version })")
            + "，屏幕 " + screen_size())
+    watchdog(r, 35 if a.part == "main" else 12)
+    official = os.path.join(os.environ.get("RUNNER_TEMP", "."), "app.so.official")
     try:
-        if installed(r, a):
-            shutil.copy(DIR + r"\data\app.so", os.path.join(a.out, "..", "app.so.official"))
+        if a.part == "main" and installed(r, a):
+            shutil.copy(DIR + r"\data\app.so", official)
             shutil.copy(a.lab, DIR + r"\data\app.so")
             demo(r)
-            tunnel(r, a)
-            shutil.copy(os.path.join(a.out, "..", "app.so.official"), DIR + r"\data\app.so")
+            tunnel(r, a, main_lines)
+            shutil.copy(official, DIR + r"\data\app.so")
             removed(r)
+        elif a.part == "official" and r.step("静默安装", setup, a.setup, "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"):
+            stop()
+            shutil.copy(a.lab, DIR + r"\data\app.so")
+            tunnel(r, a, official_lines)
     except Exception as e:  # noqa: BLE001
         r.note("测试没跑完", False, f"{type(e).__name__}: {e}")
         traceback.print_exc()

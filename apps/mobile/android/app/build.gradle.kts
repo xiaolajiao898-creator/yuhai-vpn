@@ -52,7 +52,7 @@ android {
     packaging {
         jniLibs {
             useLegacyPackaging = true
-            // Xray / WireGuard 每个架构大约几十 MB。用打包排除而不是 abiFilters：
+            // Xray 每个架构几十 MB。用打包排除而不是 abiFilters：
             // Flutter 插件会自己补 abiFilters。
             // YH_ABI=arm64-v8a | x86_64 | x86 | armeabi-v7a | all。
             // 未设置时，多协议候选版仍只带 arm64-v8a（真机）。模拟器测试包设 YH_ABI=x86_64。
@@ -66,6 +66,9 @@ android {
             }
             check(keep.all { it in allAbis }) { "YH_ABI 无效：$requestedAbi" }
             excludes += allAbis.filter { it !in keep }.map { "lib/$it/**" }
+            // WireGuard 线路也由 Xray 内核连，那个库只用来算钥匙（纯 Java）。它的原生库不打进来：
+            // 用不上，而且安卓 10 起两份 Go 运行时放在同一个进程里会崩溃。
+            excludes += "**/libwg*.so"
         }
     }
 
@@ -112,7 +115,7 @@ flutter {
 }
 
 dependencies {
-    implementation("com.wireguard.android:tunnel:1.0.20260102")
+    implementation("com.wireguard.android:tunnel:1.0.20260102") // 只用它的 com.wireguard.crypto
     implementation(files(xrayAar))
     testImplementation("junit:junit:4.13.2")
     // 本地单元测试需要真实 org.json（安卓 SDK 里的只是占位实现）。

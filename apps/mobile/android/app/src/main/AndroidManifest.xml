@@ -1,4 +1,5 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />
@@ -12,11 +13,9 @@
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round">
-        <service android:name="com.wireguard.android.backend.GoBackend$VpnService"
-            android:permission="android.permission.BIND_VPN_SERVICE" android:exported="false">
-            <intent-filter><action android:name="android.net.VpnService" /></intent-filter>
-        </service>
-        <!-- 出口（Xray 内核）隧道：只由本应用启动，系统以 BIND_VPN_SERVICE 绑定。 -->
+        <!-- 那个库只用来算 WireGuard 的钥匙，它自己的隧道服务不要。一个应用里只留一个 VPN 服务，
+             系统的「始终开启 VPN」才不会开错。 -->
+        <service android:name="com.wireguard.android.backend.GoBackend$VpnService" tools:node="remove" />
         <!-- 不导出。只有 YH_VPN_PROBE=1 的测试包启用，用来在模拟器里启动本地黑洞隧道。 -->
         <activity
             android:name=".VpnProbeActivity"
@@ -25,8 +24,9 @@
             android:excludeFromRecents="true"
             android:noHistory="true"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-        <!-- Xray 内核单独一个进程：安卓 10 起，它和 WireGuard 的库不能放在同一个进程里（见 XrayCore.kt）。 -->
+        <!-- Xray 内核单独一个进程：它要是崩了，VPN 接口还在主进程手里，流量不会漏出去（见 XrayCore.kt）。 -->
         <service android:name=".XrayCoreService" android:exported="false" android:process=":core" />
+        <!-- 所有线路共用的系统 VPN 接口：只由本应用启动，系统以 BIND_VPN_SERVICE 绑定。 -->
         <service android:name=".XrayVpnService"
             android:permission="android.permission.BIND_VPN_SERVICE" android:exported="false">
             <intent-filter><action android:name="android.net.VpnService" /></intent-filter>

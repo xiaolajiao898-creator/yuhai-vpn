@@ -212,6 +212,13 @@ jobs:
     needs: package
     runs-on: windows-latest
     timeout-minutes: 45
+    permissions:
+      contents: write
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [main, official]
     defaults:
       run:
         shell: pwsh
@@ -230,33 +237,19 @@ jobs:
       - name: Run the installer and the app
         run: |
           python -m pip install --quiet --disable-pip-version-check pillow
-          python apps/mobile/ci/windows.py --setup in/YuhaiVPN-Windows-candidate-x64.exe --lab in/app.so --egresscheck in/egresscheck.exe --out lab-out/windows
+          python apps/mobile/ci/windows.py --part ${{ matrix.part }} --setup in/YuhaiVPN-Windows-candidate-x64.exe --lab in/app.so --egresscheck in/egresscheck.exe --out lab-out/windows-${{ matrix.part }}
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: lab-windows-result
+          name: lab-windows-${{ matrix.part }}
           path: lab-out
           retention-days: 14
 
-  results:
-    if: ${{ always() && startsWith(github.ref, 'refs/heads/test/') }}
-    needs: [package, lab]
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: write
-      actions: read
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        continue-on-error: true
-        with:
-          path: results
-          pattern: "lab-windows-result"
-          merge-multiple: true
       - name: Publish screenshots and logs to the results branch
+        if: ${{ always() && startsWith(github.ref, 'refs/heads/test/') }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python3 -m venv /tmp/v && /tmp/v/bin/pip install -q pillow
-          /tmp/v/bin/python .github/scripts/publish-results.py results "results/${GITHUB_REF_NAME#test/}-windows"
+          Copy-Item -Recurse lab-out results
+          python .github/scripts/publish-results.py results "results/$($env:GITHUB_REF_NAME -replace '^test/','')-windows-${{ matrix.part }}"

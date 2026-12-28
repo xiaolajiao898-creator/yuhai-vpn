@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../app/router.dart';
 import '../features/connection/presentation/connection_controller.dart';
+import '../platform/vpn/vpn_engine.dart';
 import 'scenario.dart';
 
 /// 给自动测试问话用：现在什么状态、某段文字在屏幕哪里、画得多快。
@@ -23,6 +24,7 @@ class PreviewControl {
   final _frames = <FrameTiming>[];
   final _errors = <String>[];
   final _began = DateTime.now();
+  VpnStats? _stats;
 
   Future<void> open(int port) async {
     SchedulerBinding.instance.addTimingsCallback(_frames.addAll);
@@ -35,6 +37,7 @@ class PreviewControl {
       _errors.add('$error\n$stack');
       return false;
     };
+    _app.read(vpnEngineProvider).stats.listen((s) => _stats = s);
     final server = await HttpServer.bind(InternetAddress.loopbackIPv4, port);
     server.listen((r) async {
       final q = r.uri.queryParameters;
@@ -66,6 +69,8 @@ class PreviewControl {
       'status': _app.read(connectionControllerProvider).name,
       'line': _app.read(activeLineProvider)?.id,
       'held': _app.read(trafficHeldProvider),
+      'down': _stats?.downBytes,
+      'up': _stats?.upBytes,
       'notice': _app.read(connectionNoticeProvider),
       'failure': failure == null ? null : '${failure.code} ${failure.message}',
       'diagnostics': _scenario.lab?.diagnostics,
