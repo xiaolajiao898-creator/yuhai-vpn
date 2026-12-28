@@ -1,0 +1,403 @@
+.webp
+2026-12-28T07:41:31.2572518Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\bo.webp
+2026-12-28T07:41:31.2574940Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\bq.webp
+2026-12-28T07:41:31.2577441Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\br.webp
+2026-12-28T07:41:31.2579666Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\bs.webp
+2026-12-28T07:41:31.2582025Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\bt.webp
+2026-12-28T07:41:31.2584272Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\bv.webp
+2026-12-28T07:41:31.2587925Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\bw.webp
+2026-12-28T07:41:31.2590527Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\by.webp
+2026-12-28T07:41:31.2592799Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\bz.webp
+2026-12-28T07:41:31.2595005Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\ca.webp
+2026-12-28T07:41:31.2597604Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\cc.webp
+2026-12-28T07:41:31.2599905Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\cd.webp
+2026-12-28T07:41:31.2601832Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\cf.webp
+2026-12-28T07:41:31.2603725Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\cg.webp
+2026-12-28T07:41:31.2605599Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\ch.webp
+2026-12-28T07:41:31.2607476Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\ci.webp
+2026-12-28T07:41:31.2609380Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\ck.webp
+2026-12-28T07:41:31.2611273Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\cl.webp
+2026-12-28T07:41:31.2613161Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\cm.webp
+2026-12-28T07:41:31.2614960Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\cn.webp
+2026-12-28T07:41:31.2617160Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\co.webp
+2026-12-28T07:41:31.2619013Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\cp.webp
+2026-12-28T07:41:31.2620935Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\cq.webp
+2026-12-28T07:41:31.2622822Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\cr.webp
+2026-12-28T07:41:31.2624480Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\cu.webp
+2026-12-28T07:41:31.2626343Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\cv.webp
+2026-12-28T07:41:31.2628170Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\cw.webp
+2026-12-28T07:41:31.2630052Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\cx.webp
+2026-12-28T07:41:31.2631861Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\cy.webp
+2026-12-28T07:41:31.2634191Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\cz.webp
+2026-12-28T07:41:31.2636280Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\de.webp
+2026-12-28T07:41:31.2638569Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\dg.webp
+2026-12-28T07:41:31.2640938Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\dj.webp
+2026-12-28T07:41:31.2643177Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\dk.webp
+2026-12-28T07:41:31.2645556Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\dm.webp
+2026-12-28T07:41:31.2647879Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\do.webp
+2026-12-28T07:41:31.2650059Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\dz.webp
+2026-12-28T07:41:31.2652444Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\ea.webp
+2026-12-28T07:41:31.2654662Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\ec.webp
+2026-12-28T07:41:31.2657226Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\ee.webp
+2026-12-28T07:41:31.2659366Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\eg.webp
+2026-12-28T07:41:31.2661820Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\eh.webp
+2026-12-28T07:41:31.2664035Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\er.webp
+2026-12-28T07:41:31.2666262Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\es.webp
+2026-12-28T07:41:31.2668637Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\et.webp
+2026-12-28T07:41:31.2670859Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\eu.webp
+2026-12-28T07:41:31.2673029Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\fi.webp
+2026-12-28T07:41:31.2675244Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\fj.webp
+2026-12-28T07:41:31.2677956Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\fk.webp
+2026-12-28T07:41:31.2680285Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\fm.webp
+2026-12-28T07:41:31.2699995Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\fo.webp
+2026-12-28T07:41:31.2701915Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\fr.webp
+2026-12-28T07:41:31.2703743Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\fx.webp
+2026-12-28T07:41:31.2705346Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\ga.webp
+2026-12-28T07:41:31.2706941Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\gb.webp
+2026-12-28T07:41:31.2708646Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\gd.webp
+2026-12-28T07:41:31.2709924Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\ge.webp
+2026-12-28T07:41:31.2711185Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\gf.webp
+2026-12-28T07:41:31.2712475Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\gg.webp
+2026-12-28T07:41:31.2713727Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\gh.webp
+2026-12-28T07:41:31.2714788Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\gi.webp
+2026-12-28T07:41:31.2715826Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\gl.webp
+2026-12-28T07:41:31.2717221Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\gm.webp
+2026-12-28T07:41:31.2718194Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\gn.webp
+2026-12-28T07:41:31.2719165Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\gp.webp
+2026-12-28T07:41:31.2720121Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\gq.webp
+2026-12-28T07:41:31.2721114Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\gr.webp
+2026-12-28T07:41:31.2722077Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\gs.webp
+2026-12-28T07:41:31.2723033Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\gt.webp
+2026-12-28T07:41:31.2724009Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\gu.webp
+2026-12-28T07:41:31.2724967Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\gw.webp
+2026-12-28T07:41:31.2725937Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\gy.webp
+2026-12-28T07:41:31.2726893Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\hk.webp
+2026-12-28T07:41:31.2727862Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\hm.webp
+2026-12-28T07:41:31.2729048Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\hn.webp
+2026-12-28T07:41:31.2730201Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\hr.webp
+2026-12-28T07:41:31.2731179Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\ht.webp
+2026-12-28T07:41:31.2732164Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\hu.webp
+2026-12-28T07:41:31.2733292Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\ic.webp
+2026-12-28T07:41:31.2734579Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\id.webp
+2026-12-28T07:41:31.2735543Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\ie.webp
+2026-12-28T07:41:31.2736514Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\il.webp
+2026-12-28T07:41:31.2737472Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\im.webp
+2026-12-28T07:41:31.2738426Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\in.webp
+2026-12-28T07:41:31.2739398Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\io.webp
+2026-12-28T07:41:31.2740352Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\iq.webp
+2026-12-28T07:41:31.2741308Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\ir.webp
+2026-12-28T07:41:31.2742256Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\is.webp
+2026-12-28T07:41:31.2743219Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\it.webp
+2026-12-28T07:41:31.2744170Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\je.webp
+2026-12-28T07:41:31.2745137Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\jm.webp
+2026-12-28T07:41:31.2746115Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\jo.webp
+2026-12-28T07:41:31.2747082Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\jp.webp
+2026-12-28T07:41:31.2748033Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\ke.webp
+2026-12-28T07:41:31.2749006Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\kg.webp
+2026-12-28T07:41:31.2749967Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\kh.webp
+2026-12-28T07:41:31.2750918Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\ki.webp
+2026-12-28T07:41:31.2752816Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\km.webp
+2026-12-28T07:41:31.2753791Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\kn.webp
+2026-12-28T07:41:31.2755096Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\kp.webp
+2026-12-28T07:41:31.2756051Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\kr.webp
+2026-12-28T07:41:31.2757027Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\kw.webp
+2026-12-28T07:41:31.2757997Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\ky.webp
+2026-12-28T07:41:31.2758964Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\kz.webp
+2026-12-28T07:41:31.2759924Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\la.webp
+2026-12-28T07:41:31.2760888Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\lb.webp
+2026-12-28T07:41:31.2761842Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\lc.webp
+2026-12-28T07:41:31.2762806Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\li.webp
+2026-12-28T07:41:31.2763788Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\LICENSE.txt
+2026-12-28T07:41:31.2764782Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\lk.webp
+2026-12-28T07:41:31.2765744Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\lr.webp
+2026-12-28T07:41:31.2766702Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\ls.webp
+2026-12-28T07:41:31.2767674Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\lt.webp
+2026-12-28T07:41:31.2768629Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\lu.webp
+2026-12-28T07:41:31.2769612Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\lv.webp
+2026-12-28T07:41:31.2770568Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\ly.webp
+2026-12-28T07:41:31.2771548Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\ma.webp
+2026-12-28T07:41:31.2772508Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\mc.webp
+2026-12-28T07:41:31.2773475Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\md.webp
+2026-12-28T07:41:31.2774851Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\me.webp
+2026-12-28T07:41:31.2775932Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\mf.webp
+2026-12-28T07:41:31.2776897Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\mg.webp
+2026-12-28T07:41:31.2777870Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\mh.webp
+2026-12-28T07:41:31.2778823Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\mk.webp
+2026-12-28T07:41:31.2779783Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\ml.webp
+2026-12-28T07:41:31.2780765Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\mm.webp
+2026-12-28T07:41:31.2781724Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\mn.webp
+2026-12-28T07:41:31.2782687Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\mo.webp
+2026-12-28T07:41:31.2783647Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\mp.webp
+2026-12-28T07:41:31.2784630Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\mq.webp
+2026-12-28T07:41:31.2785573Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\mr.webp
+2026-12-28T07:41:31.2786559Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\ms.webp
+2026-12-28T07:41:31.2787509Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\mt.webp
+2026-12-28T07:41:31.2788477Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\mu.webp
+2026-12-28T07:41:31.2789434Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\mv.webp
+2026-12-28T07:41:31.2790401Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\mw.webp
+2026-12-28T07:41:31.2791364Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\mx.webp
+2026-12-28T07:41:31.2792331Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\my.webp
+2026-12-28T07:41:31.2793282Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\mz.webp
+2026-12-28T07:41:31.2794252Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\na.webp
+2026-12-28T07:41:31.2795608Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\nc.webp
+2026-12-28T07:41:31.2796579Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\ne.webp
+2026-12-28T07:41:31.2797816Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\nf.webp
+2026-12-28T07:41:31.2798778Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\ng.webp
+2026-12-28T07:41:31.2799751Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\ni.webp
+2026-12-28T07:41:31.2800708Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\nl.webp
+2026-12-28T07:41:31.2801697Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\no.webp
+2026-12-28T07:41:31.2829466Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\np.webp
+2026-12-28T07:41:31.2831439Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\nr.webp
+2026-12-28T07:41:31.2832869Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\nu.webp
+2026-12-28T07:41:31.2834300Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\nz.webp
+2026-12-28T07:41:31.2836019Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\om.webp
+2026-12-28T07:41:31.2837454Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\pa.webp
+2026-12-28T07:41:31.2838922Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\pe.webp
+2026-12-28T07:41:31.2840350Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\pf.webp
+2026-12-28T07:41:31.2841774Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\pg.webp
+2026-12-28T07:41:31.2843192Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\ph.webp
+2026-12-28T07:41:31.2844659Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\pk.webp
+2026-12-28T07:41:31.2846182Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\pl.webp
+2026-12-28T07:41:31.2847628Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\pm.webp
+2026-12-28T07:41:31.2849060Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\pn.webp
+2026-12-28T07:41:31.2850459Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\pr.webp
+2026-12-28T07:41:31.2851872Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\ps.webp
+2026-12-28T07:41:31.2853301Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\pt.webp
+2026-12-28T07:41:31.8778543Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\pw.webp
+2026-12-28T07:41:31.8781584Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\py.webp
+2026-12-28T07:41:31.8783656Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\qa.webp
+2026-12-28T07:41:31.8785744Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\re.webp
+2026-12-28T07:41:31.8787783Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\ro.webp
+2026-12-28T07:41:31.8789815Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\rs.webp
+2026-12-28T07:41:31.8791882Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\ru.webp
+2026-12-28T07:41:31.8793907Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\rw.webp
+2026-12-28T07:41:31.8796184Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\sa.webp
+2026-12-28T07:41:31.8798651Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\sb.webp
+2026-12-28T07:41:31.8800822Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\sc.webp
+2026-12-28T07:41:31.8802831Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\sd.webp
+2026-12-28T07:41:31.8804871Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\se.webp
+2026-12-28T07:41:31.8806897Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\sg.webp
+2026-12-28T07:41:31.8808942Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\sh.webp
+2026-12-28T07:41:31.8810998Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\si.webp
+2026-12-28T07:41:31.8813374Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\sj.webp
+2026-12-28T07:41:31.8815586Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\sk.webp
+2026-12-28T07:41:31.8817658Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\sl.webp
+2026-12-28T07:41:31.8820651Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\sm.webp
+2026-12-28T07:41:31.8822590Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\sn.webp
+2026-12-28T07:41:31.8824551Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\so.webp
+2026-12-28T07:41:31.8826508Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\sr.webp
+2026-12-28T07:41:31.8828803Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\ss.webp
+2026-12-28T07:41:31.8830961Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\st.webp
+2026-12-28T07:41:31.8832947Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\su.webp
+2026-12-28T07:41:31.8834868Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\sv.webp
+2026-12-28T07:41:31.8837053Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\sx.webp
+2026-12-28T07:41:31.8839494Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\sy.webp
+2026-12-28T07:41:31.8841447Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\sz.webp
+2026-12-28T07:41:31.8843511Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\ta.webp
+2026-12-28T07:41:31.8845664Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\tc.webp
+2026-12-28T07:41:31.8847829Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\td.webp
+2026-12-28T07:41:31.8849732Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\tf.webp
+2026-12-28T07:41:31.8851662Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\tg.webp
+2026-12-28T07:41:31.8853880Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\th.webp
+2026-12-28T07:41:31.8856109Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\tj.webp
+2026-12-28T07:41:31.8858055Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\tk.webp
+2026-12-28T07:41:31.8860006Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\tl.webp
+2026-12-28T07:41:31.8862240Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\tm.webp
+2026-12-28T07:41:31.8864198Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\tn.webp
+2026-12-28T07:41:31.8866362Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\to.webp
+2026-12-28T07:41:31.8868323Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\tr.webp
+2026-12-28T07:41:31.8870534Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\tt.webp
+2026-12-28T07:41:31.8872489Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\tv.webp
+2026-12-28T07:41:31.8874474Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\tw.webp
+2026-12-28T07:41:31.8877081Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\tz.webp
+2026-12-28T07:41:31.8879053Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\ua.webp
+2026-12-28T07:41:31.8880978Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\ug.webp
+2026-12-28T07:41:31.8882945Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\uk.webp
+2026-12-28T07:41:31.8885332Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\um.webp
+2026-12-28T07:41:31.8887268Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\un.webp
+2026-12-28T07:41:31.8889232Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\us.webp
+2026-12-28T07:41:31.8891406Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\uy.webp
+2026-12-28T07:41:31.8893381Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\uz.webp
+2026-12-28T07:41:31.8895334Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\va.webp
+2026-12-28T07:41:31.8897305Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\vc.webp
+2026-12-28T07:41:31.8899530Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\ve.webp
+2026-12-28T07:41:31.8901515Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\vg.webp
+2026-12-28T07:41:31.8903510Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\vi.webp
+2026-12-28T07:41:31.8905669Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\vn.webp
+2026-12-28T07:41:31.8907860Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\vu.webp
+2026-12-28T07:41:31.8909818Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\wf.webp
+2026-12-28T07:41:31.8911786Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\ws.webp
+2026-12-28T07:41:31.8913727Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\xk.webp
+2026-12-28T07:41:31.8917564Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\xx.webp
+2026-12-28T07:41:31.8919472Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\ye.webp
+2026-12-28T07:41:31.8921402Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\yt.webp
+2026-12-28T07:41:31.8923856Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\yu.webp
+2026-12-28T07:41:31.8925963Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\za.webp
+2026-12-28T07:41:31.8927872Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\zm.webp
+2026-12-28T07:41:31.8929814Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\flags\zw.webp
+2026-12-28T07:41:31.8932103Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\fonts\GlowSans-OFL.txt
+2026-12-28T07:41:31.8934236Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\fonts\GlowSansSC-Bold.otf
+2026-12-28T07:41:31.9036720Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\fonts\GlowSansSC-ExtraBold.otf
+2026-12-28T07:41:31.9221995Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\fonts\GlowSansSC-Medium.otf
+2026-12-28T07:41:32.5719867Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\fonts\Phosphor-LICENSE.txt
+2026-12-28T07:41:32.5722501Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\fonts\YhIcons.ttf
+2026-12-28T07:41:32.5724800Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\fonts\YHNumerals-Bold.ttf
+2026-12-28T07:41:32.5731561Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\fonts\YHNumerals-Medium.ttf
+2026-12-28T07:41:32.5739960Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\fonts\YHNumerals-OFL.txt
+2026-12-28T07:41:32.5742232Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\fonts\YHNumerals-SemiBold.ttf
+2026-12-28T07:41:32.5750242Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\assets\images\earth.webp
+2026-12-28T07:41:32.5849834Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\shaders\ink_sparkle.frag
+2026-12-28T07:41:32.5854150Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\shaders\planet.frag
+2026-12-28T07:41:32.5861776Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\data\flutter_assets\shaders\stretch_effect.frag
+2026-12-28T07:41:32.5864160Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\licenses\LICENSE-ChineseSimplified-MIT.txt
+2026-12-28T07:41:32.5865672Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\licenses\LICENSE-wintun.txt
+2026-12-28T07:41:32.5867929Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\licenses\LICENSE-Xray-MPL-2.0.txt
+2026-12-28T07:41:32.5869887Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\licenses\NOTICES.txt
+2026-12-28T07:41:32.5873602Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\msvcp140.dll
+2026-12-28T07:41:32.5942947Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\vcruntime140.dll
+2026-12-28T07:41:32.5962732Z    Compressing: D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\windows\packaging\..\..\build\windows\x64\runner\Release\vcruntime140_1.dll
+2026-12-28T07:41:33.2986417Z    Compressing Setup program executable
+2026-12-28T07:41:33.9686687Z    Updating version info (Setup.exe)
+2026-12-28T07:41:33.9687264Z    Updating manifest (Setup.exe)
+2026-12-28T07:41:33.9687449Z 
+2026-12-28T07:41:33.9691414Z 
+2026-12-28T07:41:33.9692199Z Successful compile (22.953 sec). Resulting Setup program filename is:
+2026-12-28T07:41:33.9693127Z D:\a\yuhai-vpn\yuhai-vpn\apps\mobile\build\windows\installer\YuhaiVPN-Windows-candidate-x64.exe
+2026-12-28T07:41:34.0224730Z ##[group]Run actions/upload-artifact@v4
+2026-12-28T07:41:34.0225103Z with:
+2026-12-28T07:41:34.0225328Z   name: YuhaiVPN-Windows-candidate-x64
+2026-12-28T07:41:34.0225771Z   path: apps/mobile/build/windows/installer/YuhaiVPN-Windows-candidate-x64.exe
+2026-12-28T07:41:34.0226171Z   if-no-files-found: error
+2026-12-28T07:41:34.0226406Z   compression-level: 6
+2026-12-28T07:41:34.0226629Z   overwrite: false
+2026-12-28T07:41:34.0226846Z   include-hidden-files: false
+2026-12-28T07:41:34.0227160Z env:
+2026-12-28T07:41:34.0227546Z   FLUTTER_ROOT: C:\hostedtoolcache\windows\flutter\stable-3.50.4-x64/flutter
+2026-12-28T07:41:34.0227996Z   PUB_CACHE: C:\Users\runneradmin\AppData\Local\Pub\Cache
+2026-12-28T07:41:34.0228411Z   YH_CLIENT_BUILD: 204
+2026-12-28T07:41:34.0228649Z ##[endgroup]
+2026-12-28T07:41:34.2189394Z (node:868) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-28T07:41:34.2190178Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-28T07:41:34.2250647Z With the provided path, there will be 1 file uploaded
+2026-12-28T07:41:34.2256226Z Artifact name is valid!
+2026-12-28T07:41:34.2258439Z Root directory input is valid!
+2026-12-28T07:41:34.6416534Z Beginning upload of artifact content to blob storage
+2026-12-28T07:41:34.9487986Z (node:868) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-28T07:41:36.2961255Z Uploaded bytes 8388608
+2026-12-28T07:41:36.3524588Z Uploaded bytes 16777216
+2026-12-28T07:41:36.5468990Z Uploaded bytes 25165824
+2026-12-28T07:41:36.8871420Z Uploaded bytes 33554432
+2026-12-28T07:41:37.0875802Z Uploaded bytes 41943040
+2026-12-28T07:41:37.3203588Z Uploaded bytes 48713468
+2026-12-28T07:41:37.4020368Z Finished uploading artifact content to blob storage!
+2026-12-28T07:41:37.4026765Z SHA256 digest of uploaded artifact zip is 1dcf04cbc02f1a8e3cd74131da44d695bf20e37676d794273a9ca1629660dccb
+2026-12-28T07:41:37.4029669Z Finalizing artifact upload
+2026-12-28T07:41:37.7675247Z Artifact YuhaiVPN-Windows-candidate-x64.zip successfully finalized. Artifact ID 18031138411
+2026-12-28T07:41:37.7677228Z Artifact YuhaiVPN-Windows-candidate-x64 has been successfully uploaded! Final size is 48713468 bytes. Artifact ID is 18031138411
+2026-12-28T07:41:37.7692586Z Artifact download URL: https://github.com/xiaolajiao898-creator/yuhai-vpn/actions/runs/52248853779/artifacts/18031138411
+2026-12-28T07:41:37.8121045Z ##[group]Run actions/upload-artifact@v4
+2026-12-28T07:41:37.8121440Z with:
+2026-12-28T07:41:37.8121654Z   name: yuhai-icon-preview
+2026-12-28T07:41:37.8121939Z   path: apps/mobile/windows/packaging/icon-preview.png
+2026-12-28T07:41:37.8122735Z   if-no-files-found: error
+2026-12-28T07:41:37.8122976Z   compression-level: 6
+2026-12-28T07:41:37.8123201Z   overwrite: false
+2026-12-28T07:41:37.8123504Z   include-hidden-files: false
+2026-12-28T07:41:37.8123741Z env:
+2026-12-28T07:41:37.8124030Z   FLUTTER_ROOT: C:\hostedtoolcache\windows\flutter\stable-3.50.4-x64/flutter
+2026-12-28T07:41:37.8124920Z   PUB_CACHE: C:\Users\runneradmin\AppData\Local\Pub\Cache
+2026-12-28T07:41:37.8125224Z   YH_CLIENT_BUILD: 204
+2026-12-28T07:41:37.8125449Z ##[endgroup]
+2026-12-28T07:41:38.0202013Z (node:1188) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-28T07:41:38.0202844Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-28T07:41:38.0264171Z With the provided path, there will be 1 file uploaded
+2026-12-28T07:41:38.0269146Z Artifact name is valid!
+2026-12-28T07:41:38.0272311Z Root directory input is valid!
+2026-12-28T07:41:38.4051473Z Beginning upload of artifact content to blob storage
+2026-12-28T07:41:38.4261317Z (node:1188) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-28T07:41:38.7686525Z Uploaded bytes 25045
+2026-12-28T07:41:38.8501180Z Finished uploading artifact content to blob storage!
+2026-12-28T07:41:38.8503751Z SHA256 digest of uploaded artifact zip is 00aab749584b9db3cc0af8cbf3fd0847ac297a7b33d7cdcffca4ef79012d3a0b
+2026-12-28T07:41:38.8506875Z Finalizing artifact upload
+2026-12-28T07:41:39.2126269Z Artifact yuhai-icon-preview.zip successfully finalized. Artifact ID 18030992693
+2026-12-28T07:41:39.2127215Z Artifact yuhai-icon-preview has been successfully uploaded! Final size is 25045 bytes. Artifact ID is 18030992693
+2026-12-28T07:41:39.2139795Z Artifact download URL: https://github.com/xiaolajiao898-creator/yuhai-vpn/actions/runs/52248853779/artifacts/18030992693
+2026-12-28T07:41:39.2464011Z ##[group]Run $ErrorActionPreference = 'Stop'
+2026-12-28T07:41:39.2464448Z [36;1m$ErrorActionPreference = 'Stop'[0m
+2026-12-28T07:41:39.2464806Z [36;1m$PSNativeCommandUseErrorActionPreference = $true[0m
+2026-12-28T07:41:39.2465405Z [36;1mflutter build windows --release -t lib/preview_main.dart --build-name=1.1.0 --build-number=$env:YH_CLIENT_BUILD[0m
+2026-12-28T07:41:39.2466290Z [36;1mNew-Item -ItemType Directory -Force -Path ../../lab-tools | Out-Null[0m
+2026-12-28T07:41:39.2466839Z [36;1mCopy-Item build/windows/x64/runner/Release/data/app.so ../../lab-tools/app.so[0m
+2026-12-28T07:41:39.2467491Z [36;1mPush-Location ../../server[0m
+2026-12-28T07:41:39.2467765Z [36;1m$env:CGO_ENABLED = '0'[0m
+2026-12-28T07:41:39.2468146Z [36;1mgo build -trimpath -o ../lab-tools/egresscheck.exe ./cmd/egresscheck[0m
+2026-12-28T07:41:39.2468527Z [36;1mPop-Location[0m
+2026-12-28T07:41:39.2539989Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-28T07:41:39.2540406Z env:
+2026-12-28T07:41:39.2540726Z   FLUTTER_ROOT: C:\hostedtoolcache\windows\flutter\stable-3.50.4-x64/flutter
+2026-12-28T07:41:39.2541172Z   PUB_CACHE: C:\Users\runneradmin\AppData\Local\Pub\Cache
+2026-12-28T07:41:39.2541495Z   YH_CLIENT_BUILD: 204
+2026-12-28T07:41:39.2541712Z ##[endgroup]
+2026-12-28T07:42:29.6046505Z Building Windows application...                                    48.5s
+2026-12-28T07:42:29.6084262Z √ Built build\windows\x64\runner\Release\yuhai_vpn.exe
+2026-12-28T07:42:29.7940814Z go: downloading github.com/jackc/pgx/v5 v5.11.0
+2026-12-28T07:42:30.2325007Z go: downloading github.com/jackc/pgpassfile v1.0.0
+2026-12-28T07:42:30.2338793Z go: downloading github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761
+2026-12-28T07:42:30.2388578Z go: downloading golang.org/x/text v0.45.0
+2026-12-28T07:42:37.5925405Z ##[group]Run actions/upload-artifact@v4
+2026-12-28T07:42:37.5925832Z with:
+2026-12-28T07:42:37.5926067Z   name: lab-windows-tools
+2026-12-28T07:42:37.5926333Z   path: lab-tools
+2026-12-28T07:42:37.5926572Z   if-no-files-found: error
+2026-12-28T07:42:37.5926819Z   retention-days: 7
+2026-12-28T07:42:37.5927051Z   compression-level: 6
+2026-12-28T07:42:37.5927292Z   overwrite: false
+2026-12-28T07:42:37.5927520Z   include-hidden-files: false
+2026-12-28T07:42:37.5927778Z env:
+2026-12-28T07:42:37.5928346Z   FLUTTER_ROOT: C:\hostedtoolcache\windows\flutter\stable-3.50.4-x64/flutter
+2026-12-28T07:42:37.5928799Z   PUB_CACHE: C:\Users\runneradmin\AppData\Local\Pub\Cache
+2026-12-28T07:42:37.5929151Z   YH_CLIENT_BUILD: 204
+2026-12-28T07:42:37.5929386Z ##[endgroup]
+2026-12-28T07:42:37.7961631Z (node:9100) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-28T07:42:37.7962773Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-28T07:42:37.8032509Z With the provided path, there will be 2 files uploaded
+2026-12-28T07:42:37.8037687Z Artifact name is valid!
+2026-12-28T07:42:37.8039533Z Root directory input is valid!
+2026-12-28T07:42:38.1857016Z Beginning upload of artifact content to blob storage
+2026-12-28T07:42:38.8039585Z (node:9100) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-28T07:42:40.0962066Z Uploaded bytes 8110603
+2026-12-28T07:42:40.1807649Z Finished uploading artifact content to blob storage!
+2026-12-28T07:42:40.1809642Z SHA256 digest of uploaded artifact zip is 6a25c1699b3b97907b65711d343de7bc028df790a34085d3e74010707738e9e2
+2026-12-28T07:42:40.1811852Z Finalizing artifact upload
+2026-12-28T07:42:40.5337999Z Artifact lab-windows-tools.zip successfully finalized. Artifact ID 18030129700
+2026-12-28T07:42:40.5338825Z Artifact lab-windows-tools has been successfully uploaded! Final size is 8110603 bytes. Artifact ID is 18030129700
+2026-12-28T07:42:40.5352450Z Artifact download URL: https://github.com/xiaolajiao898-creator/yuhai-vpn/actions/runs/52248853779/artifacts/18030129700
+2026-12-28T07:42:40.5768521Z Post job cleanup.
+2026-12-28T07:42:40.7330797Z (node:8340) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-28T07:42:40.7331733Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-28T07:42:40.7734875Z Post job cleanup.
+2026-12-28T07:42:40.7740646Z ##[start-action display=Cache pub dependencies;id=__a4a1773e-0667-4ba6-b048-ed3a5460d074.cache-pub]
+2026-12-28T07:42:41.4204751Z Post job cleanup.
+2026-12-28T07:42:41.5891716Z Cache hit occurred on the primary key flutter-pub-windows-stable-3.50.4-x64-fd84ba6db81a704a5cc59ea539c3ecc244c930b3-1855fd04175d37806587d37e250606768c9415d5680c97d728e944451f08c5d1, not saving cache.
+2026-12-28T07:42:41.6002747Z ##[end-action id=__a4a1773e-0667-4ba6-b048-ed3a5460d074.cache-pub;outcome=success;conclusion=success;duration_ms=826]
+2026-12-28T07:42:41.6006166Z ##[start-action display=Cache Flutter;id=__a4a1773e-0667-4ba6-b048-ed3a5460d074.cache-flutter]
+2026-12-28T07:42:41.6156871Z Post job cleanup.
+2026-12-28T07:42:41.7908303Z Cache hit occurred on the primary key flutter-windows-stable-3.50.4-x64-fd84ba6db81a704a5cc59ea539c3ecc244c930b3, not saving cache.
+2026-12-28T07:42:41.8023147Z ##[end-action id=__a4a1773e-0667-4ba6-b048-ed3a5460d074.cache-flutter;outcome=success;conclusion=success;duration_ms=201]
+2026-12-28T07:42:41.8224661Z Post job cleanup.
+2026-12-28T07:42:42.0106139Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-28T07:42:42.0451148Z git version 2.56.1.windows.2
+2026-12-28T07:42:42.0524052Z Temporarily overriding HOME='D:\a\_temp\e08282f7-bdc2-4164-9ac6-96f31ef4f6ca' before making global git config changes
+2026-12-28T07:42:42.0525998Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-28T07:42:42.0538309Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\yuhai-vpn\yuhai-vpn
+2026-12-28T07:42:42.0937798Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-28T07:42:42.1323689Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-28T07:42:42.7390811Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-28T07:42:42.7756260Z http.https://github.com/.extraheader
+2026-12-28T07:42:42.7808373Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-28T07:42:42.8197655Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-28T07:42:43.4068555Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-28T07:42:43.4489304Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-28T07:42:44.0782233Z Cleaning up orphan processes
+2026-12-28T07:42:44.1209616Z Terminate orphan process: pid (5016) (vctip)
+2026-12-28T07:42:44.1474019Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-go@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
