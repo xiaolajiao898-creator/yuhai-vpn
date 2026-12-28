@@ -1,0 +1,42 @@
+[
+ {
+  "name": "划掉 App 再打开",
+  "ok": false,
+  "detail": "AssertionError: 读不到屏幕："
+ },
+ {
+  "name": "从通知栏断开",
+  "ok": false,
+  "detail": "AssertionError: 读不到屏幕："
+ },
+ {
+  "name": "一分钟没有网",
+  "ok": true,
+  "detail": "没网时写着「重连中 · 已保护」；打开网络后 1 秒可以上网（手机自己连上网要占掉几秒） （75.2 秒）"
+ },
+ {
+  "name": "有信号没有网",
+  "ok": false,
+  "detail": "AssertionError: 网络恢复后 1.1 秒可以上网，但正在下的东西断了：000 SocketException: Software caused connection abort（域名 1，一共 32437 毫秒）\n"
+ },
+ {
+  "name": "App 划掉以后线路断了",
+  "ok": false,
+  "detail": "AssertionError: 线路断了 100 秒，通知栏还写着 '已连接 · 新加坡'"
+ },
+ {
+  "name": "熄屏再亮",
+  "ok": true,
+  "detail": "熄屏 40 秒后还能上网 （55.1 秒）"
+ },
+ {
+  "name": "App 划掉以后，从通知栏断开",
+  "ok": true,
+  "detail": "没有界面也断干净了，通知收走，再打开是未连接 （22.8 秒）"
+ },
+ {
+  "name": "没有崩溃",
+  "ok": true,
+  "detail": ""
+ }
+]

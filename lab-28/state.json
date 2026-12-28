@@ -1,0 +1,20 @@
+{
+ "status": "disconnected",
+ "line": null,
+ "held": false,
+ "seconds": null,
+ "down": null,
+ "up": null,
+ "notice": null,
+ "failure": null,
+ "diagnostics": [],
+ "page": "/home",
+ "size": [
+  640.0,
+  1280.0,
+  2.0
+ ],
+ "rss_mb": 221,
+ "up_s": 3,
+ "errors": 0
+}

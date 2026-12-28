@@ -1,0 +1,301 @@
+Xray 26.9.9 (Xray, Penetrates Everything.) Custom (go1.27.5 linux/amd64)
+A unified platform for anti-censorship.
+2026/12/28 10:32:12.669509 [Info] infra/conf/serial: Reading config: &{Name:/home/runner/work/yuhai-vpn/yuhai-vpn/lab-out/lab-28/server/server.json Format:json}
+2026/12/28 10:32:12.670343 [Warning] common/errors: The feature Shadowsocks (with no Forward Secrecy, etc.) is deprecated, not recommended for using and might be removed. Please migrate to VLESS Encryption as soon as possible.
+2026/12/28 10:32:12.670476 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+2026/12/28 10:32:12.671069 [Info] app/dns: DNS: created DOH client for https://1.1.1.1/dns-query, with h2c false
+2026/12/28 10:32:12.674769 [Info] transport/internet/tcp: listening TCP on 0.0.0.0:24001
+2026/12/28 10:32:12.674786 [Info] transport/internet/udp: listening UDP on 0.0.0.0:24001
+2026/12/28 10:32:12.674788 [Info] transport/internet/tcp: listening TCP on 0.0.0.0:24002
+2026/12/28 10:32:12.675138 [Warning] core: Xray 26.9.9 started
+2026/12/28 10:32:25.890902 [Info] [2619937609] proxy/shadowsocks_2022: tunnelling request to tcp:1.1.1.1:443
+2026/12/28 10:32:25.891092 from 127.0.0.1:56162 accepted 1.1.1.1:443 [ss -> out]
+2026/12/28 10:32:25.891152 [Info] [2619937609] app/dispatcher: taking detour [out] for [tcp:1.1.1.1:443]
+2026/12/28 10:32:25.891155 [Info] [2619937609] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 10:32:25.891263 [Info] [970610443] proxy/shadowsocks_2022: tunnelling request to tcp:1.1.1.1:443
+2026/12/28 10:32:25.891320 from 127.0.0.1:56160 accepted 1.1.1.1:443 [ss -> out]
+2026/12/28 10:32:25.891331 [Info] [970610443] app/dispatcher: taking detour [out] for [tcp:1.1.1.1:443]
+2026/12/28 10:32:25.891334 [Info] [970610443] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 10:32:25.891711 [Info] [2885245817] proxy/shadowsocks_2022: tunnelling request to tcp:1.1.1.1:443
+2026/12/28 10:32:25.891822 [Info] [2885245817] app/dispatcher: taking detour [out] for [tcp:1.1.1.1:443]
+2026/12/28 10:32:25.891835 [Info] [2885245817] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 10:32:25.891871 from 127.0.0.1:56166 accepted 1.1.1.1:443 [ss -> out]
+2026/12/28 10:32:25.892939 [Info] [2619001559] proxy/shadowsocks_2022: tunnelling request to tcp:www.gstatic.com:443
+2026/12/28 10:32:25.892959 [Info] [2619001559] app/dispatcher: taking detour [out] for [tcp:www.gstatic.com:443]
+2026/12/28 10:32:25.893013 from 127.0.0.1:56170 accepted www.gstatic.com:443 [ss -> out]
+2026/12/28 10:32:25.893021 [Info] app/dns: DOH//1.1.1.1 querying: www.gstatic.com.
+2026/12/28 10:32:25.893940 [Info] app/dispatcher: taking detour [out] for [tcp:1.1.1.1:443]
+2026/12/28 10:32:25.893950 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 10:32:25.893954 from DNS accepted https://1.1.1.1/dns-query [dns-in -> out]
+2026/12/28 10:32:25.897154 [Info] [970610443] proxy/freedom: connection opened to tcp:1.1.1.1:443, local endpoint 10.0.139.115:54516, remote endpoint 1.1.1.1:443
+2026/12/28 10:32:25.897232 [Info] [2619937609] proxy/freedom: connection opened to tcp:1.1.1.1:443, local endpoint 10.0.139.115:54510, remote endpoint 1.1.1.1:443
+2026/12/28 10:32:25.899640 [Info] [2885245817] proxy/freedom: connection opened to tcp:1.1.1.1:443, local endpoint 10.0.139.115:54518, remote endpoint 1.1.1.1:443
+2026/12/28 10:32:25.900903 [Info] proxy/freedom: connection opened to tcp:1.1.1.1:443, local endpoint 10.0.139.115:54530, remote endpoint 1.1.1.1:443
+2026/12/28 10:32:25.939861 [Info] app/dns: DOH//1.1.1.1 got answer: www.gstatic.com. TypeA -> [142.251.154.120 142.251.152.120 142.251.155.120 142.251.150.120 142.251.156.120 142.251.153.120 142.251.151.120 142.251.157.120], rtt: 46.804907ms, lock: 1.982µs
+2026/12/28 10:32:25.940034 [Info] [2619001559] transport/internet/tcp: dialing TCP to tcp:www.gstatic.com:443
+2026/12/28 10:32:25.940039 [Info] [2619001559] transport/internet: replace destination with tcp:142.251.156.120:443
+2026/12/28 10:32:25.946275 [Info] [2619001559] proxy/freedom: connection opened to tcp:www.gstatic.com:443, local endpoint 10.0.139.115:47404, remote endpoint 142.251.156.120:443
+2026/12/28 10:32:26.413957 [Info] [4257969061] proxy/shadowsocks_2022: tunnelling request to tcp:mtalk.google.com:5228
+2026/12/28 10:32:26.413988 [Info] [4257969061] app/dispatcher: taking detour [out] for [tcp:mtalk.google.com:5228]
+2026/12/28 10:32:26.414012 from 127.0.0.1:56182 accepted mtalk.google.com:5228 [ss -> out]
+2026/12/28 10:32:26.414016 [Info] app/dns: DOH//1.1.1.1 querying: mtalk.google.com.
+2026/12/28 10:32:26.422289 [Info] app/dns: DOH//1.1.1.1 got answer: mtalk.google.com. TypeA -> [142.250.107.188], rtt: 8.246661ms, lock: 2.977µs
+2026/12/28 10:32:26.422431 [Info] [4257969061] transport/internet/tcp: dialing TCP to tcp:mtalk.google.com:5228
+2026/12/28 10:32:26.422435 [Info] [4257969061] transport/internet: replace destination with tcp:142.250.107.188:5228
+2026/12/28 10:32:26.434162 [Info] [4257969061] proxy/freedom: connection opened to tcp:mtalk.google.com:5228, local endpoint 10.0.139.115:53166, remote endpoint 142.250.107.188:5228
+2026/12/28 10:32:29.817232 [Info] [3182037496] proxy/shadowsocks_2022: tunnelling request to tcp:android.clients.google.com:443
+2026/12/28 10:32:29.817517 [Info] [3182037496] app/dispatcher: taking detour [out] for [tcp:android.clients.google.com:443]
+2026/12/28 10:32:29.817522 [Info] app/dns: DOH//1.1.1.1 querying: android.clients.google.com.
+2026/12/28 10:32:29.817527 from 127.0.0.1:52708 accepted android.clients.google.com:443 [ss -> out]
+2026/12/28 10:32:29.825551 [Info] app/dns: DOH//1.1.1.1 got answer: android.clients.google.com. TypeA -> [142.250.107.138 142.250.107.102 142.250.107.139 173.194.43.113 173.194.43.139 173.194.43.101 192.179.26.139 192.179.26.100 192.179.26.101 192.179.26.102 192.179.26.113 192.179.26.138 142.250.99.139 142.250.107.113 142.250.107.100 142.250.107.101], rtt: 8.170407ms, lock: 2.575µs
+2026/12/28 10:32:29.825734 [Info] [3182037496] transport/internet/tcp: dialing TCP to tcp:android.clients.google.com:443
+2026/12/28 10:32:29.825742 [Info] [3182037496] transport/internet: replace destination with tcp:192.179.26.139:443
+2026/12/28 10:32:29.838287 [Info] [3182037496] proxy/freedom: connection opened to tcp:android.clients.google.com:443, local endpoint 10.0.139.115:57672, remote endpoint 192.179.26.139:443
+2026/12/28 10:32:45.138441 [Info] [2707761668] proxy/shadowsocks_2022: tunnelling request to tcp:1.1.1.1:443
+2026/12/28 10:32:45.138562 from 127.0.0.1:44896 accepted 1.1.1.1:443 [ss -> out]
+2026/12/28 10:32:45.138578 [Info] [2707761668] app/dispatcher: taking detour [out] for [tcp:1.1.1.1:443]
+2026/12/28 10:32:45.138598 [Info] [2707761668] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 10:32:45.144632 [Info] [2707761668] proxy/freedom: connection opened to tcp:1.1.1.1:443, local endpoint 10.0.139.115:58466, remote endpoint 1.1.1.1:443
+2026/12/28 10:32:45.153423 from 127.0.0.1:44904 accepted www.gstatic.com:443 [ss -> out]
+2026/12/28 10:32:45.153443 [Info] [443464157] proxy/shadowsocks_2022: tunnelling request to tcp:www.gstatic.com:443
+2026/12/28 10:32:45.153447 [Info] [443464157] app/dispatcher: taking detour [out] for [tcp:www.gstatic.com:443]
+2026/12/28 10:32:45.153449 [Info] [443464157] transport/internet/tcp: dialing TCP to tcp:www.gstatic.com:443
+2026/12/28 10:32:45.153451 [Info] [443464157] transport/internet: replace destination with tcp:142.251.155.120:443
+2026/12/28 10:32:45.160170 [Info] [443464157] proxy/freedom: connection opened to tcp:www.gstatic.com:443, local endpoint 10.0.139.115:59398, remote endpoint 142.251.155.120:443
+2026/12/28 10:32:49.506478 [Info] [1591555279] proxy/shadowsocks_2022: tunnelling request to tcp:198.18.0.10:80
+2026/12/28 10:32:49.506521 [Info] [1591555279] app/dispatcher: taking detour [mark] for [tcp:198.18.0.10:80]
+2026/12/28 10:32:49.506525 [Info] [1591555279] transport/internet/tcp: dialing TCP to tcp:127.0.0.1:24080
+2026/12/28 10:32:49.506533 from 127.0.0.1:49442 accepted 198.18.0.10:80 [ss -> mark]
+2026/12/28 10:32:49.506641 [Info] [1591555279] proxy/freedom: connection opened to tcp:127.0.0.1:24080, local endpoint 127.0.0.1:44530, remote endpoint 127.0.0.1:24080
+2026/12/28 10:32:56.558779 [Info] [2272998312] proxy/shadowsocks_2022: tunnelling request to tcp:mtalk.google.com:5228
+2026/12/28 10:32:56.558944 from 127.0.0.1:49452 accepted mtalk.google.com:5228 [ss -> out]
+2026/12/28 10:32:56.558961 [Info] [2272998312] app/dispatcher: taking detour [out] for [tcp:mtalk.google.com:5228]
+2026/12/28 10:32:56.558964 [Info] [2272998312] transport/internet/tcp: dialing TCP to tcp:mtalk.google.com:5228
+2026/12/28 10:32:56.558966 [Info] [2272998312] transport/internet: replace destination with tcp:142.250.107.188:5228
+2026/12/28 10:32:56.571328 [Info] [2272998312] proxy/freedom: connection opened to tcp:mtalk.google.com:5228, local endpoint 10.0.139.115:45792, remote endpoint 142.250.107.188:5228
+2026/12/28 10:33:09.049106 [Info] [3072435767] proxy/shadowsocks_2022: tunnelling request to tcp:www.gstatic.com:443
+2026/12/28 10:33:09.049287 from 127.0.0.1:32966 accepted www.gstatic.com:443 [ss -> out]
+2026/12/28 10:33:09.049310 [Info] [3072435767] app/dispatcher: taking detour [out] for [tcp:www.gstatic.com:443]
+2026/12/28 10:33:09.049314 [Info] [3072435767] transport/internet/tcp: dialing TCP to tcp:www.gstatic.com:443
+2026/12/28 10:33:09.049316 [Info] [3072435767] transport/internet: replace destination with tcp:142.251.155.120:443
+2026/12/28 10:33:09.057142 [Info] [3072435767] proxy/freedom: connection opened to tcp:www.gstatic.com:443, local endpoint 10.0.139.115:39406, remote endpoint 142.251.155.120:443
+2026/12/28 10:33:09.702290 [Info] [1447698786] proxy/shadowsocks_2022: tunnelling request to tcp:1.1.1.1:443
+2026/12/28 10:33:09.702430 from 127.0.0.1:32980 accepted 1.1.1.1:443 [ss -> out]
+2026/12/28 10:33:09.702445 [Info] [1447698786] app/dispatcher: taking detour [out] for [tcp:1.1.1.1:443]
+2026/12/28 10:33:09.702448 [Info] [1447698786] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 10:33:09.708322 [Info] [1447698786] proxy/freedom: connection opened to tcp:1.1.1.1:443, local endpoint 10.0.139.115:38338, remote endpoint 1.1.1.1:443
+2026/12/28 10:33:09.771324 from 127.0.0.1:32986 accepted semanticlocation-pa.googleapis.com:443 [ss -> out]
+2026/12/28 10:33:09.771383 [Info] [3924757275] proxy/shadowsocks_2022: tunnelling request to tcp:semanticlocation-pa.googleapis.com:443
+2026/12/28 10:33:09.771390 [Info] [3924757275] app/dispatcher: taking detour [out] for [tcp:semanticlocation-pa.googleapis.com:443]
+2026/12/28 10:33:09.771392 [Info] app/dns: DOH//1.1.1.1 querying: semanticlocation-pa.googleapis.com.
+2026/12/28 10:33:09.779823 [Info] app/dns: DOH//1.1.1.1 got answer: semanticlocation-pa.googleapis.com. TypeA -> [172.217.119.4 172.217.115.4 172.217.113.4 172.217.112.4 172.217.118.4 172.217.114.4 172.217.116.4 172.217.117.4], rtt: 8.642222ms, lock: 2.457µs
+2026/12/28 10:33:09.779973 [Info] [3924757275] transport/internet/tcp: dialing TCP to tcp:semanticlocation-pa.googleapis.com:443
+2026/12/28 10:33:09.779977 [Info] [3924757275] transport/internet: replace destination with tcp:172.217.119.4:443
+2026/12/28 10:33:09.787177 [Info] [3924757275] proxy/freedom: connection opened to tcp:semanticlocation-pa.googleapis.com:443, local endpoint 10.0.139.115:43020, remote endpoint 172.217.119.4:443
+2026/12/28 10:33:13.650757 [Info] [3400049450] proxy/shadowsocks_2022: tunnelling request to tcp:198.18.0.10:80
+2026/12/28 10:33:13.650901 from 127.0.0.1:32998 accepted 198.18.0.10:80 [ss -> mark]
+2026/12/28 10:33:13.650923 [Info] [3400049450] app/dispatcher: taking detour [mark] for [tcp:198.18.0.10:80]
+2026/12/28 10:33:13.650927 [Info] [3400049450] transport/internet/tcp: dialing TCP to tcp:127.0.0.1:24080
+2026/12/28 10:33:13.650984 [Info] [3400049450] proxy/freedom: connection opened to tcp:127.0.0.1:24080, local endpoint 127.0.0.1:37230, remote endpoint 127.0.0.1:24080
+2026/12/28 10:33:14.562286 [Info] [4257969061] app/proxyman/outbound: app/proxyman/outbound: failed to process outbound traffic > proxy/freedom: connection ends > proxy: failed to process response > read tcp 10.0.139.115:53166->142.250.107.188:5228: read: connection reset by peer
+2026/12/28 10:34:15.489885 [Info] [1293394683] proxy/shadowsocks_2022: tunnelling request to tcp:198.18.0.10:80
+2026/12/28 10:34:15.490079 from 127.0.0.1:37222 accepted 198.18.0.10:80 [ss -> mark]
+2026/12/28 10:34:15.490106 [Info] [1293394683] app/dispatcher: taking detour [mark] for [tcp:198.18.0.10:80]
+2026/12/28 10:34:15.490110 [Info] [1293394683] transport/internet/tcp: dialing TCP to tcp:127.0.0.1:24080
+2026/12/28 10:34:15.490114 [Info] [1293394683] proxy/freedom: connection opened to tcp:127.0.0.1:24080, local endpoint 127.0.0.1:60132, remote endpoint 127.0.0.1:24080
+2026/12/28 10:34:15.873089 [Info] [3465960337] proxy/shadowsocks_2022: tunnelling request to tcp:1.1.1.1:443
+2026/12/28 10:34:15.873237 from 127.0.0.1:37238 accepted 1.1.1.1:443 [ss -> out]
+2026/12/28 10:34:15.873256 [Info] [3465960337] app/dispatcher: taking detour [out] for [tcp:1.1.1.1:443]
+2026/12/28 10:34:15.873259 [Info] [3465960337] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 10:34:15.878567 [Info] [3465960337] proxy/freedom: connection opened to tcp:1.1.1.1:443, local endpoint 10.0.139.115:54248, remote endpoint 1.1.1.1:443
+2026/12/28 10:34:15.918156 [Info] [4275096158] proxy/shadowsocks_2022: tunnelling request to tcp:www.gstatic.com:443
+2026/12/28 10:34:15.918481 from 127.0.0.1:37240 accepted www.gstatic.com:443 [ss -> out]
+2026/12/28 10:34:15.918626 [Info] [4275096158] app/dispatcher: taking detour [out] for [tcp:www.gstatic.com:443]
+2026/12/28 10:34:15.918631 [Info] [4275096158] transport/internet/tcp: dialing TCP to tcp:www.gstatic.com:443
+2026/12/28 10:34:15.918634 [Info] [4275096158] transport/internet: replace destination with tcp:142.251.156.120:443
+2026/12/28 10:34:15.927379 [Info] [4275096158] proxy/freedom: connection opened to tcp:www.gstatic.com:443, local endpoint 10.0.139.115:40818, remote endpoint 142.251.156.120:443
+2026/12/28 10:34:15.929987 [Info] [1612541574] proxy/shadowsocks_2022: tunnelling request to tcp:android.clients.google.com:443
+2026/12/28 10:34:15.930216 [Info] [1612541574] app/dispatcher: taking detour [out] for [tcp:android.clients.google.com:443]
+2026/12/28 10:34:15.930223 [Info] [1612541574] transport/internet/tcp: dialing TCP to tcp:android.clients.google.com:443
+2026/12/28 10:34:15.930226 [Info] [1612541574] transport/internet: replace destination with tcp:192.179.26.113:443
+2026/12/28 10:34:15.930069 from 127.0.0.1:37248 accepted android.clients.google.com:443 [ss -> out]
+2026/12/28 10:34:15.941917 [Info] [1612541574] proxy/freedom: connection opened to tcp:android.clients.google.com:443, local endpoint 10.0.139.115:54252, remote endpoint 192.179.26.113:443
+2026/12/28 10:34:15.989306 [Info] [4170356670] proxy/shadowsocks_2022: tunnelling request to tcp:mtalk.google.com:5228
+2026/12/28 10:34:15.989434 from 127.0.0.1:37264 accepted mtalk.google.com:5228 [ss -> out]
+2026/12/28 10:34:15.989455 [Info] [4170356670] app/dispatcher: taking detour [out] for [tcp:mtalk.google.com:5228]
+2026/12/28 10:34:15.989459 [Info] [4170356670] transport/internet/tcp: dialing TCP to tcp:mtalk.google.com:5228
+2026/12/28 10:34:15.989462 [Info] [4170356670] transport/internet: replace destination with tcp:142.250.107.188:5228
+2026/12/28 10:34:16.000737 [Info] [4170356670] proxy/freedom: connection opened to tcp:mtalk.google.com:5228, local endpoint 10.0.139.115:35558, remote endpoint 142.250.107.188:5228
+2026/12/28 10:34:16.055640 [Info] [2910075287] proxy/shadowsocks_2022: tunnelling request to tcp:android.googleapis.com:443
+2026/12/28 10:34:16.055940 [Info] [2910075287] app/dispatcher: taking detour [out] for [tcp:android.googleapis.com:443]
+2026/12/28 10:34:16.055947 [Info] app/dns: DOH//1.1.1.1 querying: android.googleapis.com.
+2026/12/28 10:34:16.055953 from 127.0.0.1:37276 accepted android.googleapis.com:443 [ss -> out]
+2026/12/28 10:34:16.063497 [Info] app/dns: DOH//1.1.1.1 got answer: android.googleapis.com. TypeA -> [172.217.117.4 172.217.119.4 172.217.113.4 172.217.118.4 172.217.116.4 172.217.112.4 172.217.115.4 172.217.114.4], rtt: 7.735522ms, lock: 1.942µs
+2026/12/28 10:34:16.063617 [Info] [2910075287] transport/internet/tcp: dialing TCP to tcp:android.googleapis.com:443
+2026/12/28 10:34:16.063621 [Info] [2910075287] transport/internet: replace destination with tcp:172.217.112.4:443
+2026/12/28 10:34:16.069729 [Info] [2910075287] proxy/freedom: connection opened to tcp:android.googleapis.com:443, local endpoint 10.0.139.115:60182, remote endpoint 172.217.112.4:443
+2026/12/28 10:34:16.366641 [Info] [3937951452] proxy/shadowsocks_2022: tunnelling request to tcp:198.18.0.10:80
+2026/12/28 10:34:16.366797 from 127.0.0.1:37282 accepted 198.18.0.10:80 [ss -> mark]
+2026/12/28 10:34:16.366831 [Info] [3937951452] app/dispatcher: taking detour [mark] for [tcp:198.18.0.10:80]
+2026/12/28 10:34:16.366834 [Info] [3937951452] transport/internet/tcp: dialing TCP to tcp:127.0.0.1:24080
+2026/12/28 10:34:16.366905 [Info] [3937951452] proxy/freedom: connection opened to tcp:127.0.0.1:24080, local endpoint 127.0.0.1:60140, remote endpoint 127.0.0.1:24080
+2026/12/28 10:34:16.690384 [Info] [2975753845] proxy/shadowsocks_2022: tunnelling request to tcp:198.18.0.10:80
+2026/12/28 10:34:16.690786 from 127.0.0.1:37294 accepted 198.18.0.10:80 [ss -> mark]
+2026/12/28 10:34:16.690812 [Info] [2975753845] app/dispatcher: taking detour [mark] for [tcp:198.18.0.10:80]
+2026/12/28 10:34:16.690816 [Info] [2975753845] transport/internet/tcp: dialing TCP to tcp:127.0.0.1:24080
+2026/12/28 10:34:16.690898 [Info] [2975753845] proxy/freedom: connection opened to tcp:127.0.0.1:24080, local endpoint 127.0.0.1:60148, remote endpoint 127.0.0.1:24080
+2026/12/28 10:34:19.112170 [Info] [1494650822] proxy/shadowsocks_2022: tunnelling request to tcp:semanticlocation-pa.googleapis.com:443
+2026/12/28 10:34:19.112250 [Info] [1494650822] app/dispatcher: taking detour [out] for [tcp:semanticlocation-pa.googleapis.com:443]
+2026/12/28 10:34:19.112254 [Info] [1494650822] transport/internet/tcp: dialing TCP to tcp:semanticlocation-pa.googleapis.com:443
+2026/12/28 10:34:19.112299 from 127.0.0.1:37018 accepted semanticlocation-pa.googleapis.com:443 [ss -> out]
+2026/12/28 10:34:19.112312 [Info] [1494650822] transport/internet: replace destination with tcp:172.217.118.4:443
+2026/12/28 10:34:19.118535 [Info] [1494650822] proxy/freedom: connection opened to tcp:semanticlocation-pa.googleapis.com:443, local endpoint 10.0.139.115:33326, remote endpoint 172.217.118.4:443
+2026/12/28 10:34:19.208328 [Info] [3150331213] proxy/shadowsocks_2022: tunnelling request to tcp:mtalk.google.com:5228
+2026/12/28 10:34:19.208542 from 127.0.0.1:37030 accepted mtalk.google.com:5228 [ss -> out]
+2026/12/28 10:34:19.208576 [Info] [3150331213] app/dispatcher: taking detour [out] for [tcp:mtalk.google.com:5228]
+2026/12/28 10:34:19.208579 [Info] [3150331213] transport/internet/tcp: dialing TCP to tcp:mtalk.google.com:5228
+2026/12/28 10:34:19.208581 [Info] [3150331213] transport/internet: replace destination with tcp:142.250.107.188:5228
+2026/12/28 10:34:19.219894 [Info] [3150331213] proxy/freedom: connection opened to tcp:mtalk.google.com:5228, local endpoint 10.0.139.115:40678, remote endpoint 142.250.107.188:5228
+2026/12/28 10:34:19.504975 [Info] [4170356670] app/proxyman/outbound: app/proxyman/outbound: failed to process outbound traffic > proxy/freedom: connection ends > proxy: failed to process response > read tcp 10.0.139.115:35558->142.250.107.188:5228: read: connection reset by peer
+2026/12/28 10:34:28.290476 [Info] [2272998312] app/proxyman/outbound: app/proxyman/outbound: failed to process outbound traffic > proxy/freedom: connection ends > proxy: failed to process response > read tcp 10.0.139.115:45792->142.250.107.188:5228: read: connection reset by peer
+2026/12/28 10:35:04.983190 [Info] [2294487540] proxy/shadowsocks_2022: tunnelling request to tcp:198.18.0.10:80
+2026/12/28 10:35:04.983341 from 127.0.0.1:35246 accepted 198.18.0.10:80 [ss -> mark]
+2026/12/28 10:35:04.983354 [Info] [2294487540] app/dispatcher: taking detour [mark] for [tcp:198.18.0.10:80]
+2026/12/28 10:35:04.983357 [Info] [2294487540] transport/internet/tcp: dialing TCP to tcp:127.0.0.1:24080
+2026/12/28 10:35:04.983410 [Info] [2294487540] proxy/freedom: connection opened to tcp:127.0.0.1:24080, local endpoint 127.0.0.1:60184, remote endpoint 127.0.0.1:24080
+2026/12/28 10:35:05.077231 [Info] [3488061749] proxy/shadowsocks_2022: tunnelling request to tcp:www.gstatic.com:443
+2026/12/28 10:35:05.077268 [Info] [3488061749] app/dispatcher: taking detour [out] for [tcp:www.gstatic.com:443]
+2026/12/28 10:35:05.077370 from 127.0.0.1:35248 accepted www.gstatic.com:443 [ss -> out]
+2026/12/28 10:35:05.077376 [Info] [3488061749] transport/internet/tcp: dialing TCP to tcp:www.gstatic.com:443
+2026/12/28 10:35:05.077378 [Info] [3488061749] transport/internet: replace destination with tcp:142.251.157.120:443
+2026/12/28 10:35:05.083630 [Info] [3488061749] proxy/freedom: connection opened to tcp:www.gstatic.com:443, local endpoint 10.0.139.115:40530, remote endpoint 142.251.157.120:443
+2026/12/28 10:35:05.444402 [Info] [2842111636] proxy/shadowsocks_2022: tunnelling request to tcp:mtalk.google.com:5228
+2026/12/28 10:35:05.444607 from 127.0.0.1:35252 accepted mtalk.google.com:5228 [ss -> out]
+2026/12/28 10:35:05.444629 [Info] [2842111636] app/dispatcher: taking detour [out] for [tcp:mtalk.google.com:5228]
+2026/12/28 10:35:05.444633 [Info] [2842111636] transport/internet/tcp: dialing TCP to tcp:mtalk.google.com:5228
+2026/12/28 10:35:05.444635 [Info] [2842111636] transport/internet: replace destination with tcp:142.250.107.188:5228
+2026/12/28 10:35:05.456785 [Info] [2842111636] proxy/freedom: connection opened to tcp:mtalk.google.com:5228, local endpoint 10.0.139.115:44210, remote endpoint 142.250.107.188:5228
+2026/12/28 10:35:05.641037 [Info] [367566710] proxy/shadowsocks_2022: tunnelling request to tcp:www.gstatic.com:443
+2026/12/28 10:35:05.643293 from 127.0.0.1:35268 accepted www.gstatic.com:443 [ss -> out]
+2026/12/28 10:35:05.643321 [Info] [367566710] app/dispatcher: taking detour [out] for [tcp:www.gstatic.com:443]
+2026/12/28 10:35:05.643324 [Info] [367566710] transport/internet/tcp: dialing TCP to tcp:www.gstatic.com:443
+2026/12/28 10:35:05.643326 [Info] [367566710] transport/internet: replace destination with tcp:142.251.157.120:443
+2026/12/28 10:35:05.649536 [Info] [367566710] proxy/freedom: connection opened to tcp:www.gstatic.com:443, local endpoint 10.0.139.115:40540, remote endpoint 142.251.157.120:443
+2026/12/28 10:35:05.852268 [Info] [227653170] proxy/shadowsocks_2022: tunnelling request to tcp:198.18.0.10:80
+2026/12/28 10:35:05.852455 from 127.0.0.1:35276 accepted 198.18.0.10:80 [ss -> mark]
+2026/12/28 10:35:05.852507 [Info] [227653170] app/dispatcher: taking detour [mark] for [tcp:198.18.0.10:80]
+2026/12/28 10:35:05.852512 [Info] [227653170] transport/internet/tcp: dialing TCP to tcp:127.0.0.1:24080
+2026/12/28 10:35:05.852568 [Info] [227653170] proxy/freedom: connection opened to tcp:127.0.0.1:24080, local endpoint 127.0.0.1:60190, remote endpoint 127.0.0.1:24080
+2026/12/28 10:35:06.617416 [Info] [2090674345] proxy/shadowsocks_2022: tunnelling request to tcp:www.gstatic.com:443
+2026/12/28 10:35:06.617613 from 127.0.0.1:35284 accepted www.gstatic.com:443 [ss -> out]
+2026/12/28 10:35:06.617645 [Info] [2090674345] app/dispatcher: taking detour [out] for [tcp:www.gstatic.com:443]
+2026/12/28 10:35:06.617648 [Info] [2090674345] transport/internet/tcp: dialing TCP to tcp:www.gstatic.com:443
+2026/12/28 10:35:06.617650 [Info] [2090674345] transport/internet: replace destination with tcp:142.251.157.120:443
+2026/12/28 10:35:06.626959 [Info] [2090674345] proxy/freedom: connection opened to tcp:www.gstatic.com:443, local endpoint 10.0.139.115:40548, remote endpoint 142.251.157.120:443
+2026/12/28 10:35:18.119551 [Info] [1213260292] proxy/shadowsocks_2022: tunnelling request to tcp:1.1.1.1:443
+2026/12/28 10:35:18.119712 from 127.0.0.1:56672 accepted 1.1.1.1:443 [ss -> out]
+2026/12/28 10:35:18.119730 [Info] [1213260292] app/dispatcher: taking detour [out] for [tcp:1.1.1.1:443]
+2026/12/28 10:35:18.119733 [Info] [1213260292] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 10:35:18.127160 [Info] [1213260292] proxy/freedom: connection opened to tcp:1.1.1.1:443, local endpoint 10.0.139.115:49954, remote endpoint 1.1.1.1:443
+2026/12/28 10:35:18.159155 from 127.0.0.1:56684 accepted www.gstatic.com:443 [ss -> out]
+2026/12/28 10:35:18.159190 [Info] [739911238] proxy/shadowsocks_2022: tunnelling request to tcp:www.gstatic.com:443
+2026/12/28 10:35:18.159194 [Info] [739911238] app/dispatcher: taking detour [out] for [tcp:www.gstatic.com:443]
+2026/12/28 10:35:18.159197 [Info] [739911238] transport/internet/tcp: dialing TCP to tcp:www.gstatic.com:443
+2026/12/28 10:35:18.159199 [Info] [739911238] transport/internet: replace destination with tcp:142.251.155.120:443
+2026/12/28 10:35:18.168217 [Info] [739911238] proxy/freedom: connection opened to tcp:www.gstatic.com:443, local endpoint 10.0.139.115:55644, remote endpoint 142.251.155.120:443
+2026/12/28 10:35:23.009440 from 127.0.0.1:56700 accepted 198.18.0.10:80 [ss -> mark]
+2026/12/28 10:35:23.009484 [Info] [1373730331] proxy/shadowsocks_2022: tunnelling request to tcp:198.18.0.10:80
+2026/12/28 10:35:23.009489 [Info] [1373730331] app/dispatcher: taking detour [mark] for [tcp:198.18.0.10:80]
+2026/12/28 10:35:23.009491 [Info] [1373730331] transport/internet/tcp: dialing TCP to tcp:127.0.0.1:24080
+2026/12/28 10:35:23.009544 [Info] [1373730331] proxy/freedom: connection opened to tcp:127.0.0.1:24080, local endpoint 127.0.0.1:60298, remote endpoint 127.0.0.1:24080
+2026/12/28 10:35:23.453121 [Info] [3191963913] proxy/shadowsocks_2022: tunnelling request to tcp:semanticlocation-pa.googleapis.com:443
+2026/12/28 10:35:23.453538 [Info] [3191963913] app/dispatcher: taking detour [out] for [tcp:semanticlocation-pa.googleapis.com:443]
+2026/12/28 10:35:23.453544 [Info] app/dns: DOH//1.1.1.1 querying: semanticlocation-pa.googleapis.com.
+2026/12/28 10:35:23.453551 from 127.0.0.1:56714 accepted semanticlocation-pa.googleapis.com:443 [ss -> out]
+2026/12/28 10:35:23.465222 [Info] app/dns: DOH//1.1.1.1 got answer: semanticlocation-pa.googleapis.com. TypeA -> [172.217.118.4 172.217.115.4 172.217.117.4 172.217.114.4 172.217.116.4 172.217.113.4 172.217.112.4 172.217.119.4], rtt: 11.946947ms, lock: 2.516µs
+2026/12/28 10:35:23.465384 [Info] [3191963913] transport/internet/tcp: dialing TCP to tcp:semanticlocation-pa.googleapis.com:443
+2026/12/28 10:35:23.465389 [Info] [3191963913] transport/internet: replace destination with tcp:172.217.112.4:443
+2026/12/28 10:35:23.471657 [Info] [3191963913] proxy/freedom: connection opened to tcp:semanticlocation-pa.googleapis.com:443, local endpoint 10.0.139.115:54246, remote endpoint 172.217.112.4:443
+2026/12/28 10:35:28.250717 [Info] [2902364859] proxy/shadowsocks_2022: tunnelling request to tcp:mtalk.google.com:5228
+2026/12/28 10:35:28.250824 [Info] [2902364859] app/dispatcher: taking detour [out] for [tcp:mtalk.google.com:5228]
+2026/12/28 10:35:28.250832 [Info] [2902364859] transport/internet/tcp: dialing TCP to tcp:mtalk.google.com:5228
+2026/12/28 10:35:28.250871 from 127.0.0.1:33030 accepted mtalk.google.com:5228 [ss -> out]
+2026/12/28 10:35:28.250877 [Info] [2902364859] transport/internet: replace destination with tcp:142.250.107.188:5228
+2026/12/28 10:35:28.262184 [Info] [2902364859] proxy/freedom: connection opened to tcp:mtalk.google.com:5228, local endpoint 10.0.139.115:57692, remote endpoint 142.250.107.188:5228
+Xray 26.9.9 (Xray, Penetrates Everything.) Custom (go1.27.5 linux/amd64)
+A unified platform for anti-censorship.
+2026/12/28 10:37:12.627519 [Info] infra/conf/serial: Reading config: &{Name:/home/runner/work/yuhai-vpn/yuhai-vpn/lab-out/lab-28/server/server.json Format:json}
+2026/12/28 10:37:12.627548 [Warning] common/errors: The feature Shadowsocks (with no Forward Secrecy, etc.) is deprecated, not recommended for using and might be removed. Please migrate to VLESS Encryption as soon as possible.
+2026/12/28 10:37:12.627554 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+2026/12/28 10:37:12.628086 [Info] app/dns: DNS: created DOH client for https://1.1.1.1/dns-query, with h2c false
+2026/12/28 10:37:12.637597 [Info] transport/internet/tcp: listening TCP on 0.0.0.0:24001
+2026/12/28 10:37:12.637725 [Info] transport/internet/udp: listening UDP on 0.0.0.0:24001
+2026/12/28 10:37:12.637730 [Info] transport/internet/tcp: listening TCP on 0.0.0.0:24002
+2026/12/28 10:37:12.639079 [Warning] core: Xray 26.9.9 started
+2026/12/28 10:37:25.018700 [Info] [923539660] proxy/shadowsocks_2022: tunnelling request to tcp:1.1.1.1:443
+2026/12/28 10:37:25.018884 [Info] [923539660] app/dispatcher: taking detour [out] for [tcp:1.1.1.1:443]
+2026/12/28 10:37:25.018965 from 127.0.0.1:42316 accepted 1.1.1.1:443 [ss -> out]
+2026/12/28 10:37:25.019067 [Info] [923539660] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 10:37:25.026421 [Info] [923539660] proxy/freedom: connection opened to tcp:1.1.1.1:443, local endpoint 10.0.139.115:55576, remote endpoint 1.1.1.1:443
+2026/12/28 10:37:25.027488 [Info] [3735822955] proxy/shadowsocks_2022: tunnelling request to tcp:www.gstatic.com:443
+2026/12/28 10:37:25.027505 [Info] [3735822955] app/dispatcher: taking detour [out] for [tcp:www.gstatic.com:443]
+2026/12/28 10:37:25.027508 [Info] app/dns: DOH//1.1.1.1 querying: www.gstatic.com.
+2026/12/28 10:37:25.027573 from 127.0.0.1:42324 accepted www.gstatic.com:443 [ss -> out]
+2026/12/28 10:37:25.028308 from DNS accepted https://1.1.1.1/dns-query [dns-in -> out]
+2026/12/28 10:37:25.028332 [Info] app/dispatcher: taking detour [out] for [tcp:1.1.1.1:443]
+2026/12/28 10:37:25.028343 [Info] transport/internet/tcp: dialing TCP to tcp:1.1.1.1:443
+2026/12/28 10:37:25.035133 [Info] proxy/freedom: connection opened to tcp:1.1.1.1:443, local endpoint 10.0.139.115:55588, remote endpoint 1.1.1.1:443
+2026/12/28 10:37:25.074993 [Info] app/dns: DOH//1.1.1.1 got answer: www.gstatic.com. TypeA -> [142.251.152.120 142.251.154.120 142.251.156.120 142.251.153.120 142.251.150.120 142.251.151.120 142.251.157.120 142.251.155.120], rtt: 47.490669ms, lock: 4.286µs
+2026/12/28 10:37:25.075195 [Info] [3735822955] transport/internet/tcp: dialing TCP to tcp:www.gstatic.com:443
+2026/12/28 10:37:25.075205 [Info] [3735822955] transport/internet: replace destination with tcp:142.251.152.120:443
+2026/12/28 10:37:25.082206 [Info] [3735822955] proxy/freedom: connection opened to tcp:www.gstatic.com:443, local endpoint 10.0.139.115:38368, remote endpoint 142.251.152.120:443
+2026/12/28 10:37:29.556102 [Info] [1185818442] proxy/shadowsocks_2022: tunnelling request to tcp:198.18.0.10:80
+2026/12/28 10:37:29.556235 [Info] [1185818442] app/dispatcher: taking detour [mark] for [tcp:198.18.0.10:80]
+2026/12/28 10:37:29.556241 [Info] [1185818442] transport/internet/tcp: dialing TCP to tcp:127.0.0.1:24080
+2026/12/28 10:37:29.556309 from 127.0.0.1:38670 accepted 198.18.0.10:80 [ss -> mark]
+2026/12/28 10:37:29.556404 [Info] [1185818442] proxy/freedom: connection opened to tcp:127.0.0.1:24080, local endpoint 127.0.0.1:54218, remote endpoint 127.0.0.1:24080
+2026/12/28 10:37:31.513501 [Info] [3361948315] proxy/shadowsocks_2022: tunnelling request to tcp:mtalk.google.com:5228
+2026/12/28 10:37:31.513561 [Info] [3361948315] app/dispatcher: taking detour [out] for [tcp:mtalk.google.com:5228]
+2026/12/28 10:37:31.513632 [Info] app/dns: DOH//1.1.1.1 querying: mtalk.google.com.
+2026/12/28 10:37:31.513651 from 127.0.0.1:38672 accepted mtalk.google.com:5228 [ss -> out]
+2026/12/28 10:37:31.521444 [Info] app/dns: DOH//1.1.1.1 got answer: mtalk.google.com. TypeA -> [192.179.26.188], rtt: 7.826084ms, lock: 2.535µs
+2026/12/28 10:37:31.521546 [Info] [3361948315] transport/internet/tcp: dialing TCP to tcp:mtalk.google.com:5228
+2026/12/28 10:37:31.521550 [Info] [3361948315] transport/internet: replace destination with tcp:192.179.26.188:5228
+2026/12/28 10:37:31.533460 [Info] [3361948315] proxy/freedom: connection opened to tcp:mtalk.google.com:5228, local endpoint 10.0.139.115:56110, remote endpoint 192.179.26.188:5228
+2026/12/28 10:37:45.080229 [Info] [3353091508] proxy/shadowsocks_2022: tunnelling request to tcp:www.gstatic.com:443
+2026/12/28 10:37:45.080282 [Info] [3353091508] app/dispatcher: taking detour [out] for [tcp:www.gstatic.com:443]
+2026/12/28 10:37:45.080285 [Info] [3353091508] transport/internet/tcp: dialing TCP to tcp:www.gstatic.com:443
+2026/12/28 10:37:45.080288 [Info] [3353091508] transport/internet: replace destination with tcp:142.251.152.120:443
+2026/12/28 10:37:45.080302 from 127.0.0.1:58328 accepted www.gstatic.com:443 [ss -> out]
+2026/12/28 10:37:45.086672 [Info] [3353091508] proxy/freedom: connection opened to tcp:www.gstatic.com:443, local endpoint 10.0.139.115:56228, remote endpoint 142.251.152.120:443
+2026/12/28 10:37:45.180482 [Info] [3706730791] proxy/shadowsocks_2022: tunnelling request to tcp:www.gstatic.com:443
+2026/12/28 10:37:45.180549 [Info] [3706730791] app/dispatcher: taking detour [out] for [tcp:www.gstatic.com:443]
+2026/12/28 10:37:45.180596 from 127.0.0.1:58342 accepted www.gstatic.com:443 [ss -> out]
+2026/12/28 10:37:45.180653 [Info] [3706730791] transport/internet/tcp: dialing TCP to tcp:www.gstatic.com:443
+2026/12/28 10:37:45.180659 [Info] [3706730791] transport/internet: replace destination with tcp:142.251.156.120:443
+2026/12/28 10:37:45.187127 [Info] [3706730791] proxy/freedom: connection opened to tcp:www.gstatic.com:443, local endpoint 10.0.139.115:49966, remote endpoint 142.251.156.120:443
+2026/12/28 10:38:05.107487 [Info] [1463363561] proxy/shadowsocks_2022: tunnelling request to tcp:www.gstatic.com:443
+2026/12/28 10:38:05.107622 [Info] [1463363561] app/dispatcher: taking detour [out] for [tcp:www.gstatic.com:443]
+2026/12/28 10:38:05.107636 [Info] [1463363561] transport/internet/tcp: dialing TCP to tcp:www.gstatic.com:443
+2026/12/28 10:38:05.107640 [Info] [1463363561] transport/internet: replace destination with tcp:142.251.154.120:443
+2026/12/28 10:38:05.107667 from 127.0.0.1:57434 accepted www.gstatic.com:443 [ss -> out]
+2026/12/28 10:38:05.114050 [Info] [1463363561] proxy/freedom: connection opened to tcp:www.gstatic.com:443, local endpoint 10.0.139.115:49566, remote endpoint 142.251.154.120:443
+2026/12/28 10:38:05.179713 [Info] [3246330179] proxy/shadowsocks_2022: tunnelling request to tcp:www.gstatic.com:443
+2026/12/28 10:38:05.179755 [Info] [3246330179] app/dispatcher: taking detour [out] for [tcp:www.gstatic.com:443]
+2026/12/28 10:38:05.179829 from 127.0.0.1:57438 accepted www.gstatic.com:443 [ss -> out]
+2026/12/28 10:38:05.179894 [Info] [3246330179] transport/internet/tcp: dialing TCP to tcp:www.gstatic.com:443
+2026/12/28 10:38:05.179900 [Info] [3246330179] transport/internet: replace destination with tcp:142.251.152.120:443
+2026/12/28 10:38:05.186305 [Info] [3246330179] proxy/freedom: connection opened to tcp:www.gstatic.com:443, local endpoint 10.0.139.115:49090, remote endpoint 142.251.152.120:443
+2026/12/28 10:38:12.162567 [Info] [1445482772] proxy/shadowsocks_2022: tunnelling request to tcp:198.18.0.10:80
+2026/12/28 10:38:12.162767 from 127.0.0.1:42290 accepted 198.18.0.10:80 [ss -> mark]
+2026/12/28 10:38:12.162790 [Info] [1445482772] app/dispatcher: taking detour [mark] for [tcp:198.18.0.10:80]
+2026/12/28 10:38:12.162793 [Info] [1445482772] transport/internet/tcp: dialing TCP to tcp:127.0.0.1:24080
+2026/12/28 10:38:12.162852 [Info] [1445482772] proxy/freedom: connection opened to tcp:127.0.0.1:24080, local endpoint 127.0.0.1:34256, remote endpoint 127.0.0.1:24080
+2026/12/28 10:38:12.696123 [Info] [2639975171] proxy/shadowsocks_2022: tunnelling request to tcp:semanticlocation-pa.googleapis.com:443
+2026/12/28 10:38:12.696191 [Info] [2639975171] app/dispatcher: taking detour [out] for [tcp:semanticlocation-pa.googleapis.com:443]
+2026/12/28 10:38:12.696196 [Info] app/dns: DOH//1.1.1.1 querying: semanticlocation-pa.googleapis.com.
+2026/12/28 10:38:12.696168 from 127.0.0.1:42304 accepted semanticlocation-pa.googleapis.com:443 [ss -> out]
+2026/12/28 10:38:12.704301 [Info] app/dns: DOH//1.1.1.1 got answer: semanticlocation-pa.googleapis.com. TypeA -> [172.217.117.4 172.217.119.4 172.217.112.4 172.217.116.4 172.217.114.4 172.217.115.4 172.217.118.4 172.217.113.4], rtt: 8.115451ms, lock: 2.501µs
+2026/12/28 10:38:12.704485 [Info] [2639975171] transport/internet/tcp: dialing TCP to tcp:semanticlocation-pa.googleapis.com:443
+2026/12/28 10:38:12.704490 [Info] [2639975171] transport/internet: replace destination with tcp:172.217.113.4:443
+2026/12/28 10:38:12.710613 [Info] [2639975171] proxy/freedom: connection opened to tcp:semanticlocation-pa.googleapis.com:443, local endpoint 10.0.139.115:40012, remote endpoint 172.217.113.4:443
